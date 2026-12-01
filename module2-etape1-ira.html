@@ -244,6 +244,12 @@
   .sources{font-family:'Jost',sans-serif;font-size:12px;line-height:1.6;color:var(--pale);margin-top:26px;padding-top:14px;border-top:1px solid rgba(194,131,106,0.18)}
   .sources b{font-weight:500;color:var(--doux)}
 
+  /* Thème mis de côté */
+  .pause-l{margin-top:18px}
+  .pause-box{background:white;border-radius:20px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);max-width:440px;margin:14px auto 0;text-align:center}
+  .pause-emo{font-size:30px;line-height:1;margin-bottom:8px}
+  .pause-box p{font-size:17px;line-height:1.65;color:var(--titre);margin-bottom:8px}
+  .pause-msg{font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:16px;padding:13px 15px;max-width:440px;margin:14px auto 4px;text-align:center;animation:monte .4s ease both}
   @media (prefers-reduced-motion:reduce){
     .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
     .vol{display:none}
@@ -441,10 +447,12 @@
   /* ---------- Les slides ---------- */
   var SL=[
     {id:'cover',ch:'o',type:'cover',nonav:true,html:function(){
-      var fini=E.fini,enCours=!fini&&E.last>0;
+      var fini=E.fini,enCours=!fini&&E.last>0,pause=!fini&&!!E.pause;
       var b=fini?'<button class="btn" data-act="carte">Voir ma carte</button><button class="btn second" data-act="tour">J\'ai posé mon jalon</button><button class="lien" data-act="revoir">Refaire l\'étape</button>'
         :enCours?'<button class="btn" data-act="reprendre">Reprendre où j\'en étais</button><button class="lien" data-act="revoir">Recommencer du début</button>'
         :'<button class="btn" data-act="commencer">Je commence</button>';
+      if(pause)b='<div class="pause-box"><div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p></div><button class="btn" data-act="fermer">Fermer la page</button><p class="pause-msg" id="pause-msg" hidden></p><button class="lien" data-act="depause">Finalement, je veux bien regarder</button>';
+      else if(!fini)b+='<button class="lien pause-l" data-act="pause">🌙 Ce thème, c\'est trop pour moi en ce moment</button>';
       return '<div class="cover"><div class="cov-pap">🦋</div>'
         +'<div class="surtitre a" style="--d:1">L\'Effet Papillon · Module 2 · Étape 1</div>'
         +'<h1 class="a" style="--d:2">IRA, ma méthode</h1>'
@@ -700,7 +708,22 @@
     if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleArr('zones',z.dataset.z,false);sauver();majSlide();}
   });
 
+  function miroirPause(){
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');c.pause=c.pause||{};
+      if(E.pause)c.pause['m2-ira']={titre:'Module 2 · IRA, ma méthode',date:E.pause};else delete c.pause['m2-ira'];
+      localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+  }
+  function fermerPage(){
+    var msg=document.getElementById('pause-msg'),bt=document.querySelector('[data-act="fermer"]'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    if(msg){msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';msg.hidden=false;fixTypo(msg);}
+    if(bt)bt.style.display='none';
+    if(cadre)return;
+    setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  }
   function action(act,el){
+    if(act==='pause'){E.pause=new Date().toISOString();sauver();miroirPause();rendre();return;}
+    if(act==='depause'){delete E.pause;sauver();miroirPause();rendre();return;}
+    if(act==='fermer'){fermerPage();return;}
     if(act==='commencer'||act==='revoir'){aller(1);}
     else if(act==='reprendre'){aller(E.last||1);}
     else if(act==='carte'){aller(IDX.carte);}

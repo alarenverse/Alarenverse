@@ -71,7 +71,7 @@
 <body>
 <header>
   <div class="surtitre">L'Effet Papillon</div>
-  <h1>Prendre soin de ma santé mentale</h1>
+  <h1>Sortir du pilote automatique</h1>
   <div class="sep"></div>
 </header>
 
@@ -191,7 +191,7 @@
   <div class="suite-box">
     <div style="font-size:26px;margin-bottom:8px;">🗓️</div>
     <p style="font-size:14px;color:#906070;"><strong style="color:#3d1d30;">Demain, Jour 28 :</strong> la créativité comme soin</p>
-    <p class="hint" style="margin-top:6px;">3 jours restants dans ton programme 🌸</p>
+    <p class="hint" style="margin-top:6px;">Encore 3 thématiques à ouvrir, à ton rythme 🌸</p>
   </div>
 </div>
 
@@ -484,6 +484,43 @@ function telechargerReponses(){
     NB.prototype=B.prototype;window.Blob=NB;
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installer);else installer();
+})();
+</script>
+<style id="pause-theme-css">
+  .pause-lien{display:block;margin:14px auto 0;background:none;border:none;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.5;color:#7a6a88;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
+  .card.en-pause>:not(.pause-box){display:none !important}
+  .pause-box{display:none;text-align:center}
+  .card.en-pause>.pause-box{display:block}
+  .pause-box .pause-emo{font-size:34px;line-height:1;margin-bottom:12px}
+  .pause-box p{font-size:17px;line-height:1.7;margin:0 0 10px}
+  .pause-box .btn{margin-left:auto;margin-right:auto}
+  .pause-box .pause-msg{font-size:16.5px;line-height:1.6;font-style:normal;color:#4a3f5a;background:#f6f1fa;border-radius:16px;padding:13px 15px;margin:14px 0 4px}
+</style>
+<script id="pause-theme">
+(function(){
+  var carte=document.querySelector('#phase-intro .card');if(!carte)return;
+  var btn=carte.querySelector('.btn');if(!btn)return;
+  var cle=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||document.title;
+  var lab=carte.querySelector('.label');var titre=lab?lab.textContent.trim():document.title;
+  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
+  function ecrire(on){try{var c=lire();c.pause=c.pause||{};if(on)c.pause[cle]={titre:titre,date:new Date().toISOString()};else delete c.pause[cle];localStorage.setItem('alarenverse_carnet',JSON.stringify(c));}catch(e){}}
+  var lien=document.createElement('button');lien.type='button';lien.className='pause-lien';
+  lien.textContent='🌙 Ce thème, c\'est trop pour moi en ce moment';
+  btn.insertAdjacentElement('afterend',lien);
+  var box=document.createElement('div');box.className='pause-box';
+  box.innerHTML='<div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p><button type="button" class="btn pause-fermer">Fermer la page</button><p class="pause-msg" hidden></p><button type="button" class="pause-lien pause-reprendre">Finalement, je veux bien regarder</button>';
+  carte.appendChild(box);
+  function pause(on){carte.classList.toggle('en-pause',on);ecrire(on);box.querySelector('.pause-fermer').style.display='';box.querySelector('.pause-msg').hidden=true;try{window.scrollTo(0,0);}catch(e){}}
+  lien.addEventListener('click',function(){pause(true);});
+  box.querySelector('.pause-reprendre').addEventListener('click',function(){pause(false);});
+  box.querySelector('.pause-fermer').addEventListener('click',function(){
+    var msg=box.querySelector('.pause-msg'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';
+    msg.hidden=false;this.style.display='none';
+    if(cadre)return;
+    setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  });
+  var c=lire();if(c.pause&&c.pause[cle])carte.classList.add('en-pause');
 })();
 </script>
 </body>
