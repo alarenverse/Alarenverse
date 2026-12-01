@@ -1,0 +1,55 @@
+<!-- ===== En-tête L'Effet Papillon : remplace la barre LearnWorlds sur toutes les pages connectées (sauf Mon espace, qui a le sien) ===== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:wght@500;600&display=swap');
+body:not(.slug-start) .lw-topbar{display:none!important}
+.ep-tete{background:#fff;border-bottom:1px solid #efe2d7;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:50}
+.ep-tete *{box-sizing:border-box}
+.ep-tete a{text-decoration:none}
+.ep-tete-in{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.ep-logo{font-family:'Lora',serif;font-weight:600;font-size:24px;line-height:1.2;color:#3d2e45!important}
+.ep-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:4px;font-size:15px;font-weight:500;line-height:1.2;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ep-nav::-webkit-scrollbar{display:none}
+.ep-nav a{padding:10px 16px;border-radius:999px;color:#3d2e45!important;transition:background .2s}
+.ep-nav a:hover{background:#f6ebe2}
+.ep-nav a.on{background:#3d2e45;color:#fdf6f0!important}
+@media (max-width:700px){
+  .ep-tete-in{padding:14px 16px}
+  .ep-logo{font-size:21px}
+  .ep-nav{font-size:14px}
+  .ep-nav a{padding:9px 13px}
+}
+</style>
+<script>
+(function () {
+  if (document.body.classList.contains('slug-start')) return;
+  var LIENS = [
+    ['/start', 'Mon espace'],
+    ['/path-player?courseid=leffet-papillon', 'Mes thématiques'],
+    ['/start#me-lives', 'Les lives'],
+    ['/start#me-rdv', 'Mes rendez-vous'],
+    ['/account', 'Mon compte']
+  ];
+  function poser() {
+    var barre = document.querySelector('.lw-topbar');
+    if (!barre) return false;
+    if (document.querySelector('.ep-tete')) return true;
+    var compte = /^\/(account|profile)/.test(location.pathname);
+    var h = document.createElement('header');
+    h.className = 'ep-tete';
+    var inn = document.createElement('div'); inn.className = 'ep-tete-in';
+    var logo = document.createElement('a'); logo.className = 'ep-logo'; logo.href = '/start'; logo.textContent = "L'Effet Papillon";
+    var nav = document.createElement('nav'); nav.className = 'ep-nav'; nav.setAttribute('aria-label', 'Menu principal');
+    LIENS.forEach(function (l) {
+      var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1];
+      if (compte && l[1] === 'Mon compte') a.className = 'on';
+      nav.appendChild(a);
+    });
+    inn.appendChild(logo); inn.appendChild(nav); h.appendChild(inn);
+    barre.parentNode.insertBefore(h, barre);
+    return true;
+  }
+  if (!poser()) {
+    var essais = 0, t = setInterval(function () { if (poser() || ++essais > 40) clearInterval(t); }, 150);
+  }
+})();
+</script>
