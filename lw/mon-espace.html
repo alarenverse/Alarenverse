@@ -7,7 +7,7 @@
         <a class="on" href="/start">Mon espace</a>
         <a href="/path-player?courseid=leffet-papillon">Mes thématiques</a>
         <a href="#me-lives">Les lives</a>
-        <a href="https://cal.com/debora-pilates-puidoux/effetpapillon" target="_blank" rel="noopener">Mes rendez-vous</a>
+        <a href="#me-rdv">Mes rendez-vous</a>
         <a href="/profile">Mon compte</a>
       </nav>
     </div>
@@ -18,7 +18,7 @@
       <div class="me-hero-txt">
         <p class="me-bonjour" id="me-bonjour">Bonjour</p>
         <h1>Reprends le lead de ta vie.</h1>
-        <p class="me-jour" id="me-jour">Ta thématique du jour t'attend. Une vidéo, une page, une vingtaine de minutes rien qu'à toi.</p>
+        <p class="me-jour" id="me-jour">Ta thématique du jour t'attend. Une vidéo, une page, rien qu'à toi.</p>
         <div class="me-btns">
           <a class="me-btn" href="/path-player?courseid=leffet-papillon">Reprendre où je me suis arrêtée
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
@@ -54,11 +54,11 @@
         <div class="me-cbtns" id="me-live-btns"></div>
       </article>
 
-      <article class="me-carte">
+      <article class="me-carte" id="me-rdv">
         <p class="me-sur">Avec Debora</p>
-        <h2>Mon rendez-vous</h2>
-        <p class="me-desc">Choisis ton créneau directement dans mon agenda.</p>
-        <a class="me-cbtn" href="https://cal.com/debora-pilates-puidoux/effetpapillon" target="_blank" rel="noopener">Réserver mon rendez-vous</a>
+        <h2 id="me-rdv-titre">Mon rendez-vous</h2>
+        <p class="me-desc" id="me-rdv-desc">Je pose la date de ton rendez-vous. Dès qu'elle est fixée, tu la retrouves ici, avec le lien de la visio.</p>
+        <div class="me-cbtns" id="me-rdv-btns"></div>
       </article>
 
       <article class="me-carte">
@@ -139,6 +139,21 @@
     var prenom = String(me.first_name || '').trim().split(/\s+/)[0];
     if (prenom) txt('me-bonjour', 'Bonjour ' + prenom.charAt(0).toUpperCase() + prenom.slice(1));
 
+    /* rendez-vous : Debora remplit « Prochain rendez-vous » et « Lien de la visio » dans la fiche de la cliente */
+    var cf = me.custom_fields || {};
+    var rdv = String(cf.cf_prochain_rdv || '').trim();
+    var visio = String(cf.cf_lien_visio || '').trim();
+    if (rdv) {
+      txt('me-rdv-titre', 'Prochain rendez-vous : ' + rdv);
+      txt('me-rdv-desc', visio ? "En visio, rien que toi et moi. Le bouton t'emmène directement dans la visio." : 'En visio, rien que toi et moi. Le lien de la visio arrive ici avant le rendez-vous.');
+    }
+    if (/^https:\/\//i.test(visio)) {
+      var a = document.createElement('a');
+      a.className = 'me-cbtn terra'; a.href = visio; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Rejoindre la visio';
+      document.getElementById('me-rdv-btns').appendChild(a);
+    }
+
     var c = trouverCours(j && j.userCourses);
     var d = c ? dateDans(c, 0) : null;
     if (!d || isNaN(d)) return;
@@ -151,7 +166,7 @@
     jour.innerHTML = '';
     jour.appendChild(document.createTextNode(n >= 30 ? 'Toutes tes thématiques sont ouvertes. La dernière : ' : "Ta thématique du jour t'attend : "));
     var s = document.createElement('strong'); s.textContent = THEMES[n - 1]; jour.appendChild(s);
-    jour.appendChild(document.createTextNode(". Une vidéo, une page, une vingtaine de minutes rien qu'à toi."));
+    jour.appendChild(document.createTextNode(". Une vidéo, une page, rien qu'à toi."));
     txt('me-prog-titre', n + (n > 1 ? ' thématiques ouvertes' : ' thématique ouverte') + ' sur 30');
     txt('me-prog-sous', n >= 30 ? 'Tu as tout ouvert. Reviens sur celles qui te parlent, aussi souvent que tu veux.' : "La prochaine s'ouvre demain matin. Tu peux revenir sur les précédentes quand tu veux.");
     document.getElementById('me-prog').style.display = '';
