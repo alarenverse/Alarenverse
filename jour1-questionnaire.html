@@ -461,7 +461,7 @@
     <div class="cle">
       <p>Ce que tu viens d'écrire, c'est peut-être la première fois que tu le poses noir sur blanc. Si ça remue un peu, c'est normal.</p>
       <p>Si tu retiens une seule chose aujourd'hui : ta façon de tenir n'est pas un défaut chez toi. C'est une solution que tu as trouvée un jour, quand tu en avais besoin, et elle t'a sûrement protégée. Aujourd'hui, elle te coûte plus qu'elle ne te protège.</p>
-      <p style="margin-bottom:0;">Ces 30 jours vont t'aider à trouver d'autres façons de faire, à ton rythme, en partant de ce qui tient déjà.</p>
+      <p style="margin-bottom:0;">Ton accompagnement va t'aider à trouver d'autres façons de faire, à ton rythme, en partant de ce qui tient déjà.</p>
     </div>
   </div>
   <button class="btn btn-dl" onclick="telechargerReponses()">📥 Télécharger mes réponses</button>
@@ -469,7 +469,7 @@
   <div class="suite-box">
     <div style="font-size:28px;margin-bottom:10px;">🌸</div>
     <p style="font-size:17px;color:#3d2e45;margin-bottom:6px;"><strong>Demain, Jour 2 :</strong> identifier ses émotions</p>
-    <p class="hint" style="margin-top:4px;">29 jours restants dans ton programme</p>
+    <p class="hint" style="margin-top:4px;">Encore 29 thématiques à ouvrir, à ton rythme.</p>
   </div>
 </div>
 
@@ -653,10 +653,10 @@ function genererToile(vals,avant){
 const dimColors=["#c9a0c2","#a0b8d8","#e8a0b0","#e8c0a0","#a0d8c8","#c0b8e8","#e8d8a0","#a8c8a8","#b8a8d8","#e8b8c8"];
 
 const profils=[
-  {titre:"Tu portes beaucoup en ce moment",desc:"Ton score reflète une vraie charge, émotionnelle, physique, relationnelle. Ce programme est fait pour toi. On commence doucement, et on avance ensemble."},
-  {titre:"Tu tiens debout, mais à quel prix",desc:"Tu gères. Mais quelque chose se fissure en dessous. Ces 30 jours vont t'aider à voir ce qui te coûte vraiment, et à commencer à le changer."},
-  {titre:"Tu es sur la bonne voie",desc:"Il y a des zones fragiles, mais aussi de vraies ressources. Ce programme va t'aider à les identifier clairement et à bâtir sur ce qui fonctionne déjà."},
-  {titre:"Tu prends soin de toi, continue",desc:"Tu as des bases solides. Ces 30 jours vont approfondir ta connaissance de toi-même et enrichir ta façon de te soigner au quotidien."},
+  {titre:"Tu portes beaucoup en ce moment",desc:"Ton score reflète une vraie charge, émotionnelle, physique, relationnelle. Cet accompagnement est fait pour toi. On commence doucement, et on avance ensemble."},
+  {titre:"Tu tiens debout, mais à quel prix",desc:"Tu gères. Mais quelque chose se fissure en dessous. Ton accompagnement va t'aider à voir ce qui te coûte vraiment, et à commencer à le changer."},
+  {titre:"Tu es sur la bonne voie",desc:"Il y a des zones fragiles, mais aussi de vraies ressources. Ton accompagnement va t'aider à les identifier clairement et à bâtir sur ce qui fonctionne déjà."},
+  {titre:"Tu prends soin de toi, continue",desc:"Tu as des bases solides. Ton accompagnement va approfondir ta connaissance de toi-même et enrichir ta façon de te soigner au quotidien."},
 ];
 
 let current=0,answers=[],selected=null;
@@ -710,7 +710,7 @@ function comparaisonJ1(apres,avant){
     +'<span><span style="display:inline-block;width:20px;border-top:2px dashed #a89ab8;vertical-align:middle;margin-right:6px;"></span>Jour 1</span>'
     +'<span><span style="display:inline-block;width:20px;border-top:2px solid #b585ad;vertical-align:middle;margin-right:6px;"></span>Aujourd\'hui</span></div>';
   h+='<p class="profil-desc">Ce n\'est pas une note. C\'est la photo de deux moments de ta vie.</p>';
-  if(plus.length) h+='<p class="profil-desc">Là où tu te sens plus à l\'aise qu\'au premier jour : <strong>'+plus.join(', ')+'</strong>. Ça, c\'est ton travail de ces 30 jours.</p>';
+  if(plus.length) h+='<p class="profil-desc">Là où tu te sens plus à l\'aise qu\'au premier jour : <strong>'+plus.join(', ')+'</strong>. Ça, c\'est le fruit de ton travail.</p>';
   if(moins.length) h+='<p class="profil-desc">Certains territoires ont bougé dans l\'autre sens : <strong>'+moins.join(', ')+'</strong>. Ce n\'est pas forcément un recul. Souvent, on voit mieux ce qu\'on porte quand on a appris à regarder.</p>';
   if(!plus.length&&!moins.length) h+='<p class="profil-desc">Ta toile ressemble à celle du premier jour. Le changement ne se voit pas toujours dans les chiffres. Relis ton carnet : c\'est souvent là qu\'il se cache.</p>';
   return h;
@@ -758,7 +758,7 @@ function renderResultats(){
   } else if(moyenne<3.8){
     portrait="Tu as déjà des ressources solides, et des zones qui fatiguent. C'est une position honnête et vivante, celle depuis laquelle on peut vraiment construire quelque chose.";
   } else {
-    portrait="Tu prends déjà soin de toi, et ça se voit dans tes réponses. Ces 30 jours ne vont pas te réparer, ils vont approfondir ce que tu sais déjà faire, et éclairer les quelques zones encore dans l'ombre.";
+    portrait="Tu prends déjà soin de toi, et ça se voit dans tes réponses. Ton accompagnement va approfondir ce que tu sais déjà faire, et éclairer les quelques zones encore dans l'ombre.";
   }
 
   let html = `<div class="profil-titre">Voilà où tu en es</div>
@@ -812,10 +812,10 @@ const ecritureQuestions=[
    sous:"Dans ton corps, ton sommeil, ton humeur, tes relations, le temps qu'il te reste pour toi.",
    ex:["Je suis épuisée le soir et je m'énerve contre mes enfants.","Je ne sais plus ce qui me fait plaisir.","J'ai mal au dos depuis des mois."],
    ph:"Aujourd'hui, ça me coûte..."},
-  {n:5,q:"À la fin des 30 jours, qu'est-ce que tu aimerais remarquer de concret dans ta journée ?",
-   sous:"Un geste, une phrase, un moment. Quelque chose de petit, qu'on pourrait voir de l'extérieur. Tu le retrouveras à la fin du programme.",
+  {n:5,q:"Dans quelques semaines, qu'est-ce que tu aimerais remarquer de concret dans ta journée ?",
+   sous:"Un geste, une phrase, un moment. Quelque chose de petit, qu'on pourrait voir de l'extérieur. Tu le retrouveras à la dernière thématique.",
    ex:["Prendre mon café assise, juste pour moi.","Dire « je te réponds demain » au lieu de oui tout de suite.","Aller me coucher en laissant la vaisselle pour demain."],
-   ph:"À la fin des 30 jours, j'aimerais remarquer que..."},
+   ph:"Dans quelques semaines, j'aimerais remarquer que..."},
 ];
 let ecrits=['','','','',''],eIdx=0,tEcrits=null;
 
@@ -890,7 +890,7 @@ function afficherRappelJ1(j1){
   if(!it) return;
   const b=document.getElementById('rappel-j1');
   b.innerHTML='<div class="label" style="text-align:left;">Ce que tu avais écrit au jour 1</div>'
-    +'<p>Le premier jour, tu voulais remarquer ceci à la fin des 30 jours :</p>'
+    +'<p>Le premier jour, tu voulais remarquer ceci :</p>'
     +'<div class="rappel">« '+esc(it.r)+' »</div>'
     +'<p style="margin-bottom:0;">Est-ce que c\'est arrivé, même une seule fois ? Prends une minute pour y penser avant de refermer la page.</p>';
   b.style.display='block';
