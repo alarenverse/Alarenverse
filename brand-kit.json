@@ -153,6 +153,10 @@
     {
       "date": "2026-11-28",
       "retour": "« Inconfortable à cette table » : « quelle » coupé (dit seul avant un silence) → remis, petite pause naturelle gardée avant « paix »."
+    },
+    {
+      "date": "2026-12-03",
+      "retour": "Bande-son cordes graves / piano / cordes / piano calée sur l’ép. 3 : « J’aime pas ». Stop aux compositions maison."
     }
   ],
   "rendu": {
@@ -212,7 +216,7 @@
     "affichage": "Pas de titre dans mon montage. Pas de sous-titres pendant le début (jusqu’à « Bienvenue ») pour laisser la place à son hook ajouté dans Edits.",
     "ensuite": "Montage habituel : titres machine à écrire + paillettes, phrases clés Gluten + étoiles, sous-titres, zooms légers, CTA commentaire tapé + clic Publier",
     "effet_titre": "Plus de titre derrière elle (remplacé le 2026-11-26) : le titre est devant, plus bas, pour rester lisible.",
-    "musique": "PAS de musique de fond (testé : lo-fi refusé, puis piano + violon synthétisés non retenus). Montage voix seule + bruitages de base.",
+    "musique": "Elle ADORE l’idée du « jeu » : musique qui se coupe net aux moments clés puis repart (concept vu chez fame.paris). MAIS aucune de mes compositions ne lui plaît (lo-fi, piano+violon, violons A/B/C/D, B corrigée, cordes+piano v3 : « j’aime pas »). Ne plus composer : partir d’un vrai morceau qu’ELLE choisit (bibliothèque Edits/Instagram ou libre de droits type Pixabay) ; moi je fais le jeu de coupures. À éviter : aigus de violon perçants, côté électro, piano qui sonne synthétique, ton trop dramatique.",
     "voix_telephone": "Toujours sur la 1re phrase de l’épisode (« Tu passes pour la folle du bus… »), + 1 moment au milieu à lui faire choisir.",
     "sticker_serie": "Sur « Bienvenue dans la série La folle du bus, épisode N sur 30 » : sticker devant elle (buste, y ≈ 1110) d’après son croquis — petite bulle menthe « série », bandeau jaune #FFEC96 « LA FOLLE DU BUS » (Anton brun, contour brun) qui monte vers la droite, nuage crème « ép. N/30 » (Gluten) à cheval dessous. Pop avec petit rebond, sans son. PAS de sous-titre pendant cette phrase.",
     "fichiers": "sticker.py (scratchpad) + mkserie.py pour appliquer le format à un script d’épisode."
