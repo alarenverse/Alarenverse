@@ -38,7 +38,7 @@ La cliente écrit à Debora par la messagerie privée de la plateforme. Debora r
 
 ### 8. Prix et paiement
 
-L'Effet Papillon : 995 CHF. Suivi premium : 2 500 CHF. Debora n'est pas assujettie à la TVA : les prix s'entendent sans TVA.
+L'Effet Papillon : 995 CHF. Suivi premium : 2 500 CHF en une ou deux fois, 2 550 CHF en trois mensualités de 850 CHF. Debora n'est pas assujettie à la TVA : les prix s'entendent sans TVA.
 
 Après l'appel découverte, Debora envoie à la cliente le lien de paiement de l'offre choisie. Le paiement se fait en ligne, via Stripe. L'Effet Papillon se paie en une fois ou en deux mensualités ; le suivi premium en une fois, en deux ou en trois mensualités. Le montant des mensualités est indiqué sur la page de paiement. En cas de paiement en plusieurs fois, la totalité du prix reste due, y compris si la cliente arrête avant la fin. Si une mensualité n'est pas payée, Debora peut suspendre l'accès jusqu'au paiement. Il en va de même si la cliente conteste un paiement auprès de sa banque.
 
