@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma mémoire · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf8f0 0%,#f8f0fa 50%,#f0f8f5 100%);min-height:100vh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 20px 80px;color:#3d2d50;line-height:1.8}
+  header{width:100%;max-width:580px;padding-top:40px;text-align:center;margin-bottom:10px}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#b090a8;margin-bottom:10px}
+  h1{font-size:clamp(22px,5vw,30px);font-weight:500;color:#3d2d50;line-height:1.3}
+  .sep{width:40px;height:2px;background:linear-gradient(90deg,#c8a060,#a080c8);margin:14px auto 0;border-radius:2px}
+  .card{background:white;border-radius:24px;padding:32px 26px;box-shadow:0 8px 40px rgba(160,128,200,0.1);border:1px solid rgba(180,150,220,0.2);max-width:580px;width:100%;margin-top:22px;animation:fadeUp .5s ease both}
+  .card.c2{animation-delay:.08s}.card.c3{animation-delay:.16s}.card.c4{animation-delay:.24s}
+  .emoji-hero{font-size:48px;display:block;text-align:center;margin-bottom:12px}
+  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#c8a060;text-align:center;margin-bottom:10px}
+  h2{font-size:24px;font-weight:600;color:#3d2d50;text-align:center;margin-bottom:14px;line-height:1.4}
+  h3{font-size:20px;font-weight:600;color:#3d2d50;margin-bottom:10px;line-height:1.4;display:flex;align-items:center;gap:10px}
+  h3 span{font-size:26px}
+  p{font-size:18px;color:#5d4570;line-height:1.8;margin-bottom:12px}
+  .etat{background:linear-gradient(135deg,#fbf6ee,#f6f0fb);border:1px solid rgba(200,160,96,0.28);border-radius:16px;padding:14px 16px;margin-top:8px;font-family:'Jost',sans-serif;font-size:15.5px;color:#5d4570;line-height:1.6;text-align:center}
+  .etat b{color:#3d2d50;font-weight:500}
+  .etat .petit{display:block;font-size:13.5px;color:#9a84a8;margin-top:4px}
+  .btn{background:linear-gradient(135deg,#c8a060,#a080c8);color:white;border:none;border-radius:50px;padding:15px 34px;font-size:17px;cursor:pointer;font-family:'Lora',serif;font-weight:500;box-shadow:0 4px 20px rgba(160,128,200,0.3);display:block;margin:18px auto 0;transition:transform .2s;max-width:100%}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:disabled{background:rgba(180,150,220,0.25);color:#b0a0c8;box-shadow:none;cursor:not-allowed;transform:none}
+  .btn.doux{background:white;color:#7a5a98;border:2px solid rgba(160,128,200,0.45);box-shadow:none}
+  .hint{font-size:14px;color:#9a84a8;text-align:center;margin-top:10px;font-family:'Jost',sans-serif;line-height:1.55}
+  .msg{margin-top:14px;border-radius:14px;padding:12px 14px;font-family:'Jost',sans-serif;font-size:15.5px;line-height:1.55;text-align:center}
+  .msg.ok{background:#eef7f1;border:1px solid rgba(96,168,128,0.4);color:#2f6b4c}
+  .msg.non{background:#fbf0ec;border:1px solid rgba(192,83,42,0.3);color:#8a3d22}
+  .quand{list-style:none;margin:4px 0 0}
+  .quand li{position:relative;padding-left:26px;margin-bottom:8px;font-size:17px;color:#5d4570;line-height:1.65}
+  .quand li::before{content:'🦋';position:absolute;left:0;top:1px;font-size:15px}
+  .note{font-size:15px;color:#9a84a8;font-family:'Jost',sans-serif;line-height:1.6;margin-top:12px}
+  input[type=file]{display:none}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (max-width:360px){body{padding:0 14px 70px}.card{padding:26px 18px}.btn{padding:14px 24px;font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="surtitre">L'Effet Papillon</div>
+  <h1>Ma mémoire</h1>
+  <div class="sep"></div>
+</header>
+
+<div class="card">
+  <span class="emoji-hero">🔒</span>
+  <div class="label">Tes réponses t'appartiennent</div>
+  <h2>Ici, tu gardes tout ce que tu as écrit pendant ton accompagnement.</h2>
+  <p>Tout ce que tu écris reste sur ton téléphone. Personne d'autre ne le voit, moi non plus.</p>
+  <p>Tes réponses te suivent d'une thématique à l'autre, sur le même téléphone et le même navigateur.</p>
+  <div class="etat" id="etat" aria-live="polite"></div>
+</div>
+
+<div class="card c2">
+  <h3><span>💾</span>Sauvegarder ma mémoire</h3>
+  <p>Tu reçois un fichier avec toutes tes réponses. Garde-le dans un endroit privé. Tu peux aussi l'ouvrir pour relire ton chemin.</p>
+  <button class="btn" id="btn-sauver" type="button">Sauvegarder ma mémoire</button>
+  <p class="hint">Le fichier va se télécharger. Tu le retrouves dans tes fichiers, dans « Téléchargements ».</p>
+  <div id="msg-sauver" aria-live="polite"></div>
+</div>
+
+<div class="card c3">
+  <h3><span>📂</span>Reprendre ma mémoire</h3>
+  <p>Tu changes de téléphone ou d'ordinateur ? Ouvre cette page sur ton nouvel appareil, appuie sur « Reprendre ma mémoire » et choisis ton fichier. Tes réponses reviennent.</p>
+  <button class="btn doux" id="btn-reprendre" type="button">Reprendre ma mémoire</button>
+  <input type="file" id="fichier" accept=".html,.htm,.json,text/html,application/json">
+  <p class="hint">Choisis le fichier qui commence par « ma-memoire-effet-papillon ».</p>
+  <div id="msg-reprendre" aria-live="polite"></div>
+</div>
+
+<div class="card c4">
+  <h3><span>🗓️</span>Quand sauvegarder ?</h3>
+  <ul class="quand">
+    <li>Après chaque bilan.</li>
+    <li>Dès que tu as écrit quelque chose qui compte pour toi.</li>
+    <li>Avant de changer de téléphone ou d'ordinateur.</li>
+  </ul>
+  <p class="note">Sur iPhone, si tu n'ouvres pas tes pages pendant une semaine environ, ton téléphone peut effacer tes réponses. Ta sauvegarde les protège.</p>
+</div>
+
+<script>
+(function(){
+  var PREF='alarenverse_', DERN=PREF+'derniere_sauvegarde', APP='effet-papillon';
+  var M2=[['ira','Étape 1 · IRA'],['perspective','Étape 2 · Changer de perspective'],['valeur','Étape 3 · Ta valeur'],['petite','Étape 4 · La petite fille en toi'],['triangle','Étape 5 · Arrêter de jouer un rôle'],['parfaite','Étape 6 · Arrêter d\'être la femme parfaite'],['standards','Étape 7 · Tes standards de vie'],['frein','Étape 8 · Ce qui te freine'],['courage','Étape 9 · Le courage de vivre ta vie'],['ikigai','Étape 10 · Ton ikigai']];
+  var REAL=['Je réalise que','Je ressens','J\'ai envie de lâcher, ou de faire autrement'];
+
+  function stock(){try{var t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t);return true;}catch(e){return false;}}
+  function cles(){var l=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PREF)===0&&k!==DERN)l.push(k);}}catch(e){}return l.sort();}
+  function lireTout(){var d={};cles().forEach(function(k){d[k]=localStorage.getItem(k);});return d;}
+  function parse(s){if(typeof s!=='string')return null;try{return JSON.parse(s);}catch(e){return null;}}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+  function plein(v){if(v==null)return false;if(Array.isArray(v))return v.some(plein);if(typeof v==='object')return Object.keys(v).some(function(k){return plein(v[k]);});return String(v).trim()!=='';}
+  function num(k){var m=/(\d+)/.exec(k);return (k.indexOf('bonus')===0?100:0)+(m?+m[1]:0);}
+  function estJour(k){return /^(j\d+|bonus\d+)$/.test(k);}
+  function dateFr(iso){try{return new Date(iso).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function pl(n,s,p){return n+' '+(n>1?p:s);}
+
+  function compte(d){
+    var c=parse(d[PREF+'carnet'])||{},m=parse(d[PREF+'module2'])||{},j={};
+    Object.keys(c).forEach(function(k){if(estJour(k)&&c[k]&&plein(c[k].items))j[k]=1;});
+    var re=c.realise||{};Object.keys(re).forEach(function(k){if(estJour(k)&&plein(re[k]))j[k]=1;});
+    var et=Object.keys(m).filter(function(k){return m[k]&&plein(m[k].rep);}).length;
+    return {th:Object.keys(j).length,et:et,autres:Object.keys(d).length};
+  }
+  function phraseCompte(n){
+    var b=[];if(n.th)b.push(pl(n.th,'thématique','thématiques'));if(n.et)b.push(pl(n.et,'étape du module 2','étapes du module 2'));
+    return b.join(' et ');
+  }
+  function majEtat(){
+    var z=document.getElementById('etat'),bs=document.getElementById('btn-sauver');
+    if(!stock()){z.innerHTML='Ce navigateur ne permet pas de garder tes réponses. Ouvre cette page depuis ton cours, sur ton téléphone ou ton ordinateur habituel.';bs.disabled=true;document.getElementById('btn-reprendre').disabled=true;return;}
+    var n=compte(lireTout()),dern=null;try{dern=localStorage.getItem(DERN);}catch(e){}
+    var t=phraseCompte(n);
+    if(t)z.innerHTML='Sur cet appareil : <b>'+t+'</b> en mémoire.';
+    else if(n.autres)z.innerHTML='Sur cet appareil : <b>quelques réponses</b> en mémoire.';
+    else z.innerHTML='Rien en mémoire sur cet appareil pour l\'instant.';
+    z.innerHTML+='<span class="petit">'+(dern?'Dernière sauvegarde : '+dateFr(dern)+'.':'Tu n\'as pas encore sauvegardé sur cet appareil.')+'</span>';
+    bs.disabled=!n.autres;
+  }
+
+  /* ---------- Le fichier de sauvegarde ---------- */
+  function ligne(q,r){return plein(r)?'<div class="l">'+(q?'<div class="q">'+esc(q)+'</div>':'')+'<div class="r">'+escBr(String(r).trim())+'</div></div>':'';}
+  function lisible(d){
+    var c=parse(d[PREF+'carnet'])||{},m=parse(d[PREF+'module2'])||{},re=c.realise||{},h='';
+    var jours={};Object.keys(c).forEach(function(k){if(estJour(k))jours[k]=1;});Object.keys(re).forEach(function(k){if(estJour(k))jours[k]=1;});
+    var lj=Object.keys(jours).sort(function(a,b){return num(a)-num(b);}),corps='';
+    lj.forEach(function(k){
+      var e=c[k]||{},r=re[k]||{},titre=e.titre||r.titre||'',x='';
+      (e.items||[]).forEach(function(i){x+=ligne(i.q,i.r);});
+      [r.r1,r.r2,r.r3].forEach(function(v,i){x+=ligne(REAL[i],v);});
+      if(!x)return;
+      var lab=k.indexOf('bonus')===0?'Bonus '+num(k)%100:'Thématique '+num(k);
+      corps+='<div class="sec"><div class="h"><b>'+lab+'</b>'+esc(titre)+'</div>'+x+'</div>';
+    });
+    if(corps)h+='<h2>Les thématiques</h2>'+corps;
+    var cr=c.croyance||{},pr=cr.preuves||{},xp='';
+    if(plein(cr.texte))xp+=ligne('Ma nouvelle croyance',cr.texte);
+    Object.keys(pr).sort(function(a,b){return a-b;}).forEach(function(n){xp+=ligne('Ma preuve du jour '+n,pr[n]);});
+    if(xp)h+='<h2>Mon carnet de preuves</h2><div class="sec">'+xp+'</div>';
+    var xm='';
+    M2.forEach(function(s){
+      var r=re['m2-'+s[0]]||{},st=m[s[0]]||{},x='';
+      [r.r1,r.r2,r.r3].forEach(function(v){x+=ligne('',v);});
+      if(!x&&plein(st.rep))x='<div class="l"><div class="r">Commencée. Tes réponses complètes sont dans la carte que tu télécharges à la fin de l\'étape.</div></div>';
+      if(x)xm+='<div class="sec"><div class="h"><b>Module 2</b>'+esc(s[1].replace(/^Étape \d+ · /,''))+'</div>'+x+'</div>';
+    });
+    if(xm)h+='<h2>Le module 2</h2>'+xm;
+    return h||'<p class="vide">Ta mémoire est encore vide.</p>';
+  }
+  function fichier(d,iso){
+    var paquet={app:APP,v:1,date:iso,data:d};
+    var json=JSON.stringify(paquet).replace(/</g,'\\u003c');
+    var css='*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,"Times New Roman",serif;background:#fdf8f0;color:#3d2d50;padding:28px 18px 50px;line-height:1.6}.w{max-width:620px;margin:0 auto}.top{text-align:center;margin-bottom:18px}.sur{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b090a8}h1{font-size:28px;font-weight:500;margin:6px 0 4px}.date{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#9a84a8}.mode{background:#f6f0fb;border:1px solid rgba(160,128,200,.3);border-radius:14px;padding:12px 14px;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#5d4570;margin:16px 0 8px}h2{font-size:20px;font-weight:600;margin:26px 0 10px;color:#7a5a98}.sec{background:#fff;border:1px solid rgba(180,150,220,.25);border-radius:16px;padding:14px 16px;margin-bottom:12px;page-break-inside:avoid}.h{font-size:17px;font-weight:600;margin-bottom:8px}.h b{display:block;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c8a060;font-weight:500}.l{margin:8px 0}.q{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:#9a84a8;line-height:1.45;margin-bottom:2px}.r{font-size:16px;color:#3d2d50}.vide{text-align:center;color:#9a84a8}.sign{text-align:center;font-style:italic;color:#9a84a8;margin-top:28px}';
+    return '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ma mémoire · L\'Effet Papillon</title><style>'+css+'</style></head><body><div class="w">'
+      +'<div class="top"><div class="sur">L\'Effet Papillon</div><h1>Ma mémoire</h1><div class="date">Sauvegardée le '+dateFr(iso)+'</div></div>'
+      +'<div class="mode">Pour retrouver tes réponses sur un autre appareil : ouvre la page « Ma mémoire » dans ton cours, appuie sur « Reprendre ma mémoire » et choisis ce fichier.</div>'
+      +lisible(d)
+      +'<div class="sign">Debora, coach pour femmes</div></div>'
+      +'<script type="application/json" id="memoire-effet-papillon">'+json+'<\/script></body></html>';
+  }
+  function sauver(){
+    var d=lireTout(),z=document.getElementById('msg-sauver');
+    if(!Object.keys(d).length){z.innerHTML='<div class="msg non">Rien à sauvegarder pour l\'instant.</div>';return;}
+    var iso=new Date().toISOString(),nom='ma-memoire-effet-papillon-'+iso.slice(0,10)+'.html';
+    try{
+      var b=new Blob([fichier(d,iso)],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(b),l=document.createElement('a');
+      l.href=u;l.download=nom;document.body.appendChild(l);l.click();
+      setTimeout(function(){URL.revokeObjectURL(u);l.remove();},4000);
+      try{localStorage.setItem(DERN,iso);}catch(e){}
+      z.innerHTML='<div class="msg ok">C\'est fait 🦋 Ta mémoire est dans le fichier « '+nom+' ».</div>';
+      majEtat();
+    }catch(e){z.innerHTML='<div class="msg non">Le téléchargement n\'a pas marché. Réessaie dans un instant.</div>';}
+  }
+
+  /* ---------- Reprendre ---------- */
+  function estObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x);}
+  function fusion(l,f,prof){
+    if(l===undefined||l===null||l==='')return f;
+    if(estObj(l)&&estObj(f)){
+      if(prof>0&&(l.date||f.date)){
+        if(l.date&&f.date)return new Date(f.date)>new Date(l.date)?f:l;
+        return l.date?l:f;
+      }
+      var o={};Object.keys(l).forEach(function(k){o[k]=l[k];});
+      Object.keys(f).forEach(function(k){o[k]=fusion(l[k],f[k],prof+1);});
+      return o;
+    }
+    if(Array.isArray(l)&&Array.isArray(f))return plein(l)?l:f;
+    return l;
+  }
+  function extraire(txt){
+    var m=/<script type="application\/json" id="memoire-effet-papillon">([\s\S]*?)<\/script>/.exec(txt);
+    var p=parse(m?m[1]:txt.trim());
+    if(!estObj(p)||p.app!==APP||!estObj(p.data))return null;
+    return p;
+  }
+  function reprendre(txt){
+    var z=document.getElementById('msg-reprendre'),p=extraire(txt);
+    if(!p){z.innerHTML='<div class="msg non">Ce fichier ne contient pas de mémoire. Choisis le fichier « ma-memoire-effet-papillon… » que tu as sauvegardé.</div>';return;}
+    var n=0;
+    try{
+      Object.keys(p.data).forEach(function(k){
+        if(k.indexOf(PREF)!==0||k===DERN)return;
+        var f=p.data[k];if(typeof f!=='string')return;
+        var l=localStorage.getItem(k);
+        if(l===null){localStorage.setItem(k,f);n++;return;}
+        var lo=parse(l),fo=parse(f);
+        if(estObj(lo)&&estObj(fo)){localStorage.setItem(k,JSON.stringify(fusion(lo,fo,0)));n++;}
+      });
+    }catch(e){z.innerHTML='<div class="msg non">Ton appareil n\'a pas pu tout enregistrer. Libère un peu de place et réessaie.</div>';return;}
+    var t=phraseCompte(compte(lireTout()));
+    z.innerHTML='<div class="msg ok">C\'est fait 🦋 Tes réponses sont de retour'+(t?' : '+t+' en mémoire.':'.')+'<br>Tu peux reprendre là où tu en étais.</div>';
+    majEtat();
+  }
+  document.getElementById('btn-sauver').addEventListener('click',sauver);
+  var inp=document.getElementById('fichier');
+  document.getElementById('btn-reprendre').addEventListener('click',function(){document.getElementById('msg-reprendre').innerHTML='';inp.value='';inp.click();});
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){reprendre(String(r.result||''));};
+    r.onerror=function(){document.getElementById('msg-reprendre').innerHTML='<div class="msg non">Je n\'arrive pas à lire ce fichier. Réessaie.</div>';};
+    r.readAsText(f);
+  });
+  majEtat();
+})();
+</script>
+</body>
+</html>
