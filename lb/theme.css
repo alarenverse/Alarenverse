@@ -63,6 +63,8 @@ h1, h2, h3, h4, h5, h6, .titre, .page-title { font-family: 'Lora', serif !import
 #sommaire30475369 a:has(> i:only-child) { color: #A0644D !important; border-color: #A0644D !important; }
 #line5583990 .label-success { background: #F6EBE2 !important; color: #8A5440 !important; }
 #line5583990 a.btn i, #line5583990 a.btn i[class*=fa-] { color: #fff !important; }
+/* nom Alarenverse en haut à gauche */
+.container-logo a.name { font-family: 'Lora', serif !important; font-weight: 600 !important; font-size: 24px !important; color: #3D2E45 !important; text-decoration: none !important; }
 @media (max-width: 700px) {
   #line5583989 { padding-top: 28px !important; }
   #mon-espace { padding: 0 16px; gap: 22px; }
