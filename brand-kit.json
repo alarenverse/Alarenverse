@@ -157,6 +157,10 @@
     {
       "date": "2026-12-03",
       "retour": "Bande-son cordes graves / piano / cordes / piano calée sur l’ép. 3 : « J’aime pas ». Stop aux compositions maison."
+    },
+    {
+      "date": "2026-12-05",
+      "retour": "Nouveau reel « Rien ne peut être obtenu sans rien perdre » : demande de montage dynamique sans aucun blanc, hook ultra accrocheur, meilleure prise en cas de répétition, tout proposer avant."
     }
   ],
   "rendu": {
@@ -244,5 +248,6 @@
   "fin_video": "Ne JAMAIS couper le dernier mot : mesurer la fin réelle du son (niveau audio, pas seulement la transcription) et garder ≥ 0,15 s après. Déjà arrivé 2 fois (« direction » ép. 1, « encore » ép. 5).",
   "controle_qualite": "Avant chaque envoi : 1) aucune image répétée/sautée (coupes calées sur les images, sinon ralenti saccadé) ; 2) dernier mot entier ; 3) textes centrés ; 4) couleurs = original. 5) aucun geste parasite : main vers le téléphone (pour l’arrêter), sortie du cadre, etc. → couper ; 6) mots bégayés/répétés (« soit de ton… soit de ton énergie ») → garder seulement le dernier. 7) ne pas prendre un mot court isolé après un silence pour un bruit (« quelle… paix ») : vérifier au son qu’aucun mot n’est mangé par une coupe de blanc.",
   "hook_reels_hors_serie": "Reels hors série : hook dans ses ÉTIQUETTES JAUNES #FFEC96 (Anton brun), comme la série. Le style serif crème/menthe + Unbounded, elle n’aime PAS DU TOUT (2026-11-28). En haut sur le mur si sa tête est plus bas, pendant sa 1re phrase, sans sous-titres. Si sa 1re phrase est une phrase forte / une citation, c’est elle le hook. C’est moi qui l’écris.",
-  "duree": "Ne pas raccourcir son contenu sans son accord : on enlève seulement les reprises et les blancs (ex. « les étagères » gardé à 1 min 50)."
+  "duree": "Ne pas raccourcir son contenu sans son accord : on enlève seulement les reprises et les blancs (ex. « les étagères » gardé à 1 min 50).",
+  "regles_montage_permanentes": "Pour TOUTES les vidéos : 1) garder seulement les meilleurs moments, montage dynamique, AUCUN blanc ni silence (coupes serrées ≈ 0,15 s) ; 2) si elle se répète, garder la meilleure version, souvent la dernière ; 3) toujours un hook ultra accrocheur (si sa phrase la plus forte n’est pas au début, proposer de la mettre en ouverture) ; 4) proposer AVANT de faire : voix téléphone, noir et blanc (harmonieux, porteur de sens), placement."
 }
