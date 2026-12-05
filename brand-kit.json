@@ -169,6 +169,10 @@
     {
       "date": "2026-12-05",
       "retour": "« Rien sans perdre » : petit bug au mot « jugement » = faux départ « Du jugem… » resté entre deux silences → coupé. Vérification systématique des petits passages ajoutée."
+    },
+    {
+      "date": "2026-12-05",
+      "retour": "Reel « Protège l’habitude » : hook choisi après mon avis = « SI CE N’EST PAS PARFAIT, TU NE FAIS RIEN ? ». Voix téléphone sur le début + « Rappelle-toi… », pas de noir et blanc. Fin carte profil + Suivre (« Abonne-toi »)."
     }
   ],
   "rendu": {
@@ -257,5 +261,6 @@
   "controle_qualite": "Avant chaque envoi : 1) aucune image répétée/sautée (coupes calées sur les images, sinon ralenti saccadé) ; 2) dernier mot entier ; 3) textes centrés ; 4) couleurs = original. 5) aucun geste parasite : main vers le téléphone (pour l’arrêter), sortie du cadre, etc. → couper ; 6) mots bégayés/répétés (« soit de ton… soit de ton énergie ») → garder seulement le dernier. 7) ne pas prendre un mot court isolé après un silence pour un bruit (« quelle… paix ») : vérifier au son qu’aucun mot n’est mangé par une coupe de blanc. 8) réécouter CHAQUE petit passage gardé entre deux silences (surtout < 1 s) : un faux départ (« Du jugem… ») peut s’y cacher → le couper.",
   "hook_reels_hors_serie": "Reels hors série : hook dans ses ÉTIQUETTES JAUNES #FFEC96 (Anton brun), comme la série. Le style serif crème/menthe + Unbounded, elle n’aime PAS DU TOUT (2026-11-28). En haut sur le mur si sa tête est plus bas, pendant sa 1re phrase, sans sous-titres. Si sa 1re phrase est une phrase forte / une citation, c’est elle le hook. C’est moi qui l’écris.",
   "duree": "Ne pas raccourcir son contenu sans son accord : on enlève seulement les reprises et les blancs (ex. « les étagères » gardé à 1 min 50).",
-  "regles_montage_permanentes": "Pour TOUTES les vidéos : 1) NE JAMAIS enlever de matière ni changer l’ordre : couper UNIQUEMENT les silences (coupes serrées, aucun blanc) et les répétitions (garder la meilleure prise, souvent la dernière) ; 2) toujours un hook ultra accrocheur (texte dans ses étiquettes jaunes, sa phrase la plus forte) ; 3) proposer AVANT de faire : voix téléphone, noir et blanc (harmonieux, porteur de sens), placement."
+  "regles_montage_permanentes": "Pour TOUTES les vidéos : 1) NE JAMAIS enlever de matière ni changer l’ordre : couper UNIQUEMENT les silences (coupes serrées, aucun blanc) et les répétitions (garder la meilleure prise, souvent la dernière) ; 2) toujours un hook ultra accrocheur (texte dans ses étiquettes jaunes, sa phrase la plus forte) ; 3) proposer AVANT de faire : voix téléphone, noir et blanc (harmonieux, porteur de sens), placement.",
+  "hook_strategie": "Le hook textuel doit faire se reconnaître sa cible en 1 seconde : décrire CE QU’ELLE VIT (son comportement, en « tu », souvent une question) plutôt que le concept ou la solution. Ex. « SI CE N’EST PAS PARFAIT, TU NE FAIS RIEN ? » pour le tout ou rien ; « 3 FAÇONS CONCRÈTES DE T’AIMER (VRAIMENT) » ; « CETTE VERSION DE TOI DOIT MOURIR. » Toujours lui proposer 4 options en images."
 }
