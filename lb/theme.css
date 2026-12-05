@@ -1,0 +1,74 @@
+/* Polices Jost et Lora : dans LearnyBox, coller ici les blocs @font-face « latin » de
+   https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap
+   (un @import ne marche pas : LearnyBox place d'autres règles avant ce CSS) */
+/* ===== Thème L'Effet Papillon (LearnyBox) ===== */
+body, p, li, a, button, input, textarea, .btn { font-family: 'Jost', sans-serif; }
+h1, h2, h3, h4, h5, h6, .titre, .page-title { font-family: 'Lora', serif !important; color: #3D2E45; }
+.btn-primary, .btn-success { background: #A0644D !important; border-color: #A0644D !important; color: #fff !important; border-radius: 999px !important; }
+.btn-primary:hover, .btn-success:hover { background: #8A5440 !important; border-color: #8A5440 !important; }
+.progress-bar { background: #A0644D !important; }
+
+/* ===== Accueil = Mon espace ===== */
+#line5583989 { background: none !important; background-image: none !important; min-height: 0 !important; padding: 48px 0 8px !important; }
+#line5583989::before, #line5583989::after, #line5583989 [class*=overlay] { display: none !important; }
+#line5583989 [class*=col]:has(#element30475367) { display: none !important; }
+#line5583989 [class*=col]:has(#element30475366) { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; }
+#element30475367, #element30475370 { display: none !important; }
+#header_progression30475368, #sommaire30475369 .box { border-radius: 28px !important; }
+
+#mon-espace { font-family: 'Jost', sans-serif; color: #5d4868; max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 32px; text-align: left; -webkit-font-smoothing: antialiased; }
+#mon-espace * { box-sizing: border-box; }
+#mon-espace a { text-decoration: none; }
+#mon-espace .me-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+#mon-espace .me-hero-txt { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+#mon-espace .me-bonjour { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #8a5440; }
+#mon-espace h1 { margin: 0; font-family: 'Lora', serif !important; font-weight: 600; font-size: 52px; line-height: 1.1; color: #3d2e45; }
+#mon-espace .me-jour { margin: 0; font-size: 19px; line-height: 1.55; max-width: 520px; color: #5d4868; }
+#mon-espace .me-btns { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+#mon-espace .me-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; background: #a0644d; color: #fff !important; font-size: 17px; font-weight: 500; transition: transform .2s, background .2s; }
+#mon-espace .me-btn:hover { background: #8a5440; transform: translateY(-1px); }
+#mon-espace .me-photo { flex: 1 1 340px; min-width: 0; }
+#mon-espace .me-photo img { display: block; width: 100%; height: 420px; object-fit: cover; object-position: 50% 30%; border-radius: 32px; }
+#mon-espace .me-cartes { display: flex; flex-wrap: wrap; gap: 20px; }
+#mon-espace .me-carte { flex: 1 1 320px; background: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+#mon-espace .me-carte.fonce { background: #3d2e45; }
+#mon-espace .me-carte.sable { background: #f1e3d8; }
+#mon-espace .me-sur { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8a5440; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#mon-espace .fonce .me-sur { color: #e2cfc4; }
+#mon-espace .me-bientot { font-size: 11px; letter-spacing: .08em; background: #f6ebe2; color: #8a5440; border-radius: 999px; padding: 3px 9px; }
+#mon-espace .sable .me-bientot { background: #fff; }
+#mon-espace h2 { margin: 0; font-family: 'Lora', serif !important; font-weight: 600; font-size: 24px; line-height: 1.25; color: #3d2e45; }
+#mon-espace .fonce h2 { color: #fdf6f0; }
+#mon-espace .me-carte p.me-desc { margin: 0; font-size: 16px; line-height: 1.55; flex-grow: 1; color: #5d4868; }
+#mon-espace .fonce p.me-desc { color: #f1e3d8; }
+#mon-espace .sable p.me-desc { color: #3d2e45; }
+#mon-espace .me-cbtn { align-self: flex-start; padding: 12px 22px; border-radius: 999px; background: #3d2e45; color: #fdf6f0 !important; font-size: 15px; font-weight: 500; transition: background .2s; }
+#mon-espace .me-cbtn:hover { background: #5d4868; }
+#mon-espace p, #mon-espace a, #mon-espace span, #mon-espace li { font-family: 'Jost', sans-serif !important; }
+#mon-espace h1, #mon-espace h2 { font-family: 'Lora', serif !important; }
+/* couleurs Mon espace (prioritaires sur le thème) */
+#mon-espace .me-bonjour, #mon-espace .me-sur, #mon-espace .me-bientot { color: #8a5440 !important; }
+#mon-espace .me-jour, #mon-espace .me-carte p.me-desc { color: #5d4868 !important; }
+#mon-espace h1, #mon-espace h2 { color: #3d2e45 !important; }
+#mon-espace .fonce .me-sur { color: #e2cfc4 !important; }
+#mon-espace .fonce h2 { color: #fdf6f0 !important; }
+#mon-espace .fonce p.me-desc { color: #f1e3d8 !important; }
+#mon-espace .sable p.me-desc { color: #3d2e45 !important; }
+/* progression + sommaire de l'accueil */
+#line5583990 p, #line5583990 span, #line5583990 a, #line5583990 div, #line5583990 strong, #line5583990 li { font-family: 'Jost', sans-serif !important; }
+#line5583990 a.btn { background: #A0644D !important; border-color: #A0644D !important; color: #fff !important; border-radius: 999px !important; text-transform: none !important; font-weight: 500 !important; font-size: 17px !important; }
+#line5583990 a.btn:hover { background: #8A5440 !important; border-color: #8A5440 !important; }
+#line5583990 i.fa, #line5583990 i[class*=fa-] { color: #A0644D !important; }
+#line5583990 a, #header_progression30475368 { color: #3D2E45 !important; }
+#sommaire30475369 a:has(> i:only-child) { color: #A0644D !important; border-color: #A0644D !important; }
+#line5583990 .label-success { background: #F6EBE2 !important; color: #8A5440 !important; }
+#line5583990 a.btn i, #line5583990 a.btn i[class*=fa-] { color: #fff !important; }
+@media (max-width: 700px) {
+  #line5583989 { padding-top: 28px !important; }
+  #mon-espace { padding: 0 16px; gap: 22px; }
+  #mon-espace .me-hero { gap: 24px; }
+  #mon-espace h1 { font-size: 40px; }
+  #mon-espace .me-jour { font-size: 17px; }
+  #mon-espace .me-photo img { height: 380px; border-radius: 26px; }
+  #mon-espace .me-carte { padding: 24px; border-radius: 24px; }
+}
