@@ -201,6 +201,10 @@
     {
       "date": "2026-12-06",
       "retour": "Reel « Google Maps : recalcul de l’itinéraire » (style habituel, même décor) : hook 1 « TU TE TRAITES D’IDIOTE / À CHAQUE ERREUR ? ». Voix téléphone sur les DEUX voix citées (« Mais quelle idiote ! Tu t’es encore trompée ! » + la voix du GPS « Recalcul de l’itinéraire »), noir et blanc sur « Mais quelle idiote… » (la voix dure). Faux départs coupés (« Tu as déjà remarqué que… » ×2, « Abonne-toi si tu veux être… » ×2) ; deux prises complètes du CTA → la DERNIÈRE gardée (validé). CTA « Abonne-toi » = carte profil + clic sur Suivre, sur son buste. Phrases clés trop longues → coupées en 2 phrases qui s’enchaînent, toutes à taille normale (Gluten 64)."
+    },
+    {
+      "date": "2026-12-06",
+      "retour": "Reel « pourquoi tu abandonnes » (style habituel, même décor) : elle a refusé la 1re série de hooks (trop descriptifs) → elle veut des hooks PLUS INTRIGANTS (curiosité + elle se reconnaît). Choisi : « TU N’ES PAS PARESSEUSE. / LE VRAI PROBLÈME, C’EST ÇA : » (casse une croyance + promesse de révélation, pendant qu’elle dit « …un manque de confiance en toi »). Voix téléphone sur « Mais ne confonds pas une difficulté avec un signe que tu dois abandonner », pas de noir et blanc. Reprises coupées (« j’ai moi aussi beaucoup tendance à… », « et qui… », « la véritable confiance en toi » corrigé en « en soi »). CTA : plusieurs prises → dernière gardée (validé), commentaire « perspective »."
     }
   ],
   "rendu": {
@@ -290,5 +294,5 @@
   "hook_reels_hors_serie": "Reels hors série : hook dans ses ÉTIQUETTES JAUNES #FFEC96 (Anton brun), comme la série. Le style serif crème/menthe + Unbounded, elle n’aime PAS DU TOUT (2026-11-28). En haut sur le mur si sa tête est plus bas, pendant sa 1re phrase, sans sous-titres. Si sa 1re phrase est une phrase forte / une citation, c’est elle le hook. C’est moi qui l’écris.",
   "duree": "Ne pas raccourcir son contenu sans son accord : on enlève seulement les reprises et les blancs (ex. « les étagères » gardé à 1 min 50).",
   "regles_montage_permanentes": "Pour TOUTES les vidéos : 1) NE JAMAIS enlever de matière ni changer l’ordre : couper UNIQUEMENT les silences (coupes serrées, aucun blanc) et les répétitions (garder la meilleure prise, souvent la dernière) ; 2) toujours un hook ultra accrocheur (texte dans ses étiquettes jaunes, sa phrase la plus forte) ; 3) proposer AVANT de faire : voix téléphone, noir et blanc (harmonieux, porteur de sens), placement.",
-  "hook_strategie": "Le hook textuel doit faire se reconnaître sa cible en 1 seconde : décrire CE QU’ELLE VIT (son comportement, en « tu », souvent une question) plutôt que le concept ou la solution. Ex. « SI CE N’EST PAS PARFAIT, TU NE FAIS RIEN ? » pour le tout ou rien ; « 3 FAÇONS CONCRÈTES DE T’AIMER (VRAIMENT) » ; « CETTE VERSION DE TOI DOIT MOURIR. » Toujours lui proposer 4 options en images."
+  "hook_strategie": "Le hook textuel doit faire se reconnaître sa cible en 1 seconde : décrire CE QU’ELLE VIT (son comportement, en « tu », souvent une question) plutôt que le concept ou la solution. Ex. « SI CE N’EST PAS PARFAIT, TU NE FAIS RIEN ? » pour le tout ou rien ; « 3 FAÇONS CONCRÈTES DE T’AIMER (VRAIMENT) » ; « CETTE VERSION DE TOI DOIT MOURIR. » Toujours lui proposer 4 options en images. Proposer d’emblée des hooks INTRIGANTS (2026-12-06) : casser une croyance (« Tu n’es pas paresseuse. »), promettre une révélation (« Le vrai problème, c’est ça : »), une peur cachée, « ce n’est pas ce que tu crois » — pas seulement reformuler le sujet."
 }
