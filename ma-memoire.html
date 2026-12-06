@@ -86,7 +86,7 @@
 <script>
 (function(){
   var PREF='alarenverse_', DERN=PREF+'derniere_sauvegarde', APP='effet-papillon';
-  var M2=[['ira','Étape 1 · IRA'],['perspective','Étape 2 · Changer de perspective'],['valeur','Étape 3 · Ta valeur'],['petite','Étape 4 · La petite fille en toi'],['triangle','Étape 5 · Arrêter de jouer un rôle'],['parfaite','Étape 6 · Arrêter d\'être la femme parfaite'],['standards','Étape 7 · Tes standards de vie'],['frein','Étape 8 · Ce qui te freine'],['courage','Étape 9 · Le courage de vivre ta vie'],['ikigai','Étape 10 · Ton ikigai']];
+  var M2=[['ira','Étape 1 · IRA'],['perspective','Étape 2 · Changer de perspective'],['valeur','Étape 3 · Ta valeur'],['petite','Étape 4 · La petite fille en toi'],['triangle','Étape 5 · Arrêter de jouer un rôle'],['parfaite','Étape 6 · Arrêter d\'être la femme parfaite'],['standards','Étape 7 · Tes standards de vie'],['frein','Étape 8 · Ce qui te freine'],['courage','Étape 9 · Le courage de vivre ta vie'],['ikigai','Étape 10 · Ton ikigai'],['vision','Étape 11 · Ton vision board']];
   var REAL=['Je réalise que','Je ressens','J\'ai envie de lâcher, ou de faire autrement'];
 
   function stock(){try{var t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t);return true;}catch(e){return false;}}
@@ -151,6 +151,8 @@
       if(x)xm+='<div class="sec"><div class="h"><b>Module 2</b>'+esc(s[1].replace(/^Étape \d+ · /,''))+'</div>'+x+'</div>';
     });
     if(xm)h+='<h2>Le module 2</h2>'+xm;
+    var bd=parse(d[PREF+'board']),nb=bd&&Array.isArray(bd.photos)?bd.photos.length:0;
+    if(nb)h+='<h2>Mon vision board</h2><div class="sec"><div class="l"><div class="r">'+pl(nb,'image est gardée','images sont gardées')+' dans ce fichier. Elles reviennent quand tu reprends ta mémoire.</div></div></div>';
     return h||'<p class="vide">Ta mémoire est encore vide.</p>';
   }
   function fichier(d,iso){
