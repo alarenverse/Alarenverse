@@ -193,6 +193,10 @@
     {
       "date": "2026-12-06",
       "retour": "Reel Karpman livré tel quel, mais elle NE VEUT PAS garder pour la suite les titres « adaptés » de cette vidéo (contour brun, machine à écrire épaissie et plus grande, phrases jaunes élargies) : elle préfère le style des reels d’avant. Ces réglages restent uniquement dans edit40.py ; les prochains montages repartent du style habituel (edit38/edit39), pas d’edit40."
+    },
+    {
+      "date": "2026-12-06",
+      "retour": "Reel « donner sans te perdre » (style habituel, même décor que les 3 femmes) : hook 2 « À FORCE DE TOUT DONNER, / TU RISQUES DE T’ÉTEINDRE ». Voix téléphone sur « Alors, rappelle-toi, tu n’as pas besoin de te vider… », noir et blanc sur « …épuisée, incapable de partager davantage, et ça, ça s’appelle l’abandon de soi ». Elle dit « Viens, je t’explique » (pas « Bien »). CTA commentaire « tasse ». Phrase clé trop longue → coupée en deux phrases qui s’enchaînent plutôt que rapetissée."
     }
   ],
   "rendu": {
