@@ -197,6 +197,10 @@
     {
       "date": "2026-12-06",
       "retour": "Reel « donner sans te perdre » (style habituel, même décor que les 3 femmes) : hook 2 « À FORCE DE TOUT DONNER, / TU RISQUES DE T’ÉTEINDRE ». Voix téléphone sur « Alors, rappelle-toi, tu n’as pas besoin de te vider… », noir et blanc sur « …épuisée, incapable de partager davantage, et ça, ça s’appelle l’abandon de soi ». Elle dit « Viens, je t’explique » (pas « Bien »). CTA commentaire « tasse ». Phrase clé trop longue → coupée en deux phrases qui s’enchaînent plutôt que rapetissée."
+    },
+    {
+      "date": "2026-12-06",
+      "retour": "Reel « Google Maps : recalcul de l’itinéraire » (style habituel, même décor) : hook 1 « TU TE TRAITES D’IDIOTE / À CHAQUE ERREUR ? ». Voix téléphone sur les DEUX voix citées (« Mais quelle idiote ! Tu t’es encore trompée ! » + la voix du GPS « Recalcul de l’itinéraire »), noir et blanc sur « Mais quelle idiote… » (la voix dure). Faux départs coupés (« Tu as déjà remarqué que… » ×2, « Abonne-toi si tu veux être… » ×2) ; deux prises complètes du CTA → la DERNIÈRE gardée (validé). CTA « Abonne-toi » = carte profil + clic sur Suivre, sur son buste. Phrases clés trop longues → coupées en 2 phrases qui s’enchaînent, toutes à taille normale (Gluten 64)."
     }
   ],
   "rendu": {
@@ -240,7 +244,7 @@
     "Son (paillettes ou autre) au tout début de la vidéo",
     "Bulle de commentaire publié « toi + mot » au-dessus du champ (répète le mot)"
   ],
-  "phrases_cles": "Police marqueur Gluten jaune pastel, mot final un peu plus gros avec petites étoiles dorées. PAS de badge/ovale de couleur autour (elle trouve ça moche).",
+  "phrases_cles": "Police marqueur Gluten jaune pastel, mot final un peu plus gros avec petites étoiles dorées. PAS de badge/ovale de couleur autour (elle trouve ça moche). Toujours à taille normale (Gluten 64, max ~720 px par ligne) : une phrase trop longue n’est JAMAIS rapetissée, elle est coupée en 2 phrases clés qui s’enchaînent (ou resserrée avec ses mots à elle).",
   "bruitages_aimes": [
     "machine à écrire (touches)",
     "petites paillettes, volume DOUX (environ 1/3 de l’ancien)"
