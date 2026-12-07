@@ -285,7 +285,7 @@ Lieberman, M. D., Eisenberger, N. I., Crockett, M. J. et al. (2007). Putting fee
     if(e.type==='soupir'){$('phase').textContent='Prête ?';$('bulle').style.transform='scale(0.6)';}
     var fin=n===ETAPES.length-1?'C\'est fait, j\'ai terminé ✓':'C\'est fait ✓';
     $('fait').textContent=e.guide?'C\'est parti':fin;$('fait').dataset.mode=e.guide?'go':'';$('fait').dataset.fin=fin;
-    if(e.type==='emotion'){choisie=null;$('mots').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});choisie=EMOTIONS[+b.dataset.k];$('dite').textContent='« Je ressens '+choisie[1]+'.\u00a0»';});}
+    if(e.type==='emotion'){choisie=null;$('mots').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});choisie=EMOTIONS[+b.dataset.k];$('dite').textContent='«\u00a0Je ressens '+choisie[1]+'.\u00a0»';});}
     if(e.type==='compter')[].forEach.call($('zone').querySelectorAll('.ronds button'),function(b){b.addEventListener('click',function(){b.classList.toggle('on');b.textContent=b.classList.contains('on')?'✓':'';});});
   }
 
