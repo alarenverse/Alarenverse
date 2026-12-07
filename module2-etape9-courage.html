@@ -319,6 +319,7 @@
   .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
 </head>
 <body>
 
@@ -545,7 +546,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirCarnet();},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Ta carte grandit.</p><p class="txt a" style="--d:1">« Mon courage » est ajoutée à ta carte « Mon IRA ».</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="dl">Télécharger ma carte</button><p class="hint a" style="--d:3">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l\'aperçu pour enregistrer en PDF.</p><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
         +'<button class="lien" data-act="revoir">Revoir l\'étape</button>'
         +'<button class="lien" data-act="effacer">Effacer cette étape</button>'
         +'<div class="sources"><b>Sources</b><br>Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 84(2), 191-215.<br>Cohen, S. &amp; Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. Psychological Bulletin, 98(2), 310-357.<br>Davidai, S. &amp; Gilovich, T. (2018). The ideal road not taken: The self-discrepancies involved in people\'s most enduring regrets. Emotion, 18(3), 439-452.<br>Gilovich, T. &amp; Medvec, V. H. (1994). The temporal pattern to the experience of regret. Journal of Personality and Social Psychology, 67(3), 357-365.<br>Gilovich, T., Medvec, V. H. &amp; Savitsky, K. (2000). The spotlight effect in social judgment. Journal of Personality and Social Psychology, 78(2), 211-222.<br>Levitt, S. D. (2021). Heads or tails: The impact of a coin toss on major life decisions and subsequent happiness. The Review of Economic Studies, 88(1), 378-405.<br>Muris, P. (2009). Fear and courage in children: Two sides of the same coin? Journal of Child and Family Studies, 18(4), 486-490.<br>Norton, P. J. &amp; Weiss, B. J. (2009). The role of courage on behavioral approach in a fear-eliciting situation: A proof-of-concept pilot study. Journal of Anxiety Disorders, 23(2), 212-217.<br>Pury, C. L. S. &amp; Hensel, A. D. (2010). Are courageous actions successful actions? The Journal of Positive Psychology, 5(1).<br>Pury, C. L. S., Kowalski, R. M. &amp; Spearman, J. (2007). Distinctions between general and personal courage. The Journal of Positive Psychology, 2(2), 99-114.</div>';

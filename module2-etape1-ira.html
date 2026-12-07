@@ -272,6 +272,7 @@
   .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
 </head>
 <body>
 
@@ -532,7 +533,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(){if(!E.fini){E.fini=true;}E.date=E.date||new Date().toISOString();sauver();miroirCarnet();},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">'+(E.tours.length?'Tu as fait '+(E.tours.length+1)+' tours d\'IRA.':'Tu viens de faire ton premier tour d\'IRA.')+'</p><p class="txt a" style="--d:1">Garde ta carte. Elle va te suivre dans la suite du module.</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="dl">Télécharger ma carte</button><p class="hint a" style="--d:3">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l\'aperçu pour enregistrer en PDF.</p><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
         +'<button class="btn second a" style="--d:4" data-act="tour">J\'ai posé mon jalon</button>'
         +'<button class="lien" data-act="revoir">Revoir l\'étape</button>'
         +'<button class="lien" data-act="effacer">Tout effacer</button>'

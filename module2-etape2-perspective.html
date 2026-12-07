@@ -330,6 +330,7 @@
   .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
 </head>
 <body>
 
@@ -584,7 +585,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirCarnet();},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Ta carte grandit.</p><p class="txt a" style="--d:1">Tes perspectives sont ajoutées à ta carte « Mon IRA ».</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="dl">Télécharger ma carte</button><p class="hint a" style="--d:3">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l\'aperçu pour enregistrer en PDF.</p><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
         +'<button class="lien" data-act="revoir">Revoir l\'étape</button>'
         +'<button class="lien" data-act="effacer">Effacer cette étape</button>'
         +'<div class="sources"><b>Sources</b><br>Bruehlman-Senecal, E. &amp; Ayduk, Ö. (2015). This too shall pass: Temporal distance and the regulation of emotional distress. Journal of Personality and Social Psychology, 108(2), 356-375.<br>Ahmed, S. P., Somerville, L. H. &amp; Sebastian, C. L. (2018). Using temporal distancing to regulate emotion in adolescence: modulation by reactive aggression. Cognition and Emotion, 32(4), 812-826.<br>Gross, J. J. &amp; John, O. P. (2003). Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being. Journal of Personality and Social Psychology, 85(2), 348-362.<br>Grossmann, I. &amp; Kross, E. (2014). Exploring Solomon\'s paradox: Self-distancing eliminates the self-other asymmetry in wise reasoning about close relationships in younger and older adults. Psychological Science, 25(8), 1571-1580.<br>Kross, E. et al. (2014). Self-talk as a regulatory mechanism: How you do it matters. Journal of Personality and Social Psychology, 106(2), 304-324.</div>';

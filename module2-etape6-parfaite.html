@@ -305,6 +305,7 @@
   .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
 </head>
 <body>
 
@@ -553,7 +554,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirCarnet();},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Ta carte grandit.</p><p class="txt a" style="--d:1">« Lâcher la perfection » est ajoutée à ta carte « Mon IRA ».</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="dl">Télécharger ma carte</button><p class="hint a" style="--d:3">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l\'aperçu pour enregistrer en PDF.</p><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
         +'<button class="lien" data-act="revoir">Revoir l\'étape</button>'
         +'<button class="lien" data-act="effacer">Effacer cette étape</button>'
         +'<div class="sources"><b>Sources</b><br>Beck, A. T., Rush, A. J., Shaw, B. F. &amp; Emery, G. (1979). Cognitive therapy of depression. Guilford Press.<br>Curran, T. &amp; Hill, A. P. (2019). Perfectionism is increasing over time: A meta-analysis of birth cohort differences from 1989 to 2016. Psychological Bulletin, 145(4), 410-429.<br>Galloway, R., Watson, H., Greene, D., Shafran, R. &amp; Egan, S. J. (2022). The efficacy of randomised controlled trials of cognitive behaviour therapy for perfectionism: A systematic review and meta-analysis. Cognitive Behaviour Therapy, 51(2), 170-184.<br>Hill, A. P. &amp; Curran, T. (2016). Multidimensional perfectionism and burnout: A meta-analysis. Personality and Social Psychology Review, 20(3), 269-288.<br>Schwartz, B., Ward, A., Monterosso, J., Lyubomirsky, S., White, K. &amp; Lehman, D. R. (2002). Maximizing versus satisficing: Happiness is a matter of choice. Journal of Personality and Social Psychology, 83(5), 1178-1197.<br>Sirois, F. M., Molnar, D. S. &amp; Hirsch, J. K. (2017). A meta-analytic and conceptual update on the associations between procrastination and multidimensional perfectionism. European Journal of Personality, 31(2), 137-159.</div>';

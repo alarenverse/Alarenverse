@@ -330,6 +330,7 @@
   .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
 </head>
 <body>
 
@@ -572,7 +573,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirCarnet();},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Ta carte grandit.</p><p class="txt a" style="--d:1">« Ma sortie du triangle » est ajoutée à ta carte « Mon IRA ».</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="dl">Télécharger ma carte</button><p class="hint a" style="--d:3">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l\'aperçu pour enregistrer en PDF.</p><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
         +'<button class="lien" data-act="revoir">Revoir l\'étape</button>'
         +'<button class="lien" data-act="effacer">Effacer cette étape</button>'
         +'<div class="sources"><b>Sources</b><br>Deelstra, J. T., Peeters, M. C. W., Schaufeli, W. B., Stroebe, W., Zijlstra, F. R. H. &amp; van Doornen, L. P. (2003). Receiving instrumental support at work: When help is not welcome. Journal of Applied Psychology, 88(2), 324-331.<br>Ensari, I., Greenlee, T. A., Motl, R. W. &amp; Petruzzello, S. J. (2015). Meta-analysis of acute exercise effects on state anxiety: An update of randomized controlled trials over the past 25 years. Depression and Anxiety, 32(8), 624-634.<br>Karpman, S. B. (1968). Fairy tales and script drama analysis. Transactional Analysis Bulletin, 7(26), 39-43.<br>Kjærvik, S. L. &amp; Bushman, B. J. (2024). A meta-analytic review of anger management activities that increase or decrease arousal: What fuels or douses rage? Clinical Psychology Review, 109, 102414.<br>Lac, A. &amp; Donaldson, C. D. (2022). Development and validation of the Drama Triangle Scale: Are you a Victim, Rescuer, or Persecutor? Journal of Interpersonal Violence, 37(7-8), NP4057-NP4081.<br>Schulz, A. D., Fay, D., Schöllgen, I. &amp; Wendsche, J. (2024). When help is not wanted: Frustrated needs and poor after-work recovery as consequences of unwanted help at work. Stress and Health, 40(5), e3415.</div>';
