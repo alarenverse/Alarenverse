@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-26",
+  "updated": "2026-12-08",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -205,6 +205,14 @@
     {
       "date": "2026-12-06",
       "retour": "Reel « pourquoi tu abandonnes » (style habituel, même décor) : elle a refusé la 1re série de hooks (trop descriptifs) → elle veut des hooks PLUS INTRIGANTS (curiosité + elle se reconnaît). Choisi : « TU N’ES PAS PARESSEUSE. / LE VRAI PROBLÈME, C’EST ÇA : » (casse une croyance + promesse de révélation, pendant qu’elle dit « …un manque de confiance en toi »). Voix téléphone sur « Mais ne confonds pas une difficulté avec un signe que tu dois abandonner », pas de noir et blanc. Reprises coupées (« j’ai moi aussi beaucoup tendance à… », « et qui… », « la véritable confiance en toi » corrigé en « en soi »). CTA : plusieurs prises → dernière gardée (validé), commentaire « perspective »."
+    },
+    {
+      "date": "2026-12-08",
+      "retour": "Reel d'essai « 3 façons de réguler » : hook 4 « TON ANXIÉTÉ MONTE ? / ESSAIE ÇA. », ouverture sur son son « Mmmm » (3,8 s, extrait du 3e exercice), puis la vidéo entière ; le « Mmmm » reste aussi à sa place. Blanc de 0,5 s après l'ouverture enlevé (règle : pas de pause > 0,3 s)."
+    },
+    {
+      "date": "2026-12-08",
+      "retour": "Reel d'essai « La tasse » : le texte du hook doit être DANS la tasse (dedans = soi, dehors = les autres), jamais dehors. Elle a voulu de NOUVELLES phrases (« dommage, les mêmes phrases qu'avant ») → thème « Noël en famille » (dedans : venir ou pas, l'heure où tu pars… ; dehors : l'humeur de tonton, les remarques sur ton assiette…), « même à Noël » sous « À toi ». Ouverture = la vraie arrivée de la caméra sur la tasse, le hook « TOUT CE QUI EST À TOI / TIENT DANS CETTE TASSE » suit la tasse. Étiquette « VERSION NOËL » avec une petite guirlande lumineuse posée dessus, SOUS le hook, et elle s'efface avec lui (pas besoin quand les phrases sont là). Toutes les phrases apparaissent d'un coup avec UN seul « poc » bois ; whoosh discret sur l'arrivée. Toujours lui faire écouter les sons AVANT de les mettre."
     }
   ],
   "rendu": {
@@ -227,7 +235,8 @@
   "regles_process": [
     "Toujours repartir du rush original.",
     "Avant chaque montage : écrire le plan + envoyer des images de proposition, et attendre sa validation.",
-    "Reproduire la structure du reel de référence qu'elle envoie (ses propres reels alarenverse.coaching)."
+    "Reproduire la structure du reel de référence qu'elle envoie (ses propres reels alarenverse.coaching).",
+    "Sons / bruitages : lui faire écouter les options avant de les intégrer (2026-12-08)."
   ],
   "hook": {
     "style": "Façon « How I FAKE my yapping » : mots qui apparaissent au rythme de la voix, gros serif (DM Serif Display) jaune pastel en haut, gros mot clé en Unbounded jaune pastel, fin de phrase en serif menthe. Pas de sous-titres pendant le hook.",
@@ -251,7 +260,9 @@
   "phrases_cles": "Police marqueur Gluten jaune pastel, mot final un peu plus gros avec petites étoiles dorées. PAS de badge/ovale de couleur autour (elle trouve ça moche). Toujours à taille normale (Gluten 64, max ~720 px par ligne) : une phrase trop longue n’est JAMAIS rapetissée, elle est coupée en 2 phrases clés qui s’enchaînent (ou resserrée avec ses mots à elle).",
   "bruitages_aimes": [
     "machine à écrire (touches)",
-    "petites paillettes, volume DOUX (environ 1/3 de l’ancien)"
+    "petites paillettes, volume DOUX (environ 1/3 de l’ancien)",
+    "whoosh discret sur un mouvement de caméra (2026-12-08)",
+    "« poc » bois sec pour une apparition de texte (le « pop » bulle = « naze »)"
   ],
   "placement_textes": "Hook, phrases clés et machine à écrire TOUJOURS en haut de l’écran (les gens ne regardent pas en bas), même si ça couvre un peu le visage. Sous-titres en bas. GROS PLAN (selfie en voiture, visage qui remplit le haut) : hook en étiquettes jaunes SOUS LE MENTON (sur le haut du pull) ; phrases clés et machine à écrire tout en haut, sur le plafond, AU-DESSUS de sa tête (jamais sur ses lunettes / son front) ; sous-titres en bas ; carte de fin (profil ou partage) sous le menton, un peu plus petite (560 px). ELLE ASSISE, TÊTE TOUT EN HAUT DU CADRE : hook, phrases clés (jaunes) et machine à écrire SUR SA TÊTE, tout en haut (elle ne veut PAS les phrases sur son haut/décolleté, 2026-12-06). Seul un schéma trop grand (triangle) reste plus bas. Sous-titres en bas.",
   "fin_cta": "Carte profil Instagram (photo, chiffres, bio, lien) + bouton Suivre/S’abonner cliqué (souris ou doigt) → Abonné(e), followers +1. Plus de boutons J’aime/Partager.",
@@ -294,5 +305,24 @@
   "hook_reels_hors_serie": "Reels hors série : hook dans ses ÉTIQUETTES JAUNES #FFEC96 (Anton brun), comme la série. Le style serif crème/menthe + Unbounded, elle n’aime PAS DU TOUT (2026-11-28). En haut sur le mur si sa tête est plus bas, pendant sa 1re phrase, sans sous-titres. Si sa 1re phrase est une phrase forte / une citation, c’est elle le hook. C’est moi qui l’écris.",
   "duree": "Ne pas raccourcir son contenu sans son accord : on enlève seulement les reprises et les blancs (ex. « les étagères » gardé à 1 min 50).",
   "regles_montage_permanentes": "Pour TOUTES les vidéos : 1) NE JAMAIS enlever de matière ni changer l’ordre : couper UNIQUEMENT les silences (coupes serrées, aucun blanc) et les répétitions (garder la meilleure prise, souvent la dernière) ; 2) toujours un hook ultra accrocheur (texte dans ses étiquettes jaunes, sa phrase la plus forte) ; 3) proposer AVANT de faire : voix téléphone, noir et blanc (harmonieux, porteur de sens), placement.",
-  "hook_strategie": "Le hook textuel doit faire se reconnaître sa cible en 1 seconde : décrire CE QU’ELLE VIT (son comportement, en « tu », souvent une question) plutôt que le concept ou la solution. Ex. « SI CE N’EST PAS PARFAIT, TU NE FAIS RIEN ? » pour le tout ou rien ; « 3 FAÇONS CONCRÈTES DE T’AIMER (VRAIMENT) » ; « CETTE VERSION DE TOI DOIT MOURIR. » Toujours lui proposer 4 options en images. Proposer d’emblée des hooks INTRIGANTS (2026-12-06) : casser une croyance (« Tu n’es pas paresseuse. »), promettre une révélation (« Le vrai problème, c’est ça : »), une peur cachée, « ce n’est pas ce que tu crois » — pas seulement reformuler le sujet."
+  "hook_strategie": "Le hook textuel doit faire se reconnaître sa cible en 1 seconde : décrire CE QU’ELLE VIT (son comportement, en « tu », souvent une question) plutôt que le concept ou la solution. Ex. « SI CE N’EST PAS PARFAIT, TU NE FAIS RIEN ? » pour le tout ou rien ; « 3 FAÇONS CONCRÈTES DE T’AIMER (VRAIMENT) » ; « CETTE VERSION DE TOI DOIT MOURIR. » Toujours lui proposer 4 options en images. Proposer d’emblée des hooks INTRIGANTS (2026-12-06) : casser une croyance (« Tu n’es pas paresseuse. »), promettre une révélation (« Le vrai problème, c’est ça : »), une peur cachée, « ce n’est pas ce que tu crois » — pas seulement reformuler le sujet.",
+  "reels_essai": {
+    "pourquoi": "Meta : ne pas reposter un reel identique (ça casse la portée). Pour reposter un reel déjà publié en « reel d'essai », on refait le montage : nouveau hook + nouveau début.",
+    "concerne": "Tous les reels déjà postés SAUF la série « La folle du bus » et les 7 derniers (pas encore postés, elle les teste elle-même en reel d'essai).",
+    "methode": [
+      "Un par un, et on réfléchit ensemble AVANT chaque changement (« ça dépend de la vidéo »).",
+      "Style actuel (base edit38/edit39), couleurs d'origine gardées.",
+      "Nouveau hook (4 options en images, intrigants) + le moment le plus percutant en ouverture, puis la vidéo complète dans son ordre.",
+      "Ouverture = un court extrait du moment fort (sans sous-titres), puis la vidéo reprend du début ; on ne coupe rien d'autre."
+    ],
+    "suivi": {
+      "3 façons de réguler": "fait (ouverture sur son « Mmmm », hook « TON ANXIÉTÉ MONTE ? / ESSAIE ÇA. »)",
+      "La tasse": "fait (version Noël en famille, nouvelles phrases)",
+      "Je ne suis pas aimée": "à faire",
+      "Un truc jamais entendu": "à faire",
+      "10 leçons victime": "à faire",
+      "Décentration": "pas encore postée → on ne la refait pas",
+      "Inconfortable à cette table / Étagères / Rien sans perdre / S'aimer concrètement": "à lui demander (postées ou non ?)"
+    }
+  }
 }
