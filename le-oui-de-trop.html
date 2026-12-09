@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Le oui de trop · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{background:#fdf6f0;scroll-behavior:smooth}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 70px;color:var(--texte)}
+  header{width:100%;max-width:600px;padding-top:34px;text-align:center}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  h1{font-size:clamp(27px,7vw,36px);font-weight:500;color:var(--titre);line-height:1.2}
+  .sous-titre{font-size:17px;color:var(--doux);margin-top:10px;line-height:1.6}
+  .sep{width:40px;height:2px;background:linear-gradient(90deg,var(--terra),var(--caramel));margin:16px auto 0;border-radius:2px}
+  .wrap{width:100%;max-width:560px}
+  section{scroll-margin-top:74px}
+  .card{background:white;border-radius:22px;padding:24px 20px;box-shadow:0 8px 34px rgba(194,131,106,0.09);border:1px solid rgba(194,131,106,0.15);margin-top:16px}
+  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+  p{font-size:17.5px;line-height:1.75;margin-bottom:12px;color:var(--texte)}
+  .hl{background:linear-gradient(135deg,#fdf3ec,#f8f0f6);border-radius:14px;padding:13px 16px;border-left:3px solid var(--terra);font-size:16.5px;color:var(--titre);line-height:1.7;margin:4px 0 12px}
+  .hl.nuance{border-left-color:#a080c8;background:linear-gradient(135deg,#f5f0fa,#f8f2f6)}
+  .arret{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:50px;background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.08em;margin-bottom:12px}
+  h2{font-size:22px;font-weight:600;color:var(--titre);line-height:1.35;margin-bottom:10px}
+  h3{font-size:18px;font-weight:600;color:var(--titre);line-height:1.45;margin-bottom:6px}
+  .q-sous{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);line-height:1.55;margin-bottom:10px}
+  .exemple{font-size:15px;line-height:1.55;font-style:italic;background:rgba(253,248,238,0.9);border-left:2px solid rgba(200,168,112,0.6);border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 10px;color:var(--texte)}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:12px;padding:11px 13px;font-size:16px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:8px}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:8px 14px;font-size:14.5px;font-family:'Jost',sans-serif;cursor:pointer;text-align:left;line-height:1.4;max-width:100%}
+  .pill.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));border-color:transparent;color:white}
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:16px auto 0;text-decoration:none;text-align:center;max-width:100%;width:fit-content}
+  .btn.second{background:white;color:#a0644d;border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:15.5px;padding:11px 24px}
+  .lien{background:none;border:none;color:#a0644d;font-family:'Jost',sans-serif;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:10px;line-height:1.55}
+
+  /* Ligne de bus */
+  .ligne{position:sticky;top:0;z-index:20;width:100%;max-width:560px;margin-top:18px;background:rgba(255,255,255,0.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:8px 6px 7px}
+  .ligne-in{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+  .rail{position:absolute;left:12.5%;right:12.5%;top:27px;height:3px;background:rgba(194,131,106,0.2);border-radius:3px}
+  .rail-plein{position:absolute;left:12.5%;top:27px;height:3px;background:linear-gradient(90deg,var(--terra),var(--caramel));border-radius:3px;transition:width .6s ease}
+  .bus{position:absolute;top:0;font-size:20px;line-height:1;transform:translateX(-50%);transition:left .6s ease}
+  .stop{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:22px;font-family:'Jost',sans-serif;font-size:11.5px;color:var(--pale);position:relative;z-index:1}
+  .stop .dot{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35)}
+  .stop.fait .dot{background:var(--terra);border-color:var(--terra)}
+  .stop.fait{color:var(--texte)}
+
+  /* Test */
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin-bottom:8px}
+  .barre{height:5px;border-radius:5px;background:rgba(194,131,106,0.15);overflow:hidden;margin-bottom:16px}
+  .barre i{display:block;height:100%;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .35s ease}
+  .scene{animation:entre .35s ease}
+  @keyframes entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .scene .situation{font-size:19px;font-weight:600;color:var(--titre);line-height:1.5;margin-bottom:10px}
+  .auto{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+  .reponse{font-size:17px;font-style:italic;color:var(--texte);background:var(--champ);border-radius:14px;padding:12px 14px;margin-bottom:14px;line-height:1.55}
+  .choix{display:flex;flex-direction:column;gap:9px}
+  .choix button{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:13px 16px;font-family:'Jost',sans-serif;font-size:16px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35}
+  .choix button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;border-color:transparent}
+  .tu-fais{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:4px 0 8px}
+
+  /* Résultat */
+  .resultat{animation:entre .5s ease}
+  .niveau{font-size:26px;font-weight:600;color:var(--titre);line-height:1.25;margin:4px 0 10px}
+  .jauge{position:relative;height:14px;border-radius:14px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);margin:30px 0 6px}
+  .jauge .curseur{position:absolute;top:-25px;transform:translateX(-50%);font-size:20px;transition:left .8s ease}
+  .jauge .curseur::after{content:'';position:absolute;left:50%;top:24px;width:2px;height:20px;background:var(--titre);transform:translateX(-50%);border-radius:2px}
+  .jauge-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:11.5px;color:var(--pale);margin-bottom:14px}
+  .terrain-box{background:linear-gradient(135deg,#fdf3ec,#f8eef4);border-radius:18px;padding:16px;margin:14px 0 10px;border:1px solid rgba(194,131,106,0.25)}
+  .terrain-box .nom{font-size:21px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .phrase{font-size:20px;color:var(--fonce);font-weight:600;line-height:1.4;text-align:center;padding:12px 6px;margin:6px 0}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:10px 0 4px}
+  .barres{margin-top:6px}
+  .barres .r{display:grid;grid-template-columns:1fr 34px;align-items:center;gap:8px;margin-bottom:7px}
+  .barres .nm{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--texte);grid-column:1/3;margin-bottom:-3px}
+  .barres .tr{height:12px;border-radius:0 4px 4px 0;background:rgba(194,131,106,0.12);overflow:hidden}
+  .barres .tr i{display:block;height:100%;background:var(--fonce);border-radius:0 4px 4px 0}
+  .barres .v{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);text-align:right}
+  .barres .r.top .nm{font-weight:500;color:var(--titre)}
+
+  /* Vrai ou faux */
+  .vf{border-top:1px solid rgba(194,131,106,0.18);padding-top:16px;margin-top:16px}
+  .vf:first-of-type{border-top:none;padding-top:0}
+  .vf .aff{font-size:17.5px;font-weight:600;color:var(--titre);line-height:1.5;margin-bottom:10px}
+  .vf-btns{display:flex;gap:10px}
+  .vf-btns button{flex:1;border:2px solid rgba(194,131,106,0.3);background:white;border-radius:50px;padding:11px;font-family:'Jost',sans-serif;font-size:16px;color:var(--titre);cursor:pointer}
+  .vf-btns button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;border-color:transparent}
+  .vf-btns button:disabled{cursor:default}
+  .verdict{margin-top:10px;background:var(--champ);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.65;color:var(--titre);animation:entre .35s ease}
+  .verdict b{color:var(--fonce)}
+  .verdict .src{display:block;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale);margin-top:6px}
+  .score-vf{text-align:center;font-size:18px;color:var(--titre);margin-top:16px;animation:entre .4s ease}
+
+  /* IRA */
+  .ira3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+  .ira3 div{background:var(--champ);border-radius:14px;padding:10px 6px;text-align:center;border:1px solid rgba(194,131,106,0.2)}
+  .ira3 b{display:block;font-size:24px;color:var(--fonce);line-height:1.1}
+  .ira3 span{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--texte)}
+  .demo{background:linear-gradient(135deg,#fdf8ee,#fdf5f0);border-radius:16px;padding:14px 16px;margin:6px 0 16px;border-top:2px solid var(--caramel)}
+  .demo .l{font-size:15.5px;line-height:1.6;margin-top:6px;color:var(--titre)}
+  .demo .l b{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--terra);font-weight:500}
+  .etape{border-top:1px solid rgba(194,131,106,0.18);padding-top:16px;margin-top:16px}
+  .lettre{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;font-family:'Jost',sans-serif;font-size:15px;margin-right:8px;vertical-align:middle}
+  .note-douce{font-family:'Jost',sans-serif;font-size:14.5px;color:#7d6090;line-height:1.55;background:rgba(160,128,200,0.08);border-radius:12px;padding:10px 13px;margin:4px 0 8px}
+
+  /* Ticket */
+  .rituel{background:var(--champ);border-radius:14px;padding:12px 14px;margin:8px 0 4px}
+  .rituel div{font-size:15.5px;line-height:1.55;color:var(--titre);margin:4px 0}
+  .rituel b{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-right:6px}
+  .ticket{display:flex;margin-top:18px;border-radius:18px;background:linear-gradient(135deg,#fdf1e9,#f7ecf3);border:1px solid rgba(194,131,106,0.35);box-shadow:0 10px 28px rgba(184,90,50,0.12);overflow:hidden;position:relative}
+  .souche{width:46px;flex-shrink:0;background:linear-gradient(180deg,#c2836a,#c8a870);display:flex;align-items:center;justify-content:center;border-right:2px dashed rgba(255,255,255,0.9)}
+  .souche span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:white;white-space:nowrap}
+  .tk{flex:1;padding:14px 15px 12px;min-width:0}
+  .tk-h{display:flex;justify-content:space-between;gap:8px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a0644d;margin-bottom:8px}
+  .tk-dir{font-size:12px;font-family:'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+  .tk-dirv{font-size:18.5px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px;overflow-wrap:anywhere}
+  .tk-l{border-top:1px dashed rgba(194,131,106,0.35);padding-top:7px;margin-top:7px}
+  .tk-l .t{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+  .tk-l .v{font-size:15.5px;color:var(--titre);line-height:1.45;overflow-wrap:anywhere}
+  .tk-l .v.vide{color:var(--pale);font-family:'Jost',sans-serif;font-size:13.5px}
+  .tk-f{font-family:'Jost',sans-serif;font-size:11px;color:var(--pale);margin-top:10px;letter-spacing:.06em}
+
+  .signature{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:18px;line-height:1.6}
+  .signature a{color:#a0644d}
+  .sources{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale);line-height:1.6;margin-top:18px;text-align:left}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  @media (max-width:350px){.stop{font-size:10.5px}.card{padding:22px 16px}}
+
+  /* Appel : carte + barre */
+  .ap-carte{text-align:left}
+  .ap-carte.ap-inline{margin-top:22px;padding-top:20px;border-top:1px solid rgba(194,131,106,0.22)}
+  .ap-titre{font-size:22px;font-weight:600;color:#3d2e45;line-height:1.35;margin-bottom:8px}
+  .ap-liste{list-style:none;margin:10px 0 4px;padding:0}
+  .ap-liste li{position:relative;padding-left:28px;margin-bottom:8px;font-size:16.5px;line-height:1.55;color:#5d4868}
+  .ap-liste li::before{content:'✓';position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#c2836a,#c8a870);color:#fff;font-size:12px;line-height:20px;text-align:center;font-family:'Jost',sans-serif}
+  .ap-qui{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-family:'Jost',sans-serif;font-size:14px;color:#8a7090}
+  .ap-qui img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .ap-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(253,246,240,0.96);border-top:1px solid rgba(194,131,106,0.25);box-shadow:0 -4px 18px rgba(160,100,77,0.08);transform:translateY(110%);transition:transform .3s ease}
+  .ap-barre.visible{transform:translateY(0)}
+  .ap-barre a{flex:1;max-width:400px;display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c2836a,#c8a870);border-radius:50px;padding:13px 16px;font-family:'Lora',serif;font-size:16px;box-shadow:0 4px 16px rgba(194,131,106,0.3)}
+  .ap-barre button{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(194,131,106,0.35);background:#fff;color:#a0644d;font-size:18px;line-height:1;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.ap-barre{transition:none}}
+
+  /* Tasse : ajustements */
+  .ligne-in{grid-template-columns:repeat(5,1fr)}
+  .rail{left:10%;right:10%}
+  .rail-plein{left:10%}
+  .stop{font-size:11px;text-align:center;line-height:1.2}
+  @media (max-width:350px){.stop{font-size:10px}}
+  .carte-tri{background:linear-gradient(135deg,#fdf6ef,#f7eff5);border:1px solid rgba(194,131,106,0.25);border-radius:20px;padding:22px 16px;text-align:center;margin-bottom:14px}
+  .carte-tri .item{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4}
+  .tri-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tri-btns button{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 8px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);cursor:pointer}
+  .tri-btns button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;border-color:transparent}
+  .tri-btns button:disabled{cursor:default}
+  .rangee{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+  .rangee>div{border-radius:16px;padding:12px;min-width:0}
+  .rangee .a{background:linear-gradient(160deg,#f6e3d2,#efd2b8);border:1px solid rgba(184,90,50,0.25)}
+  .rangee .p{background:#f4f0f2;border:1px dashed rgba(138,112,144,0.45)}
+  .rangee .t{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fonce);margin-bottom:6px}
+  .rangee .p .t{color:var(--doux)}
+  .rangee ul{list-style:none;padding:0;margin:0}
+  .rangee li{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--titre);line-height:1.4;margin:5px 0;overflow-wrap:anywhere}
+  .tasse-svg{display:block;width:100%;max-width:300px;height:auto;margin:6px auto 0}
+  .legende{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--texte);margin:6px 0 12px}
+  .legende span{display:inline-flex;align-items:center;gap:6px}
+  .legende i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .pct{text-align:center;font-size:19px;color:var(--titre);line-height:1.45;margin:4px 0 8px}
+  .pct b{color:var(--fonce);font-size:24px}
+  .suggestion{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--terra);margin:-4px 0 8px}
+  .prive{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:#8a7090;background:#fffaf6;border:1px solid rgba(194,131,106,0.22);border-radius:12px;padding:10px 13px;margin:10px 0 6px}
+
+  /* Le oui de trop */
+  .vie{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:6px 0 14px}
+  .vie button{display:flex;align-items:center;gap:9px;text-align:left;border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:16px;padding:11px 12px;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.3;cursor:pointer;min-height:58px}
+  .vie button .e{font-size:22px;flex:none}
+  .vie button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));border-color:transparent;color:white}
+  .compteur{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin:4px 0 12px}
+  .compteur b{color:var(--fonce);font-size:17px}
+  .scns{display:flex;flex-direction:column;gap:9px;margin:6px 0 14px}
+  .scn{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;border:2px solid rgba(194,131,106,0.22);background:white;color:var(--texte);border-radius:16px;padding:12px 13px;font-family:'Lora',serif;font-size:16px;line-height:1.5;cursor:pointer}
+  .scn .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(194,131,106,0.45);margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:13px;color:white;font-family:'Jost',sans-serif}
+  .scn.sel{border-color:var(--terra);background:#fdf3ec}
+  .scn.sel .ck{background:linear-gradient(135deg,var(--terra),var(--caramel));border-color:transparent}
+  .scn .dom{display:block;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pale);margin-bottom:2px}
+  .groupe-t{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b0806c;margin:14px 0 2px}
+  .res{background:linear-gradient(135deg,#fdf0ec,#f5eefa);border-radius:18px;padding:18px;margin-top:14px;text-align:center}
+  .res .gros{font-size:40px;font-weight:600;color:var(--fonce);line-height:1.1}
+  .res .gros small{display:block;font-family:'Jost',sans-serif;font-size:13px;font-weight:400;color:var(--doux);letter-spacing:.06em;margin-top:2px}
+  .res p{text-align:left;margin-top:12px}
+  .fuite{display:inline-block;background:white;border-radius:50px;padding:6px 14px;font-family:'Jost',sans-serif;font-size:14px;color:var(--titre);margin-top:10px}
+  .savais{background:rgba(160,128,200,0.09);border-radius:16px;padding:14px 15px;margin:14px 0 6px}
+  .savais .t{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d6090;margin-bottom:4px}
+  .savais p{font-size:16px;margin:0}
+  .savais .src{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale);margin-top:6px}
+  .vie button span:last-child{min-width:0;overflow-wrap:break-word}
+  .scn>span:last-child{min-width:0}
+  .fuite{max-width:100%}
+  @media (max-width:360px){.vie{grid-template-columns:1fr}.vie button{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="surtitre">L'Effet Papillon · Ta ressource</div>
+  <h1>Le oui de trop</h1>
+  <div class="sous-titre">Ta situation, tes oui de trop, ce qu'ils te coûtent, ton signal, et ta phrase pour dire non avec douceur.</div>
+  <div class="sep"></div>
+</header>
+
+<nav class="ligne" aria-label="Ta progression">
+  <div class="ligne-in">
+    <div class="rail"></div><div class="rail-plein" id="railPlein" style="width:0"></div>
+    <div class="bus" id="bus" aria-hidden="true" style="left:10%">🛡️</div>
+    <button class="stop" data-s="vie" onclick="aller('vie')"><span class="dot"></span>Ta vie</button>
+    <button class="stop" data-s="oui" onclick="aller('oui')"><span class="dot"></span>Tes oui</button>
+    <button class="stop" data-s="prix" onclick="aller('prix')"><span class="dot"></span>Le prix</button>
+    <button class="stop" data-s="signal" onclick="aller('signal')"><span class="dot"></span>Ton signal</button>
+    <button class="stop" data-s="phrase" onclick="aller('phrase')"><span class="dot"></span>Ta phrase</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="card">
+    <p>Si t'as commenté LIMITE, c'est que tu dis oui… et que tu le regrettes dès que la porte se ferme.</p>
+    <p>Un oui de trop, c'est un oui qui sort de ta bouche pendant que ton corps dit non. Un service de plus, un dimanche sacrifié, un dossier à 17 h. Chacun paraît petit. Mis bout à bout, ils te vident.</p>
+    <div class="hl">Poser une limite, c'est dire ce qui est possible pour toi. La relation reste là, et toi aussi.</div>
+    <p>Dire oui à tout, tu l'as sûrement appris très tôt, et ça t'a rendu service. Ce qui s'est appris peut se réapprendre autrement, un non à la fois.</p>
+    <div class="hl nuance">Cette ressource fait partie d'un accompagnement de type coaching : ce n'est pas une thérapie, et elle ne remplace pas un suivi médical ou psychologique. Si tu traverses une période difficile, parles-en à un ou une professionnelle de santé.</div>
+    <p class="prive">🔒 Tes réponses restent sur ton téléphone ou ton ordinateur. Elles ne sont envoyées à personne.</p>
+    <button class="btn" onclick="aller('vie')">Je regarde mes oui 🛡️</button>
+  </div>
+
+  <!-- ÉTAPE 1 -->
+  <section id="vie">
+    <div class="card">
+      <div class="arret">Étape 1 · Ta vie</div>
+      <h2>Où en es-tu dans ta vie, en ce moment ?</h2>
+      <p class="q-sous">Coche tout ce qui te correspond. Tes « oui » de trop ne se ressemblent pas quand tu vis seule, en couple ou séparée.</p>
+      <div class="vie" id="vieZone"></div>
+      <button class="btn" onclick="aller('oui')">Voir mes situations</button>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section id="oui">
+    <div class="card" id="ouiCard">
+      <div class="arret">Étape 2 · Tes oui de trop</div>
+      <h2>Ces derniers temps, tu as dit oui en pensant non ?</h2>
+      <p class="q-sous">Touche chaque situation que tu as vécue. Prends ton temps, et sois honnête avec toi.</p>
+      <div class="compteur" id="compteur"></div>
+      <div id="scnZone"></div>
+      <button class="btn" onclick="voirResultat()">Voir mon résultat</button>
+      <div id="resZone"></div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section id="prix">
+    <div class="card">
+      <div class="arret">Étape 3 · Le prix</div>
+      <h2>Ce que tes oui de trop te coûtent</h2>
+      <p class="q-sous">Choisis tout ce qui te parle.</p>
+      <div class="pills" data-groupe="prix"></div>
+      <div class="etape">
+        <h3>Et ce oui, il me protège de quoi ?</h3>
+        <p>C'est ce que j'appelle retourner le comportement : ce qui ressemble à un frein est souvent une solution qui te protège de quelque chose. Tant que tu ne la vois pas, c'est elle qui décide.</p>
+        <div class="pills" data-groupe="protege"></div>
+        <div class="exemple">Par exemple : « Quand je dis oui à ma sœur, ça m'évite qu'elle me fasse la tête pendant une semaine. »</div>
+        <textarea rows="2" data-k="protegeT" placeholder="Ça me protège de ..."></textarea>
+        <div class="note-douce">Ce que ton oui te protège est réel. Tu peux le reconnaître, et choisir quand même d'essayer autrement, une fois.</div>
+      </div>
+      <div class="savais">
+        <div class="t">Le savais-tu ?</div>
+        <p>Dans une étude, 77 % des personnes avaient déjà accepté une invitation dont elles n'avaient pas envie, par peur des conséquences d'un non. Et les chercheurs ont montré que ces conséquences sont bien moins lourdes qu'on l'imagine : la personne qui reçoit le non est beaucoup moins fâchée qu'on le croit.</p>
+        <div class="src">Givi et Kirk, 2024</div>
+      </div>
+      <button class="btn" onclick="aller('signal')">Continuer : ton signal</button>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 4 -->
+  <section id="signal">
+    <div class="card">
+      <div class="arret">Étape 4 · Ton signal</div>
+      <h2>Ton corps sait avant toi</h2>
+      <p>Souvent, ton corps dit non pendant que ta bouche dit oui. Repérer ce signal, c'est ce qui te laisse le temps de choisir ta réponse.</p>
+      <h3>Quand on te demande quelque chose de trop, qu'est-ce qui se passe en toi ?</h3>
+      <div class="pills" data-groupe="signal"></div>
+      <textarea rows="2" data-k="signalT" placeholder="Ou avec mes mots : ..."></textarea>
+      <div class="etape">
+        <h3>Ta phrase pour gagner du temps</h3>
+        <p class="q-sous">Quand tu sens ce signal, tu as le droit de ne pas répondre tout de suite. Une phrase pour te laisser le temps de réfléchir :</p>
+        <div class="pills" data-groupe="attente" data-un="1"></div>
+      </div>
+      <button class="btn" onclick="aller('phrase')">Continuer : ta phrase</button>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 5 -->
+  <section id="phrase">
+    <div class="card">
+      <div class="arret">Étape 5 · Ta phrase</div>
+      <h2>Ton non tout doux</h2>
+      <p class="q-sous">Un non peut être doux et clair à la fois. Choisis la phrase qui te ressemble, ou écris la tienne.</p>
+      <div class="pills" data-groupe="non" data-un="1"></div>
+      <input type="text" data-k="nonT" placeholder="Ou la mienne : ...">
+
+      <div class="etape">
+        <h3>Avec qui tu l'essaies, dans les jours à venir ?</h3>
+        <div class="exemple" id="exQui">Par exemple : « Avec ma collègue, quand elle me demande de la remplacer. »</div>
+        <input type="text" data-k="qui" placeholder="Avec ..., quand ...">
+      </div>
+
+      <div class="etape">
+        <h3>Mon « si…, alors je… »</h3>
+        <p class="q-sous">Prévoir le moment où ça va coincer t'aide à passer à l'action.</p>
+        <div class="exemple" id="exSi">Par exemple : « Si on me demande un service ce week-end, alors je réponds : je regarde et je te redis. »</div>
+        <input type="text" data-k="si" placeholder="Si ...">
+        <input type="text" data-k="alors" placeholder="alors je ...">
+      </div>
+
+      <div id="ticketVue"></div>
+      <button class="btn" onclick="telecharger()">Télécharger ma carte</button>
+      <p class="hint">Fais une capture d'écran de ta carte. Et si t'as envie, partage-la en story en me taguant @alarenverse.coaching : ça donne du courage à celles qui n'osent pas encore.</p>
+    </div>
+  </section>
+
+  <!-- SUITE -->
+  <div class="card" style="text-align:center" id="suite">
+    <div class="label">Et maintenant ?</div>
+    <h2>Dire non avec douceur, ça s'apprend, un non à la fois.</h2>
+    <p style="text-align:left" id="suiteBilan">Tes oui de trop te montrent où tes limites fuient. Ton bilan va plus loin : il te montre ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t'appuyer.</p>
+    <a class="btn" href="https://alarenverse.github.io/Alarenverse/bilan.html" target="_blank" rel="noopener">Je fais mon bilan</a>
+    <p class="hint">12 questions · 7 minutes · ton portrait tout de suite</p>
+    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
+    <a class="btn" href="https://cal.com/debora-pilates-puidoux/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
+    <p class="hint">20 minutes · sans engagement · tu choisis le moment qui t'arrange</p>
+    <div class="signature">Une ressource de <strong>Debora</strong> 🦋, coach pour femmes<br><a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener">@alarenverse.coaching</a><br><span style="font-size:12.5px;color:#a08898">Accompagnement de type coaching, et non une thérapie.</span></div>
+    <div class="sources">Sources : Givi et Kirk (2024), Saying no: The negative ramifications from invitation declines are less severe than we think, Journal of Personality and Social Psychology, 126(6), 1103-1115 · Gollwitzer et Sheeran (2006), les plans « si…, alors je… ».</div>
+  </div>
+</div>
+
+<script>
+function typo(t){return String(t).replace(/ ([?:;!»])/g,' $1').replace(/« /g,'« ');}
+function fixTypo(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);let n;while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))continue;const v=typo(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}root.querySelectorAll('[placeholder]').forEach(e=>{e.placeholder=typo(e.placeholder);});}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ---------- Contenu ---------- */
+const VIE=[
+  {k:'seule',e:'🌙',l:'Je vis seule'},
+  {k:'couple',e:'💞',l:'En couple, sans enfant'},
+  {k:'famille',e:'🏠',l:'En couple, avec enfants'},
+  {k:'solo',e:'🧸',l:'Maman solo'},
+  {k:'separee',e:'💔',l:'Séparée ou divorcée'},
+  {k:'recomposee',e:'🧩',l:'Famille recomposée'},
+  {k:'aidante',e:'🤲',l:"J'aide un proche âgé ou malade"},
+  {k:'salariee',e:'💼',l:'Salariée'},
+  {k:'independante',e:'🚀',l:'Indépendante'},
+  {k:'reconstruction',e:'🌱',l:'Je me reconstruis après une rupture'}
+];
+const DOM={proches:'tes proches et tes amies',couple:'ton couple',enfants:'tes enfants',ex:'ton ex',recomp:'ta famille recomposée',aide:"le proche dont tu t'occupes",travail:'ton travail',toi:"ce que tu t'imposes"};
+const DOMT={proches:'Proches',couple:'Couple',enfants:'Enfants',ex:'Ton ex',recomp:'Famille recomposée',aide:'Proche aidée',travail:'Travail',toi:'Toi'};
+const SCENES=[
+  {id:'t1',v:'tous',d:'proches',t:"Une amie te demande un service alors que ta semaine déborde déjà, et tu dis oui."},
+  {id:'t2',v:'tous',d:'proches',t:"Tu acceptes un repas de famille alors que tu rêvais d'un dimanche au calme."},
+  {id:'t3',v:'tous',d:'proches',t:"On cherche quelqu'un pour organiser le cadeau commun, et c'est encore toi qui t'y colles."},
+  {id:'t4',v:'tous',d:'proches',t:"Un proche t'appelle pile quand tu t'assois enfin, et tu décroches quand même."},
+  {id:'s1',v:'seule',d:'proches',t:"Comme tu n'as pas d'enfants, on compte sur toi pour tous les dépannages de dernière minute."},
+  {id:'s2',v:'seule',d:'proches',t:"Tu acceptes une sortie qui ne te dit rien, pour ne pas passer pour la sauvage."},
+  {id:'s3',v:'seule',d:'proches',t:"Tu réponds aux messages tard le soir, parce que « toi, tu as le temps »."},
+  {id:'c1',v:'couple',d:'couple',t:"Tu suis ses plans du week-end alors que tu avais besoin de repos."},
+  {id:'c2',v:'couple',d:'couple',t:"Tu prends la plus grosse part des tâches de la maison sans en parler, pour éviter la dispute."},
+  {id:'c3',v:'couple',d:'couple',t:"Tu dis « ça va » alors que quelque chose t'a blessée."},
+  {id:'f1',v:'famille',d:'couple',t:"Tu gères seule les rendez-vous, les anniversaires et les habits trop petits, parce que « tu sais mieux »."},
+  {id:'f2',v:'famille',d:'enfants',t:"Tu cèdes à un enfant qui insiste, pour avoir enfin la paix."},
+  {id:'f3',v:'famille',d:'couple',t:"Tu renonces à ta soirée ou à ton sport pour que l'autre garde les siens."},
+  {id:'m1',v:'solo',d:'proches',t:"Tu acceptes d'aider à l'école ou au club alors que tu portes déjà tout toute seule."},
+  {id:'m2',v:'solo',d:'toi',t:"Tu ne demandes jamais d'aide, pour ne pas déranger."},
+  {id:'m3',v:'solo',d:'enfants',t:"Tu dis oui à presque tout à ton enfant, par culpabilité."},
+  {id:'x1',v:'separee',d:'ex',t:"Ton ex change les horaires de garde au dernier moment, et tu t'adaptes."},
+  {id:'x2',v:'separee',d:'ex',t:"Tu continues à gérer des choses qui ne te concernent plus : ses papiers, sa famille, ses oublis."},
+  {id:'x3',v:'separee',d:'ex',t:"Tu acceptes une discussion qui part en reproches, pour « garder de bons rapports »."},
+  {id:'r1',v:'recomposee',d:'recomp',t:"Tu t'occupes des enfants de ton conjoint comme des tiens, sans qu'on t'ait demandé ton avis."},
+  {id:'r2',v:'recomposee',d:'recomp',t:"Pendant les fêtes, tu t'effaces pour que tout le monde soit content."},
+  {id:'r3',v:'recomposee',d:'recomp',t:"Tu encaisses les remarques de l'ex de ton conjoint sans rien dire."},
+  {id:'a1',v:'aidante',d:'aide',t:"Tu es la seule de la fratrie à gérer les rendez-vous de ton parent."},
+  {id:'a2',v:'aidante',d:'aide',t:"Tu annules tes propres plans dès qu'on t'appelle."},
+  {id:'a3',v:'aidante',d:'toi',t:"Tu dis « pas de souci » alors que tu es à bout."},
+  {id:'w1',v:'salariee',d:'travail',t:"On te pose un dossier en plus à 17 h, et tu le prends."},
+  {id:'w2',v:'salariee',d:'travail',t:"Tu réponds aux messages du travail le soir ou en vacances."},
+  {id:'w3',v:'salariee',d:'travail',t:"Tu remplaces une collègue sans qu'on te demande si c'est possible pour toi."},
+  {id:'i1',v:'independante',d:'travail',t:"Tu baisses ton prix avant même qu'on te le demande."},
+  {id:'i2',v:'independante',d:'travail',t:"Tu réponds à tes clientes le week-end."},
+  {id:'i3',v:'independante',d:'travail',t:"Tu acceptes un projet qui ne te plaît pas, par peur de manquer."},
+  {id:'n1',v:'reconstruction',d:'proches',t:"Tu acceptes de voir du monde alors que tu as besoin de calme."},
+  {id:'n2',v:'reconstruction',d:'toi',t:"Tu dis que tout va bien, pour ne pas inquiéter."},
+  {id:'n3',v:'reconstruction',d:'toi',t:"Tu reprends tout trop vite, pour prouver que tu tiens le coup."}
+];
+const NON_DOM={
+  travail:"Je peux le regarder lundi matin.",
+  ex:"On garde les horaires qu'on a fixés.",
+  enfants:"Je t'entends. C'est non, et je reste là.",
+  couple:"J'ai besoin de ce dimanche pour me reposer.",
+  aide:"Cette semaine, je ne peux pas. Est-ce que tu peux t'en charger ?",
+  proches:"Cette fois, je ne viendrai pas. Je vous embrasse fort.",
+  recomp:"J'ai besoin qu'on en parle à deux avant que je dise oui.",
+  toi:"Aujourd'hui, je m'accorde une pause."
+};
+const NON_BASE=["Non merci, pas cette fois.","Je ne vais pas pouvoir, merci d'avoir pensé à moi.","Je peux faire ça, mais pas ça.","Ce soir, j'ai besoin de me reposer.","Je comprends que ce soit important pour toi. Pour moi, ce n'est pas possible."];
+const QUI_EX={travail:"Avec ma responsable, quand elle me donne un dossier en fin de journée.",ex:"Avec mon ex, quand il veut changer les horaires de garde.",enfants:"Avec mon fils, quand il insiste pour un écran de plus.",couple:"Avec mon conjoint, quand il prévoit le week-end sans me demander.",aide:"Avec mon frère, pour le prochain rendez-vous de papa.",proches:"Avec mon amie Julie, quand elle me demande de garder son chien.",recomp:"Avec mon conjoint, quand il organise les vacances avec ses enfants.",toi:"Avec moi-même, quand je me dis que je dois tout finir avant de me poser."};
+const GROUPES={
+  prix:["De la fatigue","Moins de temps pour moi","Du ressentiment","De la colère qui sort sur les mauvaises personnes","De la culpabilité","Des tensions dans le corps","Un sommeil moins bon","L'impression d'être invisible","L'envie de tout envoyer balader","Moins d'envie pour ce que j'aime"],
+  protege:["Du conflit","De la culpabilité","De décevoir","D'être rejetée","De passer pour égoïste","Qu'on m'aime moins","De la bouderie ou du silence de l'autre","De devoir m'expliquer"],
+  signal:["Ma mâchoire se serre","Mon ventre se noue","Ma gorge se serre","Je soupire","L'agacement monte","J'ai envie de fuir","Je souris trop","Une fatigue d'un coup","Ma tête chauffe","Mes épaules montent"],
+  attente:["Je regarde et je te redis.","Je te redis dans une heure.","Laisse-moi y réfléchir, je te réponds demain.","Je ne peux pas te répondre tout de suite.","Je vérifie mon agenda et je reviens vers toi."],
+  non:[]
+};
+
+/* ---------- État ---------- */
+const CLE='alarenverse_ressource_oui_de_trop';
+let E=(function(){try{return JSON.parse(localStorage.getItem(CLE)||'{}');}catch(e){return {};}})();
+E.vie=Array.isArray(E.vie)?E.vie:[];
+E.oui=Array.isArray(E.oui)?E.oui:[];
+E.t=E.t||{}; E.p=E.p||{}; Object.keys(GROUPES).forEach(g=>{E.p[g]=Array.isArray(E.p[g])?E.p[g]:[];});
+function ecrire(){try{localStorage.setItem(CLE,JSON.stringify(E));}catch(e){}}
+
+/* ---------- Étape 1 : ta vie ---------- */
+function rendreVie(){
+  const el=document.getElementById('vieZone');
+  el.innerHTML=VIE.map(v=>'<button type="button" class="'+(E.vie.indexOf(v.k)>-1?'sel':'')+'" onclick="vieBascule(\''+v.k+'\')"><span class="e" aria-hidden="true">'+v.e+'</span><span>'+esc(v.l)+'</span></button>').join('');
+  fixTypo(el);
+}
+function vieBascule(k){const i=E.vie.indexOf(k);if(i>-1)E.vie.splice(i,1);else E.vie.push(k);
+  const vis=scenesVisibles().map(s=>s.id); E.oui=E.oui.filter(id=>vis.indexOf(id)>-1);
+  ecrire();rendreVie();rendreScenes();majTout();}
+
+/* ---------- Étape 2 : tes oui ---------- */
+function scenesVisibles(){return SCENES.filter(s=>s.v==='tous'||E.vie.indexOf(s.v)>-1);}
+function rendreScenes(){
+  const el=document.getElementById('scnZone');
+  let h='',vus={};
+  const ordre=['tous'].concat(VIE.map(v=>v.k).filter(k=>E.vie.indexOf(k)>-1));
+  ordre.forEach(k=>{
+    const l=SCENES.filter(s=>s.v===k); if(!l.length)return;
+    const titre=k==='tous'?'Pour toutes':VIE.find(v=>v.k===k).l;
+    h+='<div class="groupe-t">'+esc(titre)+'</div><div class="scns">'+l.map(s=>{const on=E.oui.indexOf(s.id)>-1;
+      return '<button type="button" class="scn'+(on?' sel':'')+'" aria-pressed="'+on+'" onclick="ouiBascule(\''+s.id+'\')"><span class="ck" aria-hidden="true">'+(on?'✓':'')+'</span><span><span class="dom">'+esc(DOMT[s.d])+'</span>'+esc(s.t)+'</span></button>';}).join('')+'</div>';
+  });
+  if(!E.vie.length)h='<div class="note-douce">Coche d\'abord ta situation à l\'étape 1 : tu verras des situations faites pour ta vie à toi. En attendant, voici celles qui parlent à toutes.</div>'+h;
+  el.innerHTML=h; fixTypo(el); majCompteur();
+}
+function ouiBascule(id){const i=E.oui.indexOf(id);if(i>-1)E.oui.splice(i,1);else E.oui.push(id);ecrire();rendreScenes();if(E.vu)rendreResultat();majTout();}
+function majCompteur(){const n=E.oui.length;document.getElementById('compteur').innerHTML=n?'<b>'+n+'</b> oui de trop coché'+(n>1?'s':''):'Aucune situation cochée pour l\'instant';}
+function domainesTries(){const c={};E.oui.forEach(id=>{const s=SCENES.find(x=>x.id===id);if(s)c[s.d]=(c[s.d]||0)+1;});return Object.keys(c).sort((a,b)=>c[b]-c[a]);}
+function voirResultat(){E.vu=true;ecrire();rendreResultat();majTout();document.getElementById('resZone').scrollIntoView({behavior:'smooth',block:'start'});}
+function messageNiveau(n){
+  if(n===0)return "Tu n'as coché aucun oui de trop. Si c'est le cas, tes limites tiennent bien. Et si tu as hésité, reviens-y : parfois, on ne les voit qu'en les relisant.";
+  if(n<=3)return "Quelques oui de trop. Ça arrive à tout le monde. Ce qui compte, c'est de les repérer avant qu'ils deviennent une habitude.";
+  if(n<=7)return "Tes oui de trop prennent de la place. Chacun paraît petit, et mis bout à bout, ils mangent ton énergie.";
+  return "Tu dis oui bien plus souvent que tu ne le voudrais. Tu passes beaucoup de temps à t'adapter aux autres, et sûrement très peu à t'écouter.";
+}
+function rendreResultat(){
+  if(!E.vu)return;
+  const n=E.oui.length, d=domainesTries();
+  let h='<div class="res"><div class="gros">'+n+'<small>oui de trop</small></div>';
+  if(n>=2&&d.length)h+='<div class="fuite">Là où ça fuit le plus : '+esc(DOM[d[0]])+'</div>';
+  h+='<p>'+esc(messageNiveau(n))+'</p>';
+  if(n)h+='<p>Un oui de trop, c\'est souvent une façon de garder le lien ou d\'éviter un conflit. Il t\'a protégée. Il te coûte aussi. On regarde ça à l\'étape suivante.</p>';
+  h+='</div>';
+  if(n)h+='<button class="btn" onclick="aller(\'prix\')">Continuer : le prix</button>';
+  const el=document.getElementById('resZone'); el.innerHTML=h; fixTypo(el);
+}
+
+/* ---------- Pills ---------- */
+function groupeNon(){
+  const d=domainesTries().slice(0,2), l=d.map(k=>NON_DOM[k]).filter(Boolean);
+  NON_BASE.forEach(x=>{if(l.indexOf(x)<0)l.push(x);});
+  E.p.non.forEach(x=>{if(l.indexOf(x)<0)l.unshift(x);});
+  return l;
+}
+function rendrePills(){
+  GROUPES.non=groupeNon();
+  document.querySelectorAll('[data-groupe]').forEach(c=>{const g=c.dataset.groupe;
+    c.innerHTML=GROUPES[g].map((x,i)=>'<button type="button" class="pill'+(E.p[g].indexOf(x)>-1?' sel':'')+'" onclick="basculer(\''+g+'\','+i+')">'+esc(x)+'</button>').join('');
+    fixTypo(c);});
+}
+function basculer(g,i){
+  const x=GROUPES[g][i],k=E.p[g].indexOf(x),un=document.querySelector('[data-groupe="'+g+'"]').dataset.un;
+  if(k>-1)E.p[g].splice(k,1);else{if(un)E.p[g]=[];E.p[g].push(x);}
+  ecrire();rendrePills();majTout();
+}
+document.querySelectorAll('[data-k]').forEach(el=>{el.value=E.t[el.dataset.k]||'';el.addEventListener('input',function(){E.t[this.dataset.k]=this.value;ecrire();majTout();});});
+
+/* ---------- Ta carte ---------- */
+function champsTicket(){
+  const t=k=>(E.t[k]||'').trim(), premier=E.oui.length?SCENES.find(s=>s.id===E.oui[0]):null;
+  const sig=E.p.signal.slice(0,3).join(', ')+(t('signalT')?(E.p.signal.length?', ':'')+t('signalT'):'');
+  const si=t('si'),al=t('alors');
+  return {oui:premier?premier.t:'',signal:sig,attente:E.p.attente[0]||'',non:t('nonT')||E.p.non[0]||'',qui:t('qui'),
+    sialors:(si||al)?((si?(/^(si|s')/i.test(si)?si:(/^ils?\b/i.test(si)?'S\''+si:'Si '+si)):'')+(al?(si?', ':'')+(/^alors\b/i.test(al)?al:'alors je '+al.replace(/^je\s+/i,'')):'')):''};
+}
+function dateCourte(){return new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});}
+function sansGuillemets(v){return v.replace(/^«\s*|\s*»$/g,'');}
+function htmlTicket(c){
+  const l=(t,v)=>v?'<div class="tk-l"><div class="t">'+t+'</div><div class="v">'+esc(v)+'</div></div>':'';
+  const vide=!c.signal&&!c.attente&&!c.non&&!c.qui&&!c.sialors;
+  return '<div class="ticket"><div class="souche"><span>Mon non tout doux</span></div><div class="tk">'+
+    '<div class="tk-h"><span>À essayer dans les jours à venir</span><span>'+dateCourte()+'</span></div>'+
+    '<div class="tk-dir">Ma carte</div><div class="tk-dirv">Je dis oui à moi</div>'+
+    (vide?'<div class="tk-l"><div class="v vide">Ta carte se remplit avec tes réponses aux questions au-dessus.</div></div>':'')+
+    l('Mon oui de trop',c.oui)+
+    l('Mon signal',c.signal)+
+    l('Pour gagner du temps',c.attente?'« '+sansGuillemets(c.attente)+' »':'')+
+    l('Mon non tout doux',c.non?'« '+sansGuillemets(c.non)+' »':'')+
+    l('Avec qui',c.qui)+
+    l('Mon si…, alors je…',c.sialors)+
+    '<div class="tk-f">L\'Effet Papillon · @alarenverse.coaching</div></div></div>';
+}
+function rendreTicket(){const el=document.getElementById('ticketVue');el.innerHTML=htmlTicket(champsTicket());fixTypo(el);}
+function telecharger(){
+  const c=champsTicket();
+  const css=document.querySelector('style').textContent.match(/\/\* Ticket \*\/([\s\S]*?)\.signature/)[1];
+  const html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mon non tout doux</title><style>:root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--pale:#a08898;--champ:#fffaf6}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,serif;background:#fdf6f0;padding:28px 16px;display:flex;justify-content:center}.w{width:100%;max-width:520px}h1{font-size:13px;font-family:Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c2836a;text-align:center;margin-bottom:4px}'+css+'.r{background:white;border-radius:14px;padding:14px 16px;margin-top:18px;font-size:15px;line-height:1.6;color:#3d2e45}.r b{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c2836a;font-weight:normal}.f{text-align:center;font-size:13px;color:#8a7090;margin-top:18px;font-family:Arial,sans-serif}</style></head><body><div class="w"><h1>Le oui de trop</h1>'+typo(htmlTicket(c))+
+    '<div class="r"><b>Le soir · 1 minute</b><br>'+typo('Aujourd\'hui, est-ce que j\'ai dit un oui de trop ?<br>Et où est-ce que je me suis écoutée ?')+'</div>'+
+    '<div class="f">'+typo('Dire non avec douceur, ça s\'apprend, un non à la fois.')+'<br>@alarenverse.coaching 🦋</div></div></body></html>';
+  const blob=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mon-non-tout-doux.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+  E.dl=true;ecrire();majTout();
+}
+
+/* ---------- Personnalisation ---------- */
+function personnaliser(){
+  const d=domainesTries(), n=E.oui.length;
+  if(d.length){document.getElementById('exQui').textContent=typo('Par exemple : « '+QUI_EX[d[0]]+' »');}
+  const sa=document.getElementById('suiteAppel');
+  if(E.vu&&n>=4&&d.length){sa.textContent=typo('Tu as coché '+n+' oui de trop, surtout du côté de '+DOM[d[0]]+'. Si tu sens que tu t\'oublies souvent, on peut en parler 20 minutes, toi et moi. Je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');}
+  else sa.textContent=typo('Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble où t\'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');
+}
+
+/* ---------- Progression ---------- */
+function etats(){
+  const t=k=>(E.t[k]||'').trim();
+  return {vie:E.vie.length>0,oui:!!E.vu,prix:E.p.prix.length>0||E.p.protege.length>0||!!t('protegeT'),signal:E.p.signal.length>0||!!t('signalT'),phrase:!!(E.p.non.length||t('nonT'))};
+}
+function majLigne(){
+  const st=etats(), ordre=['vie','oui','prix','signal','phrase'];
+  document.querySelectorAll('.stop').forEach(b=>b.classList.toggle('fait',!!st[b.dataset.s]));
+  let pos=ordre.findIndex(s=>!st[s]); if(pos<0)pos=4;
+  const fait=ordre.filter(s=>st[s]).length;
+  document.getElementById('bus').style.left=(10+pos*20)+'%';
+  document.getElementById('railPlein').style.width=(Math.min(fait,4)*20)+'%';
+}
+function aller(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function majTout(){rendrePills();personnaliser();rendreTicket();majLigne();}
+
+rendreVie(); rendreScenes(); rendreResultat(); majTout(); fixTypo(document.body);
+</script>
+</body>
+</html>
