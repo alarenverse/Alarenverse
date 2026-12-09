@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -217,6 +217,14 @@
     {
       "date": "2026-12-08",
       "retour": "Reel d'essai « Je ne suis pas aimée » : hook 3 « CETTE PHRASE N'EST PAS / LA VÉRITÉ SUR TOI. » en étiquettes jaunes, gardé en titre toute la vidéo (au-dessus de sa tête). Pas d'ouverture « moment fort » (elle commence déjà fort). Elle a préféré GARDER sa liste d'étapes comme avant (DM Serif, mot actif souligné) plutôt que le style machine à écrire. Ni voix téléphone ni N&B. Blancs coupés serré avec petit zoom alterné à chaque coupe. Fin : carte profil seule (plus de « Et toi, t'en es où ? »). Image doublée de la source (coupe à 4,43 s) retirée."
+    },
+    {
+      "date": "2026-12-09",
+      "retour": "Reel d'essai « Un truc jamais entendu » : hook 2 « TU ABANDONNES SOUVENT ? / TON SYSTÈME NERVEUX TE PROTÈGE. », ouverture « …ton système nerveux te montre quelque chose de très inconfortable et qu'il te protège », puis la vidéo entière (validé). Images doublées par le téléphone après ses coupes : 3 retirées (dans un silence), 1 en pleine phrase remplacée par une image intermédiaire ; image noire du début enlevée."
+    },
+    {
+      "date": "2026-12-09",
+      "retour": "Reels d'essai : l'ouverture « phrase punchy » ne doit PAS faire entendre de chiffre (« En 2, »… coupé). Mettre la vidéo en MIROIR à certains moments pour varier et éviter qu'Instagram y voie un doublon (ex. « 10 leçons » : ouverture + leçons 2, 4, 6, 8, 10 en miroir, bascule sur les coupes, textes à l'endroit). « 10 leçons » : hook 3 « TU TE PLAINS SOUVENT ? / ÉCOUTE ÇA. », ouverture « Arrête de rattacher les événements de ton passé à ton identité actuelle », voix téléphone gardée mais plus de noir et blanc."
     }
   ],
   "rendu": {
@@ -317,14 +325,16 @@
       "Un par un, et on réfléchit ensemble AVANT chaque changement (« ça dépend de la vidéo »).",
       "Style actuel (base edit38/edit39), couleurs d'origine gardées.",
       "Nouveau hook (4 options en images, intrigants) + le moment le plus percutant en ouverture, puis la vidéo complète dans son ordre.",
-      "Ouverture = un court extrait du moment fort (sans sous-titres), puis la vidéo reprend du début ; on ne coupe rien d'autre."
+      "Ouverture = un court extrait du moment fort (sans sous-titres), puis la vidéo reprend du début ; on ne coupe rien d'autre.",
+      "Ouverture : la phrase la plus punchy SANS qu'on entende le chiffre (« En 2, », « En 7, »… coupés) (2026-12-09).",
+      "Miroir à certains moments pour varier (Instagram ne doit pas y voir un doublon) : ex. une partie sur deux, bascule toujours sur une coupe ; les textes restent à l'endroit (2026-12-09)."
     ],
     "suivi": {
       "3 façons de réguler": "fait (ouverture sur son « Mmmm », hook « TON ANXIÉTÉ MONTE ? / ESSAIE ÇA. »)",
       "La tasse": "fait (version Noël en famille, nouvelles phrases)",
       "Je ne suis pas aimée": "fait (hook « CETTE PHRASE N'EST PAS / LA VÉRITÉ SUR TOI. » en titre, liste gardée, blancs coupés, carte profil seule)",
-      "Un truc jamais entendu": "à faire",
-      "10 leçons victime": "à faire",
+      "Un truc jamais entendu": "fait (ouverture « …il te protège », hook « TU ABANDONNES SOUVENT ? / TON SYSTÈME NERVEUX TE PROTÈGE. », blancs serrés, images doublées de la source corrigées)",
+      "10 leçons victime": "en cours (ouverture « Arrête de rattacher les événements de ton passé à ton identité actuelle » sans le chiffre, hook « TU TE PLAINS SOUVENT ? / ÉCOUTE ÇA. », une leçon sur deux en miroir, voix téléphone sans N&B)",
       "Décentration": "pas encore postée → on ne la refait pas",
       "Inconfortable à cette table / Étagères / Rien sans perdre / S'aimer concrètement": "à lui demander (postées ou non ?)"
     }
