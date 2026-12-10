@@ -328,6 +328,13 @@
   .pistes-d summary{text-align:left;padding:2px 0 10px}
   .cmp-zone .cmp{animation:none}
   @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.chemin i{width:14px}.cmp-zone .cmp{gap:8px}.cmp-zone .bulle{min-width:98px;padding:10px 6px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}}
+  /* Le fil : du pilote automatique aux commandes */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
 
   @media (prefers-reduced-motion:reduce){
     .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
@@ -642,6 +649,27 @@
   }
   function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
 
+  /* ---------- Le fil : du pilote automatique aux commandes ---------- */
+  var FIL_N=2;
+  function motFil(v){return v<=1?'En pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus aux commandes':'Aux commandes';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où te sens-tu en ce moment, entre le pilote automatique et les commandes',g:'En pilote automatique',d:'Aux commandes',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment, je me sens</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Mon curseur, du pilote automatique aux commandes',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En pilote automatique</b>'+t+'</div>';}
   /* ---------- Thématique 2 : morceaux ---------- */
   function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
   /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
@@ -790,12 +818,13 @@
         c.realise=c.realise||{};
         c.realise.j2={titre:'Identifier ses émotions',date:(c.realise.j2&&c.realise.j2.date)||new Date().toISOString(),r1:(r.r1||'').trim(),r2:(r.r2||'').trim(),r3:(r.r3||'').trim()};
       }
+      filMiroir(c);
       localStorage.setItem(k,JSON.stringify(c));
       if((r.vie||[]).length&&(!VIE_CONNUE||VIE_EDIT))localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
     }catch(e){}
   }
   function effacerMiroir(){
-    try{var k='alarenverse_carnet',c=lireCarnet();delete c.j2;if(c.realise)delete c.realise.j2;localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+    try{var k='alarenverse_carnet',c=lireCarnet();delete c.j2;if(c.realise)delete c.realise.j2;filEffacer(c);localStorage.setItem(k,JSON.stringify(c));}catch(e){}
     syncVie();
   }
   function facultatif(){return R().plus!=='oui';}
@@ -823,7 +852,7 @@
     }},
     T('t0','o','<p class="grand petit a">Une émotion est une information.</p>'
       +'<p class="txt a" style="--d:1">Elle arrive avant que tu aies eu le temps de réfléchir. Elle te dit que quelque chose vient de se passer, et que ça compte pour toi.</p>'
-      +'<p class="txt a" style="--d:2">Quand on gère tout pour tout le monde, on apprend souvent à passer par-dessus. On dit “ça va”, on avance, et le soir on ne sait plus ce qu\'on ressent.</p>'
+      +pilote('Quand on gère tout pour tout le monde, on apprend souvent à passer par-dessus. On dit “ça va”, on avance, et le soir on ne sait plus ce qu\'on ressent.',2)
       +'<p class="txt a" style="--d:3">Ici, tu réapprends à lire tes émotions, pour savoir ce qu\'elles te demandent.</p>'),
     T('t1','o',function(){return '<div class="petit-titre a">Ce que tu vas faire</div>'
       +'<div class="gains"><div class="gain a" style="--d:1"><b>1 · Ton moment</b>Tu pars d\'un moment que tu as vraiment vécu.</div>'
@@ -982,7 +1011,7 @@
       +'<p class="grand petit a" style="--d:3">C\'est exactement ce que tu es en train de faire.</p>',{skip:facultatif}),
 
     C('fc','f','💛','Ton émotion décodée','Regarde ce que tu viens de faire.',true,'f'),
-    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3);},html:function(){
+    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3)||!vide(r.fil);},maj:filMaj,html:function(){
       return '<div class="carte-q a" style="--d:1"><div class="etiquette">Avant de finir</div>'
         +'<div class="question">Ce que je réalise</div>'
         +'<div class="sous">Tu viens de regarder un moment de ta vie de très près. Prends une minute pour noter ce que ça t\'apprend sur toi.</div>'
@@ -990,6 +1019,7 @@
         +'<div class="rl"><div class="mini-l">Je réalise que</div>'+ta('r1','Ce que je fais, ce que je porte, ce que je ne voyais pas...',2)+'</div>'
         +'<div class="rl"><div class="mini-l">Quand je le vois, je ressens</div>'+ta('r2','Par exemple : un nœud dans la gorge, et du soulagement.',2)+'</div>'
         +'<div class="rl"><div class="mini-l">Ce que j\'ai envie de lâcher, ou de faire autrement</div>'+ta('r3','Par exemple : arrêter de faire semblant que tout va bien.',2)+'</div>'
+        +filHTML()
         +'</div>';
     }},
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ2();jaugeImg(rt.querySelector('.tk-board img'));},html:function(){
@@ -1015,10 +1045,10 @@
     h+=sec('Mon moment','1',ligne('Ce qui s\'est passé',r.situation)+ligne('Ce que je me suis raconté',r.pensee));
     h+=sec('Mon corps','2',ligne('Là où je l\'ai sentie',joint(LS('corps'),r.corpsTxt,'\n'))+ligne('Ce que ça me poussait à faire',LS('envies'))+ligne('Ce que j\'ai fait, en vrai',r.fait));
     h+=sec('Mon mot','3',ligne('Mes mots',joint((R().mots||[]).join(' · '),r.motLibre,' · '))+ligne('Dans la seconde d\'avant, il y avait',r.dessous)+ligne('Ce que je ressens à propos de mon émotion',r.meta));
-    h+=sec('Mon besoin','4',ligne('J\'avais besoin de',joint(LS('besoins'),r.besoin,'\n'))+ligne('Mon petit geste',r.action)
+    h+=sec('Mon besoin','4',ligne('J\'avais besoin de',joint(LS('besoins'),r.besoin,'\n'))+ligne('Mon geste repris aux commandes',r.action)
       +(jauge?'<div class="tk-board"><img alt="Mon émotion, au début et maintenant"></div>':'')+ligne('Ce que j\'ai découvert',r.decouvert));
     h+=sec('Mes 4 questions de poche','✦',ligne('À me poser','Qu\'est-ce que je ressens ?\nOù, dans mon corps ?\nÀ combien, de 0 à 10 ?\nDe quoi j\'ai besoin ?')+ligne('Mon rendez-vous avec moi',LS('moments')));
-    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3));
+    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
     h+='<div class="tk-phrase">Mon émotion me parle. J\'apprends à l\'écouter.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
     return h;
   }

@@ -277,6 +277,14 @@
   .fin-intro{text-align:center}
   @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}}
 
+  /* Le fil : du pilote automatique aux commandes */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
+
   @media (prefers-reduced-motion:reduce){
     .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
     .vol{display:none}
@@ -583,13 +591,36 @@
         c.realise=c.realise||{};
         c.realise.j1={titre:'Ton point de départ',date:(c.realise.j1&&c.realise.j1.date)||new Date().toISOString(),r1:(r.r1||'').trim(),r2:(r.r2||'').trim(),r3:(r.r3||'').trim()};
       }
+      filMiroir(c);
       localStorage.setItem(k,JSON.stringify(c));
       if((r.vie||[]).length)localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
     }catch(e){}
   }
   function effacerMiroir(){
-    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}')||{};delete c.j1;if(c.realise)delete c.realise.j1;localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}')||{};delete c.j1;if(c.realise)delete c.realise.j1;filEffacer(c);localStorage.setItem(k,JSON.stringify(c));}catch(e){}
   }
+
+  /* ---------- Le fil : du pilote automatique aux commandes ---------- */
+  var FIL_N=1;
+  function motFil(v){return v<=1?'En pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus aux commandes':'Aux commandes';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où te sens-tu en ce moment, entre le pilote automatique et les commandes',g:'En pilote automatique',d:'Aux commandes',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment, je me sens</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Mon curseur, du pilote automatique aux commandes',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En pilote automatique</b>'+t+'</div>';}
 
   /* ---------- Les slides ---------- */
   var SL=[
@@ -612,6 +643,10 @@
       +'<div class="gain a" style="--d:3"><b>3 · Ton histoire</b>Tu comprends pourquoi tu portes autant, et depuis quand.</div>'
       +'<div class="gain a" style="--d:4"><b>4 · Ton cap</b>Tu choisis ce que tu as envie de voir changer.</div></div>'
       +'<p class="txt a" style="--d:5">À la fin, tu repars avec ta carte « Mon point de départ ».</p>'),
+    T('tf','o','<div class="petit-titre a">Le fil de ton accompagnement</div><p class="grand petit a" style="--d:1">Sortir du mode survie et du pilote automatique.</p>'
+      +'<div class="gains"><div class="gain a" style="--d:2"><b>Le mode survie</b>Ton corps reste en alerte et toute ton énergie passe à tenir.</div>'
+      +'<div class="gain a" style="--d:3"><b>Le pilote automatique</b>Tu enchaînes ce qu\'il faut faire, sans sentir ce qui se passe en toi ni choisir.</div></div>'
+      +'<p class="txt a" style="--d:4">À chaque thématique, tu repères où ils se glissent dans ta vie, et tu reprends un geste aux commandes.</p>'),
     T('t1','o','<div class="petit-titre a">Le cadre</div><p class="grand petit a" style="--d:1">Un accompagnement, pas une thérapie.</p>'
       +'<p class="txt a" style="--d:2">Ici, tu avances avec moi dans un accompagnement de type coaching. Il ne remplace ni un suivi médical, ni un suivi psychologique.</p>'
       +'<p class="txt a" style="--d:3">Certaines questions remuent des choses, et c\'est normal. Tu peux m\'en parler si besoin.</p>'
@@ -680,7 +715,7 @@
     T('c4b','c4','<div class="petit-titre a">Si tu retiens une seule chose</div><p class="grand petit a" style="--d:1">Ta façon de tenir est une solution que tu as trouvée un jour, quand tu en avais besoin.</p><p class="txt a" style="--d:2">Elle t\'a sûrement protégée. Aujourd\'hui, elle te coûte plus qu\'elle ne te protège.</p><p class="txt a" style="--d:3">Ton accompagnement va t\'aider à trouver d\'autres façons de faire, à ton rythme, en partant de ce qui tient déjà.</p>'),
 
     C('fc','f','🦋','Ton point de départ','Regarde ce que tu viens de poser.',true,'f'),
-    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3);},html:function(){
+    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3)||!vide(r.fil);},maj:filMaj,html:function(){
       return '<div class="carte-q a" style="--d:1"><div class="etiquette">Pour aller plus loin</div>'
         +'<div class="question">Ce que je réalise</div>'
         +'<div class="sous">Ce que tu viens d\'écrire, c\'est peut-être la première fois que tu le poses noir sur blanc. Si ça remue un peu, c\'est normal.</div>'
@@ -688,6 +723,7 @@
         +'<div class="rl"><div class="mini-l">Je réalise que</div>'+ta('r1','Ce que je fais, ce que je porte, ce que je ne voyais pas...',2)+'</div>'
         +'<div class="rl"><div class="mini-l">Quand je le vois, je ressens</div>'+ta('r2','Par exemple : une grosse fatigue, et un peu de tristesse.',2)+'</div>'
         +'<div class="rl"><div class="mini-l">Ce que j\'ai envie de lâcher, ou de faire autrement</div>'+ta('r3','Par exemple : l\'idée que je dois tout porter seule.',2)+'</div>'
+        +filHTML()
         +'</div>';
     }},
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ1();toileImg(rt.querySelector('.tk-board img'));},html:function(){
@@ -716,7 +752,7 @@
       +ligne('Ce sur quoi je peux m\'appuyer',forces().map(function(t){return MOI[t.theme][1];}).join('\n')));
     h+=sec('Mon histoire','3',ligne('Je tiens comme ça depuis',r.e1)+ligne('Chez moi, ce qu\'on ressentait',valECR(2))+ligne('Ma façon de tenir m\'a protégée de',valECR(3))+ligne('Ce que ça me coûte aujourd\'hui',r.e4));
     h+=sec('Mon cap','4',ligne('Ce que j\'aimerais remarquer dans ma journée',r.e5));
-    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3));
+    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
     h+='<div class="tk-phrase">Ma façon de tenir m\'a protégée. Aujourd\'hui, j\'apprends à faire autrement.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
     return h;
   }
