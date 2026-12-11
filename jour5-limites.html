@@ -298,7 +298,7 @@
   .flip.ph .ph-p{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.5;color:var(--brique);margin-bottom:8px}
   .flip.ph .ph-w{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--doux);margin:0}
   @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
-  /* Le fil : du pilote automatique aux commandes */
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
   .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
   .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
   .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
@@ -526,27 +526,27 @@
   }
   function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
 
-  /* ---------- Le fil : du pilote automatique aux commandes ---------- */
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
   var FIL_N=5;
-  function motFil(v){return v<=1?'En pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus aux commandes':'Aux commandes';}
-  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où te sens-tu en ce moment, entre le pilote automatique et les commandes',g:'En pilote automatique',d:'Aux commandes',mot:motFil};
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
   function filAvant(){
     for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
     return null;
   }
   function filHTML(){
     var a=filAvant();
-    return '<div class="rl fil"><div class="mini-l">Et en ce moment, je me sens</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
       +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
   }
   function filMaj(rt){majEchelle(rt,'fil',ECHF);}
-  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Mon curseur, du pilote automatique aux commandes',motFil(v));}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
   function filMiroir(c){
     var v=R().fil;if(vide(v))return;
     c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
   }
   function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
-  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En pilote automatique</b>'+t+'</div>';}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
   /* ---------- Thématique 5 : morceaux ---------- */
   function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
   /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
@@ -799,7 +799,7 @@
     h+=sec('Mon oui','1',a?ligne('Mon portrait des limites',a.map(function(n){return n.dim+' : '+n.v+' / 5';}).join('\n'))+ligne('Là où c\'est le plus fragile en ce moment',x.bas.join(' · '))+ligne('Là où c\'est le plus solide',x.haut.join(' · ')):'');
     h+=sec('Mon corps dit non','2',ligne('La situation où je dis oui',r.sit)+ligne('Mon corps me prévient',joint(LS('corps'),r.corpsTxt,'\n'))+ligne('Ce que ce oui me rapporte',LS('gain'))+ligne('Ce qu\'il me coûte',r.gainTxt));
     h+=sec('Ma peur','3',ligne('Ce que j\'ai peur qu\'il se passe',r.peur)+ligne('La dernière fois que j\'ai dit non',r.dernier)+ligne('Mon petit non pour vérifier',r.pn)+ligne('Ce que je crains',joint(r.pnPeur,croire()?'J\'y crois à '+croire():'','\n'))+ligne('Ce qui s\'est vraiment passé',r.pnApres));
-    h+=sec('Ma phrase','4',ligne('Ce dont j\'ai besoin',r.besoin)+ligne('Mon geste repris aux commandes',plein(r.phrase)?'Je dis : « '+String(r.phrase).trim()+' »':((r.phrases||[]).length?'Je dis : « '+r.phrases[0]+' »':''))+ligne('Les phrases que je garde',plein(r.phrase)?LL('phrases'):(r.phrases||[]).slice(1).join('\n')));
+    h+=sec('Ma phrase','4',ligne('Ce dont j\'ai besoin',r.besoin)+ligne('Mon geste en conscience',plein(r.phrase)?'Je dis : « '+String(r.phrase).trim()+' »':((r.phrases||[]).length?'Je dis : « '+r.phrases[0]+' »':''))+ligne('Les phrases que je garde',plein(r.phrase)?LL('phrases'):(r.phrases||[]).slice(1).join('\n')));
     if(!facultatif())h+=sec('Pour aller plus loin','✦',ligne('Le non, quand j\'étais petite',joint(LS('enfance'),r.enfanceTxt,'\n'))+ligne('Dans ma famille',r.famille));
     h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
     h+='<div class="tk-phrase">Quand je dis non à ce qui ne m\'appartient pas, je dis oui à ce qui me ressemble.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';

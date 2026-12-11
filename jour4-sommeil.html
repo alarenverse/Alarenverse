@@ -290,7 +290,7 @@
   .bases .pill{border-radius:16px;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4}
   .doux-box .src{margin-top:8px}
   @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
-  /* Le fil : du pilote automatique aux commandes */
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
   .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
   .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
   .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
@@ -492,27 +492,27 @@
   }
   function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
 
-  /* ---------- Le fil : du pilote automatique aux commandes ---------- */
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
   var FIL_N=4;
-  function motFil(v){return v<=1?'En pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus aux commandes':'Aux commandes';}
-  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où te sens-tu en ce moment, entre le pilote automatique et les commandes',g:'En pilote automatique',d:'Aux commandes',mot:motFil};
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
   function filAvant(){
     for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
     return null;
   }
   function filHTML(){
     var a=filAvant();
-    return '<div class="rl fil"><div class="mini-l">Et en ce moment, je me sens</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
       +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
   }
   function filMaj(rt){majEchelle(rt,'fil',ECHF);}
-  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Mon curseur, du pilote automatique aux commandes',motFil(v));}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
   function filMiroir(c){
     var v=R().fil;if(vide(v))return;
     c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
   }
   function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
-  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En pilote automatique</b>'+t+'</div>';}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
   /* ---------- Thématique 4 : morceaux ---------- */
   function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
   /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
@@ -740,7 +740,7 @@
     h+=sec('Mes nuits','1',ligne('En ce moment',joint(LL('nuits'),r.nuitsTxt,'\n'))+ligne('Ce à quoi pense ma tête, la nuit',joint(LS('tete'),r.teteTxt,'\n'))+ligne('Mon moment du soir',r.soir));
     h+=sec('Mon corps la nuit','2',ligne('Ce que je garde','Me réveiller la nuit, c\'est normal.\nRegarder l\'heure et m\'efforcer de dormir rallument mon état d\'alerte.'));
     h+=sec('Mon droit au repos','3',ligne('Mon rapport au repos',r.rapport));
-    h+=sec('Mes 3R','4',ligne('Ma pratique','Je balaie mon corps.\nJe respire sur les tensions.\nJe répète mon mantra.')+ligne('Mon geste repris aux commandes','Au lieu de lutter, je me répète :\n'+monMantra()));
+    h+=sec('Mes 3R','4',ligne('Ma pratique','Je balaie mon corps.\nJe respire sur les tensions.\nJe répète mon mantra.')+ligne('Mon geste en conscience','Au lieu de lutter, je me répète :\n'+monMantra()));
     if(!facultatif())h+=sec('Pour aller plus loin','✦',ligne('Le repos chez moi, petite',joint(LS('repos'),r.reposTxt,'\n'))+ligne('Mes nuits, petite',joint(LS('petite'),r.petiteTxt,'\n'))+ligne('Les bases que je garde en tête',LL('bases')));
     h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
     h+='<div class="tk-phrase">J\'ai le droit de me relâcher, de me reposer, de me recharger.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';

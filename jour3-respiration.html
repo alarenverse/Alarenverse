@@ -307,7 +307,7 @@
   .boutons-pr button{font-family:'Jost',sans-serif;font-size:15px;border:2px solid rgba(160,100,77,.35);background:#fff;color:var(--brique);border-radius:30px;padding:9px 18px;cursor:pointer}
   #pr-fin .lien{margin-top:4px}
   @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
-  /* Le fil : du pilote automatique aux commandes */
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
   .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
   .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
   .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
@@ -503,27 +503,27 @@
   }
   function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
 
-  /* ---------- Le fil : du pilote automatique aux commandes ---------- */
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
   var FIL_N=3;
-  function motFil(v){return v<=1?'En pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus aux commandes':'Aux commandes';}
-  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où te sens-tu en ce moment, entre le pilote automatique et les commandes',g:'En pilote automatique',d:'Aux commandes',mot:motFil};
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
   function filAvant(){
     for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
     return null;
   }
   function filHTML(){
     var a=filAvant();
-    return '<div class="rl fil"><div class="mini-l">Et en ce moment, je me sens</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
       +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
   }
   function filMaj(rt){majEchelle(rt,'fil',ECHF);}
-  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Mon curseur, du pilote automatique aux commandes',motFil(v));}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
   function filMiroir(c){
     var v=R().fil;if(vide(v))return;
     c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
   }
   function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
-  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En pilote automatique</b>'+t+'</div>';}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
   /* ---------- Thématique 3 : morceaux ---------- */
   function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
   /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
@@ -858,7 +858,7 @@
     h+=sec('Mon corps d\'abord','1',ligne('Quand on me dit « calme-toi »',r.calme));
     h+=sec('Mes états','2',ligne('Là où je passe le plus de temps',joint(LS('etat'),r.etatTxt,'\n'))+ligne('Ce qui fait monter mon thermostat',joint(LS('thermo'),r.thermoTxt,'\n')));
     h+=sec('Mon souffle','3',ligne('Mon souffle, avant',LS('souffle'))+(jauge?'<div class="tk-board"><img alt="Mon corps, avant et après la séance"></div>':'')+ligne('Ce que je remarque',r.remarque)+ligne('Facile ou difficile',joint(LS('fin'),r.finTxt,'\n')));
-    h+=sec('Mon ancre','4',ligne('Mon moment calme pour m\'entraîner',joint(LS('moments'),r.momentsTxt,' · '))+ligne('Mon geste repris aux commandes','J\'inspire 4 secondes par le nez.\nJ\'expire 6 secondes par la bouche.'));
+    h+=sec('Mon ancre','4',ligne('Mon moment calme pour m\'entraîner',joint(LS('moments'),r.momentsTxt,' · '))+ligne('Mon geste en conscience','J\'inspire 4 secondes par le nez.\nJ\'expire 6 secondes par la bouche.'));
     h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
     h+='<div class="tk-phrase">Mon souffle est mon ancre. J\'y reviens dans le calme.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
     return h;
