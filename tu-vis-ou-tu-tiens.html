@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Tu vis, ou tu tiens ? · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{background:#fdf6f0;scroll-behavior:smooth}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 70px;color:var(--texte)}
+  header{width:100%;max-width:600px;padding-top:34px;text-align:center}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  h1{font-size:clamp(27px,7vw,36px);font-weight:500;color:var(--titre);line-height:1.2}
+  .sous-titre{font-size:17px;color:var(--doux);margin-top:10px;line-height:1.6}
+  .sep{width:40px;height:2px;background:linear-gradient(90deg,var(--terra),var(--caramel));margin:16px auto 0;border-radius:2px}
+  .wrap{width:100%;max-width:560px}
+  section{scroll-margin-top:74px}
+  .card{background:white;border-radius:22px;padding:24px 20px;box-shadow:0 8px 34px rgba(194,131,106,0.09);border:1px solid rgba(194,131,106,0.15);margin-top:16px}
+  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+  p{font-size:17.5px;line-height:1.75;margin-bottom:12px;color:var(--texte)}
+  .hl{background:linear-gradient(135deg,#fdf3ec,#f8f0f6);border-radius:14px;padding:13px 16px;border-left:3px solid var(--terra);font-size:16.5px;color:var(--titre);line-height:1.7;margin:4px 0 12px}
+  .hl.nuance{border-left-color:#a080c8;background:linear-gradient(135deg,#f5f0fa,#f8f2f6)}
+  .arret{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:50px;background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.08em;margin-bottom:12px}
+  h2{font-size:22px;font-weight:600;color:var(--titre);line-height:1.35;margin-bottom:10px}
+  h3{font-size:18px;font-weight:600;color:var(--titre);line-height:1.45;margin-bottom:6px}
+  .q-sous{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);line-height:1.55;margin-bottom:10px}
+  .exemple{font-size:15px;line-height:1.55;font-style:italic;background:rgba(253,248,238,0.9);border-left:2px solid rgba(200,168,112,0.6);border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 10px;color:var(--texte)}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:12px;padding:11px 13px;font-size:16px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:8px}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:8px 14px;font-size:14.5px;font-family:'Jost',sans-serif;cursor:pointer;text-align:left;line-height:1.4;max-width:100%}
+  .pill.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));border-color:transparent;color:white}
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:16px auto 0;text-decoration:none;text-align:center;max-width:100%;width:fit-content}
+  .btn.second{background:white;color:#a0644d;border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:15.5px;padding:11px 24px}
+  .lien{background:none;border:none;color:#a0644d;font-family:'Jost',sans-serif;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:10px;line-height:1.55}
+
+  /* Ligne de bus */
+  .ligne{position:sticky;top:0;z-index:20;width:100%;max-width:560px;margin-top:18px;background:rgba(255,255,255,0.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:8px 6px 7px}
+  .ligne-in{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+  .rail{position:absolute;left:12.5%;right:12.5%;top:27px;height:3px;background:rgba(194,131,106,0.2);border-radius:3px}
+  .rail-plein{position:absolute;left:12.5%;top:27px;height:3px;background:linear-gradient(90deg,var(--terra),var(--caramel));border-radius:3px;transition:width .6s ease}
+  .bus{position:absolute;top:0;font-size:20px;line-height:1;transform:translateX(-50%);transition:left .6s ease}
+  .stop{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding-top:22px;font-family:'Jost',sans-serif;font-size:11.5px;color:var(--pale);position:relative;z-index:1}
+  .stop .dot{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35)}
+  .stop.fait .dot{background:var(--terra);border-color:var(--terra)}
+  .stop.fait{color:var(--texte)}
+
+  /* Test */
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin-bottom:8px}
+  .barre{height:5px;border-radius:5px;background:rgba(194,131,106,0.15);overflow:hidden;margin-bottom:16px}
+  .barre i{display:block;height:100%;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .35s ease}
+  .scene{animation:entre .35s ease}
+  @keyframes entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .scene .situation{font-size:19px;font-weight:600;color:var(--titre);line-height:1.5;margin-bottom:10px}
+  .auto{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+  .reponse{font-size:17px;font-style:italic;color:var(--texte);background:var(--champ);border-radius:14px;padding:12px 14px;margin-bottom:14px;line-height:1.55}
+  .choix{display:flex;flex-direction:column;gap:9px}
+  .choix button{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:13px 16px;font-family:'Jost',sans-serif;font-size:16px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35}
+  .choix button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;border-color:transparent}
+  .tu-fais{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:4px 0 8px}
+
+  /* Résultat */
+  .resultat{animation:entre .5s ease}
+  .niveau{font-size:26px;font-weight:600;color:var(--titre);line-height:1.25;margin:4px 0 10px}
+  .jauge{position:relative;height:14px;border-radius:14px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);margin:30px 0 6px}
+  .jauge .curseur{position:absolute;top:-25px;transform:translateX(-50%);font-size:20px;transition:left .8s ease}
+  .jauge .curseur::after{content:'';position:absolute;left:50%;top:24px;width:2px;height:20px;background:var(--titre);transform:translateX(-50%);border-radius:2px}
+  .jauge-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:11.5px;color:var(--pale);margin-bottom:14px}
+  .terrain-box{background:linear-gradient(135deg,#fdf3ec,#f8eef4);border-radius:18px;padding:16px;margin:14px 0 10px;border:1px solid rgba(194,131,106,0.25)}
+  .terrain-box .nom{font-size:21px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .phrase{font-size:20px;color:var(--fonce);font-weight:600;line-height:1.4;text-align:center;padding:12px 6px;margin:6px 0}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:10px 0 4px}
+  .barres{margin-top:6px}
+  .barres .r{display:grid;grid-template-columns:1fr 34px;align-items:center;gap:8px;margin-bottom:7px}
+  .barres .nm{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--texte);grid-column:1/3;margin-bottom:-3px}
+  .barres .tr{height:12px;border-radius:0 4px 4px 0;background:rgba(194,131,106,0.12);overflow:hidden}
+  .barres .tr i{display:block;height:100%;background:var(--fonce);border-radius:0 4px 4px 0}
+  .barres .v{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);text-align:right}
+  .barres .r.top .nm{font-weight:500;color:var(--titre)}
+
+  /* Vrai ou faux */
+  .vf{border-top:1px solid rgba(194,131,106,0.18);padding-top:16px;margin-top:16px}
+  .vf:first-of-type{border-top:none;padding-top:0}
+  .vf .aff{font-size:17.5px;font-weight:600;color:var(--titre);line-height:1.5;margin-bottom:10px}
+  .vf-btns{display:flex;gap:10px}
+  .vf-btns button{flex:1;border:2px solid rgba(194,131,106,0.3);background:white;border-radius:50px;padding:11px;font-family:'Jost',sans-serif;font-size:16px;color:var(--titre);cursor:pointer}
+  .vf-btns button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;border-color:transparent}
+  .vf-btns button:disabled{cursor:default}
+  .verdict{margin-top:10px;background:var(--champ);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.65;color:var(--titre);animation:entre .35s ease}
+  .verdict b{color:var(--fonce)}
+  .verdict .src{display:block;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale);margin-top:6px}
+  .score-vf{text-align:center;font-size:18px;color:var(--titre);margin-top:16px;animation:entre .4s ease}
+
+  /* IRA */
+  .ira3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+  .ira3 div{background:var(--champ);border-radius:14px;padding:10px 6px;text-align:center;border:1px solid rgba(194,131,106,0.2)}
+  .ira3 b{display:block;font-size:24px;color:var(--fonce);line-height:1.1}
+  .ira3 span{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--texte)}
+  .demo{background:linear-gradient(135deg,#fdf8ee,#fdf5f0);border-radius:16px;padding:14px 16px;margin:6px 0 16px;border-top:2px solid var(--caramel)}
+  .demo .l{font-size:15.5px;line-height:1.6;margin-top:6px;color:var(--titre)}
+  .demo .l b{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--terra);font-weight:500}
+  .etape{border-top:1px solid rgba(194,131,106,0.18);padding-top:16px;margin-top:16px}
+  .lettre{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;font-family:'Jost',sans-serif;font-size:15px;margin-right:8px;vertical-align:middle}
+  .note-douce{font-family:'Jost',sans-serif;font-size:14.5px;color:#7d6090;line-height:1.55;background:rgba(160,128,200,0.08);border-radius:12px;padding:10px 13px;margin:4px 0 8px}
+
+  /* Ticket */
+  .rituel{background:var(--champ);border-radius:14px;padding:12px 14px;margin:8px 0 4px}
+  .rituel div{font-size:15.5px;line-height:1.55;color:var(--titre);margin:4px 0}
+  .rituel b{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-right:6px}
+  .ticket{display:flex;margin-top:18px;border-radius:18px;background:linear-gradient(135deg,#fdf1e9,#f7ecf3);border:1px solid rgba(194,131,106,0.35);box-shadow:0 10px 28px rgba(184,90,50,0.12);overflow:hidden;position:relative}
+  .souche{width:46px;flex-shrink:0;background:linear-gradient(180deg,#c2836a,#c8a870);display:flex;align-items:center;justify-content:center;border-right:2px dashed rgba(255,255,255,0.9)}
+  .souche span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:white;white-space:nowrap}
+  .tk{flex:1;padding:14px 15px 12px;min-width:0}
+  .tk-h{display:flex;justify-content:space-between;gap:8px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a0644d;margin-bottom:8px}
+  .tk-dir{font-size:12px;font-family:'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+  .tk-dirv{font-size:18.5px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px;overflow-wrap:anywhere}
+  .tk-l{border-top:1px dashed rgba(194,131,106,0.35);padding-top:7px;margin-top:7px}
+  .tk-l .t{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+  .tk-l .v{font-size:15.5px;color:var(--titre);line-height:1.45;overflow-wrap:anywhere}
+  .tk-l .v.vide{color:var(--pale);font-family:'Jost',sans-serif;font-size:13.5px}
+  .tk-f{font-family:'Jost',sans-serif;font-size:11px;color:var(--pale);margin-top:10px;letter-spacing:.06em}
+
+  .signature{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:18px;line-height:1.6}
+  .signature a{color:#a0644d}
+  .sources{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale);line-height:1.6;margin-top:18px;text-align:left}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  @media (max-width:350px){.stop{font-size:10.5px}.card{padding:22px 16px}}
+
+  /* Appel : carte + barre */
+  .ap-carte{text-align:left}
+  .ap-carte.ap-inline{margin-top:22px;padding-top:20px;border-top:1px solid rgba(194,131,106,0.22)}
+  .ap-titre{font-size:22px;font-weight:600;color:#3d2e45;line-height:1.35;margin-bottom:8px}
+  .ap-liste{list-style:none;margin:10px 0 4px;padding:0}
+  .ap-liste li{position:relative;padding-left:28px;margin-bottom:8px;font-size:16.5px;line-height:1.55;color:#5d4868}
+  .ap-liste li::before{content:'✓';position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#c2836a,#c8a870);color:#fff;font-size:12px;line-height:20px;text-align:center;font-family:'Jost',sans-serif}
+  .ap-qui{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-family:'Jost',sans-serif;font-size:14px;color:#8a7090}
+  .ap-qui img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .ap-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(253,246,240,0.96);border-top:1px solid rgba(194,131,106,0.25);box-shadow:0 -4px 18px rgba(160,100,77,0.08);transform:translateY(110%);transition:transform .3s ease}
+  .ap-barre.visible{transform:translateY(0)}
+  .ap-barre a{flex:1;max-width:400px;display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c2836a,#c8a870);border-radius:50px;padding:13px 16px;font-family:'Lora',serif;font-size:16px;box-shadow:0 4px 16px rgba(194,131,106,0.3)}
+  .ap-barre button{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(194,131,106,0.35);background:#fff;color:#a0644d;font-size:18px;line-height:1;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.ap-barre{transition:none}}
+
+  /* Tasse : ajustements */
+  .ligne-in{grid-template-columns:repeat(5,1fr)}
+  .rail{left:10%;right:10%}
+  .rail-plein{left:10%}
+  .stop{font-size:11px;text-align:center;line-height:1.2}
+  @media (max-width:350px){.stop{font-size:10px}}
+  .carte-tri{background:linear-gradient(135deg,#fdf6ef,#f7eff5);border:1px solid rgba(194,131,106,0.25);border-radius:20px;padding:22px 16px;text-align:center;margin-bottom:14px}
+  .carte-tri .item{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4}
+  .tri-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tri-btns button{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 8px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);cursor:pointer}
+  .tri-btns button.sel{background:linear-gradient(135deg,var(--terra),var(--caramel));color:white;border-color:transparent}
+  .tri-btns button:disabled{cursor:default}
+  .rangee{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+  .rangee>div{border-radius:16px;padding:12px;min-width:0}
+  .rangee .a{background:linear-gradient(160deg,#f6e3d2,#efd2b8);border:1px solid rgba(184,90,50,0.25)}
+  .rangee .p{background:#f4f0f2;border:1px dashed rgba(138,112,144,0.45)}
+  .rangee .t{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fonce);margin-bottom:6px}
+  .rangee .p .t{color:var(--doux)}
+  .rangee ul{list-style:none;padding:0;margin:0}
+  .rangee li{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--titre);line-height:1.4;margin:5px 0;overflow-wrap:anywhere}
+  .tasse-svg{display:block;width:100%;max-width:300px;height:auto;margin:6px auto 0}
+  .legende{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--texte);margin:6px 0 12px}
+  .legende span{display:inline-flex;align-items:center;gap:6px}
+  .legende i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .pct{text-align:center;font-size:19px;color:var(--titre);line-height:1.45;margin:4px 0 8px}
+  .pct b{color:var(--fonce);font-size:24px}
+  .suggestion{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--terra);margin:-4px 0 8px}
+  .prive{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:#8a7090;background:#fffaf6;border:1px solid rgba(194,131,106,0.22);border-radius:12px;padding:10px 13px;margin:10px 0 6px}
+  /* ESTIME */
+  .encadre{background:linear-gradient(135deg,#f5f0fa,#fdf3ec);border-radius:18px;padding:16px 17px 10px;margin:8px 0 14px;border:1px solid rgba(160,128,200,0.25)}
+  .encadre p{font-size:16.5px;line-height:1.65;margin-bottom:10px}
+  .encadre .src-l{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);line-height:1.55}
+  .film{display:none;align-items:center;gap:12px;background:#2f2433;color:#fdf3ec;border-radius:16px;padding:16px;margin:12px 0 4px;font-size:18px;font-style:italic;line-height:1.45;animation:entre .4s ease}
+  .film span{font-size:26px;font-style:normal}
+  .trois{display:flex;flex-direction:column;gap:14px;margin:14px 0 12px;padding:16px 14px;background:var(--champ);border-radius:18px}
+  .ligne-p{display:none;color:var(--titre);line-height:1.45;animation:entre .5s ease}
+  .ligne-p.vue{display:block}
+  .ligne-p.l1{font-size:23px;font-weight:600}
+  .ligne-p.l2{font-size:19px;color:var(--texte);padding-left:10px}
+  .ligne-p.l3{font-size:16.5px;color:var(--doux);padding-left:20px;font-style:italic}
+  .science{background:white;border:1px solid rgba(194,131,106,0.22);border-left:3px solid #a080c8;border-radius:0 14px 14px 0;padding:12px 14px;margin:14px 0 6px;font-size:15.5px;line-height:1.65;color:var(--texte)}
+  .science b{display:block;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#7d5fa8;font-weight:500;margin-bottom:4px}
+  .science .src{display:block;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale);margin-top:6px}
+  .rappel-p{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);background:var(--champ);border:1.5px dashed rgba(194,131,106,0.45);border-radius:14px;padding:10px 13px;margin-bottom:12px}
+  .rappel-p b{font-family:'Lora',serif;font-style:italic;font-weight:500;color:var(--titre);font-size:15.5px}
+
+  /* Accro au stress */
+  .choix.on{display:flex;flex-direction:row;gap:10px}
+  .choix.on button{flex:1;text-align:center;font-size:17px}
+  .sig-num{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+  .sig-t{font-size:15.5px;font-style:italic;color:var(--doux);line-height:1.5;margin-bottom:10px}
+  .src-v{display:block;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);margin-top:8px;line-height:1.5}
+  .pas3{list-style:none;display:flex;flex-direction:column;gap:12px;margin:10px 0 6px}
+  .pas3 li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.6;color:var(--titre)}
+  .pas3 b{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--terra);color:var(--terra);display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:14px;margin-top:1px}
+  .lien-g{display:inline-block;margin:6px 0 0;padding:4px 0;text-align:left}
+  .note-pause{font-style:italic;color:var(--doux);font-size:16px;line-height:1.65;margin-top:14px}
+  .souffle{position:relative;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:6px 0 4px}
+  .rond{position:absolute;top:50%;left:50%;width:120px;height:120px;margin:-70px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(200,168,112,0.45),rgba(194,131,106,0.25));transform:scale(.75);transition:transform 1s ease}
+  .rond.in{transform:scale(1.45);transition:transform 4s ease-in-out}
+  .rond.out{transform:scale(.75);transition:transform 6s ease-in-out}
+  .souffle-t{position:relative;font-size:18px;font-weight:600;color:var(--titre);max-width:260px;line-height:1.4;margin-top:-20px}
+  .souffle-n{position:absolute;bottom:0;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux)}
+  .sept{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+  .jour{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:14px;padding:8px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:'Jost',sans-serif;color:var(--titre)}
+  .jour span{font-size:10.5px;color:var(--pale);text-transform:uppercase;letter-spacing:.06em}
+  .jour b{font-size:18px;font-weight:500}
+  .jour i{font-style:normal;font-size:13px;min-height:16px;color:white}
+  .jour.fait{background:linear-gradient(135deg,var(--terra),var(--caramel));border-color:transparent;color:white}
+  .jour.fait span{color:rgba(255,255,255,.85)}
+  .sept-msg{font-size:16.5px;line-height:1.6;color:var(--titre);text-align:center}
+  .tk-jours{letter-spacing:.08em}
+  @media (prefers-reduced-motion:reduce){.rond.in,.rond.out{transition:none}}
+
+  /* Tu vis, ou tu tiens ? */
+  .ligne-in{grid-template-columns:repeat(4,1fr)}
+  .rail{left:12.5%;right:12.5%}.rail-plein{left:12.5%}
+  .signes{display:flex;flex-direction:column;gap:9px}
+  .signe{display:flex;gap:12px;align-items:flex-start;width:100%;border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:12px 14px;font-family:'Jost',sans-serif;font-size:16px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.45;transition:all .2s}
+  .signe i{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid rgba(194,131,106,0.45);margin-top:1px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:white}
+  .signe.on{background:linear-gradient(135deg,#fdf3ec,#f8f0f6);border-color:var(--terra)}
+  .signe.on i{background:linear-gradient(135deg,var(--terra),var(--caramel));border-color:transparent}
+  .compte{font-family:'Jost',sans-serif;font-size:14px;color:var(--pale);text-align:center;margin:12px 0 0}
+  .deux{display:flex;flex-direction:column;gap:10px;margin:12px 0 6px}
+  .deux div{background:white;border-left:4px solid var(--terra);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.55;color:var(--titre);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .deux b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:2px}
+  .exemples span{display:block;margin-top:6px}
+  .pas3 li span em{display:block;font-style:normal;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--texte);line-height:1.55;margin-top:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="surtitre">L'Effet Papillon · Ressource</div>
+  <h1>Tu vis, ou tu tiens ?</h1>
+  <div class="sous-titre">Les signes du mode survie, celui qui te fait vivre en pilote automatique, et 3 gestes pour commencer à en sortir.</div>
+  <div class="sep"></div>
+</header>
+
+<nav class="ligne" aria-label="Ta progression">
+  <div class="ligne-in">
+    <div class="rail"></div><div class="rail-plein" id="railPlein" style="width:0"></div>
+    <div class="bus" id="bus" aria-hidden="true" style="left:12.5%">🦋</div>
+    <button class="stop" data-s="signes" onclick="aller('signes')"><span class="dot"></span>Tes signes</button>
+    <button class="stop" data-s="gestes" onclick="aller('gestes')"><span class="dot"></span>Tes 3 gestes</button>
+    <button class="stop" data-s="respire" onclick="aller('respire')"><span class="dot"></span>Souffler</button>
+    <button class="stop" data-s="carte" onclick="aller('carte')"><span class="dot"></span>Ta carte</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="card">
+    <p>Tu t'es reconnue ? Ici, tu vérifies en 5 minutes, et tu repars avec 3 gestes.</p>
+    <p>Tu fais tout ce qu'il faut. Tu tiens. Et tu te dis que c'est normal, que c'est la vie.</p>
+    <div class="deux">
+      <div><b>Le mode survie</b>C'est ce qui se passe dans ton système nerveux : ton corps reste en alerte et toute ton énergie passe à tenir.</div>
+      <div><b>Ton pilote automatique</b>C'est ta façon de fonctionner quand tu y es : tu enchaînes ce qu'il faut faire, sans sentir ce qui se passe en toi ni choisir.</div>
+    </div>
+    <div class="hl nuance">Cette page est un outil de réflexion. Elle ne pose aucun diagnostic.</div>
+    <p class="prive">🔒 Tes réponses restent sur ton téléphone ou ton ordinateur. Elles ne sont envoyées à personne.</p>
+    <button class="btn" onclick="aller('signes')">Je regarde mes signes 🦋</button>
+  </div>
+
+  <!-- ÉTAPE 1 -->
+  <section id="signes">
+    <div class="card" id="signesCard">
+      <div class="arret">Étape 1 · Tes signes</div>
+      <h2>Coche ce qui te ressemble en ce moment</h2>
+      <p class="q-sous">Réponds à chaud : c'est ton premier réflexe qui compte.</p>
+      <div id="signesZone"></div>
+      <div id="resultatZone"></div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section id="gestes">
+    <div class="card">
+      <div class="arret">Étape 2 · Tes 3 gestes</div>
+      <h2>3 gestes pour commencer à en sortir</h2>
+      <p>Les deux premiers se font sur le moment, quand tu te surprends à tenir ou à enchaîner sans y être. Le troisième se prépare ce soir.</p>
+      <ol class="pas3">
+        <li><b>1</b><span><strong>Dis-le.</strong> « Là, je suis en mode survie. » À voix haute, si tu peux.<em>Mettre un mot sur ce que tu vis, c'est déjà reprendre un peu de recul.</em></span></li>
+        <li><b>2</b><span><strong>Souffle.</strong> Inspire par le nez, puis expire lentement par la bouche, plus longtemps que ton inspiration. Fais-le 5 fois.<button class="lien lien-g" onclick="aller('respire')">Je respire avec toi →</button></span></li>
+        <li><b>3</b><span><strong>Fais arriver demain.</strong> Choisis ce soir un seul moment de demain où tu reprends la main : « Demain, quand…, alors je… »<em>Une promesse vague s'oublie. Un moment précis, avec un geste précis, tient beaucoup mieux.</em></span></li>
+      </ol>
+      <div class="science"><b>Ce que dit la science</b> Dans une étude d'imagerie, mettre un mot sur une émotion a réduit l'activité de l'amygdale, une zone d'alerte du cerveau (Lieberman et al., 2007). Et sur 94 études réunies, les plans « quand…, alors je… » aident nettement à passer à l'action (Gollwitzer et Sheeran, 2006).</div>
+      <div class="etape">
+        <h3>Mon moment de demain</h3>
+        <p class="q-sous">Un seul. Choisis un moment qui existe déjà dans ta journée, et un geste tout petit.</p>
+        <div class="exemple exemples">Par exemple :
+          <span>« Demain, quand je me gare devant chez moi, alors je souffle 5 fois avant de sortir de la voiture. »</span>
+          <span>« Demain, quand je pose mon café, alors je le bois assise, sans mon téléphone. »</span>
+          <span>« Demain, quand je ferme mon ordinateur, alors je sors marcher cinq minutes avant de faire autre chose. »</span>
+          <span>« Demain, quand on me demande un service, alors je réponds : “Je te dis ça ce soir.” »</span>
+          <span>« Demain, quand je me brosse les dents, alors je relâche ma mâchoire et mes épaules. »</span>
+          <span>« Demain, quand je me couche, alors je pose mon téléphone hors de portée de ma main. »</span>
+        </div>
+        <input type="text" data-k="demain" placeholder="Demain, quand..., alors je...">
+      </div>
+      <p class="note-pause">Ces 3 gestes t'aident à reprendre la main sur le moment. Par contre, ils ne changent pas ce qui te remet en mode survie dès que la pression revient.</p>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section id="respire">
+    <div class="card" style="text-align:center">
+      <div class="arret">Étape 3 · Souffler</div>
+      <h2>Expire plus longtemps que tu n'inspires</h2>
+      <p class="q-sous">5 respirations, guidées. Suis le cercle.</p>
+      <div class="souffle" id="souffle" aria-live="polite"><div class="rond" id="rond"></div><div class="souffle-t" id="souffleT">Prête ?</div><div class="souffle-n" id="souffleN"></div></div>
+      <button class="btn" id="btnSouffle" onclick="respirer()">Je commence</button>
+      <button class="lien" id="btnStop" style="display:none" onclick="arreter()">Arrêter</button>
+      <div class="science" style="text-align:left"><b>Ce que dit la science</b> Dans une étude, 5 minutes par jour d'une respiration qui allonge l'expiration, pendant un mois, ont amélioré l'humeur et ralenti la respiration au repos, davantage que la méditation de pleine conscience (Balban et al., 2023).</div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 4 -->
+  <section id="carte">
+    <div class="card">
+      <div class="arret">Étape 4 · Ta carte</div>
+      <h2>Mes 3 gestes</h2>
+      <p class="q-sous">Garde-la sous la main pour les moments où tu te surprends à tenir.</p>
+      <div id="ticketVue"></div>
+      <button class="btn" onclick="telecharger()">Télécharger ma carte</button>
+      <p class="hint">Fais une capture d'écran de ta carte. Et si t'as envie, partage-la en story en me taguant @alarenverse.coaching.</p>
+    </div>
+  </section>
+
+  <!-- SUITE -->
+  <div class="card" style="text-align:center" id="suite">
+    <div class="label">Et maintenant ?</div>
+    <h2>Tu viens de reprendre la main, pour quelques minutes.</h2>
+    <p style="text-align:left" id="suiteBilan">Tes 3 gestes t'aident sur le moment. Ton bilan va plus loin : il te montre ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t'appuyer.</p>
+    <a class="btn" href="https://alarenverse.github.io/Alarenverse/bilan.html" target="_blank" rel="noopener">Je fais mon bilan</a>
+    <p class="hint">12 questions · 7 minutes · ton portrait tout de suite</p>
+    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble ce qui te maintient en mode survie, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
+    <a class="btn second" href="https://cal.com/debora-pilates-puidoux/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
+    <p class="hint">20 minutes · sans engagement · tu choisis le moment qui t'arrange</p>
+    <div class="signature">Une ressource de <strong>Debora</strong> 🦋, coach pour femmes<br><a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener">@alarenverse.coaching</a><br><span style="font-size:12.5px;color:#a08898">Accompagnement de type coaching, et non une thérapie.</span></div>
+    <div class="sources">Sources : Lieberman et al. (2007), mettre un mot sur une émotion · Gollwitzer et Sheeran (2006), les plans « quand…, alors je… » · Balban et al. (2023), la respiration qui allonge l'expiration.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+var CLE='alarenverse_ressource_survie';
+var E;try{E=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){E=null;}
+if(!E||typeof E!=='object')E={};
+if(!Array.isArray(E.g)||E.g.length!==12)E.g=[false,false,false,false,false,false,false,false,false,false,false,false];
+if(!E.t||typeof E.t!=='object')E.t={};
+E.vu=!!E.vu;E.resp=E.resp||0;
+function ecrire(){try{localStorage.setItem(CLE,JSON.stringify(E));}catch(e){}}
+function typo(t){return String(t).replace(/ ([?:;!»%])/g,' $1').replace(/« /g,'« ');}
+function fixTypo(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))continue;L.push(n);}L.forEach(function(n){var t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});root.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=typo(e.placeholder);});}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var SIGNES=[
+ "Tu as besoin d'un sas avant de rentrer chez toi : quelques minutes dans ta voiture, ou enfermée dans ta salle de bain, pour avoir enfin un peu de silence.",
+ "Tu laisses tes messages sans réponse, parce que répondre te demande trop d'énergie.",
+ "Tu ressens beaucoup de culpabilité dès que tu prends des pauses (des QUOI ??).",
+ "Tu scrolles tard le soir alors que t'es déjà épuisée, incapable de décrocher.",
+ "Tu te promets que demain sera différent, mais demain n'arrive pas.",
+ "Ton corps reste tendu, y compris quand tout va bien : mâchoire serrée, épaules aux oreilles.",
+ "Tu arrives quelque part sans te souvenir du trajet (ni de ce que tu as écouté en route).",
+ "Tu réponds « ça va » avant de t'être posé la question (et tu passes à autre chose).",
+ "Tu manges debout ou devant un écran, et ton assiette est vide sans que tu l'aies vue passer.",
+ "Tu dis oui avant que la personne ait fini sa phrase (et tu regrettes dans la voiture).",
+ "Tu ne sais plus ce qui te fait plaisir, à toi (on te demande ce que tu veux, tu réponds « comme tu veux »).",
+ "Tes journées se ressemblent tellement que tu ne saurais plus dire ce que tu as fait mardi (ni si tu l'as choisi)."
+];
+
+/* ---------- Les signes ---------- */
+function total(){return E.g.filter(Boolean).length;}
+function rendreSignes(){
+  var el=document.getElementById('signesZone'),n=total();
+  el.innerHTML='<div class="signes">'+SIGNES.map(function(t,i){var on=E.g[i];return '<button type="button" class="signe'+(on?' on':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="cocher('+i+')"><i>'+(on?'✓':'')+'</i><span>'+esc(t)+'</span></button>';}).join('')+'</div>'
+    +'<p class="compte">'+(n===0?'Coche au moins un signe pour voir où tu en es.':n+' signe'+(n>1?'s':'')+' coché'+(n>1?'s':'')+' sur 12.')+'</p>'
+    +(E.vu?'':'<div style="text-align:center"><button class="btn" id="btnVoir" onclick="voir()"'+(n===0?' disabled style="opacity:.45"':'')+'>Voir où j\'en suis</button></div>');
+  fixTypo(el);
+}
+window.cocher=function(i){E.g[i]=!E.g[i];if(total()===0)E.vu=false;ecrire();rendreSignes();rendreResultat();majTout();};
+window.voir=function(){if(total()===0)return;E.vu=true;ecrire();rendreSignes();rendreResultat();majTout();var r=document.getElementById('resultatZone');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});};
+function etat(){
+  var n=total();
+  if(n>=8)return ['installe','Tu vis en mode survie depuis un moment','Ton système nerveux est en alerte depuis longtemps, et tu fonctionnes en pilote automatique une grande partie du temps. Tu tiens, et ça te coûte cher.','En mode survie depuis un moment'];
+  if(n>=4)return ['arrive','Le mode survie s\'installe','Ton système nerveux reste souvent en alerte, et le pilote automatique prend de la place dans tes journées. Tu n\'es ni faible ni paresseuse : tu tournes sur la réserve.','Le mode survie s\'installe'];
+  return ['quelques','Quelques signes sont là','Tu reconnais certains moments. C\'est le bon moment pour les regarder, avant qu\'ils deviennent ta façon de vivre.','Quelques signes'];
+}
+function rendreResultat(){
+  var el=document.getElementById('resultatZone');
+  if(!E.vu||total()===0){el.innerHTML='';return;}
+  var n=total(),e=etat();
+  el.innerHTML='<div class="resultat" style="margin-top:20px"><div class="label">Où tu en es</div>'
+    +'<div class="pct">Tu as coché <b>'+n+'</b> signe'+(n>1?'s':'')+' sur 12.</div>'
+    +'<div class="jauge"><div class="curseur" style="left:'+(n/12*100)+'%">🦋</div></div><div class="jauge-l"><span>Tu vis</span><span>Tu tiens</span></div>'
+    +'<div class="niveau">'+esc(e[1])+'</div><p>'+esc(e[2])+'</p>'
+    +'<p class="q-sous" style="margin-top:10px">C\'est la photo d\'un moment, sans jugement. Elle peut bouger.</p>'
+    +'<div style="text-align:center;margin-top:14px"><button class="btn" style="margin-top:0" onclick="aller(\'gestes\')">Continuer : tes 3 gestes</button></div></div>';
+  fixTypo(el);
+}
+
+/* ---------- La respiration ---------- */
+var minuteur=null;
+function stopTimers(){if(minuteur){clearTimeout(minuteur);minuteur=null;}}
+window.respirer=function(){
+  stopTimers();var rond=document.getElementById('rond'),t=document.getElementById('souffleT'),n=document.getElementById('souffleN');
+  document.getElementById('btnSouffle').style.display='none';document.getElementById('btnStop').style.display='';
+  function cycle(k){
+    if(k>=5){rond.className='rond';t.textContent='C\'est fait. Ton corps a reçu le signal : il peut redescendre.';n.textContent='5 sur 5';
+      document.getElementById('btnSouffle').style.display='';document.getElementById('btnSouffle').textContent='Recommencer';document.getElementById('btnStop').style.display='none';
+      E.resp=(E.resp||0)+1;ecrire();majTout();fixTypo(document.getElementById('souffle'));return;}
+    n.textContent='Respiration '+(k+1)+' sur 5';
+    rond.className='rond in';t.textContent='Inspire par le nez…';
+    minuteur=setTimeout(function(){rond.className='rond out';t.textContent='Expire lentement par la bouche…';minuteur=setTimeout(function(){cycle(k+1);},6000);},4000);
+  }
+  cycle(0);
+};
+window.arreter=function(){stopTimers();var rond=document.getElementById('rond');rond.className='rond';document.getElementById('souffleT').textContent='Prête ?';document.getElementById('souffleN').textContent='';document.getElementById('btnSouffle').style.display='';document.getElementById('btnSouffle').textContent='Je commence';document.getElementById('btnStop').style.display='none';};
+
+/* ---------- La carte ---------- */
+function htmlTicket(){
+  var l=function(t,v){return v?'<div class="tk-l"><div class="t">'+t+'</div><div class="v">'+esc(v)+'</div></div>':'';};
+  var choix=(E.t.demain||'').trim(),n=total();
+  return '<div class="ticket"><div class="souche"><span>Mes 3 gestes</span></div><div class="tk">'
+    +'<div class="tk-h"><span>Tu vis, ou tu tiens ?</span><span>'+new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})+'</span></div>'
+    +'<div class="tk-dir">Quand je me surprends à tenir</div><div class="tk-dirv">Je le dis. Je souffle, 5 fois. Je fais arriver demain.</div>'
+    +l('Mes signes',n?n+' sur 12':'')
+    +l('Où j\'en suis',E.vu&&n?etat()[3]:'')
+    +l('Mon moment de demain',choix)
+    +'<div class="tk-f">L\'Effet Papillon · @alarenverse.coaching</div></div></div>';
+}
+function rendreTicket(){var el=document.getElementById('ticketVue');el.innerHTML=htmlTicket();fixTypo(el);}
+window.telecharger=function(){
+  var css=document.querySelector('style').textContent.match(/\/\* Ticket \*\/([\s\S]*?)\.signature/)[1];
+  var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mes 3 gestes</title><style>:root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--pale:#a08898;--champ:#fffaf6}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,serif;background:#fdf6f0;padding:28px 16px;display:flex;justify-content:center}.w{width:100%;max-width:520px}h1{font-size:13px;font-family:Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c2836a;text-align:center;margin-bottom:4px}.f{font-family:Arial,sans-serif;font-size:12.5px;color:#a08898;text-align:center;margin-top:16px;line-height:1.6}'+css+'</style></head><body><div class="w"><h1>Mes 3 gestes</h1>'+document.getElementById('ticketVue').innerHTML+'<div class="f">'+typo('Je le dis. Je souffle. Je fais arriver demain.')+'<br>@alarenverse.coaching 🦋</div></div></body></html>';
+  try{var b=new Blob([html],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='mes-3-gestes.html';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);}catch(e){}
+  E.dl=true;ecrire();majLigne();
+};
+
+/* ---------- Fin personnalisée ---------- */
+function personnaliser(){
+  if(!E.vu||total()===0)return;var k=etat()[0];
+  var quoi=k==='quelques'?'ce qui pèse le plus pour toi en ce moment':'ce qui te maintient en mode survie';
+  document.getElementById('suiteAppel').textContent=typo('Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble '+quoi+', et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');
+}
+
+/* ---------- Champs et progression ---------- */
+document.querySelectorAll('[data-k]').forEach(function(el){el.value=E.t[el.dataset.k]||'';el.addEventListener('input',function(){E.t[this.dataset.k]=this.value;ecrire();majTout();});});
+function etats(){return {signes:E.vu&&total()>0,gestes:!!(E.t.demain||'').trim(),respire:E.resp>0,carte:!!E.dl};}
+function majLigne(){
+  var st=etats(),ordre=['signes','gestes','respire','carte'];
+  document.querySelectorAll('.stop').forEach(function(b){b.classList.toggle('fait',!!st[b.dataset.s]);});
+  var pos=ordre.findIndex(function(s){return !st[s];});if(pos<0)pos=3;
+  var fait=ordre.filter(function(s){return st[s];}).length;
+  document.getElementById('bus').style.left=(12.5+pos*25)+'%';
+  document.getElementById('railPlein').style.width=(Math.min(fait,3)*25)+'%';
+}
+window.aller=function(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});};
+function majTout(){personnaliser();rendreTicket();majLigne();}
+
+rendreSignes();rendreResultat();majTout();fixTypo(document.body);
+})();
+
+</script>
+</body>
+</html>
