@@ -3,598 +3,938 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jour 8 · La voix intérieure · L'Effet Papillon</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<title>Thématique 8 · Ta voix intérieure · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32;--brique:#a0644d}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf5f8 0%,#f5f0fa 50%,#f0f5fa 100%);min-height:100vh;font-size:18px;font-style:normal;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
-  header{width:100%;max-width:600px;padding-top:36px;text-align:center;margin-bottom:6px}
-  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#b090b0;margin-bottom:8px}
-  h1{font-size:clamp(18px,4.5vw,28px);font-weight:300;color:#3d2845;line-height:1.3}
-  .sep{width:40px;height:2px;background:linear-gradient(90deg,#b08ec8,#90a8d8);margin:12px auto 0;border-radius:2px}
-  .phase{display:none}
-  .phase.active{display:flex;flex-direction:column;align-items:center;animation:fadeUp 0.5s ease}
-  .card{background:white;border-radius:24px;padding:32px 26px;box-shadow:0 8px 40px rgba(160,120,200,0.12);border:1px solid rgba(180,140,210,0.2);max-width:560px;width:100%;margin-top:18px}
-  .emoji-hero{font-size:48px;display:block;text-align:center;margin-bottom:14px}
-  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#b08ec8;text-align:center;margin-bottom:10px}
-  h2{font-size:20px;font-weight:300;color:#3d2845;text-align:center;margin-bottom:14px;line-height:1.4}
-  h3{font-size:24px;font-weight:300;color:#3d2845;margin-bottom:14px;line-height:1.4}
-  p{color:#6d5070;font-size:20px;line-height:1.85;margin-bottom:12px;font-style:italic}
-  p.small{font-size:18px;color:#8a7090}
-  .btn{background:linear-gradient(135deg,#b08ec8,#90a8d8);color:white;border:none;border-radius:50px;padding:14px 42px;font-size:15px;cursor:pointer;font-family:'Lora',serif;letter-spacing:0.05em;box-shadow:0 4px 20px rgba(160,120,200,0.3);display:block;margin:20px auto 0;transition:transform 0.2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:disabled{background:rgba(180,140,210,0.3);color:#b0a0c0;box-shadow:none;cursor:not-allowed;transform:none}
-  .hint{font-size:12px;color:#b8a8c8;text-align:center;margin-top:14px;font-family:'Jost',sans-serif}
-  .progress-wrap{max-width:560px;width:100%;margin-top:18px}
-  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#a090b8;margin-bottom:8px;font-family:'Jost',sans-serif}
-  .progress-track{height:3px;background:rgba(180,140,210,0.2);border-radius:4px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#b08ec8,#90a8d8);border-radius:4px;transition:width 0.4s ease}
-  .highlight{background:linear-gradient(135deg,#f8f0fd,#f0f4fd);border-radius:14px;padding:14px 18px;border-left:3px solid #b08ec8;font-size:17px;color:#253050;line-height:1.8;margin-bottom:12px;font-style:normal}
-  .highlight.bleu{border-left-color:#90a8d8;background:linear-gradient(135deg,#f0f4fd,#f4f8fd)}
-  .stat-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(180,140,210,0.12)}
-  .stat-item:last-child{border-bottom:none}
-  .stat-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#b08ec8,#90a8d8);flex-shrink:0;margin-top:6px}
-  .stat-text{font-size:17px;color:#253050;line-height:1.7;font-style:normal}
-  .stat-source{font-size:11px;color:#b0a0c0;margin-top:3px;font-style:italic}
-  .source-cite{margin-top:16px;padding-top:14px;border-top:1px solid rgba(180,140,210,0.15);font-size:11px;color:#b0a0c0;font-family:'Jost',sans-serif}
-  .preview-item{display:flex;align-items:center;gap:12px;background:rgba(180,140,210,0.06);border:1px solid rgba(180,140,210,0.15);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-  .preview-item span:last-child{font-size:13px;color:#907090;font-family:'Jost',sans-serif}
+  html{background:#f3eef8}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;min-height:100dvh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;color:var(--texte)}
+  button{font:inherit;color:inherit}
 
-  /* Voix critique vs bienveillante */
-  .voix-comparaison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-  .voix-card{border-radius:16px;padding:16px}
-  .voix-titre{font-family:'Jost',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px}
-  .voix-exemple{font-size:13px;line-height:1.7;font-style:italic}
+  /* Le chemin du papillon */
+  .rail{position:sticky;top:0;z-index:20;width:100%;max-width:560px;background:rgba(255,252,249,0.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:4px 6px 6px}
+  .stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:54px}
+  .ligne,.ligne-pleine{position:absolute;left:10%;top:29px;height:3px;border-radius:3px}
+  .ligne{right:10%;background:rgba(194,131,106,0.18)}
+  .ligne-pleine{width:0;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .6s ease}
+  .papillon{position:absolute;top:2px;left:10%;font-size:19px;line-height:1;transform:translateX(-50%);transition:left .6s ease;animation:battre 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes battre{0%,100%{margin-top:0}50%{margin-top:-3px}}
+  .st{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:23px;font-family:'Jost',sans-serif;font-size:12px;color:var(--pale);position:relative;z-index:1;cursor:pointer}
+  .st:disabled{cursor:default}
+  .st .pt{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35);transition:all .3s}
+  .st.fait .pt{background:var(--terra);border-color:var(--terra)}
+  .st.fait{color:var(--texte)}
+  .st.ici{color:var(--fonce);font-weight:500}
+  .st.ici .pt{box-shadow:0 0 0 4px rgba(194,131,106,0.2)}
+  .tour-l{display:none;text-align:center;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);padding:12px 0 8px}
+  .rail.tour .stations{display:none}
+  .rail.tour .tour-l{display:block}
 
-  /* Identification */
-  .id-item{background:linear-gradient(135deg,#f8f0fd,#f4f0fa);border-radius:14px;padding:16px 18px;border:1px solid rgba(180,140,210,0.18);margin-bottom:12px;cursor:pointer;transition:all 0.2s}
-  .id-item:hover{border-color:#b08ec8;transform:translateX(3px)}
-  .id-item.active{border-color:#b08ec8;background:linear-gradient(135deg,#f0e8fd,#e8f0fd)}
-  .id-texte{font-size:17px;color:#253050;line-height:1.6;font-style:italic}
-  .id-reponse{font-size:13px;color:#8870a0;line-height:1.65;margin-top:8px;padding-top:8px;border-top:1px solid rgba(180,140,210,0.2);display:none;font-style:normal}
-  .id-item.active .id-reponse{display:block}
+  main{width:100%;max-width:560px;display:flex;flex-direction:column;flex:1}
+  .slide{min-height:calc(100vh - 186px);min-height:calc(100svh - 186px);display:flex;flex-direction:column;justify-content:center;padding:26px 2px 6px}
+  .corps-slide{flex:1;display:flex;flex-direction:column;justify-content:center}
 
-  /* Écriture */
-  textarea{width:100%;border:2px solid rgba(180,140,210,0.3);border-radius:14px;padding:14px 16px;font-size:14px;font-family:'Lora',serif;color:#3d2845;line-height:1.7;outline:none;resize:vertical;background:#fdf8ff}
-  textarea:focus{border-color:#b08ec8}
-  .ecriture-q{font-size:17px;color:#3d2845;line-height:1.6;text-align:center;margin-bottom:6px}
-  .ecriture-sous{font-size:13px;color:#a090b8;text-align:center;margin-bottom:16px;font-family:'Jost',sans-serif}
+  /* Apparitions */
+  .a{animation:monte .6s ease both;animation-delay:calc(var(--d,0) * 140ms)}
+  @keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* Phrases de compassion */
-  .phrase-compassion{background:white;border-radius:16px;padding:18px 20px;border:1px solid rgba(180,140,210,0.18);margin-bottom:12px;box-shadow:0 2px 12px rgba(160,120,200,0.07);transition:all 0.2s}
-  .phrase-compassion:hover{border-color:#b08ec8;transform:translateY(-2px)}
-  .phrase-situation{font-family:'Jost',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#b08ec8;margin-bottom:8px}
-  .phrase-texte{font-size:16px;color:#3d2845;line-height:1.6;margin-bottom:6px}
-  .phrase-explication{font-size:13px;color:#8a7090;line-height:1.6;font-style:normal}
-  .phrase-cocher{display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer}
-  .phrase-check{width:20px;height:20px;border-radius:50%;border:2px solid rgba(180,140,210,0.4);flex-shrink:0;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-size:12px}
-  .phrase-check.done{background:linear-gradient(135deg,#b08ec8,#90a8d8);border-color:transparent;color:white}
-  .phrase-label{font-size:13px;color:#a090b8;font-family:'Jost',sans-serif}
+  /* Textes */
+  .txt{font-size:19px;line-height:1.75;color:var(--texte);margin-bottom:14px}
+  .grand{font-size:clamp(25px,7vw,31px);font-weight:600;color:var(--titre);line-height:1.3;margin:4px 0 16px}
+  .grand.petit{font-size:clamp(22px,6vw,26px)}
+  .grand.fonce{color:var(--fonce)}
+  .sous{font-family:'Jost',sans-serif;font-size:15px;color:var(--doux);line-height:1.55;margin-bottom:12px}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:12px}
+  .citation{font-style:italic;font-size:21px;color:var(--fonce);line-height:1.5;padding:16px 18px;background:rgba(255,255,255,0.75);border-radius:18px;border-left:3px solid var(--terra);margin:6px 0 14px}
+  .doux-box{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:18px;padding:15px 17px;font-size:17.5px;line-height:1.7;color:var(--titre);margin:6px 0 16px}
+  .grosse-q{font-size:clamp(26px,7.4vw,32px);font-weight:600;color:var(--fonce);line-height:1.3;text-align:center;padding:26px 14px;background:white;border-radius:24px;box-shadow:0 12px 36px rgba(194,131,106,0.13);margin:10px 0 8px}
+  .emoji-hero{font-size:46px;text-align:center;margin-bottom:10px;line-height:1}
 
-  .recap-box{background:linear-gradient(135deg,#f8f0fd,#f0f4fd);border-radius:14px;padding:14px 18px;border:1px solid rgba(180,140,210,0.2);margin-bottom:10px}
-  .recap-q{font-size:11px;color:#b0a0c0;font-family:'Jost',sans-serif;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em}
-  .recap-r{font-size:17px;color:#253050;line-height:1.65;font-style:italic}
-  .suite-box{background:linear-gradient(135deg,#f8f0fd,#f0f4fd);border-radius:20px;padding:22px;border:1px solid rgba(180,140,210,0.25);text-align:center;margin-top:14px;max-width:560px;width:100%}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  .e-rappel{font-size:15px;color:#5d3860;text-align:center;font-style:italic;background:rgba(240,228,248,0.7);border-radius:12px;padding:10px 14px;margin:0 0 12px;line-height:1.55}
-  .exemple{font-size:14.5px;line-height:1.6;font-style:italic;text-align:left;background:rgba(255,255,255,0.65);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 10px;opacity:0.92}
+  /* Couverture */
+  .cover{text-align:center}
+  .cov-pap{font-size:54px;line-height:1;margin-bottom:12px;animation:monte .6s ease both}
+  @keyframes flotte{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  .cover h1{font-size:clamp(32px,9vw,42px);font-weight:600;color:var(--titre);line-height:1.15;margin-bottom:10px}
+  .cov-mots{font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--brique);margin-bottom:22px}
+  .cover .txt{max-width:440px;margin:0 auto 8px}
+
+  /* Boutons */
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:14px auto 0;text-align:center;max-width:100%;transition:transform .2s,opacity .2s}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:rgba(194,131,106,0.22);color:#b89a92;box-shadow:none;cursor:not-allowed}
+  .btn.second{background:white;color:var(--brique);border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:16px;padding:12px 24px}
+  .lien{display:block;margin:14px auto 0;background:none;border:none;color:var(--brique);font-family:'Jost',sans-serif;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px 8px}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:16px;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-bottom:6px}
+  .nav .btn{margin:0;min-width:150px}
+  .retour{background:none;border:none;color:var(--doux);font-family:'Jost',sans-serif;font-size:15px;padding:12px 6px;cursor:pointer}
+
+  /* Carte question */
+  .carte-q{background:white;border-radius:24px;padding:24px 20px 18px;box-shadow:0 10px 36px rgba(194,131,106,0.10);border:1px solid rgba(194,131,106,0.15)}
+  .etiquette{display:inline-flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:white;background:linear-gradient(135deg,#b0654a,#a8804a);padding:5px 12px;border-radius:50px;margin-bottom:14px}
+  .question{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px}
+  .exemple{font-size:15.5px;line-height:1.6;font-style:italic;background:rgba(253,248,238,0.95);border-left:2px solid rgba(200,168,112,0.7);border-radius:0 12px 12px 0;padding:9px 13px;margin:2px 0 12px;color:var(--texte)}
+  .exemple span{font-style:normal;font-family:'Jost',sans-serif;font-size:13px;color:var(--brique);margin-right:2px}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:14px;padding:12px 14px;font-size:16.5px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:4px;transition:border-color .2s}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  input.autre{margin-top:4px}
+  .rappel{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);background:var(--champ);border:1.5px dashed rgba(194,131,106,0.45);border-radius:14px;padding:10px 13px;margin-bottom:14px;line-height:1.55}
+  .rappel b{font-family:'Lora',serif;font-style:italic;font-weight:500;color:var(--titre);font-size:15.5px}
+  .situ{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin:0 4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .situ b{font-weight:500;color:var(--texte)}
+  .retour-msg{display:none;font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;animation:monte .4s ease both}
+  .retour-msg.vu{display:block}
+
+  /* Choix */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 15px;font-size:15px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.35;max-width:100%;transition:all .2s}
+  .pill.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white;transform:scale(1.04)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
+  .opt{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 16px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35;transition:all .2s}
+  .opt.sel{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .coche{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:none;border:2px dashed rgba(194,131,106,0.4);border-radius:50px;padding:8px 14px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--brique);cursor:pointer}
+  .coche.sel{background:var(--champ);border-style:solid;border-color:var(--terra)}
+
+  /* Tuiles IRA */
+  .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 22px}
+  .tuile{background:white;border-radius:20px;padding:16px 4px 14px;text-align:center;box-shadow:0 8px 26px rgba(194,131,106,0.12)}
+  .tuile b{display:block;font-size:44px;line-height:1;font-weight:600;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tuile span{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--texte);margin-top:6px}
+
+  /* Elle ira */
+  .elleira{position:relative;text-align:center;padding:20px 0 26px;overflow:hidden}
+  .ei-ira{font-size:64px;font-weight:600;letter-spacing:.08em;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .ei-elle{font-size:clamp(30px,9vw,38px);font-style:italic;color:var(--fonce);margin-top:12px}
+  
+  /* Chapitres */
+  .chap{background:linear-gradient(160deg,#fffaf6,#fbefe8);border:1px solid rgba(194,131,106,0.2);border-radius:30px;padding:48px 22px 42px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(194,131,106,0.13)}
+  .chap::before,.chap::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+  .chap::before{width:230px;height:230px;top:-70px;right:-70px;background:radial-gradient(circle,rgba(200,168,112,0.38),transparent 70%)}
+  .chap::after{width:190px;height:190px;bottom:-70px;left:-60px;background:radial-gradient(circle,rgba(194,131,106,0.22),transparent 70%)}
+  .chap.r::before{background:radial-gradient(circle,rgba(214,150,140,0.4),transparent 70%)}
+  .chap.a::before{background:radial-gradient(circle,rgba(184,90,50,0.28),transparent 70%)}
+  .chap.b::before,.chap.f::before{background:radial-gradient(circle,rgba(160,128,200,0.32),transparent 70%)}
+  .chap .lettre{position:relative;font-size:130px;font-weight:600;line-height:1;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,.9,.3,1.3) both}
+  .chap.a .lettre{background-image:linear-gradient(135deg,#b85a32,#c8a870)}
+  .chap .lettre.emo{color:initial;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:96px}
+  @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+  .chap .mot{position:relative;font-family:'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--fonce);margin-top:10px}
+  .chap .phr{position:relative;font-size:21px;font-style:italic;color:var(--titre);margin-top:18px;line-height:1.45}
+
+  /* Cartes à toucher */
+  .tap{display:block;width:100%;text-align:left;background:white;border:2px solid rgba(194,131,106,0.22);border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+  .tap-t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--titre);line-height:1.35}
+  .tap-t .ic{font-size:22px}
+  .tap-t .plus{margin-left:auto;font-family:'Jost',sans-serif;font-size:22px;color:var(--terra);transition:transform .25s}
+  .tap-c{display:none;font-size:15.5px;line-height:1.65;font-style:italic;color:var(--texte);padding-top:10px}
+  .tap.ouvert{border-color:var(--terra);background:var(--champ)}
+  .tap.ouvert .tap-c{display:block;animation:monte .35s ease both}
+  .tap.ouvert .plus{transform:rotate(45deg)}
+
+  /* Cartes qui se retournent */
+  .flip{display:block;width:100%;border:none;background:none;padding:0;text-align:left;cursor:pointer;perspective:900px;margin-bottom:12px}
+  .flip .face{border-radius:20px;padding:18px 18px;transition:transform .17s ease;transform-origin:center}
+  .flip.anim .face{transform:rotateY(90deg)}
+  .flip.devant .face{background:linear-gradient(135deg,#a85e44,#a07a48);color:white;box-shadow:0 8px 24px rgba(160,100,77,0.25)}
+  .flip.dos .face{background:white;border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.sci.devant .face{background:linear-gradient(135deg,#7f62a8,#a0644d)}
+  .f-emo{font-size:28px;line-height:1;margin-bottom:8px}
+  .f-txt{font-size:19px;font-weight:600;line-height:1.35}
+  .f-hint{font-family:'Jost',sans-serif;font-size:13px;opacity:.92;margin-top:8px}
+  .d-l{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-top:8px}
+  .d-l:first-child{margin-top:0}
+  .d-t{font-size:16.5px;line-height:1.5;color:var(--titre)}
+  .d-t.fort{color:var(--fonce);font-weight:600}
+  .flip.dos p{font-size:16.5px;line-height:1.65;color:var(--titre);margin-bottom:6px}
+  .src{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--brique);margin-bottom:12px}
+  .src:last-child{margin-bottom:0}
+  .compteur{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:4px}
+
+  /* Petit arrêt */
+  .note{position:relative;background:#fffdf7;border-radius:6px 22px 22px 22px;padding:28px 20px 18px;box-shadow:0 12px 34px rgba(160,120,70,0.14);border:1px solid rgba(200,168,112,0.3);transform:rotate(-.6deg)}
+  .scotch{position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,168,112,0.45);border-radius:3px}
+  .note-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .note textarea{background:white}
+
+  /* Ressentir */
+  .ressens{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding-left:4px}
+  .ressens span{font-size:19px;font-style:italic;color:var(--titre);line-height:1.5}
+  .kit{display:flex;gap:14px;align-items:center;background:white;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-size:17.5px;line-height:1.6;color:var(--titre);margin:6px 0 12px}
+  .kit>span{font-size:34px;line-height:1}
+  .fenetre{border-radius:22px;overflow:hidden;margin:4px 0 16px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-family:'Jost',sans-serif;font-size:15px}
+  .zf{padding:13px 16px;display:flex;align-items:center;gap:8px;color:var(--titre)}
+  .zf.haut{background:#f7dcd3}
+  .zf.milieu{background:#eef3e6;padding:22px 16px;font-size:16.5px;font-weight:500;position:relative}
+  .zf.bas{background:#e6e3f3}
+  .souffle-wrap{position:relative;height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .souffle{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3cdb9,#b0654a);box-shadow:0 0 0 14px rgba(194,131,106,0.12);animation:souffle 10s ease-in-out infinite}
+  @keyframes souffle{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+  .souffle-mots{position:absolute;inset:0;display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:white;pointer-events:none}
+  .souffle-mots span{grid-area:1/1}
+  .m-in{animation:min 10s infinite}
+  .m-out{animation:mout 10s infinite}
+  @keyframes min{0%,37%{opacity:1}42%,100%{opacity:0}}
+  @keyframes mout{0%,37%{opacity:0}42%,95%{opacity:1}100%{opacity:0}}
+  .ancrage{font-size:16.5px;line-height:1.65;color:var(--titre);text-align:center;margin-bottom:6px}
+
+  /* Corps */
+  .corps{display:block;width:100%;max-width:190px;margin:4px auto 8px}
+  .zone{cursor:pointer;outline:none}
+  .zone .hit{fill:transparent}
+  .zone .pt{fill:white;stroke:var(--terra);stroke-width:2.5;transition:all .25s}
+  .zone .halo{fill:var(--terra);opacity:0;transform-box:fill-box;transform-origin:center}
+  .zone.sel .pt{fill:var(--fonce);stroke:var(--fonce)}
+  .zone.sel .halo{animation:halo 1.8s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.3);opacity:0}}
+
+  /* Agir */
+  .chemins{background:white;border-radius:22px;padding:16px 16px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);margin:4px 0 16px}
+  .ch-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+  .nd{background:var(--champ);border:1.5px solid rgba(194,131,106,0.3);border-radius:50px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--titre)}
+  .nd.chaud{background:#f7dcd3;border-color:#e6a995}
+  .nd.choix{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .fl{color:var(--terra);font-size:15px}
+  .ch-note{font-size:15px;font-style:italic;color:var(--doux);margin-bottom:14px}
+  .puces{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+  .puces span{background:white;border-radius:16px;padding:12px 15px;font-size:16.5px;color:var(--titre);box-shadow:0 5px 16px rgba(194,131,106,0.10);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .puces span::before{content:'🚩';font-size:15px;line-height:1.5}
+  .puces span.sans::before{content:'•';color:var(--terra);font-size:18px;line-height:1.3}
+  .temps{display:flex;gap:14px;align-items:flex-start;background:white;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:10px;font-size:17px;line-height:1.6;color:var(--texte)}
+  .temps b{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:18px}
+  .temps strong{color:var(--titre)}
+
+  /* Boucle */
+  .oignon{position:relative;width:200px;height:200px;margin:4px auto 22px}
+  .oignon i{position:absolute;border-radius:50%;background:rgba(232,190,168,0.32);border:2px solid rgba(194,131,106,0.4);inset:calc((5 - var(--n)) * 20px);animation:pele 7.5s ease-in-out infinite;animation-delay:calc((5 - var(--n)) * 0.9s)}
+  @keyframes pele{0%,8%{opacity:1;transform:scale(1)}18%{opacity:0;transform:scale(1.12)}62%{opacity:0;transform:scale(1)}74%,100%{opacity:1}}
+  .oignon b{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-weight:500;font-size:16px;color:var(--fonce)}
+  .oignon.mini{width:130px;height:130px}
+  .oignon.mini i{inset:calc((5 - var(--n)) * 13px)}
+  .piste{background:white;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:12px}
+  .piste-t{font-size:18px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .piste p{font-size:16.5px;line-height:1.65;color:var(--texte)}
+  .reponse-role{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.6;color:var(--titre);animation:monte .4s ease both}
+  .reponse-role b{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);font-weight:500;margin-bottom:4px}
+
+  /* Échelle */
+  .echelle{text-align:center;margin:6px 0 4px}
+  .echelle .num{font-size:66px;font-weight:600;color:var(--fonce);line-height:1}
+  .echelle .mot{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--doux);margin-top:6px;min-height:22px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);outline:none;margin:24px 0 8px;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range].vierge::-webkit-slider-thumb{border-color:#d9b5a5}
+  input[type=range].vierge::-moz-range-thumb{border-color:#d9b5a5}
+  .ech-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale)}
+  .cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;animation:monte .4s ease both}
+  .bulle{background:var(--champ);border:2px solid rgba(194,131,106,0.3);border-radius:20px;padding:10px 16px;text-align:center;min-width:104px}
+  .bulle span{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+  .bulle b{font-size:34px;color:var(--titre)}
+  .bulle.now{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent}
+  .bulle.now span,.bulle.now b{color:white}
+  .fleche{font-size:24px;color:var(--terra)}
+  .cmp-msg{font-size:16.5px;line-height:1.6;color:var(--titre);text-align:center}
+
+  /* Fin */
+  .fin-intro{text-align:center;margin-bottom:18px}
+  .sources{font-family:'Jost',sans-serif;font-size:12px;line-height:1.6;color:var(--pale);margin-top:26px;padding-top:14px;border-top:1px solid rgba(194,131,106,0.18)}
+  .sources b{font-weight:500;color:var(--doux)}
+
+  /* Thème mis de côté */
+  .pause-l{margin-top:18px}
+  .pause-box{background:white;border-radius:20px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);max-width:440px;margin:14px auto 0;text-align:center}
+  .pause-emo{font-size:30px;line-height:1;margin-bottom:8px}
+  .pause-box p{font-size:17px;line-height:1.65;color:var(--titre);margin-bottom:8px}
+  .pause-msg{font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:16px;padding:13px 15px;max-width:440px;margin:14px auto 4px;text-align:center;animation:monte .4s ease both}
+
+  /* Thématique 8 · Ta voix intérieure */
+  .exemple span{display:block;margin-bottom:3px}
+  .exemple p{margin:0 0 7px}
+  .exemple p:last-child{margin-bottom:0}
+  .plus-ex{margin:-4px auto 12px;font-size:14px}
+  .mini-l{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin:8px 0 6px}
+  .gains{display:flex;flex-direction:column;gap:9px;margin:4px 0 14px}
+  .gain{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .gain b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:14px;color:var(--brique);margin-bottom:2px}
+  .vie .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vie .pill{border-radius:16px;text-align:left;padding:11px 12px;font-size:14.5px;min-height:54px}
+  .carte-q .pills{margin-bottom:12px}
+  .carte-q .hint{margin-top:10px}
+  .rl{margin-top:10px}
+  .doux-box.suite b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fin-intro{text-align:center}
+  .ma-vie{text-align:center;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);margin-top:6px;line-height:1.5}
+  .ma-vie b{display:block;font-weight:400;font-size:14.5px;color:var(--doux)}
+  .ma-vie .lien{margin:2px auto 0;font-size:13.5px}
+  .cinq{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
+  .cinq div{display:flex;gap:12px;align-items:center;background:white;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .cinq b{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-family:'Jost',sans-serif;font-weight:500;font-size:15px}
+  .cinq span{font-size:17px;font-weight:600;line-height:1.35;color:var(--titre)}
+  .cinq small{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;color:var(--doux)}
+  .note-s{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);line-height:1.55;margin:4px 0 0}
+  .cmp-zone .cmp{animation:none}
+  .cmp-zone .bulle{min-width:118px;padding:11px 10px}
+  .cmp-zone .bulle b{font-size:17px;line-height:1.3;font-weight:600}
+  .corps-ech .num{display:none}
+  .corps-ech .mot{font-family:'Lora',serif;font-size:23px;font-style:italic;font-weight:600;color:var(--brique);margin:10px 0 16px;min-height:32px}
+  .prep span{font-weight:400;font-size:16px;line-height:1.45}
+  .prep strong{font-weight:600;color:var(--titre)}
+  .cinq.prep div{align-items:flex-start}
+  .trois-r{margin:6px 0 14px;display:flex;flex-direction:column;gap:9px}
+  .trois-r p{background:white;border-radius:16px;padding:13px 16px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:18.5px;line-height:1.4;color:var(--brique);text-align:center;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .bases .pills{display:flex;flex-direction:column;gap:8px}
+  .bases .pill{border-radius:16px;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4}
+  .doux-box .src{margin-top:8px}
+  .zone-c{margin-top:14px;font-size:15.5px}
+  .scan-r{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .scan-r span{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);background:rgba(194,131,106,.10);border-radius:50px;padding:5px 11px}
+  .soins{display:flex;flex-direction:column;gap:12px;margin:4px 0 6px}
+  .soin{background:var(--champ);border:1px solid rgba(194,131,106,.2);border-radius:18px;padding:12px 14px}
+  .soin .pill{font-size:15.5px;font-weight:500;text-align:left}
+  .soin p{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--texte);margin:8px 0 0}
+  .soin p.soin-c{font-size:13.5px;color:var(--doux);font-style:italic}
+  .fchemin{background:white;border-radius:18px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px}
+  .fch-l{margin-bottom:12px}
+  .fch-n{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);line-height:1.35}
+  .fch-n b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(194,131,106,.16);color:var(--brique);font-weight:500;font-size:12px;margin-right:7px}
+  .fch-t{position:relative;height:6px;border-radius:6px;background:rgba(194,131,106,.18);margin:9px 8px 6px}
+  .fch-t i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);box-shadow:0 2px 6px rgba(160,100,77,.35)}
+  .fch-m{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:15.5px;color:var(--brique)}
+  .fchemin .ech-l{margin-top:2px;gap:10px}
+  .fchemin .ech-l span:last-child{text-align:right}
+  .realises{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
+  .rea{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10);overflow-wrap:anywhere}
+  .rea small,.gestes .opt small{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .gestes .opt{font-size:15.5px;overflow-wrap:anywhere}
+  .gestes .opt.sel small{color:rgba(255,255,255,.85)}
+  .gestes{margin-bottom:12px}
+  .mini-b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .mini-b.bas{margin-top:10px}
+  .roue{display:flex;flex-direction:column;gap:12px;margin:6px 0 8px}
+  .roue-n{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--titre);margin-bottom:6px}
+  .roue .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
+  .roue .opt{padding:10px 0;text-align:center;min-height:44px;border-radius:14px;font-size:16px}
+  .barres{background:white;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px;display:flex;flex-direction:column;gap:11px}
+  .ba-n{display:flex;justify-content:space-between;gap:10px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--titre)}
+  .ba-n b{font-weight:400;color:var(--doux);font-size:13.5px;white-space:nowrap}
+  .ba-t{height:8px;border-radius:8px;background:rgba(194,131,106,.16);margin-top:5px;overflow:hidden}
+  .ba-t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c2836a,#a8804a)}
+  .mon-geste{display:block;margin-top:8px;font-style:italic;color:var(--brique);overflow-wrap:anywhere}
+  .flip.ph .ph-p{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.5;color:var(--brique);margin-bottom:8px}
+  .flip.ph .ph-w{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--doux);margin:0}
+  .flip.ph .ph-w.fort{font-size:16px;color:var(--texte)}
+  .flip.ph .ph-w.avant{font-style:italic;margin-bottom:10px;opacity:.85}
+  .flip.pens.devant .face{background:white;color:var(--texte);border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.pens.devant .ph-p{margin-bottom:4px}
+  .flip.pens.dos .face{background:linear-gradient(135deg,rgba(194,131,106,.13),rgba(168,128,74,.13));border:2px solid rgba(194,131,106,0.35)}
+  .f-hint.sombre{color:var(--doux);opacity:1}
+  .voix-e{font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8483a;margin-bottom:6px}
+  .voix-e.vert{color:#4c7a52}
+  .ma-phrase{background:white;border-left:4px solid var(--brique);border-radius:0 16px 16px 0;padding:11px 14px;margin:2px 0 14px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.5;color:var(--titre);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .ma-phrase small,.aa-l small,.doux-l small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .avant-apres{margin:6px 0 12px}
+  .aa-l{background:white;border-radius:16px;padding:12px 14px;font-family:'Lora',serif;font-style:italic;font-size:16.5px;line-height:1.5;color:var(--doux);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .aa-l.apres{color:var(--titre);font-weight:600;border:2px solid rgba(194,131,106,0.45)}
+  .aa-f{text-align:center;font-size:20px;color:var(--brique);line-height:1;margin:6px 0}
+  .douxs{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+  .doux-l .pill{display:block;width:100%;text-align:left;font-family:'Lora',serif;font-style:italic;font-size:16px;line-height:1.5;padding:12px 14px;border-radius:16px;white-space:normal}
+  @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
+
+  @media (prefers-reduced-motion:reduce){
+    .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
+    .vol{display:none}
+  }
+</style>
+<style id="css-ticket">
+  .tk-board{margin:4px auto 14px;max-width:320px}.tk-board img{display:block;width:100%;height:auto}
+  .ticket{background:white;border-radius:22px;box-shadow:0 12px 40px rgba(194,131,106,0.14);border:1px solid rgba(194,131,106,0.2);overflow:hidden;max-width:560px;margin:0 auto;color:#5d4868;font-family:'Lora',serif;text-align:left}
+  .tk-top{background:linear-gradient(135deg,#9e5a40,#8f6a3c);color:white;padding:22px 20px 18px;text-align:center}
+  .tk-sur{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .tk-titre{font-size:32px;font-weight:600;margin-top:6px;line-height:1.1}
+  .tk-date{font-family:'Jost',sans-serif;font-size:13px;margin-top:6px}
+  .tk-sec{padding:16px 20px 6px;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sec:first-of-type{border-top:none}
+  .tk-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#3d2e45;margin-bottom:12px}
+  .tk-h b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:16px;flex-shrink:0}
+  .tk-l{margin-bottom:12px}
+  .tk-k{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a0644d;margin-bottom:2px}
+  .tk-v{font-size:16.5px;line-height:1.55;color:#3d2e45}
+  .tk-phrase{padding:22px 20px 8px;text-align:center;font-size:21px;font-weight:600;font-style:italic;color:#b85a32;background:#fdf3ec;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
 </head>
 <body>
 
-<header>
-  <div class="surtitre">L'Effet Papillon</div>
-  <h1>Sortir du pilote automatique</h1>
-  <div class="sep"></div>
-</header>
-
-<!-- INTRO -->
-<div class="phase active" id="phase-intro">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🪞</span>
-    <div class="label">Jour 8 · La voix intérieure</div>
-    <h2>Cette voix dans ta tête, d'où vient-elle vraiment ?</h2>
-    <p>Tu l'entends sûrement. Celle qui dit que tu n'es pas assez. Que tu aurais dû faire mieux. Que les autres y arrivent mais pas toi. Aujourd'hui on va la regarder en face, avec curiosité plutôt qu'avec peur.</p>
-    <div id="preview-container" style="text-align:left;margin:18px 0;"></div>
-    <button class="btn" onclick="showPhase('theorie')">Commencer 🪞</button>
-    <p class="hint">Théorie · Identification · Écriture · Phrases de compassion · ~20 min</p>
+<div class="rail" id="rail">
+  <div class="stations" id="stations">
+    <div class="ligne"></div><div class="ligne-pleine" id="plein"></div>
+    <div class="papillon" id="pap">🦋</div>
+    <button class="st" data-st="0"><span class="pt"></span>Toi</button>
+    <button class="st" data-st="1"><span class="pt"></span>Voix</button>
+    <button class="st" data-st="2"><span class="pt"></span>Protège</button>
+    <button class="st" data-st="3"><span class="pt"></span>Distance</button>
+    <button class="st" data-st="4"><span class="pt"></span>Réponse</button>
   </div>
 </div>
 
-<!-- THÉORIE -->
-<div class="phase" id="phase-theorie">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="t-label">Théorie · 1/3</span>
-      <span id="t-titre-small"></span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="t-progress" style="width:33%"></div></div>
+<main>
+  <div id="scene"></div>
+  <div class="nav" id="nav">
+    <button class="retour" id="btnRetour">← Retour</button>
+    <button class="btn" id="btnSuivant">Continuer</button>
   </div>
-  <div class="card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-      <span id="t-emoji" style="font-size:32px;"></span>
-      <h3 id="t-titre" style="margin-bottom:0;"></h3>
-    </div>
-    <div id="t-contenu"></div>
-    <div id="t-source" class="source-cite"></div>
-    <button class="btn" onclick="nextTheorie()">Continuer →</button>
-  </div>
-</div>
+</main>
 
-<!-- IDENTIFICATION -->
-<div class="phase" id="phase-identification">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🔍</span>
-    <h2>Reconnais ta voix critique</h2>
-    <p style="text-align:center;margin-bottom:6px;">Clique sur les pensées que tu reconnais en toi. Tu n'es pas seule : ces voix sont universelles.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">En cliquant, tu verras d'où cette pensée vient et comment la transformer.</p>
-    <div id="identification-container"></div>
-    <button class="btn" onclick="showPhase('comparaison')">Voir critique vs bienveillante →</button>
-  </div>
-</div>
-
-<!-- COMPARAISON VOIX -->
-<div class="phase" id="phase-comparaison">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">⚖️</span>
-    <h2>Deux voix, deux façons d'habiter ta vie</h2>
-    <p style="text-align:center;margin-bottom:20px;">La voix critique et la voix bienveillante parlent des mêmes situations, mais pas du tout de la même façon.</p>
-
-    <div class="voix-comparaison">
-      <div class="voix-card" style="background:linear-gradient(135deg,#fde8e8,#fdf0f0);border:1px solid rgba(232,130,120,0.2);">
-        <div class="voix-titre" style="color:#c85040;">🔴 Voix critique</div>
-        <div class="voix-exemple" style="color:#8d4040;">"Tu as encore échoué. Tu n'y arrives jamais vraiment."</div>
-        <hr style="border:none;border-top:1px solid rgba(232,130,120,0.2);margin:10px 0;">
-        <div class="voix-exemple" style="color:#8d4040;">"Regarde les autres, elles gèrent bien mieux que toi."</div>
-        <hr style="border:none;border-top:1px solid rgba(232,130,120,0.2);margin:10px 0;">
-        <div class="voix-exemple" style="color:#8d4040;">"Tu es trop sensible. Tu exagères."</div>
-      </div>
-      <div class="voix-card" style="background:linear-gradient(135deg,#eaf5f0,#f0f8f4);border:1px solid rgba(120,190,150,0.2);">
-        <div class="voix-titre" style="color:#408060;">🟢 Voix bienveillante</div>
-        <div class="voix-exemple" style="color:#406850;">"C'était difficile. Tu as fait de ton mieux avec ce que tu avais."</div>
-        <hr style="border:none;border-top:1px solid rgba(120,190,150,0.2);margin:10px 0;">
-        <div class="voix-exemple" style="color:#406850;">"Tu as ton propre rythme. Ta progression t'appartient."</div>
-        <hr style="border:none;border-top:1px solid rgba(120,190,150,0.2);margin:10px 0;">
-        <div class="voix-exemple" style="color:#406850;">"Ta sensibilité est une force. Ce que tu ressens est valide."</div>
-      </div>
-    </div>
-
-    <div class="highlight">
-      💡 La voix bienveillante ne nie pas la réalité. Elle ne dit pas "tout va bien" quand ce n'est pas le cas. Elle offre la même honnêteté que la voix critique, mais sans cruauté. C'est ça, la compassion envers soi.
-    </div>
-    <div class="highlight bleu">
-      🧠 Le psychologue Paul Gilbert, qui a créé la thérapie centrée sur la compassion, explique que la voix critique active ton système de menace : le corps réagit comme face à un danger. La voix bienveillante, elle, active ton système d'apaisement, celui de la sécurité et de l'attachement, comme quand quelqu'un qu'on aime nous console.
-    </div>
-    <button class="btn" onclick="showPhase('ecriture')">Passer à l'écriture ✍️</button>
-  </div>
-</div>
-
-<!-- ÉCRITURE -->
-<div class="phase" id="phase-ecriture">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="e-label">Ta voix, au quotidien · 1/11</span>
-      <span style="font-family:'Jost',sans-serif;">✍️ Dialoguer avec ta voix</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="e-progress" style="width:9%"></div></div>
-  </div>
-  <div class="card">
-    <p class="ecriture-q" id="e-question"></p>
-    <p class="ecriture-sous" id="e-sous"></p>
-    <p class="e-rappel" id="e-rappel" style="display:none"></p>
-    <div class="exemple" id="e-exemple" style="display:none"></div>
-    <textarea id="e-textarea" rows="5" placeholder="" oninput="checkEcriture()"></textarea>
-    <button class="btn" id="btn-e-next" style="width:100%;margin-top:12px;" onclick="nextEcriture()">Continuer →</button>
-  </div>
-</div>
-
-<!-- PHRASES DE COMPASSION -->
-<div class="phase" id="phase-phrases">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">💜</span>
-    <h2>Des mots pour te parler avec douceur</h2>
-    <p style="text-align:center;margin-bottom:6px;">Ce sont des phrases à t'offrir, à voix haute si tu peux, ou dans ta tête. Coche celles qui résonnent en toi.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">Tu peux les noter quelque part, les relire quand la voix critique se fait trop forte.</p>
-    <div id="phrases-container"></div>
-    <button class="btn" onclick="showPhase('fin')">Terminer le Jour 8 ✨</button>
-  </div>
-</div>
-
-<!-- FIN -->
-<div class="phase" id="phase-fin">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🌸</span>
-    <h2>Tu viens de faire quelque chose de rare</h2>
-    <p>Regarder sa voix critique sans la fuir ni la laisser gagner, c'est un acte de courage et de maturité émotionnelle. Tu commences à devenir ta propre alliée.</p>
-
-    <div style="background:linear-gradient(135deg,#f8f0fd,#f0f4fd);border-radius:16px;padding:20px;border:1px solid rgba(180,140,210,0.2);text-align:left;margin:16px 0;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#b08ec8;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;">✍️ Tes réflexions du jour</div>
-      <div id="recap-container"></div>
-    </div>
-
-    <div class="highlight" style="text-align:left;">
-      🔑 <strong>À retenir :</strong> Ta voix critique n'est pas la vérité. Une question aide à le voir : « Est-ce que je dirais ça à une amie que j'aime ? » Si la réponse est non, tu mérites exactement la même douceur qu'elle.
-    </div>
-  </div>
-      <button class="btn" onclick="telechargerReponses()" style="margin-top:12px;background:linear-gradient(135deg,#c8a060,#a080c8);">
-      📥 Télécharger mes réponses
-    </button>
-    <p style="font-size:14px;color:#9a84a8;text-align:center;margin-top:8px;font-family:'Jost',sans-serif;">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l'aperçu pour enregistrer en PDF.</p>
-  
-  <div class="suite-box">
-    <div style="font-size:26px;margin-bottom:8px;">🗓️</div>
-    <p style="font-size:14px;color:#907090;"><strong style="color:#5d3860;">Demain, Jour 9 :</strong> le mouvement et le sport comme soin mental</p>
-    <p class="hint" style="margin-top:6px;">Encore 22 thématiques à ouvrir, à ton rythme 🌸</p>
-  </div>
-</div>
+<noscript><p class="txt" style="text-align:center;margin-top:40px">Pour faire cette thématique, active JavaScript dans ton navigateur.</p></noscript>
 
 <script>
-const theorie = [
-  { emoji:"🧬", titre:"D'où vient ta voix critique ?", source:"Dr Paul Gilbert, Compassion Focused Therapy", contenu:[
-    {type:"texte",texte:"D'abord, une chose essentielle : ta voix critique, ce n'est pas toi. C'est une construction. Elle s'est fabriquée petit à petit, avec tes expériences, les phrases qu'on t'a dites enfant, les attentes de ta famille, de la société. Elle s'est installée, mais elle n'est pas ta vraie nature."},
-    {type:"highlight",texte:"🧠 Ton cerveau est naturellement programmé pour repérer ce qui ne va pas : les erreurs, les dangers, les ratés. C'est un vieux réflexe de survie. Du coup ta voix critique n'est pas ton ennemie : c'est une part de toi qui essaie de te protéger. Maladroitement, oui. Mais avec de bonnes intentions au départ."},
-    {type:"texte",texte:"Et chez les femmes, cette voix est souvent nourrie par des injonctions qu'on a toutes entendues : sois parfaite, sois disponible, ne prends pas trop de place, ne te plains pas, mérite l'amour au lieu de simplement le recevoir. À force, ça s'imprime."},
-    {type:"stat",texte:"Les femmes ont tendance à se critiquer bien plus souvent que les hommes, pas par fragilité, mais parce que ce conditionnement social est plus fort et commence plus tôt",source:"Dr Susan Nolen-Hoeksema, Women Who Think Too Much"},
-  ]},
-  { emoji:"🔍", titre:"Les 3 visages de ta voix critique", source:"Dr Russ Harris, The Happiness Trap / ACT", contenu:[
-    {type:"texte",texte:"Ta voix critique ne prend pas toujours la même forme. Apprendre à la reconnaître sous ses différents masques, c'est déjà arrêter de la confondre avec la vérité."},
-    {type:"highlight",texte:"🔴 La juge : \"Tu n'es pas assez bien. Tu aurais dû faire mieux. Regarde ce que tu as encore raté.\" → Elle compare, elle condamne, elle punit."},
-    {type:"highlight",texte:"😰 La catastrophiste : \"Ça ne marchera jamais. Tout va mal tourner. Les gens vont te laisser tomber.\" → Elle imagine le pire, soi-disant pour t'éviter la déception.",classe:"bleu"},
-    {type:"highlight",texte:"👻 La minimiseuse : \"C'est pas si grave ce que tu ressens. D'autres ont de vrais problèmes. Tu exagères.\" → Elle balaie tes émotions pour t'éviter d'être vulnérable.",classe:"bleu"},
-    {type:"texte",texte:"Ces trois voix ont un point commun : elles parlent toujours comme si elles étaient LA vérité. Or ce ne sont que des pensées, jamais des faits. Et ça, ça change absolument tout, parce qu'une pensée, on peut la regarder passer sans la croire."},
-  ]},
-  { emoji:"💜", titre:"Te parler comme à ta meilleure amie", source:"Dr Kristin Neff, Self-Compassion Research", contenu:[
-    {type:"texte",texte:"La compassion envers soi, ce n'est pas de la faiblesse, ni de la complaisance, ni du nombrilisme. C'est simplement se traiter avec la même douceur qu'on offre, sans réfléchir, à quelqu'un qu'on aime."},
-    {type:"highlight",texte:"💡 Fais le test : repense à ce que tu te dis quand tu rates quelque chose. Maintenant imagine ta meilleure amie qui vit exactement la même chose. Est-ce que tu lui parlerais comme tu te parles à toi ? Presque jamais. Cet écart, là, c'est tout l'espace que la compassion peut venir remplir."},
-    {type:"stat",texte:"Les personnes qui apprennent à être douces avec elles-mêmes traversent mieux les échecs, rebondissent plus facilement, et gardent une motivation plus durable. Et non, contrairement à ce qu'on croit, se traiter avec bienveillance ne rend pas paresseuse",source:"Dr Kristin Neff & Dr Christopher Germer"},
-    {type:"highlight",texte:"🌸 Cette douceur tient sur trois appuis : te parler avec gentillesse plutôt que de te juger, voir les choses telles qu'elles sont sans les dramatiser ni les minimiser, et te rappeler que te tromper et souffrir fait partie d'être humaine. Tu n'es pas seule là-dedans, vraiment jamais.",classe:"bleu"},
-  ]},
-];
-
-const penseesCritiques = [
-  { texte:"\"Je ne suis jamais assez, assez bonne, assez productive, assez organisée...\"", origine:"Cette pensée vient souvent d'une injonction à la perfection reçue dans l'enfance. Elle te pousse à toujours en faire plus, au détriment de toi-même.", transformation:"\"J'en fais déjà beaucoup. Je suis suffisante telle que je suis, dans mes efforts du moment.\"" },
-  { texte:"\"Les autres gèrent mieux que moi, je dois avoir un problème.\"", origine:"Le biais de comparaison : on compare notre intérieur chaotique à l'extérieur lisse des autres. Tout le monde a un intérieur chaotique.", transformation:"\"Je vois seulement la surface des autres. Ma vie intérieure m'appartient et elle est pleinement valide.\"" },
-  { texte:"\"Je suis trop sensible. Je devrais être plus forte.\"", origine:"Message culturel profondément ancré chez les femmes : les émotions seraient un signe de faiblesse. C'est faux, elles sont un signe d'humanité.", transformation:"\"Ma sensibilité me permet de ressentir profondément. C'est une vraie richesse, une force.\"" },
-  { texte:"\"J'aurais dû réagir autrement. Je n'aurais pas dû dire ça.\"", origine:"Le juge intérieur qui rejoue les situations en boucle, aussi appelé rumination. Il croit te protéger en te faisant apprendre. Mais il t'épuise.", transformation:"\"J'ai fait de mon mieux avec ce que j'avais à ce moment-là. J'apprends de cette expérience et je m'accueille avec douceur.\"" },
-  { texte:"\"Je suis un fardeau pour les personnes que j'aime.\"", origine:"Cette pensée est souvent liée à un attachement anxieux ou à des expériences où tes besoins ont été dévalorisés. Avoir des besoins est humain.", transformation:"\"Avoir besoin des autres fait partie de mon humanité. Les gens qui m'aiment ont envie d'être là pour moi.\"" },
-];
-
-const phrasesCompassion = [
-  { situation:"Quand tu fais une erreur", texte:"\"J'ai fait de mon mieux avec ce que j'avais. J'apprends et je grandis.\"", explication:"Cette phrase active la zone d'apprentissage plutôt que la zone de menace. Elle permet d'avancer sans se punir." },
-  { situation:"Quand tu te compares aux autres", texte:"\"Mon chemin est le mien. Je n'ai pas à correspondre au chemin de quelqu'un d'autre.\"", explication:"La comparaison est un piège, elle ignore tout de ce que l'autre traverse vraiment." },
-  { situation:"Quand tu te sens submergée", texte:"\"Ce que je ressens est valide. Je traverses quelque chose de difficile, et c'est normal de trouver ça dur.\"", explication:"Valider ses propres émotions, avant de chercher à les changer, est la base de la régulation émotionnelle." },
-  { situation:"Quand tu n'en fais jamais assez", texte:"\"Je prends soin de moi aujourd'hui, et c'est suffisant. Je ne peux pas donner ce que je n'ai pas.\"", explication:"Se rappeler que le soin de soi n'est pas de l'égoïsme, c'est la condition pour pouvoir donner aux autres." },
-  { situation:"Quand la voix critique est très forte", texte:"\"Je t'entends. Tu essaies de me protéger. Mais je n'ai pas besoin de cette armure aujourd'hui.\"", explication:"Parler à la voix critique plutôt que de la combattre, l'ACT montre que c'est plus efficace que d'essayer de la faire taire." },
-  { situation:"Quand tu doutes de ta valeur", texte:"\"Je mérite d'être aimée simplement parce que j'existe, pas parce que je performe, produis ou plais.\"", explication:"La valeur n'est pas conditionnelle. C'est peut-être la phrase la plus difficile à croire, et la plus importante." },
-];
-
-const ecritureQuestions = [
-  {"partie": "Ta voix, au quotidien", "q": "Quelle est la phrase que ta voix critique répète le plus souvent ?", "sous": "Écris-la telle qu'elle, sans la filtrer.", "ex": "« Tu n'es jamais assez. » « Tu aurais dû faire mieux. » « Pour qui tu te prends ? » « Arrête, tu es trop sensible. »", "placeholder": "Ma voix critique me dit souvent : ..."},
-  {"partie": "Ta voix, au quotidien", "q": "Dans quelles situations elle parle le plus fort ?", "sous": "", "ex": "« Le soir, quand je fais le bilan de tout ce que je n'ai pas fait. » « Après une réunion, quand je rejoue tout ce que j'ai dit. »", "placeholder": "Elle parle le plus fort quand..."},
-  {"partie": "Ta voix, au quotidien", "q": "Quand elle parle, qu'est-ce que ça te fait, dans ton corps et dans ton énergie ?", "sous": "", "ex": "« Ma poitrine se serre, et je me sens toute petite. » « Je me raidis, puis je n'ai plus envie de rien. »", "placeholder": "Dans mon corps... / Dans mon énergie..."},
-  {"partie": "Ta voix, au quotidien", "q": "Et qu'est-ce que tu fais, juste après ?", "sous": "", "ex": "« Je travaille encore plus. » « Je m'excuse pour tout, même quand ce n'est pas ma faute. »", "placeholder": "Après, je..."},
-  {"partie": "D'où elle vient", "q": "À quelle période de ta vie penses-tu que cette voix s'est formée ?", "sous": "Une intuition, une image ou un souvenir suffit. Tu n'as pas besoin de certitude à ce moment-là.", "ex": "« À l'école, quand seules les bonnes notes comptaient à la maison. » « Adolescente, quand on commentait sans arrêt mon corps. » « À mon premier travail, avec une cheffe qui ne disait jamais merci. »", "placeholder": "Je pense que cette voix vient de..."},
-  {"partie": "D'où elle vient", "q": "Si cette voix avait un ton ou un visage, à qui ressemblerait-elle ?", "sous": "", "ex": "« Au ton de ma mère quand je rapportais une mauvaise note. » « À personne en particulier, plutôt à toutes les remarques entendues sur mon corps. »", "placeholder": "Elle ressemble à..."},
-  {"partie": "D'où elle vient", "q": "Est-ce qu'il t'arrive de parler comme elle aux autres : à tes enfants, à ton compagnon, à tes collègues ?", "sous": "", "ex": "« Oui, à ma fille. Je m'entends lui dire “applique-toi un peu”. » « Avec les autres, je suis douce. C'est seulement avec moi que je suis dure. »", "placeholder": "Avec les autres, je..."},
-  {"partie": "Ce que tu en fais", "q": "À quoi crois-tu qu'elle te sert ? Qu'est-ce qui se passerait si elle se taisait ?", "sous": "", "ex": "« J'ai peur que sans elle, je me laisse aller. » « Elle me protège : si je me critique en premier, les autres ne pourront pas me faire plus mal. »", "placeholder": "Je crois qu'elle me sert à... / Si elle se taisait..."},
-  {"partie": "Ce que tu en fais", "q": "Reprends sa phrase du début. Qu'est-ce qui pourrait la rendre fausse ? Que disent les faits ?", "sous": "", "rappel": true, "ex": "« “Tu n'es jamais assez” : cette semaine, j'ai tenu mon travail, mes enfants et la maison. Je suis une femme qui fait beaucoup. » « “Tu aurais dû faire mieux” : j'ai fait avec l'énergie que j'avais ce jour-là, et c'était ce qu'il fallait. »", "placeholder": "Les faits disent que..."},
-  {"partie": "Ce que tu en fais", "q": "Si ta meilleure amie vivait ce que tu vis, qu'est-ce que tu lui dirais ?", "sous": "Écris-lui une vraie réponse bienveillante, puis relis-la en te l'adressant à toi-même.", "ex": "« Tu as fait de ton mieux avec ce que tu avais ce jour-là. » « Tu as le droit d'être fatiguée. » « Je te trouve épuisée, et courageuse. »", "placeholder": "Si c'était mon amie, je lui dirais : ..."},
-  {"partie": "Ce que tu en fais", "q": "Qu'est-ce que ça te fait, de relire ces mots en te les adressant à toi-même ?", "sous": "", "ex": "", "placeholder": "Quand je relis ces mots..."}
-];
-
-let theorieIdx = 0;
-let ecritureIdx = 0;
-let ecritureReponses = [];
-let phrasesChoisies = [];
-
-function showPhase(id) {
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-'+id).classList.add('active');
-  window.scrollTo(0,0);
-  if(id==='identification') renderIdentification();
-  if(id==='phrases') renderPhrases();
-  if(id==='ecriture') renderEcriture();
-}
-
-// Preview
-const pc = document.getElementById('preview-container');
-[{e:'🧬',t:"D'où vient ta voix critique ?"},{e:'🔍',t:'Les 3 formes qu\'elle prend'},{e:'💜',t:'La compassion envers soi'},{e:'🔍',t:'Reconnais tes pensées critiques'},{e:'⚖️',t:'Critique vs bienveillante'},{e:'✍️',t:'Écriture, dialoguer avec ta voix'},{e:'💜',t:'Phrases de compassion à se dire'}].forEach(item=>{
-  pc.innerHTML+=`<div class="preview-item"><span style="font-size:16px;">${item.e}</span><span>${item.t}</span></div>`;
-});
-
-function renderTheorie() {
-  const t = theorie[theorieIdx];
-  document.getElementById('t-label').textContent=`Théorie · ${theorieIdx+1}/${theorie.length}`;
-  document.getElementById('t-titre-small').textContent=t.emoji+' '+t.titre;
-  document.getElementById('t-progress').style.width=((theorieIdx+1)/theorie.length*100)+'%';
-  document.getElementById('t-emoji').textContent=t.emoji;
-  document.getElementById('t-titre').textContent=t.titre;
-  document.getElementById('t-source').textContent=t.source?'📚 '+t.source:'';
-  const el=document.getElementById('t-contenu');
-  el.innerHTML='';
-  t.contenu.forEach(item=>{
-    if(item.type==='texte') el.innerHTML+=`<p style="font-size:17px;color:#6d5070;line-height:1.85;margin-bottom:12px;">${item.texte}</p>`;
-    else if(item.type==='highlight') el.innerHTML+=`<div class="highlight ${item.classe||''}">${item.texte}</div>`;
-    else if(item.type==='stat') el.innerHTML+=`<div class="stat-item"><div class="stat-dot"></div><div><div class="stat-text">${item.texte}</div><div class="stat-source">${item.source}</div></div></div>`;
-  });
-  const isLast=theorieIdx===theorie.length-1;
-  document.querySelector('#phase-theorie .btn').textContent=isLast?'Identifier ma voix critique 🔍':'Continuer →';
-}
-
-function nextTheorie() {
-  if(theorieIdx<theorie.length-1){theorieIdx++;renderTheorie();window.scrollTo(0,0);}
-  else{showPhase('identification');}
-}
-
-function renderIdentification() {
-  const el=document.getElementById('identification-container');
-  el.innerHTML='';
-  penseesCritiques.forEach((p,i)=>{
-    el.innerHTML+=`
-      <div class="id-item" id="id-${i}" onclick="toggleId(${i})">
-        <div class="id-texte">${p.texte}</div>
-        <div class="id-reponse">
-          <strong style="color:#8870a0;font-style:normal;">D'où ça vient :</strong> ${p.origine}<br><br>
-          <strong style="color:#80b890;font-style:normal;">Comment le transformer :</strong> <em>${p.transformation}</em>
-        </div>
-      </div>`;
-  });
-}
-
-function toggleId(i) {
-  const el=document.getElementById('id-'+i);
-  el.classList.toggle('active');
-}
-
-function renderEcriture() {
-  const e=ecritureQuestions[ecritureIdx];
-  document.getElementById('e-label').textContent=(e.partie||'Écriture')+' · '+(ecritureIdx+1)+'/'+ecritureQuestions.length;
-  document.getElementById('e-progress').style.width=((ecritureIdx+1)/ecritureQuestions.length*100)+'%';
-  document.getElementById('e-question').textContent=e.q;
-  document.getElementById('e-sous').textContent=e.sous||'';document.getElementById('e-sous').style.display=e.sous?'block':'none';
-  (function(){var r=document.getElementById('e-rappel');var p=ecritureReponses.find(function(x){return x.q===ecritureQuestions[0].q;});if(e.rappel&&p){r.textContent='Ta phrase : « '+p.r+' »';r.style.display='block';}else{r.textContent='';r.style.display='none';}})();(function(){var x=document.getElementById('e-exemple');if(x){x.textContent=e.ex?('Par exemple : '+e.ex):'';x.style.display=e.ex?'block':'none';}})();
-  document.getElementById('e-textarea').value='';
-  document.getElementById('e-textarea').placeholder=e.placeholder;
-  document.getElementById('btn-e-next').textContent=ecritureIdx<ecritureQuestions.length-1?'Continuer →':'Voir les phrases de compassion 💜';
-}
-
-function checkEcriture(){
-  // Le bouton reste accessible, écriture libre, à ton rythme
-}
-
-function nextEcriture(){
-  const val=document.getElementById('e-textarea').value.trim();
-  if(val) ecritureReponses.push({q:ecritureQuestions[ecritureIdx].q,r:val});
-  if(ecritureIdx<ecritureQuestions.length-1){ecritureIdx++;renderEcriture();window.scrollTo(0,0);}
-  else{showPhase('phrases');}
-}
-
-function renderPhrases(){
-  const el=document.getElementById('phrases-container');
-  el.innerHTML='';
-  phrasesCompassion.forEach((p,i)=>{
-    const checked=phrasesChoisies.includes(i);
-    const div=document.createElement('div');
-    div.className='phrase-compassion';
-    div.innerHTML=`
-      <div class="phrase-situation">${p.situation}</div>
-      <div class="phrase-texte">${p.texte}</div>
-      <div class="phrase-explication">${p.explication}</div>
-      <div class="phrase-cocher" onclick="togglePhrase(${i})">
-        <div class="phrase-check ${checked?'done':''}" id="check-${i}">${checked?'✓':''}</div>
-        <span class="phrase-label">${checked?'Cette phrase me parle ✓':'Cette phrase me parle'}</span>
-      </div>`;
-    el.appendChild(div);
-  });
-}
-
-function togglePhrase(i){
-  if(phrasesChoisies.includes(i)){
-    phrasesChoisies=phrasesChoisies.filter(x=>x!==i);
-  } else {
-    phrasesChoisies.push(i);
-  }
-  renderPhrases();
-}
-
-function showFin(){
-  const rc=document.getElementById('recap-container');
-  rc.innerHTML='';
-  ecritureReponses.forEach((r,i)=>{
-    rc.innerHTML+=`<div class="recap-box" ${i<ecritureReponses.length-1?'style="margin-bottom:10px;"':''}><div class="recap-q">${r.q}</div><div class="recap-r">"${r.r}"</div></div>`;
-  });
-  if(phrasesChoisies.length>0){
-    rc.innerHTML+=`<div class="recap-box" style="margin-top:10px;"><div class="recap-q">Tes phrases de compassion choisies</div>`;
-    phrasesChoisies.forEach(i=>{
-      rc.querySelector('.recap-box:last-child').innerHTML+=`<div class="recap-r" style="margin-bottom:6px;">${phrasesCompassion[i].texte}</div>`;
-    });
-    rc.querySelector('.recap-box:last-child').innerHTML+='</div>';
-  }
-  _sp('fin');
-}
-
-// Override showPhase pour fin
-const _sp=showPhase;
-window.showPhase=function(id){
-  if(id==='fin'){showFin();return;}
-  _sp(id);
-};
-
-renderTheorie();
-
-function telechargerReponses(){
-  var recap=document.getElementById('recap-container');
-  var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  var contenu=recap?recap.innerHTML:'<p>Aucune reponse enregistree.</p>';
-  var css='body{font-family:Georgia,serif;font-size:16px;color:#3d2d50;padding:40px;max-width:600px;margin:0 auto;line-height:1.8;}'
-    +'h1{font-size:22px;font-weight:bold;color:#3d2d50;margin-bottom:6px;border-bottom:2px solid #c8a060;padding-bottom:8px;}'
-    +'.programme{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#c8a060;margin-bottom:8px;}'
-    +'.date{font-size:13px;color:#9a84a8;margin-bottom:30px;}'
-    +'.recap-box{background:#fdf8ee;border-radius:8px;padding:14px 18px;border-left:3px solid #c8a060;margin-bottom:14px;}'
-    +'.recap-q{font-size:11px;color:#b0a080;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}'
-    +'.recap-r{font-size:15px;color:#3d2d50;line-height:1.65;}'
-    +'.footer{margin-top:40px;padding-top:16px;border-top:1px solid #e8d8c0;font-size:12px;color:#b0a080;text-align:center;}';
-  var body='<div class="programme">L\'Effet Papillon</div>'
-    +'<h1>Jour 8 · Ma voix interieure</h1>'
-    +'<div class="date">Mes reponses du '+date+'</div>'
-    +contenu
-    +'<div class="footer">@alarenverse.coaching</div>';
-  var fullhtml='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+css+'</style></head><body>'+body+'</body></html>';
-  var blob=new Blob([fullhtml],{type:'text/html;charset=utf-8'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url;
-  a.download='jour8-voix-interieure-mes-reponses.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-</script>
-<script>
-/* Mémoire du programme : tes réponses restent sur cet appareil */
 (function(){
-  var JOUR='j8', TITRE="La voix intérieure";
-  function lab(el){
-    var n=el,d=0;
-    while(n&&d<4){
-      var p=n.previousElementSibling;
-      while(p){
-        if(!/^(TEXTAREA|INPUT|BUTTON|SCRIPT|BR|SVG)$/i.test(p.tagName)&&!(p.classList&&p.classList.contains('exemple'))){
-          var t=(p.textContent||'').replace(/\s+/g,' ').trim();
-          if(t.length>6)return t.slice(0,180);
-        }
-        p=p.previousElementSibling;
-      }
-      n=n.parentElement;d++;
-    }
-    return el.placeholder||'';
-  }
-  function collecte(){
-    var items=[];
-    try{ if(typeof ecritureReponses!=='undefined'&&Array.isArray(ecritureReponses)) ecritureReponses.forEach(function(x){ if(x&&x.r) items.push({q:String(x.q||''),r:String(x.r)}); }); }catch(e){}
+  'use strict';
+  var CLE='alarenverse_module1';
 
-    document.querySelectorAll('textarea, input[type=text]').forEach(function(el){
-      if(el.id==='e-textarea'||el.id==='j-textarea'||(el.closest&&el.closest('.realise-jour')))return;
-      var v=(el.value||'').trim(); if(!v)return;
-      items.push({q:lab(el),r:v});
-    });
+  /* ---------- Données ---------- */
+  function nouveau(){return {i:0,last:0,max:0,rep:{vie:[],doux:[]},cartes:{},fini:false,debut:new Date().toISOString()};}
+  var S=null;
+  try{S=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){S=null;}
+  if(!S||typeof S!=='object')S={};
+  if(!S.t8||typeof S.t8!=='object')S.t8=nouveau();
+  var P=S.t8;
+  ['rep','cartes'].forEach(function(k){if(!P[k]||typeof P[k]!=='object')P[k]={};});
+  ['vie','doux'].forEach(function(k){if(!Array.isArray(P.rep[k]))P.rep[k]=[];});
+  function R(){return P.rep;}
+  function sauver(){try{localStorage.setItem(CLE,JSON.stringify(S));}catch(e){}}
+
+  /* Chemins du type "moments.0.age" */
+  function get(k){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+  function set(k,v){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]=/^\d+$/.test(p[i+1])?[]:{};o=o[p[i]];}o[p[p.length-1]]=v;}
+  function rempli(k){var x=get(k);if(Array.isArray(x))return x.length>0;return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function plein(x){return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function vide(x){return x===undefined||x===null;}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+
+  /* ---------- Typographie française ---------- */
+  function typo(s){return s.replace(/ ([?!:;»%])/g,' $1').replace(/« /g,'« ');}
+  function fixTypo(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+    while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.nodeName))continue;L.push(n);}
+    L.forEach(function(n){var t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
+    root.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=typo(e.placeholder);});
+  }
+
+  /* ---------- Petits morceaux ---------- */
+  function ex(a,lab){return '<div class="exemple"><span>'+(lab||'Par exemple :')+'</span>'+a.map(function(x){return '<p>« '+x+' »</p>';}).join('')+'</div>';}
+  function exPlus(a){return ex(a.slice(0,2))+'<button class="lien plus-ex" data-act="plusEx">Voir d\'autres exemples</button><div class="ex-plus" hidden>'+ex(a.slice(2),'Et aussi :')+'</div>';}
+  function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"J'écris ici...")+'"></textarea>';}
+  function pills(k,list){return '<div class="pills">'+list.map(function(x){return '<button class="pill" data-m="'+k+'" data-v="'+esc(x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function opts(k,list){return '<div class="opts">'+list.map(function(x){return '<button class="opt" data-o="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function autre(listeK,k,ph){return '<input type="text" class="autre" data-k="'+k+'" data-autre="'+listeK+'" placeholder="'+esc(ph)+'">';}
+  function flip(id,cls){var r=!!P.cartes[id];return '<button class="flip '+(cls||'')+' '+(r?'dos':'devant')+'" data-flip="'+id+'"><div class="face">'+(r?FL[id].b:FL[id].d)+'</div></button>';}
+  function rap(txt){return '<div class="rappel">'+txt+'</div>';}
+  function situChip(){return '';}
+  function dateFr(iso){try{return new Date(iso||Date.now()).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function lib(L,v){var a=L.filter(function(x){return x[0]===v;})[0];return a?a[1]:'';}
+  function liste(k,L,ak){var r=R(),l=(r[k]||[]).filter(function(c){return c!=='autre';}).map(function(c){return lib(L,c)||c;});if((r[k]||[]).indexOf('autre')>=0&&plein(r[ak]))l.push(r[ak].trim());return l;}
+  function echelle(k,o){
+    var x=R()[k],v=vide(x);
+    return '<div class="echelle" data-e="'+k+'"><div class="num" id="num-'+k+'">'+(v?'?':x+o.suf)+'</div><div class="mot" id="mot-'+k+'">'+(v?'Fais glisser le curseur':o.mot(x))+'</div>'
+      +'<input type="range" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'" data-k="'+k+'" value="'+(v?o.init:x)+'" class="'+(v?'vierge':'')+'" aria-label="'+o.aria+'">'
+      +'<div class="ech-l"><span>'+o.g+'</span><span>'+o.d+'</span></div></div>';
+  }
+  function majEchelle(root,k,o){
+    var x=R()[k],n=root.querySelector('#num-'+k);if(!n)return;var v=vide(x);
+    n.textContent=v?'?':x+o.suf;root.querySelector('#mot-'+k).textContent=v?'Fais glisser le curseur':o.mot(x);
+    var r=root.querySelector('input[data-k="'+k+'"]');if(r&&!v)r.classList.remove('vierge');
+  }
+
+  function deux(a,b){return [a,b].filter(plein).map(function(x){return x.trim();}).join('\n');}
+  function cmpHTML(a,b,av,ap,m){return '<div class="cmp">'+(!vide(a)?'<div class="bulle"><span>'+av+'</span><b>'+a+'</b></div><div class="fleche">→</div>':'')+'<div class="bulle now"><span>'+ap+'</span><b>'+b+'</b></div></div>'+(m?'<p class="cmp-msg">'+m+'</p>':'');}
+  function pillsMax(k,list,mx){return pills(k,list).replace('<div class="pills">','<div class="pills" data-max="'+mx+'">')+'<p class="max-msg" hidden>Tu as déjà choisi '+mx+' mots. Retire-en un pour en choisir un autre.</p>';}
+  /* ---------- Contenus ---------- */
+  var VIE=[['seule','🌙 Je vis seule'],['couple','💞 En couple, sans enfant'],['famille','🏠 En couple, avec enfants'],['solo','🧸 Maman solo'],['separee','💔 Séparée ou divorcée'],['recomposee','🧩 Famille recomposée'],['aidante','🤲 J\'aide un proche âgé ou malade'],['salariee','💼 Salariée'],['independante','🚀 Indépendante'],['reconstruction','🌱 Je me reconstruis après une rupture']];
+  var PHRASE_DEF='Tu n\'es jamais assez.';
+  /* Ce que change le fait de le dire autrement */
+  var DEFU=[['moins','Elle pèse un peu moins'],['autant','Elle pèse autant'],['bizarre','Ça me fait bizarre'],['sais','Je ne sais pas encore']];
+  /* Ses phrases de douceur */
+  var DOUX=[
+    ['erreur','Quand tu fais une erreur','J\'ai fait de mon mieux avec ce que j\'avais. J\'apprends et je grandis.'],
+    ['compare','Quand tu te compares aux autres','Mon chemin est le mien. Je n\'ai pas à correspondre au chemin de quelqu\'un d\'autre.'],
+    ['submergee','Quand tu te sens submergée','Ce que je ressens est valide. Je traverse quelque chose de difficile, et c\'est normal de trouver ça dur.'],
+    ['jamais','Quand tu n\'en fais jamais assez','Je prends soin de moi aujourd\'hui, et c\'est suffisant. Je ne peux pas donner ce que je n\'ai pas.'],
+    ['forte','Quand la voix critique est très forte','Je t\'entends. Tu essaies de me protéger. Mais je n\'ai pas besoin de cette armure aujourd\'hui.'],
+    ['valeur','Quand tu doutes de ta valeur','Je mérite d\'être aimée simplement parce que j\'existe, pas parce que je performe, produis ou plais.']
+  ];
+  /* Les exemples changent selon sa vie */
+  var EX={
+    quand:{tous:["Le soir, quand je fais le bilan de tout ce que je n'ai pas fait.","Après une réunion, quand je rejoue tout ce que j'ai dit."],
+      seule:"Le dimanche soir, quand l'appartement est silencieux.",
+      couple:"Quand il me fait une remarque, et que j'en fais toute une histoire dans ma tête.",
+      famille:"Quand je crie sur les enfants, puis que je me repasse la scène toute la soirée.",
+      solo:"Quand je dois tout décider seule, et que je doute de chaque choix.",
+      separee:"Après chaque échange avec lui, quand je me demande ce que j'aurais dû répondre.",
+      recomposee:"Quand je compare ma place à celle de leur mère.",
+      aidante:"Quand je perds patience avec mon père, et que je m'en veux ensuite.",
+      salariee:"Devant un mail de ma cheffe, avant de l'avoir ouvert.",
+      independante:"Quand je regarde mes chiffres du mois, ou le compte d'une autre sur Instagram.",
+      reconstruction:"Quand je repense à tout ce que j'ai accepté dans cette relation."},
+    protege:{tous:["J'ai peur que sans elle, je me laisse aller.","Elle me protège : si je me critique en premier, les autres ne pourront pas me faire plus mal."],
+      seule:"Elle m'évite d'espérer, pour ne pas être déçue une fois de plus.",
+      couple:"Elle m'évite le conflit : je me donne tort avant qu'il ait dit un mot.",
+      famille:"Elle me pousse à tout faire parfaitement, pour que personne n'ait rien à me reprocher.",
+      solo:"Elle m'évite de relâcher la vigilance. Si je lâche, qui tiendra ?",
+      separee:"Elle m'évite de refaire la même erreur, en me la rappelant sans arrêt.",
+      recomposee:"Elle m'évite de prendre trop de place dans une famille qui existait avant moi.",
+      aidante:"Elle m'évite de me sentir égoïste quand je pense à moi.",
+      salariee:"Elle m'évite d'être prise en faute : je vérifie tout trois fois.",
+      independante:"Elle m'évite de me montrer avant d'être parfaitement prête.",
+      reconstruction:"Elle m'évite de refaire confiance trop vite."}
+  };
+  var SCI_FRONT='<div class="f-emo">🔬</div><div class="f-txt">La science</div><div class="f-hint">Touche pour découvrir ↻</div>';
+  function vis(e,n){return '<div class="f-emo">'+e+'</div><div class="f-txt">'+n+'</div><div class="f-hint">Touche pour l\'entendre ↻</div>';}
+  function dos(p,w){return '<p class="ph-p">« '+p+' »</p><p class="ph-w">'+w+'</p>';}
+  function pens(p){return '<p class="ph-p">« '+p+' »</p><div class="f-hint sombre">Touche pour voir d\'où elle vient ↻</div>';}
+  function crit(p){return '<div class="voix-e">🔴 Voix critique</div><p class="ph-p">« '+p+' »</p><div class="f-hint sombre">Touche pour entendre l\'autre voix ↻</div>';}
+  function bien(c,p){return '<div class="voix-e">🔴 Voix critique</div><p class="ph-w avant">« '+c+' »</p><div class="voix-e vert">🟢 Voix bienveillante</div><p class="ph-p">« '+p+' »</p>';}
+  function origine(p,o){return '<p class="ph-w avant">« '+p+' »</p><p class="ph-w fort">'+o+'</p>';}
+  var FL={
+    v0:{d:vis('🔴','La juge'),b:dos('Tu aurais dû faire mieux. Regarde ce que tu as encore raté.','Elle compare, elle condamne, elle punit.')},
+    v1:{d:vis('😰','La catastrophiste'),b:dos('Ça ne marchera jamais. Tout va mal tourner. Les gens vont te laisser tomber.','Elle imagine le pire, pour t\'éviter la déception.')},
+    v2:{d:vis('👻','La minimiseuse'),b:dos('C\'est pas si grave, ce que tu ressens. D\'autres ont de vrais problèmes. Tu exagères.','Elle balaie tes émotions, pour t\'éviter d\'être vulnérable.')},
+    p0:{d:pens('Je ne suis jamais assez : assez bonne, assez productive, assez organisée.'),b:origine('Je ne suis jamais assez : assez bonne, assez productive, assez organisée.','Elle vient souvent d\'une exigence de perfection entendue très tôt. Elle te pousse à en faire toujours plus, à tes dépens.')},
+    p1:{d:pens('Les autres gèrent mieux que moi, je dois avoir un problème.'),b:origine('Les autres gèrent mieux que moi, je dois avoir un problème.','Tu compares ton intérieur chaotique à l\'extérieur lisse des autres. Tout le monde a un intérieur chaotique.')},
+    p2:{d:pens('Je suis trop sensible. Je devrais être plus forte.'),b:origine('Je suis trop sensible. Je devrais être plus forte.','Un message très répandu : les émotions seraient un signe de faiblesse. Elles sont un signe d\'humanité.')},
+    p3:{d:pens('J\'aurais dû réagir autrement. Je n\'aurais pas dû dire ça.'),b:origine('J\'aurais dû réagir autrement. Je n\'aurais pas dû dire ça.','La juge rejoue la scène en boucle. Elle croit t\'aider à apprendre, et elle t\'épuise.')},
+    p4:{d:pens('Je suis un fardeau pour les personnes que j\'aime.'),b:origine('Je suis un fardeau pour les personnes que j\'aime.','Elle vient souvent de moments où tes besoins ont été mis de côté. Avoir des besoins est humain.')},
+    b0:{d:crit('Tu as encore échoué. Tu n\'y arrives jamais vraiment.'),b:bien('Tu as encore échoué. Tu n\'y arrives jamais vraiment.','C\'était difficile. Tu as fait de ton mieux avec ce que tu avais.')},
+    b1:{d:crit('Regarde les autres, elles gèrent bien mieux que toi.'),b:bien('Regarde les autres, elles gèrent bien mieux que toi.','Tu as ton propre rythme. Ta progression t\'appartient.')},
+    b2:{d:crit('Tu es trop sensible. Tu exagères.'),b:bien('Tu es trop sensible. Tu exagères.','Ta sensibilité est une force. Ce que tu ressens est valide.')},
+    sY:{d:SCI_FRONT,b:'<p>Les études trouvent, chez les femmes, une douceur envers soi un peu plus basse que chez les hommes. L\'écart existe, et il est petit.</p><div class="src">Yarnell et al., 2015 (méta-analyse)</div><p>Ce que j\'en garde pour toi : cette dureté s\'est apprise. Une autre façon de te parler s\'apprend aussi.</p>'},
+    sK:{d:SCI_FRONT,b:'<p>Dans une série d\'études, des personnes se préparaient à une situation stressante. Celles qui se parlaient par leur prénom ou en « tu », plutôt qu\'en « je », prenaient plus de recul et voyaient la situation comme moins menaçante.</p><div class="src">Kross et al., 2014</div><p>Un tout petit changement de mots, et tu te parles comme à quelqu\'un d\'autre.</p>'},
+    sF:{d:SCI_FRONT,b:'<p>Une analyse de 27 essais contrôlés a regardé ce qui se passe quand des personnes apprennent à se traiter avec douceur. L\'autocritique et la rumination diminuent, avec un effet moyen sur l\'autocritique.</p><div class="src">Ferrari et al., 2019 (méta-analyse)</div><p>Les auteurs signalent que les études publiées peuvent embellir un peu le résultat. Je le garde donc comme une piste sérieuse, sans te promettre un résultat.</p>'}
+  };
+  /* ---------- Constructeurs ---------- */
+  function T(id,ch,html,extra){var s={id:id,ch:ch,type:'theorie',html:function(){return '<div class="corps-slide">'+(typeof html==='function'?html():html)+'</div>';}};if(extra)for(var k in extra)s[k]=extra[k];return s;}
+  function C(id,ch,lettre,mot,phr,emo,cls){return {id:id,ch:ch,type:'chap',bouton:'On y va',html:function(){return '<div class="chap '+(cls||'i')+'"><div class="lettre'+(emo?' emo':'')+'">'+lettre+'</div><div class="mot a" style="--d:3">'+mot+'</div><div class="phr a" style="--d:5">'+phr+'</div></div>';}};}
+  function Q(o){
+    return {id:o.id,ch:o.ch,type:'q',k:o.k,requis:o.requis,ok:o.ok,skip:o.skip,maj:o.maj,bind:o.bind,bouton:o.bouton,
+      html:function(){
+        return situChip(o.ch)+'<div class="carte-q a" style="--d:1">'
+          +'<div class="etiquette">'+(o.lab||'À toi')+'</div>'
+          +(o.rappel?o.rappel():'')
+          +'<div class="question">'+(typeof o.q==='function'?o.q():o.q)+'</div>'
+          +(o.sous?'<div class="sous">'+(typeof o.sous==='function'?o.sous():o.sous)+'</div>':'')
+          +(o.ex?ex(o.ex):'')
+          +(o.champ?o.champ():ta(o.k,o.ph,o.rows))
+          +(o.extra?o.extra():'')
+          +'</div>';
+      }};
+  }
+  function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
+
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
+  var FIL_N=8;
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
+  /* ---------- Thématique 8 : morceaux ---------- */
+  function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
+  /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
+  var VIE_CONNUE=false,VIE_EDIT=false;
+  function syncVie(){try{var v=JSON.parse(localStorage.getItem('alarenverse_vie')||'null');if(v&&Array.isArray(v.vie)&&v.vie.length){P.rep.vie=v.vie.slice();return true;}}catch(e){}return false;}
+  VIE_CONNUE=syncVie();
+  function facultatif(){return R().plus!=='oui';}
+
+  var Q_PHRASE="La phrase que ma voix critique me répète",Q_QUAND="Les situations où elle parle le plus fort",Q_CORPS="Ce que ça me fait",Q_APRES="Ce que je fais juste après",
+      Q_PROTEGE="Ce que ma voix essaie de m'éviter",Q_PRENOM="Je me parle par mon prénom",Q_AMIE="Ce que je dirais à mon amie",Q_RELIRE="Ce que ça me fait de me le dire",
+      Q_REPONSE="Ma réponse à ma voix",Q_DOUX="Mes phrases de douceur",Q_PERIODE="La période où cette voix s'est formée",Q_VISAGE="À qui elle ressemble",Q_AUTRES="Quand je parle comme elle aux autres",Q_FAITS="Ce que disent les faits";
+  function estVide(){var r=P.rep;return Object.keys(r).every(function(k){if(k==='vie')return true;var v=r[k];if(Array.isArray(v))return !v.length;return !plein(v);});}
+  /* Reprendre ce qui a déjà été répondu sur cet appareil (ancienne page) */
+  (function(){try{
+    var c=lireCarnet(),j=c.j8,r=P.rep;
+    if(j&&estVide()){
+      var plus=false;
+      (j.items||[]).forEach(function(it){
+        var q=String(it.q||''),v=String(it.r||'');if(!plein(v))return;
+        if(q===Q_PHRASE||/^Quelle est la phrase que ta voix critique/.test(q))r.phrase=v;
+        else if(q===Q_QUAND||/^Dans quelles situations elle parle/.test(q))r.quand=v;
+        else if(q===Q_CORPS||/^Quand elle parle, qu'est-ce que ça te fait/.test(q))r.corps=v;
+        else if(q===Q_APRES||/^Et qu'est-ce que tu fais, juste après/.test(q))r.apres=v;
+        else if(q===Q_PROTEGE||/^À quoi crois-tu qu'elle te sert/.test(q))r.protege=v;
+        else if(q===Q_PRENOM)r.amoi=v;
+        else if(q===Q_AMIE||/^Si ta meilleure amie vivait/.test(q))r.amie=v;
+        else if(q===Q_RELIRE||/^Qu'est-ce que ça te fait, de relire/.test(q))r.relire=v;
+        else if(q===Q_REPONSE)r.reponse=v;
+        else if(q===Q_PERIODE||/^À quelle période de ta vie/.test(q)){r.periode=v;plus=true;}
+        else if(q===Q_VISAGE||/^Si cette voix avait un ton ou un visage/.test(q)){r.visage=v;plus=true;}
+        else if(q===Q_AUTRES||/^Est-ce qu'il t'arrive de parler comme elle/.test(q)){r.autres=v;plus=true;}
+        else if(q===Q_FAITS||/^Reprends sa phrase du début/.test(q)){r.faits=v;plus=true;}
+      });
+      if(plus)r.plus='oui';
+    }
+    var z=(c.realise||{}).j8;if(z){['r1','r2','r3'].forEach(function(k){if(!plein(r[k])&&plein(z[k]))r[k]=z[k];});}
+    if(!P.pause&&!P.fini&&c.pause&&c.pause['jour8-voix-interieure'])P.pause=c.pause['jour8-voix-interieure'].date||new Date().toISOString();
+  }catch(e){}})();
+
+  function aVie(k){return (R().vie||[]).indexOf(k)>=0;}
+  function exVie(o){
+    var a=[],sans=!(R().vie||[]).length;
+    VIE.forEach(function(x){if(aVie(x[0])&&o[x[0]]&&a.length<2)a.push(o[x[0]]);});
+    var reste=o.tous.slice();while(a.length<2&&reste.length)a.push(reste.shift());
+    if(sans)reste=reste.concat([o.couple,o.salariee,o.seule]);
+    reste=reste.slice(0,sans?3:2);
+    return reste.length?exPlus(a.concat(reste)):ex(a);
+  }
+  function vieLigne(){
+    var v=R().vie||[];if(!VIE_CONNUE||!v.length)return '';
+    return '<div class="ma-vie a" style="--d:6">Tes exemples sont choisis pour ta vie<b>'+v.map(function(k){return lib(VIE,k);}).filter(plein).join(' · ')+'</b><button class="lien" data-t2="vie">Ma situation a changé</button></div>';
+  }
+
+  /* Sa phrase : elle la suit dans toute la thématique */
+  function nette(t){return String(t||'').trim().replace(/^[«"“”\s]+/,'').replace(/[»"“”\s]+$/,'');}
+  function phrase(){var p=nette(R().phrase);return p;}
+  function phraseAff(){return phrase()||PHRASE_DEF;}
+  function phraseBox(){
+    var p=phrase();
+    return '<div class="ma-phrase a" style="--d:1"><small>'+(p?'Ta phrase':'Un exemple, en attendant ta phrase')+'</small>« '+esc(phraseAff())+' »</div>';
+  }
+  function defusion(){return 'Je remarque que j\'ai la pensée : « '+phraseAff()+' »';}
+  function douxHTML(){
+    var sel=R().doux||[];
+    return '<div class="douxs">'+DOUX.map(function(x){return '<div class="doux-l"><small>'+x[1]+'</small><button class="pill'+(sel.indexOf(x[0])>=0?' sel':'')+'" data-m="doux" data-v="'+esc(x[0])+'">« '+x[2]+' »</button></div>';}).join('')+'</div>';
+  }
+  function douxListe(){return (R().doux||[]).map(function(k){var a=DOUX.filter(function(x){return x[0]===k;})[0];return a?a[2]:'';}).filter(plein);}
+  function geste(){
+    var r=R(),rep=plein(r.reponse)?nette(r.reponse):'';
+    return 'Quand ma voix critique parle, je dis : « Je remarque que j\'ai la pensée que… »'+(rep?'\nPuis je me réponds : « '+rep+' »':'\nPuis je me réponds comme je répondrais à une amie.');
+  }
+
+  /* Miroir vers le carnet : ses réponses restent visibles comme avant */
+  function itemsJ8(){
+    var items=[],r=R();
+    function add(q,v){if(plein(v))items.push({q:q,r:String(v).trim()});}
+    add(Q_PHRASE,r.phrase);add(Q_QUAND,r.quand);add(Q_CORPS,r.corps);add(Q_APRES,r.apres);add(Q_PROTEGE,r.protege);add(Q_PRENOM,r.amoi);
+    add(Q_AMIE,r.amie);add(Q_RELIRE,r.relire);add(Q_REPONSE,r.reponse);add(Q_DOUX,douxListe().join(' · '));
+    if(!facultatif()){add(Q_PERIODE,r.periode);add(Q_VISAGE,r.visage);add(Q_AUTRES,r.autres);add(Q_FAITS,r.faits);}
     return items;
   }
-  function sauver(){
+  function miroirJ8(){
     try{
-      var items=collecte(); if(!items.length)return;
-      var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');
-      var ancien=(c[JOUR]&&c[JOUR].items)||[],neuf={};
-      items.forEach(function(i){neuf[i.q]=1;});
-      c[JOUR]={titre:TITRE,date:new Date().toISOString(),items:ancien.filter(function(i){return !neuf[i.q];}).concat(items)};
+      var k='alarenverse_carnet',c=lireCarnet(),r=R(),items=itemsJ8();
+      if(items.length)c.j8={titre:'Sa voix intérieure',date:(c.j8&&c.j8.date)||new Date().toISOString(),items:items};
+      if(plein(r.r1)||plein(r.r2)||plein(r.r3)){
+        c.realise=c.realise||{};
+        c.realise.j8={titre:'Sa voix intérieure',date:(c.realise.j8&&c.realise.j8.date)||new Date().toISOString(),r1:(r.r1||'').trim(),r2:(r.r2||'').trim(),r3:(r.r3||'').trim()};
+      }
+      filMiroir(c);
       localStorage.setItem(k,JSON.stringify(c));
+      if((r.vie||[]).length&&(!VIE_CONNUE||VIE_EDIT))localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
     }catch(e){}
   }
-  var t;function bientot(){clearTimeout(t);t=setTimeout(sauver,600);}
-  document.addEventListener('input',bientot,true);
-  document.addEventListener('click',bientot,true);
-  window.addEventListener('pagehide',sauver);
-})();
-</script>
-<script>
-/* Ce que je réalise aujourd'hui : trois questions pour fermer la journée, rassemblées ensuite aux bilans et dans le carnet */
-(function(){
-  var N=8, EX=["Je réalise que je me parle comme on me parlait quand j'étais petite.", "Un pincement au ventre.", "J'ai envie de lâcher cette voix qui n'est pas la mienne."], CLE='j'+N;
-  var Q=[["Aujourd'hui, je réalise que…","Ce que je fais, ce que je porte, ce que je ne voyais pas."],["Quand je le vois, je ressens…",""],["Ce que j'ai envie de lâcher, ou de faire autrement…",""]];
-  var LAB=['Je réalise que','Je ressens',"J'ai envie de lâcher, ou de faire autrement"];
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}');}catch(e){return {};}}
-  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');}
-  function titre(){var p=document.title.split(' · ');return p.length>1?p[1]:'';}
-  function valeurs(){var v=[];for(var i=1;i<=3;i++){var el=document.getElementById('rl-'+i);v.push(el?el.value.trim():'');}return v;}
-  function sauver(){
-    try{
-      var v=valeurs(),c=lire();c.realise=c.realise||{};
-      if(v[0]||v[1]||v[2])c.realise[CLE]={titre:titre(),date:new Date().toISOString(),r1:v[0],r2:v[1],r3:v[2]};
-      else delete c.realise[CLE];
-      localStorage.setItem('alarenverse_carnet',JSON.stringify(c));
-      var ok=document.getElementById('rl-ok');if(ok)ok.style.opacity=(v[0]||v[1]||v[2])?1:0;
-    }catch(e){}
+  function effacerMiroir(){
+    try{var k='alarenverse_carnet',c=lireCarnet();delete c.j8;if(c.realise)delete c.realise.j8;filEffacer(c);localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+    syncVie();
   }
-  function installer(){
-    if(N===1&&location.hash==='#j30')return;
-    var fin=document.getElementById('phase-fin');if(!fin||document.getElementById('realise-jour'))return;
-    if(!document.getElementById('realise-style')){var st=document.createElement('style');st.id='realise-style';st.textContent=".realise-jour{background:linear-gradient(135deg,#faf5fc,#fdf7f9);border:1px solid rgba(160,128,200,0.3);border-left:4px solid #a080c8;border-radius:16px;padding:18px 18px 12px;margin:18px auto 8px;max-width:560px;width:100%;text-align:left;box-sizing:border-box}.rl-label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7d5fa8;margin-bottom:8px}.rl-intro{font-family:'Jost',sans-serif;font-size:15px;color:#5d4868;line-height:1.6;margin-bottom:10px}.rl-ex{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.6;color:#6d5878;background:rgba(255,255,255,0.7);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 12px}.rl-q{font-family:'Lora',serif;font-size:16px;color:#3d2d50;margin:10px 0 6px;line-height:1.4}.rl-t{width:100%;box-sizing:border-box;border:2px solid rgba(160,128,200,0.28);border-radius:12px;padding:11px 14px;font-size:16px;font-family:'Lora',serif;color:#3d2d50;background:white;outline:none;resize:vertical;line-height:1.6;margin:0}.rl-t:focus{border-color:#a080c8}.rl-ok{font-family:'Jost',sans-serif;font-size:13px;color:#7d5fa8;opacity:0;transition:opacity .3s;text-align:right;min-height:18px;margin-top:4px}";document.head.appendChild(st);}
-    var box=document.createElement('div');box.className='realise-jour';box.id='realise-jour';
-    var h='<div class="rl-label">✍️ Ce que je réalise aujourd\'hui</div>'
-      +'<div class="rl-intro">Avant de refermer cette journée. Une ligne suffit, tu remplis ce qui te parle.</div>'
-      +'<div class="rl-ex">Par exemple : « '+EX[0]+' » « '+EX[1]+' » « '+EX[2]+' »</div>';
-    for(var i=0;i<3;i++)h+='<div class="rl-q">'+Q[i][0]+'</div><textarea class="rl-t" id="rl-'+(i+1)+'" rows="2" placeholder="'+Q[i][0].replace('…','...')+'"></textarea>';
-    box.innerHTML=h+'<div class="rl-ok" id="rl-ok">Gardé dans ton carnet ✓</div>';
-    var ancre=document.getElementById('preuve-jour')||fin.querySelector('button[onclick^="telechargerReponses"]');
-    if(ancre&&ancre.parentNode)ancre.parentNode.insertBefore(box,ancre);else fin.appendChild(box);
-    var r=(lire().realise||{})[CLE]||{},t;
-    ['r1','r2','r3'].forEach(function(k,i){var el=document.getElementById('rl-'+(i+1));el.value=r[k]||'';
-      el.addEventListener('input',function(){clearTimeout(t);t=setTimeout(sauver,400);});el.addEventListener('blur',sauver);});
-    var ok=document.getElementById('rl-ok');ok.style.opacity=(r.r1||r.r2||r.r3)?1:0;
-    window.addEventListener('pagehide',sauver);
+
+  /* ---------- Les slides ---------- */
+  var SL=[
+    {id:'cover',ch:'o',type:'cover',nonav:true,html:function(){
+      var fini=P.fini,enCours=!fini&&P.last>0,pause=!fini&&!!P.pause;
+      var b=fini?'<button class="btn" data-act="carte">Voir ma carte</button><button class="lien" data-act="revoir">Revoir la thématique</button>'
+        :enCours?'<button class="btn" data-act="reprendre">Reprendre où j\'en étais</button><button class="lien" data-act="revoir">Recommencer du début</button>'
+        :'<button class="btn" data-act="commencer">Je commence</button>';
+      if(pause)b='<div class="pause-box"><div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p></div><button class="btn" data-act="fermer">Fermer la page</button><p class="pause-msg" id="pause-msg" hidden></p><button class="lien" data-act="depause">Finalement, je veux bien regarder</button>';
+      else if(!fini)b+='<button class="lien pause-l" data-act="pause">🌙 Ce thème, c\'est trop pour moi en ce moment</button>';
+      return '<div class="cover"><div class="cov-pap">🪞</div>'
+        +'<div class="surtitre a" style="--d:1">L\'Effet Papillon · Thématique 8</div>'
+        +'<h1 class="a" style="--d:2">Ta voix intérieure</h1>'
+        +'<div class="cov-mots a" style="--d:3">Ta voix · Ce qu\'elle protège · La distance · Ta réponse</div>'
+        +'<p class="txt a" style="--d:4">Tu l\'entends sûrement. Celle qui dit que tu aurais dû faire mieux, que les autres y arrivent et toi non. Ici, tu la regardes en face, avec curiosité.</p>'
+        +'<div class="a" style="--d:5">'+b+'</div>'
+        +'<p class="hint a" style="--d:6">Garde-toi une vingtaine de minutes au calme. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p></div>';
+    }},
+    T('t0','o','<p class="grand petit a">Ta voix critique est une construction.</p>'
+      +'<p class="txt a" style="--d:1">Elle s\'est fabriquée petit à petit, avec tes expériences, les phrases entendues, les attentes autour de toi. Elle s\'est installée, et tu peux apprendre à lui répondre.</p>'
+      +pilote('Lorsque tu te critiques, tu ne l\'entends même plus.',2)),
+    T('t1','o',function(){return '<div class="petit-titre a">Ce que tu vas faire</div>'
+      +'<div class="gains"><div class="gain a" style="--d:1"><b>1 · Ta voix</b>Tu la reconnais sous ses trois visages, et tu notes sa phrase préférée.</div>'
+      +'<div class="gain a" style="--d:2"><b>2 · Ce qu\'elle protège</b>Tu regardes à quoi elle t\'a servi.</div>'
+      +'<div class="gain a" style="--d:3"><b>3 · La distance</b>Deux gestes pour changer de place par rapport à elle.</div>'
+      +'<div class="gain a" style="--d:4"><b>4 · Ta réponse</b>Tu lui réponds comme tu répondrais à une amie.</div></div>'
+      +'<p class="txt a" style="--d:5">À la fin, tu repars avec ta carte « Ma voix, ma réponse ».</p>'
+      +vieLigne();}),
+    Q({id:'qv',ch:'o',k:'vie',lab:'Avant de commencer · Ta vie',skip:function(){return VIE_CONNUE&&!VIE_EDIT;},ok:function(){return (R().vie||[]).length>0;},q:'Où en es-tu dans ta vie, en ce moment ?',sous:'Coche tout ce qui te correspond. Tes exemples seront choisis pour ta vie à toi.',
+      champ:function(){return '<div class="vie">'+pills('vie',VIE)+'</div>';}}),
+
+    C('c1c','c1','1','Ta voix','La reconnaître sous ses trois visages.'),
+    T('c1a','c1',function(){return '<div class="petit-titre a">Les trois visages de ta voix critique</div>'
+      +'<p class="txt a" style="--d:1">Elle ne prend pas toujours la même forme. Retourne chaque carte pour l\'entendre.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('v'+n,'ph')+'</div>';}).join('')
+      +'<p class="txt a" style="--d:5">Ces trois voix parlent comme si elles disaient la vérité. Ce sont des pensées, et une pensée se regarde passer sans qu\'on la croie.</p>';}),
+    T('c1b','c1',function(){return '<div class="petit-titre a">Ces pensées, tu les reconnais ?</div>'
+      +'<p class="txt a" style="--d:1">Beaucoup de femmes se les répètent. Retourne celles qui te parlent pour voir d\'où elles viennent.</p>'
+      +[0,1,2,3,4].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('p'+n,'ph pens')+'</div>';}).join('');}),
+    Q({id:'qphrase',ch:'c1',k:'phrase',lab:'À toi · Sa phrase préférée',ok:function(){return plein(R().phrase);},q:'Quelle phrase ta voix critique te répète le plus souvent ?',sous:'Écris-la telle quelle, sans la filtrer. Elle va te suivre dans toute la thématique.',
+      champ:function(){return ex(['Tu n\'es jamais assez.','Tu aurais dû faire mieux.','Pour qui tu te prends ?','Arrête, tu es trop sensible.'])+ta('phrase','Ma voix critique me dit souvent...',2);}}),
+    Q({id:'qquand',ch:'c1',k:'quand',lab:'À toi · Quand elle parle',ok:function(){return plein(R().quand);},q:'Dans quelles situations parle-t-elle le plus fort ?',
+      champ:function(){return exVie(EX.quand)+ta('quand','Elle parle le plus fort quand...');}}),
+    Q({id:'qeffet',ch:'c1',k:'corps',lab:'À toi · Ce qu\'elle te fait',ok:function(){return plein(R().corps)||plein(R().apres);},q:'Quand elle parle, qu\'est-ce que ça te fait ?',sous:'Dans ton corps, dans ton énergie. Puis ce que tu fais juste après.',
+      champ:function(){return '<div class="rl"><div class="mini-l">Ce que ça me fait</div>'+ex(['Ma poitrine se serre, et je me sens toute petite.','Je me raidis, puis je n\'ai plus envie de rien.'])+ta('corps','Dans mon corps, dans mon énergie...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que je fais juste après</div>'+ex(['Je travaille encore plus.','Je m\'excuse pour tout, y compris quand rien n\'est de ma faute.'])+ta('apres','Ensuite, je...',2)+'</div>';}}),
+
+    C('c2c','c2','2','Ce qu\'elle protège','Elle a d\'abord été une stratégie.',false,'r'),
+    T('c2a','c2','<div class="petit-titre a">Ta voix critique essaie de te protéger</div>'
+      +'<p class="txt a" style="--d:1">Ton cerveau est fait pour repérer ce qui ne va pas : les erreurs, les dangers, les ratés. C\'est un vieux réflexe de survie.</p>'
+      +'<p class="txt a" style="--d:2">Ta voix critique a été une stratégie. Elle devançait la critique des autres, pour qu\'elle fasse moins mal.</p>'
+      +'<div class="doux-box a" style="--d:3">💡 C\'est ton mode survie qui parle. Elle te protège maladroitement, avec de bonnes intentions au départ.</div>'),
+    T('c2b','c2',function(){return '<div class="petit-titre a">Ce qui la nourrit</div>'
+      +'<p class="txt a" style="--d:1">Chez les femmes, cette voix est souvent nourrie par des phrases qu\'on a toutes entendues : sois parfaite, sois disponible, ne prends pas trop de place, ne te plains pas. À force, ça s\'imprime.</p>'
+      +'<div class="a" style="--d:2">'+flip('sY','sci')+'</div>';}),
+    Q({id:'qprotege',ch:'c2',k:'protege',lab:'À toi · Ce qu\'elle t\'évite',ok:function(){return plein(R().protege);},q:'Qu\'est-ce que ta voix essaie de t\'éviter ?',sous:'À quoi te sert-elle ? Que se passerait-il si elle se taisait ?',
+      champ:function(){return exVie(EX.protege)+ta('protege','Elle essaie de m\'éviter...');}}),
+
+    C('c3c','c3','3','Prendre de la distance','Deux gestes, sur ta phrase.',false,'b'),
+    Q({id:'qdefu',ch:'c3',k:'defu',lab:'Geste 1 · Je remarque que…',ok:function(){return plein(R().defu);},q:'Dis-la autrement',sous:'Tu ne te bats pas contre ta phrase. Tu changes de place par rapport à elle.',
+      champ:function(){return '<div class="avant-apres"><div class="aa-l"><small>Ta voix dit</small>« '+esc(phraseAff())+' »</div><div class="aa-f">↓</div><div class="aa-l apres"><small>Tu dis</small>'+esc(defusion())+'</div></div>'
+        +(phrase()?'':'<p class="hint">C\'est un exemple. Tu peux revenir écrire ta phrase à toi quand tu veux.</p>')
+        +'<p class="txt">Dis-le à voix haute si tu peux : chez toi, dans ta voiture, dans ta salle de bain.</p>'
+        +'<div class="rl"><div class="mini-l">Qu\'est-ce que ça change, de le dire comme ça ?</div>'+opts('defu',DEFU)+'</div>';}}),
+    SCI('c3s','c3','sK'),
+    Q({id:'qprenom',ch:'c3',k:'amoi',lab:'Geste 2 · Ton prénom',ok:function(){return plein(R().amoi);},q:'Parle-toi par ton prénom',sous:'Comme tu parlerais à quelqu\'un que tu aimes bien. Commence ta phrase par ton prénom.',
+      champ:function(){return ex(['Sophie, là c\'est beaucoup. De quoi as-tu besoin, maintenant ?','Léa, tu as fait ce que tu pouvais aujourd\'hui.'])+ta('amoi','Mon prénom, puis ce que j\'ai besoin d\'entendre...');}}),
+
+    C('c4c','c4','4','Ta réponse','La même honnêteté, sans la dureté.',false,'a'),
+    T('c4a','c4',function(){return '<div class="petit-titre a">Deux voix pour une même situation</div>'
+      +'<p class="txt a" style="--d:1">La douceur envers toi, c\'est te traiter comme tu traites, sans réfléchir, quelqu\'un que tu aimes. Retourne chaque carte pour entendre l\'autre voix.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('b'+n,'ph pens')+'</div>';}).join('')
+      +'<div class="doux-box a" style="--d:5">💡 La voix bienveillante garde la même honnêteté que la voix critique, sans la cruauté. Quand ça va mal, elle le dit aussi.</div>';}),
+    T('c4b','c4',function(){return '<div class="petit-titre a">Pourquoi le ton compte autant que les mots</div>'
+      +'<p class="txt a" style="--d:1">Selon le modèle du psychologue Paul Gilbert, la voix critique met ton corps en alerte, comme face à un danger. La voix bienveillante apaise, comme quand quelqu\'un qu\'on aime nous console.</p>'
+      +'<div class="a" style="--d:2">'+flip('sF','sci')+'</div>';}),
+    Q({id:'qamie',ch:'c4',k:'amie',lab:'À toi · Le test de l\'amie',ok:function(){return plein(R().amie)||plein(R().relire);},q:'Si ta meilleure amie vivait ce que tu vis, que lui dirais-tu ?',sous:'Écris-lui une vraie réponse bienveillante, puis relis-la en te l\'adressant.',
+      champ:function(){return ex(['Tu as fait de ton mieux avec ce que tu avais ce jour-là.','Je te trouve épuisée, et courageuse.'])+ta('amie','Je lui dirais...')
+        +'<div class="rl"><div class="mini-l">Qu\'est-ce que ça te fait, de relire ces mots pour toi ?</div>'+ta('relire','Quand je me les adresse...',2)+'</div>';}}),
+    Q({id:'qrep',ch:'c4',k:'reponse',lab:'À toi · Ta réponse',ok:function(){return plein(R().reponse);},q:'Que réponds-tu à ta voix ?',sous:'Une phrase qui affirme, sans « ne… pas ». Tu dis ce qui est vrai pour toi.',
+      champ:function(){return phraseBox()+ex(['J\'en fais déjà beaucoup.','J\'ai fait de mon mieux avec l\'énergie que j\'avais ce jour-là.','Je vois seulement la surface des autres.'])+ta('reponse','Je lui réponds...',2);}}),
+    Q({id:'qdoux',ch:'c4',k:'doux',lab:'À toi · Tes phrases de douceur',ok:function(){return (R().doux||[]).length>0;},q:'Quelles phrases gardes-tu ?',sous:'Choisis celles qui te parlent. Tu peux te les dire à voix haute, ou dans ta tête.',
+      champ:function(){return douxHTML()+'<div class="doux-box">🌱 Si la douceur sonne faux ou te met mal à l\'aise, c\'est fréquent chez celles qui sont très dures avec elles-mêmes. Ça s\'apaise avec la pratique.</div>';}}),
+    {id:'pl0',ch:'c4',type:'theorie',nonav:true,html:function(){
+      return '<div class="corps-slide"><div class="emoji-hero a">🪞</div><p class="grand petit a" style="--d:1;text-align:center">L\'essentiel est fait.</p>'
+        +'<p class="txt a" style="--d:2;text-align:center">Tu peux t\'arrêter ici et découvrir ta carte.</p>'
+        +'<p class="txt a" style="--d:3;text-align:center">Si tu as encore quelques minutes, tu peux aller plus loin : d\'où vient ta voix, et ce que disent les faits.</p>'
+        +'<div class="a" style="--d:4"><button class="btn" data-t2="fin">Je découvre ma carte</button><button class="btn second" data-t2="plus">Je vais plus loin (facultatif)</button><button class="lien" data-t2="retour">← Retour</button></div></div>';
+    }},
+    Q({id:'p1',ch:'c4',k:'periode',lab:'Pour aller plus loin · D\'où elle vient',skip:facultatif,q:'À quelle période de ta vie cette voix s\'est-elle formée ?',sous:'Une intuition, une image ou un souvenir suffit.',
+      champ:function(){return ex(['À l\'école, quand seules les bonnes notes comptaient à la maison.','À mon premier travail, avec une cheffe qui ne disait jamais merci.','Adolescente, quand on commentait sans arrêt mon corps.'])+ta('periode','Je crois qu\'elle s\'est formée...');}}),
+    Q({id:'p2',ch:'c4',k:'visage',lab:'Pour aller plus loin · D\'où elle vient',skip:facultatif,q:'Si cette voix avait un ton ou un visage, à qui ressemblerait-elle ?',
+      champ:function(){return ex(['Au ton d\'un entraîneur que j\'ai eu pendant des années.','À personne en particulier, plutôt à toutes les remarques entendues sur mon corps.','Au ton de ma mère quand je rapportais une mauvaise note.'])+ta('visage','Elle ressemble...');}}),
+    Q({id:'p3',ch:'c4',k:'autres',lab:'Pour aller plus loin · Ce qu\'elle devient',skip:facultatif,q:'T\'arrive-t-il de parler comme elle aux autres ?',sous:'À tes proches, à tes collègues, à tes enfants si tu en as.',
+      champ:function(){return ex(['Avec les autres, je suis douce. C\'est seulement avec moi que je suis dure.','Oui, avec ma collègue. Je m\'entends lui dire “applique-toi un peu”.'])+ta('autres','Avec les autres, je...');}}),
+    Q({id:'p4',ch:'c4',k:'faits',lab:'Pour aller plus loin · Les faits',skip:facultatif,q:'Reprends ta phrase. Que disent les faits ?',sous:'Qu\'est-ce qui pourrait la rendre fausse ?',
+      champ:function(){return phraseBox()+ex(['« Tu n\'es jamais assez » : ces derniers jours, j\'ai tenu mon travail et ma maison. Je suis une femme qui fait beaucoup.','« Tu aurais dû faire mieux » : j\'ai fait avec l\'énergie que j\'avais ce jour-là.'])+ta('faits','Les faits disent...');}}),
+
+    C('fc','f','🪞','Ta voix intérieure','Regarde ce que tu viens de poser.',true,'f'),
+    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3)||!vide(r.fil);},maj:filMaj,html:function(){
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">Avant de finir</div>'
+        +'<div class="question">Ce que je réalise</div>'
+        +'<div class="sous">Tu viens de regarder ta voix critique en face. Prends une minute pour noter ce que ça t\'apprend sur toi.</div>'
+        +ex(['Je réalise que je ne laisserais personne parler ainsi à une amie.','Je réalise que je me parle comme on me parlait quand j\'étais petite.'])
+        +'<div class="rl"><div class="mini-l">Je réalise que</div>'+ta('r1','Ce que je fais, ce que je porte, ce que je ne voyais pas...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Quand je le vois, je ressens</div>'+ta('r2','Par exemple : un pincement au ventre, et du soulagement.',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que j\'ai envie de lâcher, ou de faire autrement</div>'+ta('r3','Par exemple : cette voix dure que je prenais pour la mienne.',2)+'</div>'
+        +filHTML()
+        +'</div>';
+    }},
+    {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ8();},html:function(){
+      return '<div class="fin-intro"><p class="grand petit a">Tu viens de répondre à ta voix 🪞</p><p class="txt a" style="--d:1">Tu l\'as regardée en face, tu as vu ce qu\'elle protège, et tu lui as répondu avec tes mots.</p></div>'
+        +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<div class="doux-box a" style="--d:4">🔑 Ta voix critique n\'est pas la vérité. Une question aide à le voir : « Est-ce que je dirais ça à une amie que j\'aime ? » Si la réponse est non, tu mérites exactement la même douceur qu\'elle.</div>'
+        +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>Le mouvement.</div>'
+        +'<button class="lien" data-act="revoir">Revoir la thématique</button>'
+        +'<button class="lien" data-act="effacer">Effacer mes réponses de cette thématique</button>'
+        +'<div class="sources"><b>Sources</b><br>Kross, E., Bruehlman-Senecal, E., Park, J., Burson, A., Dougherty, A., Shablack, H., Bremner, R., Moser, J. &amp; Ayduk, O. (2014). Self-talk as a regulatory mechanism: How you do it matters. Journal of Personality and Social Psychology, 106(2), 304-324.<br>Ferrari, M., Hunt, C., Harrysunker, A., Abbott, M. J., Beath, A. P. &amp; Einstein, D. A. (2019). Self-compassion interventions and psychosocial outcomes: A meta-analysis of RCTs. Mindfulness, 10(8), 1455-1473.<br>Yarnell, L. M., Stafford, R. E., Neff, K. D., Reilly, E. D., Knox, M. C. &amp; Mullarkey, M. (2015). Meta-analysis of gender differences in self-compassion. Self and Identity, 14(5), 499-520.<br>Gilbert, P. (2009). Introducing compassion-focused therapy. Advances in Psychiatric Treatment, 15(3), 199-208.<br>Gilbert, P., McEwan, K., Matos, M. &amp; Rivis, A. (2011). Fears of compassion: Development of three self-report measures. Psychology and Psychotherapy, 84(3), 239-255.</div>';
+    }}
+  ];
+  var IDX={};SL.forEach(function(s,n){IDX[s.id]=n;});
+  var STATIONS=[0,IDX.c1c,IDX.c2c,IDX.c3c,IDX.c4c];
+  var CHS={o:0,c1:1,c2:2,c3:3,c4:4,f:4};
+
+  /* ---------- Carte ---------- */
+  function ligne(l,t){return plein(t)?'<div class="tk-l"><div class="tk-k">'+l+'</div><div class="tk-v">'+escBr(t)+'</div></div>':'';}
+  function sec(titre,lettre,contenu){return contenu?'<div class="tk-sec"><div class="tk-h">'+(lettre?'<b>'+lettre+'</b>':'')+titre+'</div>'+contenu+'</div>':'';}
+  function carteHTML(){
+    var r=R(),p=phrase();
+    var h='<div class="ticket" data-nom="ma-voix-ma-reponse"><div class="tk-top"><div class="tk-sur">L\'Effet Papillon · Thématique 8</div><div class="tk-titre">Ma voix, ma réponse</div><div class="tk-date">'+dateFr(P.date)+'</div></div>';
+    h+=sec('Ma voix','1',ligne('Ce qu\'elle me répète',p?'« '+p+' »':'')+ligne('Quand elle parle le plus fort',r.quand)+ligne('Ce que ça me fait',r.corps)+ligne('Ce que je fais juste après',r.apres));
+    h+=sec('Ce qu\'elle protège','2',ligne('Ce qu\'elle essaie de m\'éviter',r.protege));
+    h+=sec('Ma distance','3',ligne('Je la dis autrement',p?defusion():'')+ligne('Je me parle par mon prénom',r.amoi));
+    h+=sec('Ma réponse','4',ligne('À mon amie, je dirais',r.amie)+ligne('Ce que ça me fait de me le dire',r.relire)+ligne('Ce que je réponds à ma voix',r.reponse)+ligne('Mes phrases de douceur',douxListe().join('\n'))+ligne('Mon geste en conscience',geste()));
+    if(!facultatif())h+=sec('Pour aller plus loin','✦',ligne('Quand elle s\'est formée',r.periode)+ligne('À qui elle ressemble',r.visage)+ligne('Quand je parle comme elle',r.autres)+ligne('Ce que disent les faits',r.faits));
+    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
+    h+='<div class="tk-phrase">Je me parle comme à quelqu\'un que j\'aime.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
+    return h;
   }
-  /* Les réponses de la carte rejoignent aussi le fichier « Télécharger mes réponses » du jour */
-  if(!window.__realiseBlob){
-    window.__realiseBlob=1;var B=window.Blob;
-    var section=function(){
-      var v=valeurs();if(!(v[0]||v[1]||v[2]))return '';
-      var s='<div data-realise="1" style="margin-top:26px;"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#a080c8;margin-bottom:8px;">Ce que je réalise aujourd\'hui</div>';
-      v.forEach(function(x,i){if(x)s+='<div style="background:#f8f3fb;border-left:3px solid #a080c8;border-radius:8px;padding:12px 16px;margin-bottom:10px;"><div style="font-size:11px;color:#9a84a8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+LAB[i]+'</div><div style="font-size:15px;line-height:1.6;">'+esc(x)+'</div></div>';});
-      return s+'</div>';
-    };
-    var NB=function(parts,opts){
-      try{
-        if(parts&&parts.length===1&&typeof parts[0]==='string'&&/text\/html/.test((opts&&opts.type)||'')
-           &&parts[0].indexOf('data-realise')<0&&parts[0].indexOf('<h1>Mon carnet</h1>')<0){
-          var k=parts[0].lastIndexOf('<div class="footer"'),s=section();
-          if(k>-1&&s)parts=[parts[0].slice(0,k)+s+parts[0].slice(k)];
-        }
-      }catch(e){}
-      return new B(parts,opts);
-    };
-    NB.prototype=B.prototype;window.Blob=NB;
+  function telecharger(){
+    var tk=document.querySelector('.ticket');if(!tk)return;
+    var css=document.getElementById('css-ticket').textContent;
+    var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ma voix, ma réponse · L\'Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{padding:24px 16px;background:#fdf6f0}'+css+'</style></head><body>'+tk.outerHTML+'</body></html>';
+    try{var bl=new Blob([html],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='ma-voix-ma-reponse.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installer);else installer();
-})();
-</script>
-<style id="pause-theme-css">
-  .pause-lien{display:block;margin:14px auto 0;background:none;border:none;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.5;color:#7a6a88;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
-  .card.en-pause>:not(.pause-box){display:none !important}
-  .pause-box{display:none;text-align:center}
-  .card.en-pause>.pause-box{display:block}
-  .pause-box .pause-emo{font-size:34px;line-height:1;margin-bottom:12px}
-  .pause-box p{font-size:17px;line-height:1.7;margin:0 0 10px}
-  .pause-box .btn{margin-left:auto;margin-right:auto}
-  .pause-box .pause-msg{font-size:16.5px;line-height:1.6;font-style:normal;color:#4a3f5a;background:#f6f1fa;border-radius:16px;padding:13px 15px;margin:14px 0 4px}
-</style>
-<script id="pause-theme">
-(function(){
-  var carte=document.querySelector('#phase-intro .card');if(!carte)return;
-  var btn=carte.querySelector('.btn');if(!btn)return;
-  var cle=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||document.title;
-  var lab=carte.querySelector('.label');var titre=lab?lab.textContent.trim():document.title;
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
-  function ecrire(on){try{var c=lire();c.pause=c.pause||{};if(on)c.pause[cle]={titre:titre,date:new Date().toISOString()};else delete c.pause[cle];localStorage.setItem('alarenverse_carnet',JSON.stringify(c));}catch(e){}}
-  var lien=document.createElement('button');lien.type='button';lien.className='pause-lien';
-  lien.textContent='🌙 Ce thème, c\'est trop pour moi en ce moment';
-  btn.insertAdjacentElement('afterend',lien);
-  var box=document.createElement('div');box.className='pause-box';
-  box.innerHTML='<div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p><button type="button" class="btn pause-fermer">Fermer la page</button><p class="pause-msg" hidden></p><button type="button" class="pause-lien pause-reprendre">Finalement, je veux bien regarder</button>';
-  carte.appendChild(box);
-  function pause(on){carte.classList.toggle('en-pause',on);ecrire(on);box.querySelector('.pause-fermer').style.display='';box.querySelector('.pause-msg').hidden=true;try{window.scrollTo(0,0);}catch(e){}}
-  lien.addEventListener('click',function(){pause(true);});
-  box.querySelector('.pause-reprendre').addEventListener('click',function(){pause(false);});
-  box.querySelector('.pause-fermer').addEventListener('click',function(){
-    var msg=box.querySelector('.pause-msg'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
-    msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';
-    msg.hidden=false;this.style.display='none';
+
+  /* ---------- Moteur ---------- */
+  var scene=document.getElementById('scene'),nav=document.getElementById('nav'),btnS=document.getElementById('btnSuivant'),btnR=document.getElementById('btnRetour');
+  var pap=document.getElementById('pap'),plein_=document.getElementById('plein');
+  var sts=[].slice.call(document.querySelectorAll('.st'));
+  function root(){return scene.firstElementChild;}
+  function remplir(rt){rt.querySelectorAll('textarea[data-k],input[type=text][data-k]').forEach(function(el){var x=get(el.dataset.k);el.value=(x==null?'':x);});}
+  function majSlide(){
+    var rt=root(),s=SL[P.i];if(!rt)return;
+    rt.querySelectorAll('.pill[data-m]').forEach(function(p){p.classList.toggle('sel',(get(p.dataset.m)||[]).indexOf(p.dataset.v)>=0);});
+    rt.querySelectorAll('.opt[data-o]').forEach(function(p){p.classList.toggle('sel',get(p.dataset.o)===p.dataset.v);});
+    rt.querySelectorAll('[data-autre]').forEach(function(el){el.style.display=(get(el.dataset.autre)||[]).indexOf('autre')>=0?'block':'none';});
+    if(s.maj)s.maj(rt);
+    fixTypo(rt);majNav();
+  }
+  function estRempli(s){return s.ok?s.ok():(s.k?rempli(s.k):true);}
+  function majNav(){
+    var s=SL[P.i];
+    nav.style.display=s.nonav?'none':'flex';
+    btnR.style.visibility=P.i===0?'hidden':'visible';
+    var f=estRempli(s);
+    btnS.disabled=!!s.requis&&!f;
+    btnS.textContent=s.bouton||((s.k||s.ok)&&!s.requis&&!f?'Je passe':'Continuer');
+  }
+  function majRail(){
+    var s=SL[P.i],frac=Math.min(1,P.i/IDX.carte);
+    pap.style.left=(10+frac*80)+'%';plein_.style.width=(frac*80)+'%';
+    var ch=CHS[s.ch];
+    sts.forEach(function(b,n){b.classList.toggle('fait',P.i>=STATIONS[n]);b.classList.toggle('ici',ch===n);b.disabled=STATIONS[n]>P.max;});
+  }
+  function rendre(){
+    var s=SL[P.i];
+    scene.innerHTML='<div class="slide s-'+s.type+'" data-id="'+s.id+'">'+s.html()+'</div>';
+    var rt=root();remplir(rt);if(s.bind)s.bind(rt);majSlide();majRail();window.scrollTo(0,0);
+  }
+  function aller(j){
+    P.i=Math.max(0,Math.min(SL.length-1,j));
+    if(P.i>0){P.last=P.i;P.max=Math.max(P.max||0,P.i);}
+    sauver();miroirJ8();rendre();
+  }
+  function suivant(){if(btnS.disabled)return;var j=P.i+1;while(j<SL.length&&SL[j].skip&&SL[j].skip())j++;aller(j);}
+  function precedent(){var j=P.i-1;while(j>0&&SL[j].skip&&SL[j].skip())j--;aller(j);}
+  btnS.addEventListener('click',suivant);
+  btnR.addEventListener('click',precedent);
+  sts.forEach(function(b,n){b.addEventListener('click',function(){if(!b.disabled)aller(STATIONS[n]);});});
+
+  scene.addEventListener('input',function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.k)return;
+    set(el.dataset.k,el.type==='range'?+el.value:el.value);sauver();
+    if(el.type==='range')majSlide();
+    else{
+      var m=el.closest('.moment');if(m){var n=el.dataset.k.split('.')[1],x=R().moments[+n]||{};m.classList.toggle('plein',plein(x.fait)||plein(x.appris));}
+      majNav();
+    }
+  });
+  scene.addEventListener('pointerup',function(e){
+    var el=e.target;if(el.type==='range'&&el.dataset.k&&vide(get(el.dataset.k))){set(el.dataset.k,+el.value);sauver();majSlide();}
+  });
+  scene.addEventListener('click',function(e){
+    var t=e.target;
+    var p=t.closest('.pill[data-m]');
+    if(p){var k=p.dataset.m,a=(get(k)||[]).slice(),i=a.indexOf(p.dataset.v),mx=+(p.parentNode.dataset.max||0);if(i>=0)a.splice(i,1);else if(mx&&a.length>=mx){var mm=root().querySelector('.max-msg');if(mm){mm.hidden=false;clearTimeout(mm._t);mm._t=setTimeout(function(){mm.hidden=true;},2800);}return;}else a.push(p.dataset.v);set(k,a);
+      sauver();majSlide();return;}
+    var o=t.closest('.opt[data-o]');
+    if(o){set(o.dataset.o,o.dataset.v);sauver();majSlide();return;}
+    var f=t.closest('.flip');
+    if(f){
+      var id=f.dataset.flip;if(f.classList.contains('anim'))return;
+      f.classList.add('anim');
+      setTimeout(function(){
+        P.cartes[id]=!P.cartes[id];sauver();
+        f.classList.remove('devant','dos');f.classList.add(P.cartes[id]?'dos':'devant');
+        f.querySelector('.face').innerHTML=P.cartes[id]?FL[id].b:FL[id].d;
+        fixTypo(f);requestAnimationFrame(function(){f.classList.remove('anim');});
+      },170);
+      return;
+    }
+    var ac=t.closest('[data-act]');
+    if(ac)action(ac.dataset.act,ac);
+  });
+
+  function miroirPause(){
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');c.pause=c.pause||{};
+      if(P.pause)c.pause['jour8-voix-interieure']={titre:'Ta voix intérieure',date:P.pause};else delete c.pause['jour8-voix-interieure'];
+      localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+  }
+  function fermerPage(){
+    var msg=document.getElementById('pause-msg'),bt=document.querySelector('[data-act="fermer"]'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    if(msg){msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';msg.hidden=false;fixTypo(msg);}
+    if(bt)bt.style.display='none';
     if(cadre)return;
     setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  }
+  function action(act,el){
+    if(act==='pause'){P.pause=new Date().toISOString();sauver();miroirPause();rendre();return;}
+    if(act==='depause'){delete P.pause;sauver();miroirPause();rendre();return;}
+    if(act==='fermer'){fermerPage();return;}
+    if(act==='plusEx'){var n=el.nextElementSibling;if(n){n.hidden=false;fixTypo(n);}el.remove();return;}
+    if(act==='commencer'||act==='revoir'){aller(1);}
+    else if(act==='reprendre'){aller(P.last||1);}
+    else if(act==='carte'){aller(IDX.carte);}
+    else if(act==='dl'){telecharger();}
+    else if(act==='effacer'){
+      if(el.dataset.sure){S.t8=nouveau();P=S.t8;effacerMiroir();sauver();aller(0);}
+      else{el.dataset.sure='1';el.textContent='Sûre ? Touche encore pour effacer tes réponses';}
+    }
+  }
+
+  /* Le passage facultatif « Pour aller plus loin » */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t2]');if(!b)return;var a=b.dataset.t2;
+    if(a==='plus'){set('plus','oui');sauver();aller(P.i+1);}
+    else if(a==='fin'){set('plus','non');sauver();aller(IDX.fc);}
+    else if(a==='retour'){precedent();}
+    else if(a==='vie'){VIE_EDIT=true;aller(IDX.qv);}
   });
-  var c=lire();if(c.pause&&c.pause[cle])carte.classList.add('en-pause');
+  /* Le portrait : une réponse, et on passe à la suivante */
+  var autoT=0;
+  scene.addEventListener('click',function(e){
+    var o=e.target.closest('.opt[data-o]');if(!o)return;var s=SL[P.i];if(!s.auto)return;var id=s.id;
+    clearTimeout(autoT);autoT=setTimeout(function(){if(SL[P.i].id===id)suivant();},420);
+  });
+  window.addEventListener('pagehide',miroirJ8);
+
+  P.i=0;
+  rendre();
 })();
 </script>
 </body>
