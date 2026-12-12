@@ -319,7 +319,7 @@
     <a class="btn" href="https://alarenverse.github.io/Alarenverse/bilan.html" target="_blank" rel="noopener">Je fais mon bilan</a>
     <p class="hint">12 questions · 7 minutes · ton portrait tout de suite</p>
     <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
-    <a class="btn" href="https://cal.com/debora-pilates-puidoux/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
+    <a class="btn" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
     <p class="hint">20 minutes · sans engagement · tu choisis le moment qui t'arrange</p>
     <div class="signature">Une ressource de <strong>Debora</strong> 🦋, coach pour femmes<br><a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener">@alarenverse.coaching</a><br><span style="font-size:12.5px;color:#a08898">Accompagnement de type coaching, et non une thérapie.</span></div>
     <div class="sources">Sources : Singer et Klimecki (2014) et Klimecki et al. (2014), empathie et compassion · Engert et al. (2014), le stress qui se transmet · Wendsche et Lohmann-Haislah (2017), couper avec le travail · Breines et Chen (2012), la bienveillance envers soi · Gollwitzer et Sheeran (2006), les plans « si…, alors je… ».</div>
@@ -508,7 +508,7 @@ function rendreResultat(){
   '</div>';
   fixTypo(el);
 }
-function carteAppel(ctx){return '<div class="ap-carte ap-inline" id="ap-carte"><div class="label">Ta prochaine étape</div><div class="ap-titre">On en parle 20 minutes, toi et moi ?</div><p>@@CTX@@</p><ul class="ap-liste"><li>Tu me dis où t\'en es, avec tes mots.</li><li>Tu repars avec un premier pas concret, que tu me rejoignes ou non.</li><li>On regarde ensemble si mon accompagnement est fait pour toi en ce moment.</li></ul><a class="btn" href="https://cal.com/debora-pilates-puidoux/effetpapillon" target="_blank" rel="noopener">Je choisis mon créneau</a><p class="hint">20 minutes · sans engagement · tu choisis le moment qui t\'arrange</p><div class="ap-qui"><img src="debora.jpg" alt="" onerror="this.remove()"><span>Avec <strong>Debora</strong>, coach pour femmes</span></div></div>'.replace('@@CTX@@',esc(ctx));}
+function carteAppel(ctx){return '<div class="ap-carte ap-inline" id="ap-carte"><div class="label">Ta prochaine étape</div><div class="ap-titre">On en parle 20 minutes, toi et moi ?</div><p>@@CTX@@</p><ul class="ap-liste"><li>Tu me dis où t\'en es, avec tes mots.</li><li>Tu repars avec un premier pas concret, que tu me rejoignes ou non.</li><li>On regarde ensemble si mon accompagnement est fait pour toi en ce moment.</li></ul><a class="btn" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je choisis mon créneau</a><p class="hint">20 minutes · sans engagement · tu choisis le moment qui t\'arrange</p><div class="ap-qui"><img src="debora.jpg" alt="" onerror="this.remove()"><span>Avec <strong>Debora</strong>, coach pour femmes</span></div></div>'.replace('@@CTX@@',esc(ctx));}
 window.apBarreOk=function(){
   const vis=id=>{const q=document.getElementById(id).getBoundingClientRect();return q.top<window.innerHeight&&q.bottom>0;};
   return !((!triFini()&&vis('triCard'))||(!tasseFinie()&&vis('tasseCard')));
