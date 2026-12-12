@@ -332,9 +332,10 @@
     <p style="text-align:left" id="suiteBilan">Ton test te montre où ta valeur bouge. Ton bilan va plus loin : il te montre ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t'appuyer.</p>
     <a class="btn" href="https://alarenverse.github.io/Alarenverse/bilan.html" target="_blank" rel="noopener">Je fais mon bilan</a>
     <p class="hint">12 questions · 7 minutes · ton portrait tout de suite</p>
-    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
+    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
     <a class="btn second" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
-    <p class="hint">20 minutes · sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint">Sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint creneau">Aucun créneau ne te convient ? Écris-moi à <a href="mailto:info@alarenverse.ch" style="color:inherit;text-decoration:underline">info@alarenverse.ch</a> ou sur Instagram <a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@alarenverse.coaching</a>, on trouve un moment ensemble.</p>
     <div class="signature">Une ressource de <strong>Debora</strong> 🦋, coach pour femmes<br><a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener">@alarenverse.coaching</a><br><span style="font-size:12.5px;color:#a08898">Accompagnement de type coaching, et non une thérapie.</span></div>
     <div class="sources">Sources : Crocker et al. (2003) et Park et Crocker (2008), la valeur qui dépend du regard des autres · Cohen et Sherman (2014), écrire sur ses valeurs · Jack et Dill (1992) et Pintea et Gatea (2021), le silence de soi · Slotter, Gardner et Finkel (2010), ce qu'on perd de soi dans le couple · Gollwitzer et Sheeran (2006), les plans « si…, alors je… ».</div>
   </div>
@@ -452,7 +453,7 @@ window.telecharger=function(){
 function personnaliser(){
   if(!fini())return;var t=terrainsN1();if(!t.max)return;var nom=t.liste.map(function(k){return TERRAINS[k].toLowerCase();}).join(' et ');
   document.getElementById('suiteBilan').textContent=typo('Ton test te montre que ta valeur bouge surtout dans '+(t.liste.length>1?'ces terrains : ':'ce terrain : ')+nom+'. Ton bilan va plus loin : il te montre ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t\'appuyer.');
-  document.getElementById('suiteAppel').textContent=typo('Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble ce qui se joue pour toi dans '+nom+', et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');
+  document.getElementById('suiteAppel').textContent=typo('Tu préfères en parler directement ? Réserve un appel avec moi. On regarde ensemble ce qui se joue pour toi dans '+nom+', et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');
 }
 
 /* ---------- Champs et progression ---------- */

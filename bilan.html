@@ -412,6 +412,8 @@
     width:100%;
   }
   .suite-box p{font-size:16.5px;line-height:1.75}
+  .suite-box p.hint{font-size:13px;line-height:1.55;margin:10px 0 0}
+  .appel-box p.hint{margin-top:10px}
 
   .etapes{list-style:none;margin:6px 0 16px;padding:0}
   .etapes li{
@@ -535,7 +537,7 @@
     <p class="hero-sous">Tu souris, tu gères, tu encaisses. Personne ne voit ce que ça te coûte. Ton pilote automatique sauve les apparences, et tu ne sais plus ce que toi, tu veux vraiment.</p>
     <p class="promesse">En quelques minutes, ce bilan te montre ce qui pèse le plus en ce moment, et ce sur quoi tu peux déjà t'appuyer.</p>
     <button class="btn btn-go" onclick="showPhase('quiz');renderQuestion()">Je fais mon bilan</button>
-    <p class="hint">12 questions · 7 minutes · ton résultat tout de suite</p>
+    <p class="hint">12 questions · 7 minutes · ton portrait à la fin</p>
   </div>
 
   <div class="card">
@@ -623,9 +625,11 @@
     </ul>
     <p>Chaque territoire de ton portrait renvoie à des thématiques précises de ton accompagnement, celles qui travaillent exactement ce que tu viens de nommer.</p>
     <a class="btn btn-go btn-appel" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
+    <p class="hint">Sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint creneau">Aucun créneau ne te convient ? Écris-moi à <a href="mailto:info@alarenverse.ch" style="color:inherit;text-decoration:underline">info@alarenverse.ch</a> ou sur Instagram <a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@alarenverse.coaching</a>, on trouve un moment ensemble.</p>
       <div class="partage" id="bloc-partage">
-        <p class="partage-titre">Et toi, qu'est-ce qui te travaille le plus en ce moment ?</p>
-        <p style="font-size:16px;">Si tu en as envie, écris-le ici. Je lis chaque message, et ce que tu écris reste entre nous.</p>
+        <p class="partage-titre">Tu préfères d'abord m'écrire ?</p>
+        <p style="font-size:16px;">Dis-moi ici ce qui te travaille le plus en ce moment. Je lis chaque message, et ce que tu écris reste entre nous.</p>
         <p class="exemple-partage">Par exemple : « Je me sens bloquée dans ma vie en ce moment, et j'aimerais que ça change. » « Je n'arrive plus à m'arrêter, le soir non plus. » « Je dis oui à tout le monde et je finis vidée. » « Je ne sais plus ce que j'aime, ni ce que je veux. » « Je m'énerve pour un rien avec mes enfants, puis je culpabilise. »</p>
         <textarea id="input-partage" rows="4" placeholder="Ce qui me travaille le plus en ce moment, c'est..." oninput="document.getElementById('btn-partage').disabled=this.value.trim().length<3"></textarea>
         <button class="btn" id="btn-partage" disabled onclick="envoyerPartage()">Envoyer à Debora</button>
@@ -931,7 +935,7 @@ function renderInconfort(){
   const consigne=document.querySelector('#phase-quiz .consigne');
   if(consigne)consigne.style.display='none';
   const btnNext=document.getElementById('btn-next');
-  btnNext.textContent='Voir mon portrait';
+  btnNext.textContent='Continuer';
   btnNext.disabled=(inconfort===null);
   const container=document.getElementById('options-container');
   container.innerHTML='<div class="echelle-10" role="radiogroup" aria-label="Inconfort de 0 à 10"></div>'
@@ -951,6 +955,18 @@ function renderInconfort(){
     };
     box.appendChild(b);
   }
+}
+
+/* Bloc d'appel : complet sous le dessin du portrait, bouton seul après le détail */
+const CRENEAU='<p class="hint creneau">Aucun créneau ne te convient ? Écris-moi à <a href="mailto:info@alarenverse.ch" style="color:inherit;text-decoration:underline">info@alarenverse.ch</a> ou sur Instagram <a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@alarenverse.coaching</a>, on trouve un moment ensemble.</p>';
+function appelBloc(complet){
+  return '<div class="appel-box">'
+    + '<div class="sous-titre">Tu veux que ça bouge vraiment ?</div>'
+    + (complet?'<p>Si tu en as assez d\'être en mode pilote automatique et que tu es prête à investir en toi pour que ça bouge, réserve un appel avec moi. On regarde ton portrait ensemble. Tu repars avec une direction : ce qui pèse le plus pour toi en ce moment, et par où commencer. Et je te dis honnêtement si L\'Effet Papillon est fait pour toi en ce moment.</p>':'')
+    + '<a class="btn btn-go btn-appel" href="'+lienAppel()+'" target="_blank" rel="noopener">Je réserve mon appel</a>'
+    + '<p class="hint">Sans engagement · tu choisis le moment qui t\'arrange</p>'
+    + (complet?CRENEAU:'')
+    + '</div>';
 }
 
 /* Lien d'appel cal.com, pré-rempli avec le prénom et l'e-mail */
@@ -1056,6 +1072,8 @@ function renderResultats(){
     + '<div style="margin-top:14px;">'+genererToile(answers)+'</div>'
     + '<div class="echelle"><span>Centre · j\'ai besoin de soutien</span><span class="echelle-barre"></span><span>Bord · je me sens à l\'aise</span></div>';
 
+  html += appelBloc(true);
+
   if(lourds.length>0){
     html += '<div style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(200,160,200,0.25);">'
       + '<div class="sous-titre">Ce que tu portes en ce moment</div>'
@@ -1076,11 +1094,7 @@ function renderResultats(){
     html += '</div>';
   }
 
-  html += '<div class="appel-box">'
-    + '<div class="sous-titre">Tu veux que ça bouge vraiment ?</div>'
-    + '<p>Si tu en as assez d\'être en mode pilote automatique et que tu es prête à investir en toi pour que ça bouge, réserve un appel de 20 minutes avec moi. On regarde ton portrait ensemble, et je te dis honnêtement si L\'Effet Papillon est fait pour toi en ce moment.</p>'
-    + '<a class="btn btn-go btn-appel" href="'+lienAppel()+'" target="_blank" rel="noopener">Je réserve mon appel</a>'
-    + '</div>';
+  html += appelBloc(false);
 
   if(forces.length>0){
     html += '<div style="margin-top:24px;">'
@@ -1177,7 +1191,7 @@ function telechargerReponses(){
     +contenu
     +'<div class="suite">'
     +'<h2>Et maintenant ?</h2>'
-    +'<p>Ce bilan te dit où tu en es. Il ne te dit pas comment en sortir.<br>C\'est le travail de L\'Effet Papillon, mon accompagnement pour sortir du pilote automatique et reprendre le lead de ta vie. Pour savoir s\'il est fait pour toi en ce moment, réserve un appel de 20 minutes avec moi.</p>'
+    +'<p>Ce bilan te dit où tu en es. Il ne te dit pas comment en sortir.<br>C\'est le travail de L\'Effet Papillon, mon accompagnement pour sortir du pilote automatique et reprendre le lead de ta vie. Pour savoir s\'il est fait pour toi en ce moment, réserve un appel avec moi.</p>'
     +'<a href="'+lienAppel()+'">Je réserve mon appel</a>'
     +'<p style="margin:16px 0 0;font-size:14px;"><a href="https://www.instagram.com/alarenverse.coaching/" style="background:none;color:#a0644d;padding:0;text-decoration:underline;">Me suivre sur Instagram</a></p>'
     +'</div>'

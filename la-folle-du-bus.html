@@ -292,9 +292,10 @@
     <p style="text-align:left" id="suiteBilan">Ton test te montre où ton pilote automatique conduit. Ton bilan va plus loin : il te montre ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t'appuyer.</p>
     <a class="btn" href="https://alarenverse.github.io/Alarenverse/bilan.html" target="_blank" rel="noopener">Je fais mon bilan</a>
     <p class="hint">12 questions · 7 minutes · ton portrait tout de suite</p>
-    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
+    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
     <a class="btn" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
-    <p class="hint">20 minutes · sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint">Sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint creneau">Aucun créneau ne te convient ? Écris-moi à <a href="mailto:info@alarenverse.ch" style="color:inherit;text-decoration:underline">info@alarenverse.ch</a> ou sur Instagram <a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@alarenverse.coaching</a>, on trouve un moment ensemble.</p>
     <div class="signature">Une ressource de <strong>Debora</strong> 🦋, coach pour femmes<br><a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener">@alarenverse.coaching</a><br><span style="font-size:12.5px;color:#a08898">Accompagnement de type coaching, et non une thérapie.</span></div>
     <div class="sources">Sources : Gilovich, Medvec et Savitsky (2000), l'effet projecteur · Gross (1998) et Gross (2002), cacher ses émotions · Kross et al. (2014), se parler à soi-même · Lieberman et al. (2007), nommer ses émotions · Givi et Kirk (2024), refuser une invitation.</div>
   </div>
@@ -408,7 +409,7 @@ function rendreResultat(){
   fixTypo(el);
 }
 
-function carteAppel(ctx){return '<div class="ap-carte ap-inline" id="ap-carte"><div class="label">Ta prochaine étape</div><div class="ap-titre">On en parle 20 minutes, toi et moi ?</div><p>@@CTX@@</p><ul class="ap-liste"><li>Tu me dis où t\'en es, avec tes mots.</li><li>Tu repars avec un premier pas concret, que tu me rejoignes ou non.</li><li>On regarde ensemble si mon accompagnement est fait pour toi en ce moment.</li></ul><a class="btn" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je choisis mon créneau</a><p class="hint">20 minutes · sans engagement · tu choisis le moment qui t\'arrange</p><div class="ap-qui"><img src="debora.jpg" alt="" onerror="this.remove()"><span>Avec <strong>Debora</strong>, coach pour femmes</span></div></div>'.replace('@@CTX@@',esc(ctx));}
+function carteAppel(ctx){return '<div class="ap-carte ap-inline" id="ap-carte"><div class="label">Ta prochaine étape</div><div class="ap-titre">On en parle, toi et moi ?</div><p>@@CTX@@</p><ul class="ap-liste"><li>Tu me dis où t\'en es, avec tes mots.</li><li>Tu repars avec un premier pas concret, que tu me rejoignes ou non.</li><li>On regarde ensemble si mon accompagnement est fait pour toi en ce moment.</li></ul><a class="btn" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je choisis mon créneau</a><p class="hint">Sans engagement · tu choisis le moment qui t\'arrange</p><p class="hint creneau">Aucun créneau ne te convient ? Écris-moi à <a href="mailto:info@alarenverse.ch" style="color:inherit;text-decoration:underline">info@alarenverse.ch</a> ou sur Instagram <a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@alarenverse.coaching</a>, on trouve un moment ensemble.</p><div class="ap-qui"><img src="debora.jpg" alt="" onerror="this.remove()"><span>Avec <strong>Debora</strong>, coach pour femmes</span></div></div>'.replace('@@CTX@@',esc(ctx));}
 window.apBarreOk=function(){if(testFini())return true;var q=document.getElementById('quizCard').getBoundingClientRect();return !(q.top<window.innerHeight&&q.bottom>0);};
 /* ---------- Vrai ou faux ---------- */
 function rendreVF(){
@@ -449,7 +450,7 @@ function personnaliser(){
     exD.style.display='none';
     inP.placeholder=phraseTerrain();
     if(!(E.t.phrase||'').trim()&&document.activeElement!==inP)inP.value=phraseTerrain();
-    sa.textContent=typo('Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ton terrain « '+T.nom+' » ensemble, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');
+    sa.textContent=typo('Tu préfères en parler directement ? Réserve un appel avec moi. On regarde ton terrain « '+T.nom+' » ensemble, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');
   } else {btn.style.display='none';exD.style.display='';}
 }
 

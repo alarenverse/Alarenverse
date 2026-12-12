@@ -379,9 +379,10 @@
     <p style="text-align:left" id="suiteBilan">Ta pensée te montre une boucle. Ton bilan va plus loin : il te montre ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t'appuyer.</p>
     <a class="btn" href="https://alarenverse.github.io/Alarenverse/bilan.html" target="_blank" rel="noopener">Je fais mon bilan</a>
     <p class="hint">12 questions · 7 minutes · ton portrait tout de suite</p>
-    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
+    <p style="text-align:left;margin-top:18px" id="suiteAppel">Tu préfères en parler directement ? Réserve un appel avec moi. On regarde ensemble où t'en es, et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.</p>
     <a class="btn second" href="https://cal.com/alarenverse/effetpapillon" target="_blank" rel="noopener">Je réserve mon appel</a>
-    <p class="hint">20 minutes · sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint">Sans engagement · tu choisis le moment qui t'arrange</p>
+    <p class="hint creneau">Aucun créneau ne te convient ? Écris-moi à <a href="mailto:info@alarenverse.ch" style="color:inherit;text-decoration:underline">info@alarenverse.ch</a> ou sur Instagram <a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@alarenverse.coaching</a>, on trouve un moment ensemble.</p>
     <div class="signature">Une ressource de <strong>Debora</strong> 🦋, coach pour femmes<br><a href="https://www.instagram.com/alarenverse.coaching" target="_blank" rel="noopener">@alarenverse.coaching</a><br><span style="font-size:12.5px;color:#a08898">Accompagnement de type coaching, et non une thérapie.</span></div>
     <div class="sources">Sources : Fresco et al. (2007), la décentration · Masuda et al. (2004), la défusion et les pensées négatives sur soi · Lord, Lepper et Preston (1984), considérer l'inverse · Wegner et al. (1987), l'ours blanc.</div>
   </div>
@@ -471,7 +472,7 @@ function majAvantApres(){
 }
 function majCarte(){if(!plein(E.t.pensee))return;var t=titreAffiche(),c=document.getElementById('suiteBilan');
   c.textContent=typo('Ta pensée « '+nue()+' » ne vient pas de nulle part. '+(t?'Ton bilan t\'aide à voir ce qui nourrit '+t+', ':'Ton bilan t\'aide à voir ce qui la nourrit, ')+'ce qui pèse le plus dans ta vie en ce moment, et ce sur quoi tu peux déjà t\'appuyer.');
-  var sa=document.getElementById('suiteAppel');sa.textContent=typo('Tu préfères en parler directement ? Réserve un appel de 20 minutes avec moi. On regarde ensemble ta pensée « '+nue()+' », et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');}
+  var sa=document.getElementById('suiteAppel');sa.textContent=typo('Tu préfères en parler directement ? Réserve un appel avec moi. On regarde ensemble ta pensée « '+nue()+' », et je te dis honnêtement si mon accompagnement est fait pour toi en ce moment.');}
 
 /* Ticket */
 function phraseFinale(){var t=titreAffiche();return (t?'Tiens, revoilà '+t+'. ':'Tiens, revoilà cette pensée. ')+'Je la vois, et je la laisse passer.';}
