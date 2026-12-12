@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -249,6 +249,10 @@
     {
       "date": "2026-12-10",
       "retour": "Clip chaos v2 : le style photo réaliste avec une inconnue, c'était « bof » → elle veut SA TÊTE. Les 11 situations ont été régénérées dans Canva à partir d'une photo de son visage (image extraite du rush décentration, sans retouche) comme référence ; l'explosion qui sortait avec un sourire a été refaite visage crispé. Même montage que la v1. Règle : pour toute image générée avec une personne, utiliser son visage à elle comme référence."
+    },
+    {
+      "date": "2026-12-12",
+      "retour": "Vidéo IA « femme hystérique » (8 s, générée dans Canva) pour son reel viral thérapeute : elle-même (photo de son visage en référence) sur un canapé gris devant un mur crème, hystérique jusqu'au bout, dit « Mais c'est fou ça, j'y avais pas pensé ! C'est un truc de dingue ! Merci beaucoup… trou duc ! », voix IA accent suisse romand, sans musique ni texte. Quota IA Canva épuisé pour la 720p → générée en 480p (son choix), agrandie en 1080×1920, gardée à 24 i/s pour ne pas créer d'images doublées. Quota Canva rechargé le 27/12/2026."
     }
   ],
   "rendu": {
