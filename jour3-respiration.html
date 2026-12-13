@@ -339,6 +339,7 @@
 </style>
 <script src="lib/embed.js"></script>
 <script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
 
@@ -838,7 +839,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ3();jaugeImg(rt.querySelector('.tk-board img'));},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Tu as posé ton ancre 🌬️</p><p class="txt a" style="--d:1">La respiration devient une ressource quand ton corps la connaît. Plus elle te devient familière quand tout va bien, plus il saura retrouver le chemin le jour où le stress monte.</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'+(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>')+''
         +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>Ton sommeil et tes rituels du soir.</div>'
         +'<button class="lien" data-act="revoir">Revoir la thématique</button>'
         +'<button class="lien" data-act="effacer">Effacer mes réponses de cette thématique</button>'

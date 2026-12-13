@@ -330,6 +330,7 @@
 </style>
 <script src="lib/embed.js"></script>
 <script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
 
@@ -778,7 +779,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ5();},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Tu viens de faire quelque chose de courageux 🛡️</p><p class="txt a" style="--d:1">Regarder en face ses propres limites, ou leur absence, demande une vraie honnêteté envers soi-même. Tu l\'as fait.</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'+(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>')+''
         +'<div class="doux-box a" style="--d:4">🔑 Poser une limite ne détruit pas une relation. Si quelqu\'un ne peut pas respecter tes limites, c\'est une information précieuse sur cette relation.</div>'
         +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>Prendre soin de ton corps avec douceur.</div>'
         +'<button class="lien" data-act="revoir">Revoir la thématique</button>'

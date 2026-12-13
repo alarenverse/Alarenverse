@@ -36,10 +36,20 @@
   .quand li::before{content:'🦋';position:absolute;left:0;top:1px;font-size:15px}
   .note{font-size:15px;color:#9a84a8;font-family:'Jost',sans-serif;line-height:1.6;margin-top:12px}
   input[type=file]{display:none}
+  .pas{list-style:none;margin:8px 0 0;counter-reset:pas}
+  .pas li{position:relative;counter-increment:pas;padding-left:44px;margin-bottom:22px;font-size:17px;color:#5d4570;line-height:1.6}
+  .pas li:last-child{margin-bottom:0}
+  .pas li::before{content:counter(pas);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c8a060,#a080c8);color:#fff;font-family:'Jost',sans-serif;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center}
+  .pas b{display:block;color:#3d2d50;font-weight:600;margin-bottom:2px}
+  .pas .n{color:#3d2d50;font-weight:600;white-space:nowrap}
+  .pas .nb{white-space:nowrap}
+  .pas .btn{margin:14px 0 0;width:100%;padding-left:12px;padding-right:12px}
+  .pas .msg{margin-top:12px}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @media (max-width:360px){body{padding:0 14px 70px}.card{padding:26px 18px}.btn{padding:14px 24px;font-size:16px}}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
 <header>
@@ -54,6 +64,7 @@
   <h2>Ici, tu gardes tout ce que tu as écrit pendant ton accompagnement.</h2>
   <p>Tout ce que tu écris reste sur ton téléphone. Personne d'autre ne le voit, moi non plus.</p>
   <p>Tes réponses te suivent d'une thématique à l'autre, sur le même téléphone et le même navigateur.</p>
+  <p>Choisis un appareil et garde-le pour ton accompagnement. Tes réponses vivent dessus.</p>
   <div class="etat" id="etat" aria-live="polite"></div>
 </div>
 
@@ -63,6 +74,17 @@
   <button class="btn" id="btn-sauver" type="button">Sauvegarder ma mémoire</button>
   <p class="hint">Le fichier va se télécharger. Tu le retrouves dans tes fichiers, dans « Téléchargements ».</p>
   <div id="msg-sauver" aria-live="polite"></div>
+</div>
+
+<div class="card c2">
+  <h3><span>📲</span>Continuer sur un autre appareil</h3>
+  <ol class="pas">
+    <li><b>Sur cet appareil</b>Appuie sur le bouton et <span class="nb">envoie-toi</span> le fichier par <span class="nb">e-mail</span>, WhatsApp ou AirDrop.
+      <button class="btn doux" id="btn-envoyer" type="button">M'envoyer ma mémoire</button>
+      <div id="msg-envoyer" aria-live="polite"></div>
+    </li>
+    <li><b>Sur ton autre appareil</b>Ouvre la page <span class="n">Ma mémoire</span> dans ton cours, appuie sur <span class="n">Reprendre ma mémoire</span> et choisis le fichier reçu.</li>
+  </ol>
 </div>
 
 <div class="card c3">
@@ -123,6 +145,7 @@
     else z.innerHTML='Rien en mémoire sur cet appareil pour l\'instant.';
     z.innerHTML+='<span class="petit">'+(dern?'Dernière sauvegarde : '+dateFr(dern)+'.':'Tu n\'as pas encore sauvegardé sur cet appareil.')+'</span>';
     bs.disabled=!n.autres;
+    var be=document.getElementById('btn-envoyer');if(be)be.disabled=!n.autres;
   }
 
   /* ---------- Le fichier de sauvegarde ---------- */
@@ -229,6 +252,18 @@
     var r=new FileReader();r.onload=function(){reprendre(String(r.result||''));};
     r.onerror=function(){document.getElementById('msg-reprendre').innerHTML='<div class="msg non">Je n\'arrive pas à lire ce fichier. Réessaie.</div>';};
     r.readAsText(f);
+  });
+  /* M'envoyer ma mémoire : le partage de l'appareil s'il est disponible, sinon le fichier */
+  document.getElementById('btn-envoyer').addEventListener('click',function(){
+    var z=document.getElementById('msg-envoyer');z.innerHTML='';
+    if(!window.ALVMemoire){sauver();return;}
+    ALVMemoire.sauver('partager').then(function(r){
+      if(r.ok&&r.mode==='partage')z.innerHTML='<div class="msg ok">C\'est envoyé. Passe à l\'étape 2 sur ton autre appareil.</div>';
+      else if(r.ok)z.innerHTML='<div class="msg ok">Le partage ne s\'ouvre pas sur cet appareil. Le fichier est dans tes téléchargements : envoie-le-toi par e-mail ou WhatsApp, puis passe à l\'étape 2.</div>';
+      else if(r.raison==='vide')z.innerHTML='<div class="msg non">Rien à envoyer pour l\'instant.</div>';
+      else if(r.raison!=='annule')z.innerHTML='<div class="msg non">L\'envoi n\'a pas marché. Réessaie dans un instant.</div>';
+      majEtat();
+    });
   });
   majEtat();
 })();

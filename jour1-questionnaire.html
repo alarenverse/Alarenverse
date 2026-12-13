@@ -309,6 +309,7 @@
 </style>
 <script src="lib/embed.js"></script>
 <script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
 
@@ -635,7 +636,7 @@
         +'<div class="cov-mots a" style="--d:3">Ta vie · Ta mesure · Ton histoire · Ton cap</div>'
         +'<p class="txt a" style="--d:4">Avant d\'avancer, on regarde d\'où tu pars. Tu vas voir où tu en es sur onze territoires de ta vie, comprendre pourquoi tu portes autant, et choisir ce que tu as envie de voir changer.</p>'
         +'<div class="a" style="--d:5">'+b+'</div>'
-        +'<p class="hint a" style="--d:6">Garde-toi une vingtaine de minutes au calme. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p></div>';
+        +'<p class="hint a" style="--d:6">Garde-toi une vingtaine de minutes au calme. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p><p class="hint a" style="--d:6">Choisis un appareil et garde-le : tes réponses vivent dessus. Pour en changer, passe par la page « Ma mémoire ».</p></div>';
     }},
     T('t0','o','<p class="grand petit a">Cette première thématique, c\'est ta photo de départ.</p>'
       +'<div class="gains"><div class="gain a" style="--d:1"><b>1 · Ta vie</b>Tu me dis où tu en es, pour que tout ton accompagnement te parle à toi.</div>'
@@ -729,7 +730,7 @@
     {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ1();toileImg(rt.querySelector('.tk-board img'));},html:function(){
       return '<div class="fin-intro"><p class="grand petit a">Tu as posé ton point de départ 🦋</p><p class="txt a" style="--d:1">Garde cette carte. Tu la reliras à la fin de ton accompagnement, pour voir le chemin parcouru.</p></div>'
         +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
-        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button><p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'+(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>')+''
         +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>Identifier tes émotions.</div>'
         +'<button class="lien" data-act="revoir">Revoir la thématique</button>'
         +'<button class="lien" data-act="effacer">Effacer mes réponses de cette thématique</button>'
