@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -253,6 +253,10 @@
     {
       "date": "2026-12-12",
       "retour": "Vidéo IA « femme hystérique » (8 s, générée dans Canva) pour son reel viral thérapeute : elle-même (photo de son visage en référence) sur un canapé gris devant un mur crème, hystérique jusqu'au bout, dit « Mais c'est fou ça, j'y avais pas pensé ! C'est un truc de dingue ! Merci beaucoup… trou duc ! », voix IA accent suisse romand, sans musique ni texte. Quota IA Canva épuisé pour la 720p → générée en 480p (son choix), agrandie en 1080×1920, gardée à 24 i/s pour ne pas créer d'images doublées. Quota Canva rechargé le 27/12/2026."
+    },
+    {
+      "date": "2026-12-14",
+      "retour": "Reel hors série « énergie / la phrase qui protège ta santé mentale » (soirée, lunettes, verre + micro, style habituel) : hook D « LA PHRASE QUI PROTÈGE / TA SANTÉ MENTALE : » en grosses étiquettes jaunes (Anton 104) au-dessus de sa tête pendant sa 1re phrase. Voix téléphone sur « Oh, tu utilises des gros mots », noir et blanc sur « ça ne mérite pas une minute de plus dans ma vie ». Reprises coupées : 1re prise complète du CTA (« Imagine… Non-stop ») et « Commente LIMITE » dit 3 fois → le DERNIER gardé. Sous-titres corrigés (« sur Terre », « chaque imprévu », « celles »). Phrases clés trop longues coupées en 2 qui s'enchaînent (Gluten 64). Machine à écrire « Tout dans la vie n'est pas fait pour être résolu. » CTA commentaire « LIMITE ». Couleurs d'origine, aucun filtre."
     }
   ],
   "rendu": {
