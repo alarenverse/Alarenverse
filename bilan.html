@@ -993,6 +993,23 @@ function construireRecapTexte(){
   return t;
 }
 
+/* 2e envoi, discret : crée le contact dans LearnyBox (tag « Bilan »).
+   Web3Forms reste l'envoi principal. La réponse est opaque (no-cors) : on ne l'attend pas,
+   et un échec ne bloque rien et n'affiche rien. */
+function envoyerLearnyBox(){
+  try{
+    const caseConsent=document.getElementById('input-consent');
+    const texte=caseConsent&&caseConsent.parentNode?caseConsent.parentNode.querySelector('span'):null;
+    const champs=new URLSearchParams();
+    champs.append('form_name','Bilan · alarenverse.ch');
+    champs.append('fname',prenomSaisi);
+    champs.append('email',emailSaisi);
+    if(caseConsent&&caseConsent.checked)champs.append('rgpd','1');
+    champs.append('rgpd_notice',texte?texte.textContent.trim():'');
+    fetch('https://www.alarenverse.ch/form/6b213537d7ac8juy0ny22cdj4b2eivj4yk/',{method:'POST',mode:'no-cors',body:champs}).catch(function(){});
+  }catch(e){}
+}
+
 async function submitAndShowResults(){
   const btn=document.getElementById('btn-email-submit');
   const boiteErreur=document.getElementById('erreur-envoi');
@@ -1021,6 +1038,8 @@ async function submitAndShowResults(){
     Consentement:"Oui",
     message:"BILAN · "+prenomSaisi+"\nScore : "+total+"/"+(questions.length*5)+", moyenne "+moyenne+"/5\n\n"+construireRecapTexte()
   };
+
+  envoyerLearnyBox();
 
   try{
     const rep=await fetch('https://api.web3forms.com/submit',{
