@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -257,6 +257,10 @@
     {
       "date": "2026-12-14",
       "retour": "Reel hors série « énergie / la phrase qui protège ta santé mentale » (soirée, lunettes, verre + micro, style habituel) : hook D « LA PHRASE QUI PROTÈGE / TA SANTÉ MENTALE : » en grosses étiquettes jaunes (Anton 104) au-dessus de sa tête pendant sa 1re phrase. Voix téléphone sur « Oh, tu utilises des gros mots », noir et blanc sur « ça ne mérite pas une minute de plus dans ma vie ». Reprises coupées : 1re prise complète du CTA (« Imagine… Non-stop ») et « Commente LIMITE » dit 3 fois → le DERNIER gardé. Sous-titres corrigés (« sur Terre », « chaque imprévu », « celles »). Phrases clés trop longues coupées en 2 qui s'enchaînent (Gluten 64). Machine à écrire « Tout dans la vie n'est pas fait pour être résolu. » CTA commentaire « LIMITE ». Couleurs d'origine, aucun filtre."
+    },
+    {
+      "date": "2026-12-16",
+      "retour": "Reel « POV : tu es à bout et on te dit… » (format d'un reel modèle « Les réactions selon les minutes de retard ») : elle tourne ses grimaces UNE fois, de plus en plus fortes ; je prends les 5 meilleures (sourire poli, regard en coin, rire jaune, yeux écarquillés, cri) et chacune passe en BOUCLE 3-4 fois (coupe sèche), avec une nouvelle phrase à chaque boucle, de la plus gentille à la plus folle (« Tu as l'air fatiguée… » → « Du coup, Noël c'est chez toi ? »). Titre FIXE en haut en étiquettes jaunes du début à la fin, seule la phrase sur le buste change (étiquette jaune Anton ~88, 2 lignes si besoin). Moins de 30 s (25 s). Son d'origine coupé, elle met sa musique. Elle n'aimait pas « Ma tête quand j'entends… » ni les premiers titres « mode survie » : « POV : TU ES À BOUT / ET ON TE DIT… » validé. Toujours lui proposer titre + phrases avant de monter."
     }
   ],
   "rendu": {
