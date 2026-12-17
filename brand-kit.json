@@ -277,6 +277,10 @@
     {
       "date": "2026-12-17",
       "retour": "« La folle du bus » ép. 7 « ça m'a blessée » (vidéo Edits 1440×2560) : voix téléphone sur la 1re phrase + « Oh là là, on peut plus rien te dire » (choisi) ; pas de noir et blanc ; CTA = sa question « Et toi, c'est quoi la pique… » → le champ de commentaire écrit « T'as pris un peu, non ? » puis clic sur Publier. Sticker « série / LA FOLLE DU BUS / ép. 7/30 » validé (« Oui, c'est bon »). Coupé : 1re prise « Tu passes pour la… », le moment où elle s'assoit, la reprise « celle qui pique et à la… », la 1re version du CTA (« Tag en commentaire ta pote… mais non c'est nul »). Machine à écrire « La prochaine fois, ose la phrase : » et « Pourquoi c'est si important ? ». Sans hook texte ni musique."
+    },
+    {
+      "date": "2026-12-17",
+      "retour": "Ép. 7 v2 : elle voulait « une ou deux phrases » de plus en voix téléphone → ajoutées sur « t'inquiète, c'est rien » (au milieu) et « Eh oui, ça dérange ! ». Total : 4 passages (1re phrase, « Oh là là, on peut plus rien te dire », ces deux-là). Elle aime quand les phrases citées/dites aux autres passent en voix téléphone."
     }
   ],
   "rendu": {
@@ -340,7 +344,7 @@
     "ensuite": "Montage habituel : titres machine à écrire + paillettes, phrases clés Gluten + étoiles, sous-titres, zooms légers, CTA commentaire tapé + clic Publier",
     "effet_titre": "Plus de titre derrière elle (remplacé le 2026-11-26) : le titre est devant, plus bas, pour rester lisible.",
     "musique": "C'est ELLE qui gère la musique de la série (2026-12-09) : je livre les épisodes SANS musique. (Avant : elle aimait l'idée de la musique qui se coupe net aux moments clés, mais aucune de mes compositions ne lui plaisait.)",
-    "voix_telephone": "Toujours sur la 1re phrase de l’épisode (« Tu passes pour la folle du bus… »), + 1 moment au milieu à lui faire choisir.",
+    "voix_telephone": "Toujours sur la 1re phrase de l’épisode (« Tu passes pour la folle du bus… »), + des moments au milieu à lui faire choisir : elle en veut plutôt 2-3 (ép. 7 : 3 en plus de la 1re phrase), surtout les phrases citées (« Oh là là, on peut plus rien te dire », « t'inquiète, c'est rien »).",
     "sticker_serie": "Sur « Bienvenue dans la série La folle du bus, épisode N sur 30 » : sticker devant elle (buste, y ≈ 1110) d’après son croquis — petite bulle menthe « série », bandeau jaune #FFEC96 « LA FOLLE DU BUS » (Anton brun, contour brun) qui monte vers la droite, nuage crème « ép. N/30 » (Gluten) à cheval dessous. Pop avec petit rebond, sans son. PAS de sous-titre pendant cette phrase.",
     "fichiers": "sticker.py + edit54.py (scratchpad, refaits le 2026-12-17 après la perte du dossier de travail, d'après edit43). Polices : Anton, Gluten ExtraBold (800), Courier Prime (machine à écrire), Inter (sous-titres, commentaire)."
   },
