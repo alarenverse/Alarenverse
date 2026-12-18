@@ -305,6 +305,10 @@
     {
       "date": "2026-12-18",
       "retour": "La folle du bus ép. 8 (la colère légitime) : voix téléphone choisies = 1re phrase + « Calme-toi, t'es hystérique » + « Une femme qui dit sa colère avec des mots, ça dérange. ». Pas de N&B. Coupes : fin de la 1re phrase dite 2 fois (2e gardée), le moment où elle s'assoit, les essais « Teste ça… / Dis simplement… / La prochaine fois… » (dernière prise complète gardée), respirations longues et pauses (« en… réunion »). Machine à écrire : « C'est quoi le dernier truc qui t'a mise en colère ? », « Écoute-moi bien. », « Teste ça : ». Fin : champ commentaire « FOLLE » + clic Publier (elle dit « commente FOLLE et je t'envoie ma méthode… »). Nouveau dans son intro : « Abonne-toi, la suite arrive très vite » après « Bienvenue… » (sous-titré, sticker seulement sur « Bienvenue… épisode 8 sur 30 »)."
+    },
+    {
+      "date": "2026-12-18",
+      "retour": "Ép. 8 v2 : sous-titres trop fins → elle a envoyé des captures d'un ancien reel (« Si tu es celle qui s'excuse encore… ») où ils étaient plus lisibles : même taille, mais Inter SEMI-GRAS (600). Corrigé (voir sous_titres.police). À appliquer à tous les montages."
     }
   ],
   "rendu": {
@@ -338,7 +342,8 @@
   "boutons_cta": "En français : J’AIME / PARTAGER / S’ABONNER, curseur qui clique + son de clic",
   "sous_titres": {
     "style": "Blancs, SANS contour noir épais (assombrit la vidéo) : juste une ombre douce. Phrases courtes 1-2 lignes, bas du cadre.",
-    "mots_cles": "Anton jaune pastel, ombre douce"
+    "mots_cles": "Anton jaune pastel, ombre douce",
+    "police": "Inter SEMI-GRAS (600) taille 54 + mots-clés Anton 64 jaune #FFEC96, y ≈ 1405 (2026-12-18 : elle a montré ses anciens reels, bien plus lisibles ; après la perte du dossier de travail les sous-titres étaient sortis en Inter normal 400, trop fin → corrigé, fichier fonts/Inter-600.ttf = Inter variable wght 600 / opsz 14)."
   },
   "effets_interdits": [
     "Teinte de couleur sur toute l’image",
