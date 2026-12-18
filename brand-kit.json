@@ -301,6 +301,10 @@
     {
       "date": "2026-12-18",
       "retour": "Reel émotions v2 : elle veut une phrase à la MACHINE À ÉCRIRE à CHAQUE étape (les étapes 3 et 6 n'en avaient pas). Ajouté, phrases choisies par elle : « J'inspire… et je la laisse être là. » et « Elle a le droit de prendre son temps. ». Règle : dans un reel en liste / étapes, chaque étape = phrase clé + phrase machine à écrire. Titre sur 2 lignes remonté pour que la machine à écrire reste au même endroit (et ne touche pas la lampe)."
+    },
+    {
+      "date": "2026-12-18",
+      "retour": "La folle du bus ép. 8 (la colère légitime) : voix téléphone choisies = 1re phrase + « Calme-toi, t'es hystérique » + « Une femme qui dit sa colère avec des mots, ça dérange. ». Pas de N&B. Coupes : fin de la 1re phrase dite 2 fois (2e gardée), le moment où elle s'assoit, les essais « Teste ça… / Dis simplement… / La prochaine fois… » (dernière prise complète gardée), respirations longues et pauses (« en… réunion »). Machine à écrire : « C'est quoi le dernier truc qui t'a mise en colère ? », « Écoute-moi bien. », « Teste ça : ». Fin : champ commentaire « FOLLE » + clic Publier (elle dit « commente FOLLE et je t'envoie ma méthode… »). Nouveau dans son intro : « Abonne-toi, la suite arrive très vite » après « Bienvenue… » (sous-titré, sticker seulement sur « Bienvenue… épisode 8 sur 30 »)."
     }
   ],
   "rendu": {
@@ -367,7 +371,7 @@
     "musique": "C'est ELLE qui gère la musique de la série (2026-12-09) : je livre les épisodes SANS musique. (Avant : elle aimait l'idée de la musique qui se coupe net aux moments clés, mais aucune de mes compositions ne lui plaisait.)",
     "voix_telephone": "Toujours sur la 1re phrase de l’épisode (« Tu passes pour la folle du bus… »), + des moments au milieu à lui faire choisir : elle en veut plutôt 2-3 (ép. 7 : 3 en plus de la 1re phrase), surtout les phrases citées (« Oh là là, on peut plus rien te dire », « t'inquiète, c'est rien »).",
     "sticker_serie": "Sur « Bienvenue dans la série La folle du bus, épisode N sur 30 » : sticker devant elle (buste, y ≈ 1110) d’après son croquis — petite bulle menthe « série », bandeau jaune #FFEC96 « LA FOLLE DU BUS » (Anton brun, contour brun) qui monte vers la droite, nuage crème « ép. N/30 » (Gluten) à cheval dessous. Pop avec petit rebond, sans son. PAS de sous-titre pendant cette phrase.",
-    "fichiers": "sticker.py + edit54.py (série) ; edit55.py / edit56.py (reel « celles qui tiennent », v1 / v2) ; edit57.py (reel « ressentir tes émotions », HDR, script copié d'un modèle) + tools/interp.py (images répétées -> interpolées) ; tools/labels.py (étiquettes jaunes du hook) (scratchpad, refaits le 2026-12-17 après la perte du dossier de travail, d'après edit43). Polices : Anton, Gluten ExtraBold (800), Courier Prime (machine à écrire), Inter (sous-titres, commentaire)."
+    "fichiers": "sticker.py + edit54.py (ép. 7) / edit58.py (ép. 8) (série) ; edit55.py / edit56.py (reel « celles qui tiennent », v1 / v2) ; edit57.py (reel « ressentir tes émotions », HDR, script copié d'un modèle) + tools/interp.py (images répétées -> interpolées) ; tools/labels.py (étiquettes jaunes du hook) (scratchpad, refaits le 2026-12-17 après la perte du dossier de travail, d'après edit43). Polices : Anton, Gluten ExtraBold (800), Courier Prime (machine à écrire), Inter (sous-titres, commentaire)."
   },
   "cta_commentaire": "Champ de commentaire en bas : le mot-clé s’écrit (bruit de clavier) puis clic sur « Publier ». PAS de bulle « toi + mot » au-dessus (doublon). Si elle ne donne pas de mot-clé (« raconte-moi en commentaire ») : une courte réponse s’écrit dans le champ (ex. « Oui, j’osais pas le dire… ») puis clic sur Publier.",
   "boite_a_outils_sons_effets": {
