@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -281,6 +281,10 @@
     {
       "date": "2026-12-17",
       "retour": "Ép. 7 v2 : elle voulait « une ou deux phrases » de plus en voix téléphone → ajoutées sur « t'inquiète, c'est rien » (au milieu) et « Eh oui, ça dérange ! ». Total : 4 passages (1re phrase, « Oh là là, on peut plus rien te dire », ces deux-là). Elle aime quand les phrases citées/dites aux autres passent en voix téléphone."
+    },
+    {
+      "date": "2026-12-18",
+      "retour": "« Il m'a fallu 37 ans » et « Combien tu vaux » : elle voulait JUSTE refaire le hook textuel dans la nouvelle DA (même texte). Fait sur ses vidéos finies : grosses étiquettes jaunes #FFEC96 / Anton brun posées PAR-DESSUS l'ancien hook (elles le recouvrent entièrement, collées l'une à l'autre pour ne rien laisser passer), jusqu'à la fin de l'ancien hook puis fondu 0,2 s. « IL M'A FALLU 37 ANS / POUR COMPRENDRE ÇA » (Anton 104) ; « COMBIEN / TU VAUX ? » (Anton 130, mots courts). Reste de la vidéo et son identiques (son copié). « Combien tu vaux » est en HDR HLG : HDR gardé, étiquettes converties en HLG (blanc ≈ 90 %, comme les anciens textes). Validé sur aperçu (« Oui envoie les 2 vidéos »)."
     }
   ],
   "rendu": {
@@ -394,5 +398,6 @@
       "Décentration": "pas encore postée ; v7 envoyée le 2026-12-09 avec le nouveau hook en grandes étiquettes jaunes « ARRÊTE DE CROIRE / TOUTES TES PENSÉES »",
       "Inconfortable à cette table / Étagères / Rien sans perdre / S'aimer concrètement": "pas besoin de les refaire (elle l'a dit le 2026-12-09)"
     }
-  }
+  },
+  "nouvelle_DA_hook": "Nouvelle DA du hook (2026-12) : étiquettes jaunes #FFEC96 arrondies, texte Anton MAJUSCULES brun #4B2E1E, GROS (104 à 130 selon la longueur), 2 lignes max, centrées, sur/au-dessus de sa tête. Pour mettre à jour un ancien reel sans tout remonter : rehook.py (SDR) / rehook_hlg.py (HDR HLG) posent le calque sur la vidéo finie et recopient le son."
 }
