@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -341,6 +341,10 @@
     {
       "date": "2026-12-18",
       "retour": "Ép. 9 et 10 refaites en v2 (« Oui pour le 9 et 10 ») : seul le son change, voix téléphone remontées (en v1, celles du milieu étaient 7 à 10 LU sous sa voix normale ; maintenant 1 à 3 LU au-dessus). Le niveau est recalé APRÈS le limiteur de pics (sinon il en reprend 2-3 dB). Images identiques à la v1, aucune reprise collée trouvée (contrôle par fenêtres de 3 s)."
+    },
+    {
+      "date": "2026-12-19",
+      "retour": "« Tout est bon » : ép. 9 v2, ép. 10 v2, ép. 11 v2 et ép. 12 v3 validées (voix téléphone ≈ +1 à +3 LU au-dessus de sa voix normale = bon niveau ; blanc accéléré + petit zoom de relance sur une coupe où elle bouge = OK)."
     }
   ],
   "rendu": {
