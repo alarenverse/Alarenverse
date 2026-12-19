@@ -153,7 +153,14 @@
   .doigt{position:absolute;left:50%;top:50px;font-size:30px;line-height:1;margin-left:-15px;animation:tape 3.4s ease-in-out infinite}
   @keyframes tape{0%,38%,62%,100%{transform:translateY(8px)}48%{transform:translateY(-12px) scale(.9)}}
 
-  /* la batterie et le mode survie */
+  /* le curseur */
+  .curseur{margin:0 0 12px}
+  .cur-rail{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,#3d2e45 0%,#b79ad6 50%,#ffc364 100%);margin:8px 12px 9px}
+  .cur-k{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--titre);transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.3,1.4,.6,1);box-shadow:0 3px 8px rgba(61,46,69,.25)}
+  .cur-l{display:flex;justify-content:space-between;gap:12px;font-family:'Jost',sans-serif;font-size:11.5px;line-height:1.25;font-weight:600;letter-spacing:.03em;color:var(--titre);text-align:left}
+  .cur-l span:last-child{text-align:right;color:var(--terra)}
+  .sirene{position:absolute;left:calc(50% + 64px);top:80px;font-size:36px;line-height:1;animation:alerte .7s ease-in-out infinite}
+  /* le mode survie */
   .jauges{display:flex;align-items:center;gap:9px;margin:0 0 10px}
   .survie{font-family:'Jost',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:6px;white-space:nowrap}
   .survie i{width:9px;height:9px;border-radius:50%;background:var(--terra);display:block;animation:alerte 1.6s ease-in-out infinite}
@@ -419,10 +426,11 @@ if(S.v!==8){delete S.j;S.v=8;}
 function reponses(){return (S.j&&S.j.rep)||[];}
 function nbPilote(){return reponses().filter(function(r){return r.a==='p';}).length;}
 function nbMoi(){return reponses().length-nbPilote();}
-function niveau(){return Math.max(10,100-15*nbPilote());}
-function humeurFin(){return niveau()<=40?'fatiguee':(nbMoi()>=3?'fiere':'neutre');}
-function batterie(v){
-  return '<div class="jauges"><span class="bat-l">Ma batterie</span><span class="bat"><span class="bat-in'+(v<=40?' bas':'')+'" id="bat-in" style="width:'+v+'%"></span></span><span class="bat-n" id="bat-n">'+v+'\u00a0%</span></div>';
+/* Le curseur : un cran par scène, de chaque côté du milieu */
+function position(){return 50+(nbMoi()-nbPilote())*(40/SCENES.length);}
+function humeurFin(){return nbPilote()>=4?'fatiguee':(nbMoi()>=3?'fiere':'neutre');}
+function monCurseur(v){
+  return '<div class="curseur"><div class="cur-rail"><span class="cur-k" id="cur-k" style="left:'+v+'%"></span></div><div class="cur-l"><span>En mode pilote automatique</span><span>Je vis en conscience</span></div></div>';
 }
 function enListe(m,max){
   var reste=0;
@@ -444,7 +452,7 @@ function phraseJour(){
   var n=nbPilote(),t=SCENES.length;
   return n===t?'Mon Pilote a répondu aux six scènes.':n===0?'J\'ai répondu aux six scènes.':'Mon Pilote a répondu '+n+' fois sur '+t+'. Moi, '+(t-n)+' fois.';
 }
-function ligneJour(){return phraseJour()+' Ma batterie\u00a0: '+niveau()+'\u00a0%.';}
+function ligneJour(){return phraseJour();}
 function minuscule(t){return t.charAt(0).toLowerCase()+t.slice(1);}
 function melange(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function confettis(x,y){
@@ -476,7 +484,7 @@ function accueil(){
 /* La mini-BD : trois cases pour poser les mots */
 var BD=[
   {e:'neutre',titre:'Voici ta tête.',texte:'Dedans, il y a un Pilote. Il a son cockpit, son café et beaucoup d\'assurance.'},
-  {e:'fatiguee',pile:true,titre:'Voici le mode survie.',texte:'Ton système nerveux est en alerte. Toute ton énergie part à tenir, et ta batterie se vide.'},
+  {e:'fatiguee',pile:true,titre:'Voici le mode survie.',texte:'Ton système nerveux est en alerte. Toute ton énergie part à tenir.'},
   {e:'fatiguee',cri:true,titre:'Voici le pilote automatique.',texte:'Dans cet état, le Pilote répond à ta place. Tu fonctionnes, tu dis oui, et tu n\'as rien choisi.'}
 ];
 function bd(i){
@@ -484,7 +492,7 @@ function bd(i){
   for(k=0;k<BD.length;k++)pts+='<i'+(k===i?' class="on"':'')+'></i>';
   voir('<div class="label">Avant de jouer · '+(i+1)+' sur '+BD.length+'</div>'+
     '<div class="case"><div class="case-dessin" aria-hidden="true">'+perso({cape:S.cape?capeDe().couleur:'#a0644d',e:c.e,p:'content'})+
-      (c.pile?'<span class="pile"><i></i></span>':'')+(c.cri?'<span class="cri">'+bonhomme('oui !')+'</span>':'')+'</div>'+
+      (c.pile?'<span class="sirene" aria-hidden="true">🚨</span>':'')+(c.cri?'<span class="cri">'+bonhomme('oui !')+'</span>':'')+'</div>'+
       '<h2>'+c.titre+'</h2><p>'+c.texte+'</p></div>'+
     '<div class="bd-points" aria-hidden="true">'+pts+'</div>'+
     '<button class="btn" data-a="'+(i<BD.length-1?'bd':'nom')+'" data-v="'+(i+1)+'" type="button">'+(i<BD.length-1?'Suivant':'Compris')+'</button>',1);
@@ -531,8 +539,8 @@ function mission(){
       '<div><b>1 · Mon corps m\'envoie un signal</b><span>Un cœur qui s\'emballe, une gorge qui se serre.</span></div>'+
       '<div><b>2 · Mon Pilote me souffle un réflexe</b><span>Celui qui fait taire le signal et qui me fait avancer.</span></div>'+
       '<div><b>3 · Je choisis</b><span>Je le suis, ou je réponds moi-même.</span></div></div>'+
-    batterie(100).replace('class="jauges"','class="jauges" style="margin-top:16px"')+
-    '<p class="hint" style="margin-top:0;text-align:left">Je garde un œil sur ma batterie.</p>'+
+    monCurseur(50).replace('class="curseur"','class="curseur" style="margin-top:18px"')+
+    '<p class="hint" style="margin-top:0;text-align:left">Je garde un œil sur mon curseur.</p>'+
     '<button class="btn" data-a="scene" data-v="1" type="button">Je commence ma journée</button>',3);
 }
 
@@ -541,10 +549,10 @@ function scene(n){
   if(reponses().length>=n)S.j.rep=S.j.rep.slice(0,n-1);
   J={n:n,ordre:Math.random()<0.5?['p','m']:['m','p']};
   voir('<div class="label">Scène '+n+' sur '+SCENES.length+'</div>'+
-    batterie(niveau())+
+    monCurseur(position())+
     '<div class="tableau" id="tableau"><span class="ico" aria-hidden="true">'+sc.ico+'</span><div class="tab-perso" id="hero" aria-hidden="true"></div><p class="tab-txt"><span class="tab-ou">'+sc.ou+'</span>'+sc.txt+'</p></div>'+
     '<div id="zone"></div>',3);
-  pose(niveau()<=40?'fatiguee':'neutre','content');
+  pose(nbPilote()>=4?'fatiguee':'neutre','content');
   J.ordre.forEach(function(k){h+='<button class="opt" data-a="reponse" data-v="'+k+'" type="button">'+sc[k].b+'</button>';});
   zone('<div class="signal"><b><i></i>Mon corps</b>'+sc.signal+'</div>'+
     '<p class="question">Mon Pilote me souffle</p>'+
@@ -558,16 +566,15 @@ function choisir(k){
   S.j.rep.push({a:moi?'m':'p'});
   if(J.n===SCENES.length)S.j.fini=true;
   garder();
-  v=niveau();
+  v=position();
   if(moi){pose('fiere','choc',true);son('gagne');vibre([30,40,60]);confettis(70,60);}
-  else{pose(v<=40?'fatiguee':'oups','content');son('oups');vibre(25);}
-  b=el('bat-in');nb=el('bat-n');
-  if(b){b.style.width=v+'%';b.classList.toggle('bas',v<=40);}
-  if(nb)nb.textContent=v+'\u00a0%';
+  else{pose(nbPilote()>=4?'fatiguee':'oups','content');son('oups');vibre(25);}
+  b=el('cur-k');
+  if(b)b.style.left=v+'%';
   zone('<div class="dit"><b>Mon corps</b>'+sc.signal+'</div>'+
     '<div class="dit"><b>Mon choix</b>'+r.b+'</div>'+
     '<span class="qui '+(moi?'toi':'lui')+'">'+(moi?'J\'ai répondu':'Mon Pilote a répondu')+'</span>'+
-    '<span class="qui bat-t">'+(moi?'Batterie intacte':'Batterie −15')+'</span>'+
+    '<span class="qui bat-t">'+(moi?'Un cran vers la conscience':'Un cran vers le pilote automatique')+'</span>'+
     '<p class="suite">'+r.res+'</p>'+
     '<div class="pilote">'+PILOTE+'<div class="bulle neuve">'+r.dit+'</div></div>'+
     (J.n<SCENES.length?'<button class="btn" data-a="scene" data-v="'+(J.n+1)+'" type="button">Scène suivante</button>'
@@ -578,7 +585,7 @@ function boutonPortrait(){
   return (S.j&&S.j.refl&&S.j.refl.length)?'<button class="btn" data-a="portrait" type="button">Voir mon portrait</button>':'<p class="hint">J\'en coche au moins un pour voir mon portrait.</p>';
 }
 function fin(){
-  var r=reponses(),n=nbPilote(),v=niveau(),t=SCENES.length,titre,chef,h='',sel;
+  var r=reponses(),n=nbPilote(),v=position(),t=SCENES.length,titre,chef,h='',sel;
   if(!r.length){accueil();return;}
   if(!S.j.refl)S.j.refl=[];
   sel=S.j.refl;
@@ -589,13 +596,14 @@ function fin(){
            :'Tu as beaucoup répondu toi-même. Et il ne s\'est rien passé de grave ? Je note.';
   REFLEXES.forEach(function(x,i){h+='<button class="puce'+(sel.indexOf(i)>=0?' sel':'')+'" data-a="puce" data-v="'+i+'" type="button" aria-pressed="'+(sel.indexOf(i)>=0)+'">'+x+'</button>';});
   voir('<div class="trait"></div><div class="label">Fin de ma journée</div><h2>'+titre+'</h2>'+
-    batterie(v)+
-    '<div class="carte" style="margin-top:6px"><p class="grand" style="margin-bottom:0"><strong>'+phraseJour()+'</strong> Ma batterie : '+v+'\u00a0%.</p>'+
+    monCurseur(v)+
+    '<div class="carte" style="margin-top:6px"><p class="grand" style="margin-bottom:0"><strong>'+phraseJour()+'</strong></p>'+
       '<div class="pilote">'+PILOTE+'<div class="bulle">'+chef+'</div></div></div>'+
     '<div class="carte"><div class="label">Ce que je viens de voir</div>'+
       '<p>Mon Pilote fait ça tous les jours, sans me demander.</p>'+
       '<p>Il me protège avec ses moyens à lui : avancer, sourire, dire oui.</p>'+
-      '<p class="fort" style="margin:0">Grâce à lui, je tiens. Et ma batterie se vide.</p></div>'+
+      '<p>Grâce à lui, je tiens. Et je passe mes journées en pilote automatique.</p>'+
+      '<p class="fort" style="margin:0">Le remarquer, c\'est déjà vivre un peu plus en conscience.</p></div>'+
     '<div class="carte"><div class="label">Et dans ma vraie vie ?</div>'+
       '<h2 style="font-size:22px">Les réflexes de mon Pilote</h2>'+
       '<p>Je coche tous ceux que je reconnais.</p>'+
@@ -652,7 +660,7 @@ function couper(ctx,texte,largeur){
 }
 function dessiner(dessin,k){
   k=k||1;
-  var c=document.createElement('canvas'),x=c.getContext('2d'),v=niveau(),y,large=dessin?560:880,l;
+  var c=document.createElement('canvas'),x=c.getContext('2d'),v=position(),y,large=dessin?560:880,l;
   c.width=1080;c.height=1350;
   x.fillStyle='#fdf6f0';x.fillRect(0,0,1080,1350);
   x.fillStyle='#ffc364';x.beginPath();if(x.roundRect)x.roundRect(100,120,72,9,5);else x.rect(100,120,72,9);x.fill();
@@ -672,11 +680,12 @@ function dessiner(dessin,k){
     bloc('Aujourd\'hui',ligneJour());
   }
   if(y>1100&&k>0.62)return dessiner(dessin,k-0.08);
-  x.textAlign='left';x.fillStyle='#a0644d';x.font='500 26px Jost, Arial, sans-serif';x.fillText('MA BATTERIE',100,1152);
-  x.textAlign='right';x.fillStyle='#3d2e45';x.font='600 28px Jost, Arial, sans-serif';x.fillText(v+'\u00a0%',980,1152);
-  x.lineWidth=5;x.strokeStyle='#3d2e45';x.beginPath();if(x.roundRect)x.roundRect(100,1172,880,40,20);else x.rect(100,1172,880,40);x.stroke();
-  l=Math.max(30,864*v/100);
-  x.fillStyle=v<=40?'#c4566c':'#ffc364';x.beginPath();if(x.roundRect)x.roundRect(108,1180,l,24,12);else x.rect(108,1180,l,24);x.fill();
+  x.textAlign='left';x.fillStyle='#3d2e45';x.font='600 23px Jost, Arial, sans-serif';x.fillText('EN MODE PILOTE AUTOMATIQUE',100,1150);
+  x.textAlign='right';x.fillStyle='#a0644d';x.fillText('JE VIS EN CONSCIENCE',980,1150);
+  l=x.createLinearGradient(100,0,980,0);l.addColorStop(0,'#3d2e45');l.addColorStop(0.5,'#b79ad6');l.addColorStop(1,'#ffc364');
+  x.fillStyle=l;x.beginPath();if(x.roundRect)x.roundRect(100,1182,880,20,10);else x.rect(100,1182,880,20);x.fill();
+  l=100+880*v/100;
+  x.beginPath();x.arc(l,1192,25,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.lineWidth=6;x.strokeStyle='#3d2e45';x.stroke();
   x.fillStyle='#a0644d';x.font='500 30px Jost, Arial, sans-serif';x.textAlign='center';x.fillText('@alarenverse.coaching',540,1296);
   return c;
 }
