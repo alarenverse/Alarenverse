@@ -3,712 +3,1094 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jour 9 · Le mouvement · L'Effet Papillon</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<title>Thématique 9 · Le mouvement · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32;--brique:#a0644d}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Lora',serif;background:linear-gradient(160deg,#f0f8f0 0%,#f5f8f0 45%,#f0f5f8 100%);min-height:100vh;font-size:18px;font-style:normal;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
-  header{width:100%;max-width:600px;padding-top:36px;text-align:center;margin-bottom:6px}
-  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#809880;margin-bottom:8px}
-  h1{font-size:clamp(18px,4.5vw,28px);font-weight:300;color:#2d4030;line-height:1.3}
-  .sep{width:40px;height:2px;background:linear-gradient(90deg,#80c8a8,#90b8d0);margin:12px auto 0;border-radius:2px}
-  .phase{display:none}
-  .phase.active{display:flex;flex-direction:column;align-items:center;animation:fadeUp 0.5s ease}
-  .card{background:white;border-radius:24px;padding:32px 26px;box-shadow:0 8px 40px rgba(100,160,120,0.12);border:1px solid rgba(120,180,140,0.2);max-width:560px;width:100%;margin-top:18px}
-  .emoji-hero{font-size:48px;display:block;text-align:center;margin-bottom:14px}
-  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#80c8a8;text-align:center;margin-bottom:10px}
-  h2{font-size:20px;font-weight:300;color:#2d4030;text-align:center;margin-bottom:14px;line-height:1.4}
-  h3{font-size:24px;font-weight:300;color:#2d4030;margin-bottom:14px;line-height:1.4}
-  p{color:#4d6050;font-size:20px;line-height:1.85;margin-bottom:12px;font-style:italic}
-  p.small{font-size:18px;color:#708070}
-  .btn{background:linear-gradient(135deg,#80c8a8,#90b8d0);color:white;border:none;border-radius:50px;padding:14px 42px;font-size:15px;cursor:pointer;font-family:'Lora',serif;letter-spacing:0.05em;box-shadow:0 4px 20px rgba(100,180,140,0.3);display:block;margin:20px auto 0;transition:transform 0.2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:disabled{background:rgba(120,180,140,0.3);color:#a0b8a8;box-shadow:none;cursor:not-allowed;transform:none}
-  .hint{font-size:12px;color:#a0b8a8;text-align:center;margin-top:14px;font-family:'Jost',sans-serif}
-  .progress-wrap{max-width:560px;width:100%;margin-top:18px}
-  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#80a888;margin-bottom:8px;font-family:'Jost',sans-serif}
-  .progress-track{height:3px;background:rgba(120,180,140,0.2);border-radius:4px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#80c8a8,#90b8d0);border-radius:4px;transition:width 0.4s ease}
-  .highlight{background:linear-gradient(135deg,#eaf5f0,#eef4fb);border-radius:14px;padding:14px 18px;border-left:3px solid #80c8a8;font-size:17px;color:#253050;line-height:1.8;margin-bottom:12px;font-style:normal}
-  .highlight.bleu{border-left-color:#90b8d0;background:linear-gradient(135deg,#eef4fb,#f0f4fd)}
-  .highlight.terre{border-left-color:#c2836a;background:linear-gradient(135deg,#fdf5ee,#fdf8f0)}
-  .stat-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(120,180,140,0.12)}
-  .stat-item:last-child{border-bottom:none}
-  .stat-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#80c8a8,#90b8d0);flex-shrink:0;margin-top:6px}
-  .stat-text{font-size:17px;color:#253050;line-height:1.7;font-style:normal}
-  .stat-source{font-size:11px;color:#90a890;margin-top:3px;font-style:italic}
-  .source-cite{margin-top:16px;padding-top:14px;border-top:1px solid rgba(120,180,140,0.15);font-size:11px;color:#90a890;font-family:'Jost',sans-serif}
-  .preview-item{display:flex;align-items:center;gap:12px;background:rgba(120,180,140,0.06);border:1px solid rgba(120,180,140,0.15);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-  .preview-item span:last-child{font-size:13px;color:#507060;font-family:'Jost',sans-serif}
+  html{background:#f3eef8}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;min-height:100dvh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;color:var(--texte)}
+  button{font:inherit;color:inherit}
 
-  /* Sélecteur d'état */
-  .etat-btn{border-radius:18px;padding:16px 20px;width:100%;cursor:pointer;font-family:'Lora',serif;text-align:left;margin-bottom:10px;transition:all 0.25s;border:2px solid transparent;display:flex;align-items:flex-start;gap:14px}
-  .etat-btn:hover{transform:translateX(4px)}
-  .etat-btn.selected{transform:translateX(4px)}
-  .etat-icone{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;font-size:11px;font-weight:600;color:white;letter-spacing:0.05em}
-  .etat-titre{font-size:16px;color:#2d4030;margin-bottom:4px}
-  .etat-desc{font-size:13px;line-height:1.55;font-style:normal}
+  /* Le chemin du papillon */
+  .rail{position:sticky;top:0;z-index:20;width:100%;max-width:560px;background:rgba(255,252,249,0.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:4px 6px 6px}
+  .stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:54px}
+  .ligne,.ligne-pleine{position:absolute;left:10%;top:29px;height:3px;border-radius:3px}
+  .ligne{right:10%;background:rgba(194,131,106,0.18)}
+  .ligne-pleine{width:0;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .6s ease}
+  .papillon{position:absolute;top:2px;left:10%;font-size:19px;line-height:1;transform:translateX(-50%);transition:left .6s ease;animation:battre 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes battre{0%,100%{margin-top:0}50%{margin-top:-3px}}
+  .st{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:23px;font-family:'Jost',sans-serif;font-size:12px;color:var(--pale);position:relative;z-index:1;cursor:pointer}
+  .st:disabled{cursor:default}
+  .st .pt{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35);transition:all .3s}
+  .st.fait .pt{background:var(--terra);border-color:var(--terra)}
+  .st.fait{color:var(--texte)}
+  .st.ici{color:var(--fonce);font-weight:500}
+  .st.ici .pt{box-shadow:0 0 0 4px rgba(194,131,106,0.2)}
+  .tour-l{display:none;text-align:center;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);padding:12px 0 8px}
+  .rail.tour .stations{display:none}
+  .rail.tour .tour-l{display:block}
 
-  /* Suggestions de mouvement */
-  .mouvement-section{margin-bottom:20px}
-  .mouvement-titre{font-family:'Jost',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid}
-  .mouvement-card{border-radius:16px;padding:16px 18px;margin-bottom:10px;border:1px solid}
-  .mouvement-nom{font-size:17px;color:#2d4030;margin-bottom:4px;font-weight:400}
-  .mouvement-detail{font-size:13px;line-height:1.65;font-style:normal}
-  .mouvement-duree{display:inline-block;border-radius:10px;padding:3px 10px;font-size:11px;font-family:'Jost',sans-serif;margin-top:6px}
+  main{width:100%;max-width:560px;display:flex;flex-direction:column;flex:1}
+  .slide{min-height:calc(100vh - 186px);min-height:calc(100svh - 186px);display:flex;flex-direction:column;justify-content:center;padding:26px 2px 6px}
+  .corps-slide{flex:1;display:flex;flex-direction:column;justify-content:center}
 
-  /* Pilates / Yoga highlight spécial */
-  .pilates-box{background:linear-gradient(135deg,#eaf5f2,#e8f4fb);border-radius:18px;padding:20px;border:2px solid #80c8a8;margin-bottom:16px}
-  .pilates-badge{display:inline-block;background:linear-gradient(135deg,#80c8a8,#90b8d0);color:white;border-radius:20px;padding:4px 14px;font-size:11px;font-family:'Jost',sans-serif;margin-bottom:10px;letter-spacing:0.05em}
-  .pilates-titre{font-size:17px;color:#2d4030;margin-bottom:8px}
-  .pilates-texte{font-size:17px;color:#253050;line-height:1.75;font-style:normal}
+  /* Apparitions */
+  .a{animation:monte .6s ease both;animation-delay:calc(var(--d,0) * 140ms)}
+  @keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* Cycle */
-  .cycle-phase{border-radius:14px;padding:14px 18px;margin-bottom:10px;border:1px solid}
-  .cycle-label{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.1em;margin-bottom:6px}
-  .cycle-sports{font-size:13px;line-height:1.65;color:#4d6050;font-style:normal}
+  /* Textes */
+  .txt{font-size:19px;line-height:1.75;color:var(--texte);margin-bottom:14px}
+  .grand{font-size:clamp(25px,7vw,31px);font-weight:600;color:var(--titre);line-height:1.3;margin:4px 0 16px}
+  .grand.petit{font-size:clamp(22px,6vw,26px)}
+  .grand.fonce{color:var(--fonce)}
+  .sous{font-family:'Jost',sans-serif;font-size:15px;color:var(--doux);line-height:1.55;margin-bottom:12px}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:12px}
+  .citation{font-style:italic;font-size:21px;color:var(--fonce);line-height:1.5;padding:16px 18px;background:rgba(255,255,255,0.75);border-radius:18px;border-left:3px solid var(--terra);margin:6px 0 14px}
+  .doux-box{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:18px;padding:15px 17px;font-size:17.5px;line-height:1.7;color:var(--titre);margin:6px 0 16px}
+  .grosse-q{font-size:clamp(26px,7.4vw,32px);font-weight:600;color:var(--fonce);line-height:1.3;text-align:center;padding:26px 14px;background:white;border-radius:24px;box-shadow:0 12px 36px rgba(194,131,106,0.13);margin:10px 0 8px}
+  .emoji-hero{font-size:46px;text-align:center;margin-bottom:10px;line-height:1}
 
-  /* Journal */
-  textarea{width:100%;border:2px solid rgba(120,180,140,0.3);border-radius:14px;padding:14px 16px;font-size:14px;font-family:'Lora',serif;color:#2d4030;line-height:1.7;outline:none;resize:vertical;background:#f4fdf8}
-  textarea:focus{border-color:#80c8a8}
-  .journal-q{font-size:16px;color:#2d4030;line-height:1.6;margin-bottom:6px;text-align:center}
-  .journal-sous{font-size:13px;color:#80a888;text-align:center;margin-bottom:14px;font-family:'Jost',sans-serif}
+  /* Couverture */
+  .cover{text-align:center}
+  .cov-pap{font-size:54px;line-height:1;margin-bottom:12px;animation:monte .6s ease both}
+  @keyframes flotte{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  .cover h1{font-size:clamp(32px,9vw,42px);font-weight:600;color:var(--titre);line-height:1.15;margin-bottom:10px}
+  .cov-mots{font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--brique);margin-bottom:22px}
+  .cover .txt{max-width:440px;margin:0 auto 8px}
 
-  .recap-box{background:linear-gradient(135deg,#eaf5f0,#eef4fb);border-radius:14px;padding:14px 18px;border:1px solid rgba(120,180,140,0.2);margin-bottom:10px}
-  .recap-q{font-size:11px;color:#80a888;font-family:'Jost',sans-serif;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em}
-  .recap-r{font-size:17px;color:#253050;line-height:1.65;font-style:italic}
-  .suite-box{background:linear-gradient(135deg,#eaf5f0,#eef4fb);border-radius:20px;padding:22px;border:1px solid rgba(120,180,140,0.25);text-align:center;margin-top:14px;max-width:560px;width:100%}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  .exemple{font-size:14.5px;line-height:1.6;font-style:italic;text-align:left;background:rgba(255,255,255,0.65);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 10px;opacity:0.92}
+  /* Boutons */
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:14px auto 0;text-align:center;max-width:100%;transition:transform .2s,opacity .2s}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:rgba(194,131,106,0.22);color:#b89a92;box-shadow:none;cursor:not-allowed}
+  .btn.second{background:white;color:var(--brique);border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:16px;padding:12px 24px}
+  .lien{display:block;margin:14px auto 0;background:none;border:none;color:var(--brique);font-family:'Jost',sans-serif;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px 8px}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:16px;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-bottom:6px}
+  .nav .btn{margin:0;min-width:150px}
+  .retour{background:none;border:none;color:var(--doux);font-family:'Jost',sans-serif;font-size:15px;padding:12px 6px;cursor:pointer}
+
+  /* Carte question */
+  .carte-q{background:white;border-radius:24px;padding:24px 20px 18px;box-shadow:0 10px 36px rgba(194,131,106,0.10);border:1px solid rgba(194,131,106,0.15)}
+  .etiquette{display:inline-flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:white;background:linear-gradient(135deg,#b0654a,#a8804a);padding:5px 12px;border-radius:50px;margin-bottom:14px}
+  .question{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px}
+  .exemple{font-size:15.5px;line-height:1.6;font-style:italic;background:rgba(253,248,238,0.95);border-left:2px solid rgba(200,168,112,0.7);border-radius:0 12px 12px 0;padding:9px 13px;margin:2px 0 12px;color:var(--texte)}
+  .exemple span{font-style:normal;font-family:'Jost',sans-serif;font-size:13px;color:var(--brique);margin-right:2px}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:14px;padding:12px 14px;font-size:16.5px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:4px;transition:border-color .2s}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  input.autre{margin-top:4px}
+  .rappel{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);background:var(--champ);border:1.5px dashed rgba(194,131,106,0.45);border-radius:14px;padding:10px 13px;margin-bottom:14px;line-height:1.55}
+  .rappel b{font-family:'Lora',serif;font-style:italic;font-weight:500;color:var(--titre);font-size:15.5px}
+  .situ{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin:0 4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .situ b{font-weight:500;color:var(--texte)}
+  .retour-msg{display:none;font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;animation:monte .4s ease both}
+  .retour-msg.vu{display:block}
+
+  /* Choix */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 15px;font-size:15px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.35;max-width:100%;transition:all .2s}
+  .pill.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white;transform:scale(1.04)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
+  .opt{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 16px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35;transition:all .2s}
+  .opt.sel{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .coche{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:none;border:2px dashed rgba(194,131,106,0.4);border-radius:50px;padding:8px 14px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--brique);cursor:pointer}
+  .coche.sel{background:var(--champ);border-style:solid;border-color:var(--terra)}
+
+  /* Tuiles IRA */
+  .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 22px}
+  .tuile{background:white;border-radius:20px;padding:16px 4px 14px;text-align:center;box-shadow:0 8px 26px rgba(194,131,106,0.12)}
+  .tuile b{display:block;font-size:44px;line-height:1;font-weight:600;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tuile span{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--texte);margin-top:6px}
+
+  /* Elle ira */
+  .elleira{position:relative;text-align:center;padding:20px 0 26px;overflow:hidden}
+  .ei-ira{font-size:64px;font-weight:600;letter-spacing:.08em;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .ei-elle{font-size:clamp(30px,9vw,38px);font-style:italic;color:var(--fonce);margin-top:12px}
+  
+  /* Chapitres */
+  .chap{background:linear-gradient(160deg,#fffaf6,#fbefe8);border:1px solid rgba(194,131,106,0.2);border-radius:30px;padding:48px 22px 42px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(194,131,106,0.13)}
+  .chap::before,.chap::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+  .chap::before{width:230px;height:230px;top:-70px;right:-70px;background:radial-gradient(circle,rgba(200,168,112,0.38),transparent 70%)}
+  .chap::after{width:190px;height:190px;bottom:-70px;left:-60px;background:radial-gradient(circle,rgba(194,131,106,0.22),transparent 70%)}
+  .chap.r::before{background:radial-gradient(circle,rgba(214,150,140,0.4),transparent 70%)}
+  .chap.a::before{background:radial-gradient(circle,rgba(184,90,50,0.28),transparent 70%)}
+  .chap.b::before,.chap.f::before{background:radial-gradient(circle,rgba(160,128,200,0.32),transparent 70%)}
+  .chap .lettre{position:relative;font-size:130px;font-weight:600;line-height:1;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,.9,.3,1.3) both}
+  .chap.a .lettre{background-image:linear-gradient(135deg,#b85a32,#c8a870)}
+  .chap .lettre.emo{color:initial;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:96px}
+  @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+  .chap .mot{position:relative;font-family:'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--fonce);margin-top:10px}
+  .chap .phr{position:relative;font-size:21px;font-style:italic;color:var(--titre);margin-top:18px;line-height:1.45}
+
+  /* Cartes à toucher */
+  .tap{display:block;width:100%;text-align:left;background:white;border:2px solid rgba(194,131,106,0.22);border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+  .tap-t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--titre);line-height:1.35}
+  .tap-t .ic{font-size:22px}
+  .tap-t .plus{margin-left:auto;font-family:'Jost',sans-serif;font-size:22px;color:var(--terra);transition:transform .25s}
+  .tap-c{display:none;font-size:15.5px;line-height:1.65;font-style:italic;color:var(--texte);padding-top:10px}
+  .tap.ouvert{border-color:var(--terra);background:var(--champ)}
+  .tap.ouvert .tap-c{display:block;animation:monte .35s ease both}
+  .tap.ouvert .plus{transform:rotate(45deg)}
+
+  /* Cartes qui se retournent */
+  .flip{display:block;width:100%;border:none;background:none;padding:0;text-align:left;cursor:pointer;perspective:900px;margin-bottom:12px}
+  .flip .face{border-radius:20px;padding:18px 18px;transition:transform .17s ease;transform-origin:center}
+  .flip.anim .face{transform:rotateY(90deg)}
+  .flip.devant .face{background:linear-gradient(135deg,#a85e44,#a07a48);color:white;box-shadow:0 8px 24px rgba(160,100,77,0.25)}
+  .flip.dos .face{background:white;border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.sci.devant .face{background:linear-gradient(135deg,#7f62a8,#a0644d)}
+  .f-emo{font-size:28px;line-height:1;margin-bottom:8px}
+  .f-txt{font-size:19px;font-weight:600;line-height:1.35}
+  .f-hint{font-family:'Jost',sans-serif;font-size:13px;opacity:.92;margin-top:8px}
+  .d-l{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-top:8px}
+  .d-l:first-child{margin-top:0}
+  .d-t{font-size:16.5px;line-height:1.5;color:var(--titre)}
+  .d-t.fort{color:var(--fonce);font-weight:600}
+  .flip.dos p{font-size:16.5px;line-height:1.65;color:var(--titre);margin-bottom:6px}
+  .src{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--brique);margin-bottom:12px}
+  .src:last-child{margin-bottom:0}
+  .compteur{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:4px}
+
+  /* Petit arrêt */
+  .note{position:relative;background:#fffdf7;border-radius:6px 22px 22px 22px;padding:28px 20px 18px;box-shadow:0 12px 34px rgba(160,120,70,0.14);border:1px solid rgba(200,168,112,0.3);transform:rotate(-.6deg)}
+  .scotch{position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,168,112,0.45);border-radius:3px}
+  .note-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .note textarea{background:white}
+
+  /* Ressentir */
+  .ressens{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding-left:4px}
+  .ressens span{font-size:19px;font-style:italic;color:var(--titre);line-height:1.5}
+  .kit{display:flex;gap:14px;align-items:center;background:white;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-size:17.5px;line-height:1.6;color:var(--titre);margin:6px 0 12px}
+  .kit>span{font-size:34px;line-height:1}
+  .fenetre{border-radius:22px;overflow:hidden;margin:4px 0 16px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-family:'Jost',sans-serif;font-size:15px}
+  .zf{padding:13px 16px;display:flex;align-items:center;gap:8px;color:var(--titre)}
+  .zf.haut{background:#f7dcd3}
+  .zf.milieu{background:#eef3e6;padding:22px 16px;font-size:16.5px;font-weight:500;position:relative}
+  .zf.bas{background:#e6e3f3}
+  .souffle-wrap{position:relative;height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .souffle{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3cdb9,#b0654a);box-shadow:0 0 0 14px rgba(194,131,106,0.12);animation:souffle 10s ease-in-out infinite}
+  @keyframes souffle{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+  .souffle-mots{position:absolute;inset:0;display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:white;pointer-events:none}
+  .souffle-mots span{grid-area:1/1}
+  .m-in{animation:min 10s infinite}
+  .m-out{animation:mout 10s infinite}
+  @keyframes min{0%,37%{opacity:1}42%,100%{opacity:0}}
+  @keyframes mout{0%,37%{opacity:0}42%,95%{opacity:1}100%{opacity:0}}
+  .ancrage{font-size:16.5px;line-height:1.65;color:var(--titre);text-align:center;margin-bottom:6px}
+
+  /* Corps */
+  .corps{display:block;width:100%;max-width:190px;margin:4px auto 8px}
+  .zone{cursor:pointer;outline:none}
+  .zone .hit{fill:transparent}
+  .zone .pt{fill:white;stroke:var(--terra);stroke-width:2.5;transition:all .25s}
+  .zone .halo{fill:var(--terra);opacity:0;transform-box:fill-box;transform-origin:center}
+  .zone.sel .pt{fill:var(--fonce);stroke:var(--fonce)}
+  .zone.sel .halo{animation:halo 1.8s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.3);opacity:0}}
+
+  /* Agir */
+  .chemins{background:white;border-radius:22px;padding:16px 16px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);margin:4px 0 16px}
+  .ch-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+  .nd{background:var(--champ);border:1.5px solid rgba(194,131,106,0.3);border-radius:50px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--titre)}
+  .nd.chaud{background:#f7dcd3;border-color:#e6a995}
+  .nd.choix{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .fl{color:var(--terra);font-size:15px}
+  .ch-note{font-size:15px;font-style:italic;color:var(--doux);margin-bottom:14px}
+  .puces{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+  .puces span{background:white;border-radius:16px;padding:12px 15px;font-size:16.5px;color:var(--titre);box-shadow:0 5px 16px rgba(194,131,106,0.10);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .puces span::before{content:'🚩';font-size:15px;line-height:1.5}
+  .puces span.sans::before{content:'•';color:var(--terra);font-size:18px;line-height:1.3}
+  .temps{display:flex;gap:14px;align-items:flex-start;background:white;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:10px;font-size:17px;line-height:1.6;color:var(--texte)}
+  .temps b{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:18px}
+  .temps strong{color:var(--titre)}
+
+  /* Boucle */
+  .oignon{position:relative;width:200px;height:200px;margin:4px auto 22px}
+  .oignon i{position:absolute;border-radius:50%;background:rgba(232,190,168,0.32);border:2px solid rgba(194,131,106,0.4);inset:calc((5 - var(--n)) * 20px);animation:pele 7.5s ease-in-out infinite;animation-delay:calc((5 - var(--n)) * 0.9s)}
+  @keyframes pele{0%,8%{opacity:1;transform:scale(1)}18%{opacity:0;transform:scale(1.12)}62%{opacity:0;transform:scale(1)}74%,100%{opacity:1}}
+  .oignon b{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-weight:500;font-size:16px;color:var(--fonce)}
+  .oignon.mini{width:130px;height:130px}
+  .oignon.mini i{inset:calc((5 - var(--n)) * 13px)}
+  .piste{background:white;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:12px}
+  .piste-t{font-size:18px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .piste p{font-size:16.5px;line-height:1.65;color:var(--texte)}
+  .reponse-role{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.6;color:var(--titre);animation:monte .4s ease both}
+  .reponse-role b{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);font-weight:500;margin-bottom:4px}
+
+  /* Échelle */
+  .echelle{text-align:center;margin:6px 0 4px}
+  .echelle .num{font-size:66px;font-weight:600;color:var(--fonce);line-height:1}
+  .echelle .mot{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--doux);margin-top:6px;min-height:22px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);outline:none;margin:24px 0 8px;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range].vierge::-webkit-slider-thumb{border-color:#d9b5a5}
+  input[type=range].vierge::-moz-range-thumb{border-color:#d9b5a5}
+  .ech-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale)}
+  .cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;animation:monte .4s ease both}
+  .bulle{background:var(--champ);border:2px solid rgba(194,131,106,0.3);border-radius:20px;padding:10px 16px;text-align:center;min-width:104px}
+  .bulle span{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+  .bulle b{font-size:34px;color:var(--titre)}
+  .bulle.now{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent}
+  .bulle.now span,.bulle.now b{color:white}
+  .fleche{font-size:24px;color:var(--terra)}
+  .cmp-msg{font-size:16.5px;line-height:1.6;color:var(--titre);text-align:center}
+
+  /* Fin */
+  .fin-intro{text-align:center;margin-bottom:18px}
+  .sources{font-family:'Jost',sans-serif;font-size:12px;line-height:1.6;color:var(--pale);margin-top:26px;padding-top:14px;border-top:1px solid rgba(194,131,106,0.18)}
+  .sources b{font-weight:500;color:var(--doux)}
+
+  /* Thème mis de côté */
+  .pause-l{margin-top:18px}
+  .pause-box{background:white;border-radius:20px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);max-width:440px;margin:14px auto 0;text-align:center}
+  .pause-emo{font-size:30px;line-height:1;margin-bottom:8px}
+  .pause-box p{font-size:17px;line-height:1.65;color:var(--titre);margin-bottom:8px}
+  .pause-msg{font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:16px;padding:13px 15px;max-width:440px;margin:14px auto 4px;text-align:center;animation:monte .4s ease both}
+
+  /* Thématique 8 · Ta voix intérieure */
+  .exemple span{display:block;margin-bottom:3px}
+  .exemple p{margin:0 0 7px}
+  .exemple p:last-child{margin-bottom:0}
+  .plus-ex{margin:-4px auto 12px;font-size:14px}
+  .mini-l{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin:8px 0 6px}
+  .gains{display:flex;flex-direction:column;gap:9px;margin:4px 0 14px}
+  .gain{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .gain b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:14px;color:var(--brique);margin-bottom:2px}
+  .vie .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vie .pill{border-radius:16px;text-align:left;padding:11px 12px;font-size:14.5px;min-height:54px}
+  .carte-q .pills{margin-bottom:12px}
+  .carte-q .hint{margin-top:10px}
+  .rl{margin-top:10px}
+  .doux-box.suite b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fin-intro{text-align:center}
+  .ma-vie{text-align:center;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);margin-top:6px;line-height:1.5}
+  .ma-vie b{display:block;font-weight:400;font-size:14.5px;color:var(--doux)}
+  .ma-vie .lien{margin:2px auto 0;font-size:13.5px}
+  .cinq{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
+  .cinq div{display:flex;gap:12px;align-items:center;background:white;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .cinq b{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-family:'Jost',sans-serif;font-weight:500;font-size:15px}
+  .cinq span{font-size:17px;font-weight:600;line-height:1.35;color:var(--titre)}
+  .cinq small{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;color:var(--doux)}
+  .note-s{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);line-height:1.55;margin:4px 0 0}
+  .cmp-zone .cmp{animation:none}
+  .cmp-zone .bulle{min-width:118px;padding:11px 10px}
+  .cmp-zone .bulle b{font-size:17px;line-height:1.3;font-weight:600}
+  .corps-ech .num{display:none}
+  .corps-ech .mot{font-family:'Lora',serif;font-size:23px;font-style:italic;font-weight:600;color:var(--brique);margin:10px 0 16px;min-height:32px}
+  .prep span{font-weight:400;font-size:16px;line-height:1.45}
+  .prep strong{font-weight:600;color:var(--titre)}
+  .cinq.prep div{align-items:flex-start}
+  .trois-r{margin:6px 0 14px;display:flex;flex-direction:column;gap:9px}
+  .trois-r p{background:white;border-radius:16px;padding:13px 16px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:18.5px;line-height:1.4;color:var(--brique);text-align:center;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .bases .pills{display:flex;flex-direction:column;gap:8px}
+  .bases .pill{border-radius:16px;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4}
+  .doux-box .src{margin-top:8px}
+  .zone-c{margin-top:14px;font-size:15.5px}
+  .scan-r{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .scan-r span{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);background:rgba(194,131,106,.10);border-radius:50px;padding:5px 11px}
+  .soins{display:flex;flex-direction:column;gap:12px;margin:4px 0 6px}
+  .soin{background:var(--champ);border:1px solid rgba(194,131,106,.2);border-radius:18px;padding:12px 14px}
+  .soin .pill{font-size:15.5px;font-weight:500;text-align:left}
+  .soin p{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--texte);margin:8px 0 0}
+  .soin p.soin-c{font-size:13.5px;color:var(--doux);font-style:italic}
+  .fchemin{background:white;border-radius:18px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px}
+  .fch-l{margin-bottom:12px}
+  .fch-n{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);line-height:1.35}
+  .fch-n b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(194,131,106,.16);color:var(--brique);font-weight:500;font-size:12px;margin-right:7px}
+  .fch-t{position:relative;height:6px;border-radius:6px;background:rgba(194,131,106,.18);margin:9px 8px 6px}
+  .fch-t i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);box-shadow:0 2px 6px rgba(160,100,77,.35)}
+  .fch-m{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:15.5px;color:var(--brique)}
+  .fchemin .ech-l{margin-top:2px;gap:10px}
+  .fchemin .ech-l span:last-child{text-align:right}
+  .realises{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
+  .rea{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10);overflow-wrap:anywhere}
+  .rea small,.gestes .opt small{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .gestes .opt{font-size:15.5px;overflow-wrap:anywhere}
+  .gestes .opt.sel small{color:rgba(255,255,255,.85)}
+  .gestes{margin-bottom:12px}
+  .mini-b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .mini-b.bas{margin-top:10px}
+  .roue{display:flex;flex-direction:column;gap:12px;margin:6px 0 8px}
+  .roue-n{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--titre);margin-bottom:6px}
+  .roue .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
+  .roue .opt{padding:10px 0;text-align:center;min-height:44px;border-radius:14px;font-size:16px}
+  .barres{background:white;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px;display:flex;flex-direction:column;gap:11px}
+  .ba-n{display:flex;justify-content:space-between;gap:10px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--titre)}
+  .ba-n b{font-weight:400;color:var(--doux);font-size:13.5px;white-space:nowrap}
+  .ba-t{height:8px;border-radius:8px;background:rgba(194,131,106,.16);margin-top:5px;overflow:hidden}
+  .ba-t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c2836a,#a8804a)}
+  .mon-geste{display:block;margin-top:8px;font-style:italic;color:var(--brique);overflow-wrap:anywhere}
+  .flip.ph .ph-p{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.5;color:var(--brique);margin-bottom:8px}
+  .flip.ph .ph-w{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--doux);margin:0}
+  .flip.ph .ph-w.fort{font-size:16px;color:var(--texte)}
+  .flip.ph .ph-w.avant{font-style:italic;margin-bottom:10px;opacity:.85}
+  .flip.pens.devant .face{background:white;color:var(--texte);border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.pens.devant .ph-p{margin-bottom:4px}
+  .flip.pens.dos .face{background:linear-gradient(135deg,rgba(194,131,106,.13),rgba(168,128,74,.13));border:2px solid rgba(194,131,106,0.35)}
+  .f-hint.sombre{color:var(--doux);opacity:1}
+  .voix-e{font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8483a;margin-bottom:6px}
+  .voix-e.vert{color:#4c7a52}
+  .ma-phrase{background:white;border-left:4px solid var(--brique);border-radius:0 16px 16px 0;padding:11px 14px;margin:2px 0 14px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.5;color:var(--titre);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .ma-phrase small,.aa-l small,.doux-l small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .avant-apres{margin:6px 0 12px}
+  .aa-l{background:white;border-radius:16px;padding:12px 14px;font-family:'Lora',serif;font-style:italic;font-size:16.5px;line-height:1.5;color:var(--doux);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .aa-l.apres{color:var(--titre);font-weight:600;border:2px solid rgba(194,131,106,0.45)}
+  .aa-f{text-align:center;font-size:20px;color:var(--brique);line-height:1;margin:6px 0}
+  .douxs{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+  .doux-l .pill{display:block;width:100%;text-align:left;font-family:'Lora',serif;font-style:italic;font-size:16px;line-height:1.5;padding:12px 14px;border-radius:16px;white-space:normal}
+  @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
+
+  /* ----- Thématique 9 : le mouvement ----- */
+  .mouvs{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .pill.mv{display:block;width:100%;text-align:left;border-radius:16px;padding:11px 14px;white-space:normal;line-height:1.35}
+  .pill.mv b{display:block;font-weight:600}
+  .pill.mv span{display:block;font-size:13.5px;opacity:.85;margin-top:2px;font-weight:400}
+  .minute{margin:16px 0 6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.75);border:1.5px dashed rgba(160,100,77,.4);text-align:center}
+  .min-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+  .min-geste{font-size:19px;line-height:1.35;font-weight:600;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .min-intro{font-size:15px;line-height:1.45;margin-bottom:10px}
+  .gestes-min{display:grid;gap:8px;text-align:left;margin-bottom:14px}
+  .gm{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px 6px 6px;border:1px solid rgba(160,100,77,.18)}
+  .gm svg{flex:none}
+  .gm span{font-size:15px;line-height:1.35}
+  .gst .g-bras,.gst .g-tete,.gst .g-corps{transform-box:fill-box}
+  .gst.g0 .g-bras{animation:g-epaule 1.8s ease-in-out infinite}
+  @keyframes g-epaule{0%,100%{transform:translate(0,0)}30%{transform:translate(0,-5px)}60%{transform:translate(0,-5px) rotate(4deg)}}
+  .gst.g1 .g-bg{transform-origin:100% 0;animation:g-leve-g 3s ease-in-out infinite}
+  .gst.g1 .g-bd{transform-origin:0 0;animation:g-leve-d 3s ease-in-out infinite}
+  .gst.g1 .g-corps{transform-origin:50% 100%;animation:g-grandit 3s ease-in-out infinite}
+  @keyframes g-leve-g{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(142deg)}}
+  @keyframes g-leve-d{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(-142deg)}}
+  @keyframes g-grandit{0%,12%,100%{transform:scaleY(1)}45%,80%{transform:scaleY(1.05)}}
+  .gst.g2 .g-tete{transform-origin:50% 100%;animation:g-tete 3.6s ease-in-out infinite}
+  @keyframes g-tete{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+  .gst.g3 .g-bg{transform-origin:100% 0;animation:g-secoue .16s linear infinite alternate}
+  .gst.g3 .g-bd{transform-origin:0 0;animation:g-secoue .16s linear infinite alternate-reverse}
+  .gst.g3 .g-corps{animation:g-vibre .12s linear infinite alternate}
+  @keyframes g-secoue{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+  @keyframes g-vibre{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+  .autres-b{display:block;margin:2px auto 8px}
+  .autres-etats .mini-l{margin-top:12px}
+  .min-barre{height:10px;border-radius:10px;background:rgba(160,100,77,.15);overflow:hidden;margin:12px 0 4px}
+  .min-barre i{display:block;height:100%;width:0;border-radius:10px;background:#ffc364;transition:width .2s linear}
+  .min-fait{font-size:16.5px;line-height:1.45;margin-bottom:4px}
+  .etats .opt small{display:block;font-size:13.5px;opacity:.85;margin-top:3px;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.35}
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
+
+  @media (prefers-reduced-motion:reduce){
+    .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
+    .vol{display:none}
+  }
+</style>
+<style id="css-ticket">
+  .tk-board{margin:4px auto 14px;max-width:320px}.tk-board img{display:block;width:100%;height:auto}
+  .ticket{background:white;border-radius:22px;box-shadow:0 12px 40px rgba(194,131,106,0.14);border:1px solid rgba(194,131,106,0.2);overflow:hidden;max-width:560px;margin:0 auto;color:#5d4868;font-family:'Lora',serif;text-align:left}
+  .tk-top{background:linear-gradient(135deg,#9e5a40,#8f6a3c);color:white;padding:22px 20px 18px;text-align:center}
+  .tk-sur{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .tk-titre{font-size:32px;font-weight:600;margin-top:6px;line-height:1.1}
+  .tk-date{font-family:'Jost',sans-serif;font-size:13px;margin-top:6px}
+  .tk-sec{padding:16px 20px 6px;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sec:first-of-type{border-top:none}
+  .tk-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#3d2e45;margin-bottom:12px}
+  .tk-h b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:16px;flex-shrink:0}
+  .tk-l{margin-bottom:12px}
+  .tk-k{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a0644d;margin-bottom:2px}
+  .tk-v{font-size:16.5px;line-height:1.55;color:#3d2e45}
+  .tk-phrase{padding:22px 20px 8px;text-align:center;font-size:21px;font-weight:600;font-style:italic;color:#b85a32;background:#fdf3ec;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
 
-<header>
-  <div class="surtitre">L'Effet Papillon</div>
-  <h1>Sortir du pilote automatique</h1>
-  <div class="sep"></div>
-</header>
-
-<!-- INTRO -->
-<div class="phase active" id="phase-intro">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🌿</span>
-    <div class="label">Jour 9 · Le mouvement comme soin</div>
-    <h2>Ton corps est fait pour bouger, mais pas n'importe comment, ni n'importe quand</h2>
-    <p>Bouger, ce n'est pas qu'une histoire de forme ou de silhouette. C'est l'un des outils les plus puissants que tu aies pour réguler tes émotions, calmer ton système nerveux, prendre soin de ta tête.</p>
-    <p class="small" style="margin-bottom:20px;">Mais tout est là : choisir le bon mouvement au bon moment. Selon ton état du jour, selon ton cycle, selon ce dont ton corps a vraiment besoin, pas selon ce qu'on est censées faire.</p>
-    <div id="preview-container" style="text-align:left;margin-bottom:22px;"></div>
-    <button class="btn" onclick="showPhase('theorie')">Commencer 🌿</button>
-    <p class="hint">Théorie · Mouvement guidé selon ton état · Journal · ~25 min</p>
+<div class="rail" id="rail">
+  <div class="stations" id="stations">
+    <div class="ligne"></div><div class="ligne-pleine" id="plein"></div>
+    <div class="papillon" id="pap">🦋</div>
+    <button class="st" data-st="0"><span class="pt"></span>Toi</button>
+    <button class="st" data-st="1"><span class="pt"></span>Lien</button>
+    <button class="st" data-st="2"><span class="pt"></span>Tête</button>
+    <button class="st" data-st="3"><span class="pt"></span>Énergie</button>
+    <button class="st" data-st="4"><span class="pt"></span>Bouger</button>
   </div>
 </div>
 
-<!-- THÉORIE -->
-<div class="phase" id="phase-theorie">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="t-label">Théorie · 1/3</span>
-      <span id="t-titre-small"></span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="t-progress" style="width:33%"></div></div>
+<main>
+  <div id="scene"></div>
+  <div class="nav" id="nav">
+    <button class="retour" id="btnRetour">← Retour</button>
+    <button class="btn" id="btnSuivant">Continuer</button>
   </div>
-  <div class="card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-      <span id="t-emoji" style="font-size:32px;"></span>
-      <h3 id="t-titre" style="margin-bottom:0;"></h3>
-    </div>
-    <p id="t-intro-el" style="font-size:14px;color:#708070;margin-bottom:14px;display:none;"></p>
-    <div id="t-contenu"></div>
-    <div id="t-source" class="source-cite"></div>
-    <button class="btn" onclick="nextTheorie()">Continuer →</button>
-  </div>
-</div>
+</main>
 
-<!-- PILATES / YOGA -->
-<div class="phase" id="phase-pilates">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🧘</span>
-    <h2>Quand le système nerveux est saturé</h2>
-    <p style="text-align:center;margin-bottom:20px;">Il y a des moments où le corps a besoin de bouger, mais pas n'importe comment. Quand tu es épuisée, anxieuse, en mode freeze ou après une période de stress intense, certains sports régulent. D'autres aggravent.</p>
-
-    <div class="pilates-box">
-      <div class="pilates-badge">Recommandation clinique</div>
-      <div class="pilates-titre">Le Pilates et le Yoga : les alliés du système nerveux</div>
-      <div class="pilates-texte">
-        Quand le système nerveux est en mode combat/fuite ou figement, les sports intenses, HIIT, course rapide, sports de compétition, peuvent <strong>aggraver</strong> l'état : ils ajoutent du cortisol à un corps déjà saturé.<br><br>
-        Le Pilates et le Yoga travaillent différemment. Ils activent le <strong>nerf vague</strong> via la respiration consciente, les mouvements lents et contrôlés, et la connexion corps-esprit. Ils passent le système nerveux du mode alerte au mode sécurité, exactement comme la respiration 4-6 que tu pratiques depuis le Jour 3.<br><br>
-        Ce n'est pas de la faiblesse. C'est de la précision.
-      </div>
-    </div>
-
-    <div class="highlight" style="margin-bottom:12px;">
-      <strong>Le Pilates spécifiquement</strong> renforce le plancher pelvien et les muscles profonds souvent fragilisés par les fluctuations hormonales, les grossesses, ou simplement le stress chronique. Il améliore la proprioception, le sens que tu as de ton propre corps dans l'espace, ce qui est souvent perturbé chez les personnes anxieuses.
-    </div>
-
-    <div class="highlight bleu">
-      <strong>Le Yoga</strong> réunit mouvement, respiration et présence, trois des outils les mieux validés pour réguler ses émotions. Pratiqué régulièrement, plusieurs fois par semaine, il apaise vraiment l'anxiété. Le corps et le mental se calment ensemble.<br><br>
-      <span style="font-size:11px;color:#7090a0;">Recherche en psychologie clinique · Harvard Medical School</span>
-    </div>
-
-    <div class="highlight terre" style="margin-top:4px;">
-      <strong>Important :</strong> cela ne signifie pas qu'il faut éviter les sports intenses. Ça signifie qu'il faut les choisir au bon moment, quand le système nerveux est en mode sécurité, pas quand il est déjà à bout.
-    </div>
-
-    <button class="btn" onclick="showPhase('etat')">Choisir mon mouvement du jour →</button>
-  </div>
-</div>
-
-<!-- CHOIX D'ÉTAT -->
-<div class="phase" id="phase-etat">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🌡️</span>
-    <h2>Comment te sens-tu en ce moment ?</h2>
-    <p style="text-align:center;margin-bottom:22px;">Choisis l'état qui te ressemble le plus aujourd'hui. Tu recevras des suggestions de mouvement adaptées à ce que ton corps et ton système nerveux ont vraiment besoin.</p>
-    <div id="etats-container"></div>
-    <button class="btn" id="btn-etat" disabled onclick="showSuggestions()">Voir mes suggestions →</button>
-  </div>
-</div>
-
-<!-- SUGGESTIONS -->
-<div class="phase" id="phase-suggestions">
-  <div class="card" style="margin-top:24px;">
-    <div id="suggestions-header" style="text-align:center;margin-bottom:20px;"></div>
-    <div id="suggestions-container"></div>
-    <button class="btn" onclick="showPhase('journal')">Passer au journal de mouvement ✍️</button>
-  </div>
-</div>
-
-<!-- JOURNAL -->
-<div class="phase" id="phase-journal">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="j-label">Le mouvement dans ton histoire · 1/12</span>
-      <span style="font-family:'Jost',sans-serif;">✍️ Mon journal de mouvement</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="j-progress" style="width:8%"></div></div>
-  </div>
-  <div class="card">
-    <p class="journal-q" id="j-question"></p>
-    <p class="journal-sous" id="j-sous"></p>
-    <div class="exemple" id="j-exemple" style="display:none"></div>
-    <textarea id="j-textarea" rows="5" placeholder="" oninput="checkJournal()"></textarea>
-    <button class="btn" id="btn-j-next" style="width:100%;margin-top:12px;" onclick="nextJournal()">Continuer →</button>
-  </div>
-</div>
-
-<!-- CYCLE -->
-<div class="phase" id="phase-cycle">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🌙</span>
-    <h2>Le mouvement selon ton cycle</h2>
-    <p style="text-align:center;margin-bottom:20px;">Ton énergie physique n'est pas la même tout au long du mois. Apprendre à adapter ton mouvement à ton cycle, c'est travailler avec ton corps, pas contre lui.</p>
-    <div id="cycle-container"></div>
-    <button class="btn" onclick="showPhase('fin')">Terminer le Jour 9 🌿</button>
-  </div>
-</div>
-
-<!-- FIN -->
-<div class="phase" id="phase-fin">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🌱</span>
-    <h2>Le mouvement comme langage</h2>
-    <p>Tu viens d'apprendre quelque chose d'important : bouger n'est pas une obligation ni une punition. C'est une conversation avec ton corps, et elle peut être douce, intense, lente ou joyeuse, selon ce dont tu as besoin.</p>
-    <div style="background:linear-gradient(135deg,#eaf5f0,#eef4fb);border-radius:16px;padding:20px;border:1px solid rgba(120,180,140,0.2);text-align:left;margin-top:16px;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#80c8a8;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;">✍️ Ton journal du Jour 9</div>
-      <div id="recap-container"></div>
-    </div>
-    <div class="highlight" style="margin-top:16px;text-align:left;">
-      🔑 <strong>À retenir :</strong> Quand ton système nerveux est saturé, commence par le Pilates ou le Yoga. Quand tu te sens ancrée et en sécurité, tu peux aller vers des sports plus intenses. Écoute d'abord, bouge ensuite.
-    </div>
-  </div>
-      <button class="btn" onclick="telechargerReponses()" style="margin-top:12px;background:linear-gradient(135deg,#c8a060,#a080c8);">
-      📥 Télécharger mes réponses
-    </button>
-    <p style="font-size:14px;color:#9a84a8;text-align:center;margin-top:8px;font-family:'Jost',sans-serif;">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l'aperçu pour enregistrer en PDF.</p>
-  
-  <div class="suite-box">
-    <div style="font-size:26px;margin-bottom:8px;">🗓️</div>
-    <p style="font-size:14px;color:#507060;"><strong style="color:#2d4030;">Demain, Jour 10 :</strong> la gratitude</p>
-    <p class="hint" style="margin-top:6px;">Encore 21 thématiques à ouvrir, à ton rythme 🌸</p>
-  </div>
-</div>
+<noscript><p class="txt" style="text-align:center;margin-top:40px">Pour faire cette thématique, active JavaScript dans ton navigateur.</p></noscript>
 
 <script>
-const theorie = [
-  { emoji:"⚗️", titre:"Ce que bouger fait vraiment à ton cerveau", source:"Dr John Ratey, Spark", contenu:[
-    {type:"texte",texte:"Quand tu bouges, ton cerveau libère tout un cocktail de molécules qui agissent directement sur ton moral. Et ça n'a rien à voir avec ta condition physique, ton poids ou tes performances. Ça marche pour tout le monde, quel que soit le niveau."},
-    {type:"stat",texte:"La dopamine, la molécule de la motivation et du plaisir, grimpe après une vingtaine de minutes de mouvement. C'est pour ça que bouger peut casser un état d'apathie ou de tristesse, même quand on n'en a aucune envie au départ",source:"Dr John Ratey, Harvard Medical School"},
-    {type:"stat",texte:"La sérotonine, celle qui stabilise l'humeur, se fabrique pendant et après l'effort. C'est le même neurotransmetteur que ciblent les antidépresseurs. Pour les déprimes légères à modérées, bouger régulièrement a des effets comparables",source:"British Journal of Sports Medicine"},
-    {type:"highlight",texte:"💡 Le Dr Ratey appelle le mouvement l'\"engrais miracle du cerveau\". En bougeant, tu stimules la fabrication de nouveaux neurones, notamment dans la zone du cerveau qui gère la mémoire et les émotions. Tu ne muscles pas que ton corps, tu muscles ta tête."},
-  ]},
-  { emoji:"🔋", titre:"Quand tu crois être épuisée · la fluctuation", source:"Méta-analyse · O'Connor, University of Georgia", contenu:[
-    {type:"texte",texte:"Voilà quelque chose de contre-intuitif mais essentiel : tout est fluctuant. Ton énergie n'est pas un réservoir fixe qui se vide. Et parfois, ce que tu prends pour de l'épuisement, c'est en réalité un corps qui a besoin de bouger pour relancer la machine."},
-    {type:"highlight",texte:"⚡ Quand tu bouges, tu fais circuler le sang, les hormones, l'oxygène, et tes pensées avec. Un corps immobile depuis trop longtemps stagne, et cette stagnation, on la ressent comme de la fatigue. Le mouvement, même léger, remet tout en circulation."},
-    {type:"texte",texte:"La recherche est claire là-dessus : énergie et fatigue ne sont pas la même chose. On peut faire monter son énergie même quand la fatigue est là. Un mouvement doux d'une vingtaine de minutes, quand on part justement d'un état fatigué, peut relancer l'énergie de façon nette. Ce n'est pas magique, c'est physiologique."},
-    {type:"highlight",texte:"🌱 Alors la prochaine fois que tu te dis \"je suis trop crevée pour bouger\", pose-toi la question : est-ce que mon corps a besoin de repos... ou est-ce qu'il a besoin de bouger pour se réveiller ? Les deux existent. Apprendre à les distinguer, c'est un vrai pouvoir.",classe:"terre"},
-  ]},
-  { emoji:"🎯", titre:"Pourquoi c'est plus dur pour certaines · et le truc des 5 minutes", source:"Johns Hopkins Medicine · Recherche sur la dopamine", contenu:[
-    {type:"texte",texte:"Tu t'es peut-être déjà demandé pourquoi certaines personnes bougent si facilement, alors que pour toi c'est une montagne à chaque fois. Ce n'est pas une question de volonté ni de discipline. C'est une histoire de chimie du cerveau."},
-    {type:"highlight",texte:"🧠 La dopamine, encore elle, détermine en grande partie si l'effort physique te semble facile ou épuisant. Chez certaines personnes, le signal dopaminergique est plus efficace : bouger leur paraît naturel, presque agréable d'avance. Chez d'autres, le même mouvement demande un effort intérieur bien plus grand juste pour démarrer."},
-    {type:"texte",texte:"Et c'est important de le savoir, parce que ça déculpabilise énormément. Si bouger te coûte plus qu'à ta copine qui adore le sport, ce n'est pas que tu es paresseuse ou pas assez motivée. Vos cerveaux ne partent pas avec le même élan de départ. Point."},
-    {type:"highlight",texte:"💡 La dopamine, c'est ce qui déclenche l'initiation du mouvement : le tout premier pas. Souvent, ce qui te manque ce n'est pas l'énergie pour faire la séance entière, c'est juste l'impulsion pour commencer. Une fois lancée, le corps suit. C'est le démarrage qui coince, pas la suite."},
-    {type:"texte",texte:"C'est là qu'un petit objectif tout simple change tout : se dire \"je commence par 5 minutes, et si vraiment je n'ai pas envie de continuer, j'arrête\". Le plus souvent, tu réalises qu'il te manquait juste l'amorce. Tu donnes à ta dopamine le petit coup de pouce du départ, et le reste se met en route presque tout seul."},
-  ]},
-  { emoji:"🔑", titre:"\"J'arrive pas à m'y mettre\" : la vraie raison, et comment la changer", source:"Dr Wendy Wood, Good Habits, Bad Habits", contenu:[
-    {type:"texte",texte:"Si tu te dis souvent \"je n'arrive pas à me mettre au sport, ça me semble tellement difficile\", écoute bien : ce n'est pas un défaut de volonté. Et ce n'est pas qu'une croyance dans ta tête non plus. Il y a une vraie mécanique derrière, et la bonne nouvelle, c'est qu'elle se change."},
-    {type:"highlight",texte:"🧠 Voilà le cœur du problème : ton cerveau a besoin d'une récompense rapide pour ancrer un comportement. Or quand tu commences le sport, la récompense, se sentir mieux, plus en forme, met des semaines à arriver. Pendant ce temps, c'est juste difficile et inconfortable. Ton cerveau ne reçoit pas son \"shoot\" de dopamine assez vite, alors il décroche. Ce n'est pas toi qui es faible. C'est ta chimie qui n'a pas encore trouvé sa récompense."},
-    {type:"texte",texte:"Les chercheurs sur les habitudes, Wendy Wood en tête, sont formels : ce qui fait tenir une habitude, ce n'est pas la motivation ni la discipline. Ce sont deux choses : la récompense immédiate, et la réduction de la friction. Autrement dit, rendre le truc facile à démarrer et agréable tout de suite."},
-    {type:"highlight",texte:"💡 Comment faire concrètement :<br><br>• <strong>Choisis un mouvement que tu aimes</strong>, pas celui que tu \"devrais\" faire. Danser dans ton salon compte autant qu'une salle de sport.<br>• <strong>Associe-le à un plaisir immédiat</strong> : ta playlist préférée, un podcast que tu gardes juste pour ça, un beau lieu de marche.<br>• <strong>Réduis la friction</strong> : prépare tes affaires la veille, choisis quelque chose de proche et simple.<br>• <strong>Célèbre tout de suite</strong>, même un petit \"je l'ai fait !\" intérieur. Ça nourrit la dopamine au bon moment.",classe:"terre"},
-    {type:"highlight",texte:"🎁 Une stratégie qui marche très bien : les récompenses par paliers. \"Si j'arrive à inclure 3 séances cette semaine, je m'offre cette jolie brassière que je voulais.\" Tu donnes à ton cerveau un objectif concret et une récompense réelle au bout, exactement ce dont il a besoin pour s'accrocher au début, quand le plaisir du sport n'est pas encore là."},
-    {type:"texte",texte:"Une seule chose à garder en tête : ces récompenses externes sont un échafaudage. Elles sont géniales pour démarrer et passer le cap difficile. Mais petit à petit, laisse la vraie récompense prendre le relais, celle de te sentir bien, plus claire, plus fière, plus vivante après avoir bougé. C'est elle qui fera tenir l'habitude sur le long terme, quand il n'y aura plus de brassière à la clé."},
-    {type:"texte",texte:"Et voilà le plus encourageant : plus tu bouges, plus ton cerveau fabrique de récepteurs à dopamine. Concrètement, ça veut dire que bouger devient de plus en plus facile avec le temps. Le démarrage est dur parce que ton cerveau n'est pas encore équipé, mais il s'équipe, séance après séance. Ce qui te coûte un effort énorme aujourd'hui deviendra presque naturel dans quelques semaines. Ce n'est pas une promesse en l'air, c'est de la plasticité cérébrale."},
-    {type:"highlight",texte:"🌱 Alors sois patiente et douce avec toi au début. Tu n'es pas en train d'échouer, tu es en train de recâbler ton cerveau. Et ça, ça prend un peu de temps. Chaque petite séance, même ridiculement courte, construit le terrain pour la suivante."},
-  ]},
-  { emoji:"⚡", titre:"Quel mouvement selon ton état du moment ?", source:"Dr Peter Levine, Somatic Experiencing", contenu:[
-    {type:"texte",texte:"Tous les sports ne se valent pas selon l'état dans lequel tu es. Un corps déjà en mode alerte, saturé de cortisol, n'a pas besoin qu'on lui en rajoute avec un entraînement intense. Il a besoin d'être régulé, apaisé. C'est très différent."},
-    {type:"highlight",texte:"🟢 Quand tu te sens posée, en sécurité → tu peux y aller franchement : course, renforcement, natation, sport collectif. Ton corps a les ressources pour encaisser l'effort et en tirer du bon."},
-    {type:"highlight",texte:"🟠 Quand tu te sens agitée, anxieuse, sur le qui-vive → va vers des mouvements réguliers et prévisibles : marche rapide, vélo tranquille, danse libre. C'est le rythme régulier, répétitif, qui vient calmer ton système nerveux.",classe:"bleu"},
-    {type:"highlight",texte:"🔴 Quand tu es épuisée, à plat, vidée → Pilates, yoga doux, étirements, marche lente dans la nature. Ces pratiques réveillent ton nerf vague et te ramènent doucement du mode survie vers le mode sécurité, sans rajouter de stress à un corps déjà à bout.",classe:"terre"},
-    {type:"texte",texte:"La règle d'or, c'est celle-là : écoute d'abord où en est ton corps, ensuite choisis ton mouvement. Choisir le Pilates un jour d'épuisement, ce n'est pas se ménager par faiblesse, c'est de l'intelligence corporelle. C'est connaître son corps et le respecter."},
-  ]},
-  { emoji:"🌙", titre:"Bouger avec ton cycle, pas contre lui", source:"Dr Stacy Sims, Roar", contenu:[
-    {type:"texte",texte:"Ton énergie, ta force, ta récupération changent au fil de ton cycle. Si tu l'ignores, tu rames à contre-courant de ta propre biologie. Si tu t'y adaptes, tu avances avec elle, et tout devient plus facile."},
-    {type:"stat",texte:"Dans la première moitié du cycle (après les règles), l'œstrogène monte : ta force, ton endurance et ta récupération sont à leur top. C'est le moment idéal pour les entraînements plus intenses, si tu en as envie",source:"Dr Stacy Sims"},
-    {type:"stat",texte:"Dans la seconde moitié (avant les règles), ton corps tourne différemment : la température monte, la récupération ralentit, la fatigue arrive plus vite. Les mouvements doux sont souvent plus justes à ce moment-là",source:"Recherche en physiologie féminine"},
-    {type:"highlight",texte:"💡 Attention, adapter à ton cycle ce n'est pas une excuse pour ne rien faire. C'est une façon de bouger plus intelligemment, plus longtemps, avec plus de plaisir, et moins de risque de te blesser ou de t'épuiser."},
-  ]},
-];
-
-const etats = [
-  {
-    id:"securite",
-    titre:"Je me sens ancrée et en énergie",
-    desc:"Mon système nerveux est en mode sécurité. J'ai de l'élan, de la motivation, je me sens stable.",
-    couleur:"#80c8a8", bg:"#eaf5f0", border:"rgba(128,200,168,0.3)",
-    icone:"OK",
-    suggestions: {
-      titre:"Tu es prête pour un mouvement intense",
-      desc:"Ton système nerveux est en mode sécurité, c'est le moment idéal pour des sports plus exigeants.",
-      mouvements:[
-        {nom:"Course ou marche rapide", detail:"30 à 45 minutes, à un rythme qui te fait sentir vivante. En nature si possible, l'exposition aux arbres réduit le cortisol indépendamment de l'effort.", duree:"30-45 min", bg:"#eaf5f0", border:"#80c8a8", couleur:"#305040"},
-        {nom:"HIIT ou circuit training", detail:"Des intervalles courts et intenses alternés avec des récupérations. Libère un maximum d'endorphines et de BDNF. Idéal en phase folliculaire.", duree:"20-30 min", bg:"#eaf5f0", border:"#80c8a8", couleur:"#305040"},
-        {nom:"Natation", detail:"Combine l'effort cardiovasculaire avec la régulation du système nerveux par la respiration rythmique. Un des sports les plus complets pour la santé mentale.", duree:"30-40 min", bg:"#eaf5f0", border:"#80c8a8", couleur:"#305040"},
-        {nom:"Musculation / Renforcement charges lourdes", detail:"Le travail de force en phase de sécurité libère de la dopamine et de la testostérone. Tu peux aller vers des charges plus importantes, des séries plus longues. Améliore aussi l'estime de soi et le sentiment d'efficacité personnelle.", duree:"40-50 min", bg:"#eaf5f0", border:"#80c8a8", couleur:"#305040"},
-      ]
-    }
-  },
-  {
-    id:"agitee",
-    titre:"Je suis agitée, anxieuse, hyperactive",
-    desc:"Mon esprit s'emballe, mon corps est tendu. Je me sens dans le mode combat/fuite.",
-    couleur:"#e8a85c", bg:"#fdf3e6", border:"rgba(232,168,92,0.3)",
-    icone:"!",
-    suggestions: {
-      titre:"Ton corps a besoin de rythme régulier",
-      desc:"Quand tu es en mode combat/fuite, les mouvements rhythmiques et prévisibles régulent ton système nerveux mieux que les sports intenses.",
-      mouvements:[
-        {nom:"Marche consciente en nature", detail:"20 à 30 minutes, à allure modérée. Concentre-toi sur les sensations : le sol sous tes pieds, l'air sur ta peau. La nature amplifie l'effet régulateur.", duree:"20-30 min", bg:"#fdf3e6", border:"#e8a85c", couleur:"#604020"},
-        {nom:"Vélo ou vélo elliptique", detail:"L'alternance régulière des jambes crée un rythme bilatéral qui apaise le système nerveux, comme la marche, mais plus intense si tu en as besoin.", duree:"25-35 min", bg:"#fdf3e6", border:"#e8a85c", couleur:"#604020"},
-        {nom:"Danse libre", detail:"Mettre de la musique que tu aimes et laisser ton corps bouger librement est l'une des façons les plus naturelles de réguler les émotions et de sortir de l'anxiété.", duree:"15-20 min", bg:"#fdf3e6", border:"#e8a85c", couleur:"#604020"},
-        {nom:"Renforcement musculaire à charges modérées", detail:"Quand tu es anxieuse, la musculation peut être excellente, à condition d'adapter les charges. Des séries plus longues, charges moyennes, mouvements contrôlés. Le focus sur la technique détourne le mental des pensées anxieuses.", duree:"30-40 min", bg:"#fdf3e6", border:"#e8a85c", couleur:"#604020"},
-      ]
-    }
-  },
-  {
-    id:"epuisee",
-    titre:"Je suis épuisée, à plat, en mode freeze",
-    desc:"Je me sens vidée, déconnectée, sans énergie. Mon corps et mon mental sont saturés.",
-    couleur:"#90b8d0", bg:"#eef4fb", border:"rgba(144,184,208,0.3)",
-    icone:"...",
-    suggestions: {
-      titre:"Ton système nerveux a besoin de douceur",
-      desc:"Quand tu es en épuisement ou en mode freeze, les sports intenses ajoutent du cortisol à un corps déjà saturé. La douceur est ici la vraie force.",
-      special: true,
-      mouvements:[
-        {nom:"Pilates doux", detail:"Travail en profondeur des muscles stabilisateurs, respiration lente, attention portée à ton corps. Des mouvements lents et contrôlés, qui ne demandent pas l'énergie que tu n'as pas. Il t'aide à retrouver la sensation de ton corps sans ajouter de fatigue.", duree:"20-40 min", bg:"#eef4fb", border:"#90b8d0", couleur:"#304050", star:false},
-        {nom:"Yoga Yin ou Nidra", detail:"Des postures tenues longtemps (3 à 5 minutes), en respiration profonde. Le Yoga Nidra, ou \"sommeil yogique\", est une pratique de relaxation profonde qui agit sur le système nerveux autonome aussi efficacement qu'une sieste.", duree:"20-45 min", bg:"#eef4fb", border:"#90b8d0", couleur:"#304050"},
-        {nom:"Étirements doux au sol", detail:"15 minutes d'étirements lents, à l'écoute des sensations. Tu laisses la performance et les objectifs de côté, juste pour reprendre contact avec ton corps avec bienveillance.", duree:"10-20 min", bg:"#eef4fb", border:"#90b8d0", couleur:"#304050"},
-        {nom:"Renforcement musculaire très doux, charges légères", detail:"Une musculation très douce reste bénéfique, y compris quand tu es épuisée. Charges légères, mouvements lents et contrôlés, peu de séries. L'objectif n'est pas la performance, c'est de maintenir le lien avec son corps et de stimuler doucement le système nerveux sans le saturer.", duree:"15-25 min", bg:"#eef4fb", border:"#90b8d0", couleur:"#304050"},
-      ]
-    }
-  },
-  {
-    id:"variable",
-    titre:"C'est variable · ça dépend des jours",
-    desc:"Mon énergie est instable. Certains jours je me sens bien, d'autres je suis à plat.",
-    couleur:"#c9a0c2", bg:"#f5edf5", border:"rgba(201,160,194,0.3)",
-    icone:"~",
-    suggestions: {
-      titre:"Commence par écouter avant de choisir",
-      desc:"Quand l'énergie est variable, la clé est de vérifier l'état de ton système nerveux avant de choisir ton mouvement, pas de suivre une routine fixe.",
-      mouvements:[
-        {nom:"Pilates, ton ancre quotidienne", detail:"Peu importe l'état de ton système nerveux, le Pilates s'adapte. Quand tu vas bien, tu peux intensifier. Quand tu es épuisée, tu ralentis. C'est une pratique qui suit facilement une énergie qui varie.", duree:"20-40 min", bg:"#f5edf5", border:"#c9a0c2", couleur:"#503050"},
-        {nom:"Marche : le mouvement universel", detail:"Simple, accessible, régulateur. Adapte le rythme à ton état du jour. La marche est le seul mouvement recommandé à tous les états du système nerveux.", duree:"20-40 min", bg:"#f5edf5", border:"#c9a0c2", couleur:"#503050"},
-        {nom:"Musculation, adapte les charges à ton état", detail:"La musculation est l'une des rares pratiques qui s'adapte à tous les états du système nerveux. Charges lourdes quand tu es en sécurité et en énergie. Charges légères, mouvements lents quand tu es fatiguée ou saturée. Évalue ton état avant de choisir ton programme du jour.", duree:"20-45 min", bg:"#f5edf5", border:"#c9a0c2", couleur:"#503050"},
-      ]
-    }
-  },
-];
-
-const cyclePhases = [
-  {
-    label:"Phase menstruelle · Jours 1 à 5",
-    couleur:"#e8857a", bg:"#fde8e6", border:"rgba(232,133,122,0.3)",
-    texte:"Énergie basse, corps en travail. C'est le moment du Yoga Yin, des étirements doux, de la marche lente. Le sport intense attendra : le corps a besoin de ses ressources pour autre chose.",
-  },
-  {
-    label:"Phase folliculaire · Jours 6 à 13",
-    couleur:"#80c8a8", bg:"#eaf5f0", border:"rgba(128,200,168,0.3)",
-    texte:"Énergie montante, force maximale. C'est le meilleur moment pour les sports intenses : HIIT, musculation, course, natation rapide. Profite de cette fenêtre d'énergie.",
-  },
-  {
-    label:"Ovulation · Jours 14 à 16",
-    couleur:"#f5c842", bg:"#fdfbea", border:"rgba(245,200,66,0.3)",
-    texte:"Pic d'énergie et de coordination. Sports collectifs, danse, activités sociales et sportives. Attention aux ligaments plus souples, risque de blessure légèrement augmenté.",
-  },
-  {
-    label:"Phase lutéale · Jours 17 à 28",
-    couleur:"#a08ec2", bg:"#f4f0fa", border:"rgba(160,142,194,0.3)",
-    texte:"Énergie qui décroît progressivement. Privilégie le Pilates, le Yoga, la marche. En fin de phase (J25-J28), écoute ton corps et repose-toi si nécessaire, c'est hormonal, pas psychologique.",
-  },
-];
-
-const journalQuestions = [
-  {"partie": "Le mouvement dans ton histoire", "q": "Petite, quel mouvement te rendait heureuse, sans que personne ne te le demande ?", "sous": "", "ex": "« Faire la roue dans le jardin jusqu'à en avoir le tournis. » « Danser dans ma chambre devant le miroir. »", "placeholder": "Petite, j'adorais..."},
-  {"partie": "Le mouvement dans ton histoire", "q": "À la maison, le mouvement, c'était plutôt quoi : un plaisir, une obligation, une récompense, une punition, ou un sujet dont on ne parlait pas ?", "sous": "", "ex": "« Une obligation : mon père nous faisait courir le dimanche, qu'on le veuille ou non. » « Le sport, c'était pour garder la ligne. Ma mère en parlait comme d'une corvée. »", "placeholder": "À la maison, le mouvement c'était..."},
-  {"partie": "Le mouvement dans ton histoire", "q": "Quelle phrase entendue sur ton corps ou sur le sport t'est restée ?", "sous": "", "ex": "« “Toi, tu n'es pas sportive.” » « “Tiens-toi droite, rentre ton ventre.” »", "placeholder": "La phrase qui m'est restée..."},
-  {"partie": "Le mouvement dans ton histoire", "q": "À l'école, les cours de gym, les équipes, les vestiaires : qu'est-ce que tu en gardes ?", "sous": "", "ex": "« J'étais choisie en dernier. Depuis, je déteste bouger devant les autres. » « J'adorais l'athlétisme, c'était le seul endroit où je me sentais forte. »", "placeholder": "De l'école, je garde..."},
-  {"partie": "Ton rapport au mouvement aujourd'hui", "q": "Aujourd'hui, quand tu bouges, c'est surtout pour quoi ?", "sous": "", "ex": "« Pour me vider la tête : c'est le seul moment où je ne pense à rien. » « Pour être “bien”, parce qu'une femme qui prend soin d'elle fait du sport. »", "placeholder": "Quand je bouge, c'est surtout pour..."},
-  {"partie": "Ton rapport au mouvement aujourd'hui", "ex": "« Je vais courir même malade, sinon je culpabilise. » « Je sais que marcher me ferait du bien, mais je reste sur le canapé en me disant que dix minutes, ça ne sert à rien. »", "q": "Est-ce que tu as tendance à te forcer à faire du sport même quand ton corps dit non, ou au contraire à éviter le mouvement même quand il te ferait du bien ?", "sous": "Honnêteté bienveillante, sans jugement.", "placeholder": "Ma relation au mouvement c'est plutôt..."},
-  {"partie": "Ton rapport au mouvement aujourd'hui", "q": "Quand tu ne bouges pas, qu'est-ce qui t'en empêche, et qu'est-ce que tu te dis à ce moment-là ?", "sous": "", "ex": "« Le temps. Je me dis que si ce n'est pas une vraie séance d'une heure, ça ne compte pas. » « La fatigue. Je me dis que je n'ai aucune volonté. »", "placeholder": "Ce qui m'en empêche... / Je me dis..."},
-  {"partie": "Ton rapport au mouvement aujourd'hui", "q": "Comment tu te sens quand tu bouges devant les autres : au cours, à la salle, dehors ?", "sous": "", "ex": "« Je me compare tout le temps aux autres femmes du cours. » « Bien, en fait : en groupe, je me motive plus facilement que seule. »", "placeholder": "Devant les autres, je me sens..."},
-  {"partie": "Ton rapport au mouvement aujourd'hui", "q": "Et autour de toi, qu'est-ce que tu transmets sur le mouvement : à tes enfants, à tes proches ?", "sous": "", "ex": "« Je dis à mes enfants que le sport, c'est important, mais ils me voient surtout épuisée sur le canapé. » « Avec ma meilleure amie, on se motive pour marcher le samedi. »", "placeholder": "Autour de moi, je transmets..."},
-  {"partie": "Aujourd'hui, dans ton corps", "ex": "« Avant : les épaules nouées et la tête lourde. Après : plus chaude, plus présente. » « J'ai envie de bouger, mais je me sens molle. »", "q": "Comment te sens-tu dans ton corps en ce moment, avant de bouger ou après ?", "sous": "Sensations physiques, énergie, tensions... Décris ce que tu ressens.", "placeholder": "Dans mon corps je ressens..."},
-  {"partie": "Aujourd'hui, dans ton corps", "ex": "« Dix minutes de marche après le repas. » « Les étirements du matin, allongée sur le tapis. » « Danser dans la cuisine sur une chanson que j'aime. »", "q": "Quel mouvement as-tu choisi aujourd'hui, ou lequel te fait envie ?", "sous": "Aucune obligation de résultat, juste une envie.", "placeholder": "J'ai choisi / Ce qui me fait envie c'est..."},
-  {"partie": "Aujourd'hui, dans ton corps", "q": "Si ton corps pouvait te dire une chose sur la façon dont tu le fais bouger, qu'est-ce qu'il te dirait ?", "sous": "", "ex": "« Arrête de me pousser à bout, j'ai besoin de douceur. » « J'ai envie de jouer, comme quand j'étais petite. »", "placeholder": "Mon corps me dirait..."}
-];
-
-let theorieIdx = 0;
-let selectedEtat = null;
-let journalIdx = 0;
-let journalReponses = [];
-
-function showPhase(id) {
-  if(id==='fin'){showFin();return;}
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-'+id).classList.add('active');
-  window.scrollTo(0,0);
-  if(id==='cycle') renderCycle();
-  if(id==='journal') renderJournal();
-}
-
-// Preview
-const pc = document.getElementById('preview-container');
-[
-  {e:'⚗️', t:'Le sport et le cerveau, dopamine, sérotonine, endorphines'},
-  {e:'⚡', t:'Quel mouvement selon ton système nerveux'},
-  {e:'🧘', t:'Pilates et Yoga : les alliés du système nerveux saturé'},
-  {e:'🌙', t:'Le cycle féminin et le sport'},
-  {e:'🌡️', t:'Programme guidé selon ton état du jour'},
-  {e:'✍️', t:'Journal de mouvement'},
-].forEach(item=>{
-  pc.innerHTML+=`<div class="preview-item"><span style="font-size:16px;">${item.e}</span><span>${item.t}</span></div>`;
-});
-
-function renderTheorie() {
-  const t = theorie[theorieIdx];
-  document.getElementById('t-label').textContent=`Théorie · ${theorieIdx+1}/${theorie.length}`;
-  document.getElementById('t-titre-small').textContent=t.emoji+' '+t.titre;
-  document.getElementById('t-progress').style.width=((theorieIdx+1)/theorie.length*100)+'%';
-  document.getElementById('t-emoji').textContent=t.emoji;
-  document.getElementById('t-titre').textContent=t.titre;
-  const introEl=document.getElementById('t-intro-el');
-  if(t.intro){introEl.textContent=t.intro;introEl.style.display='block';}else{introEl.style.display='none';}
-  document.getElementById('t-source').textContent=t.source?'📚 '+t.source:'';
-  const el=document.getElementById('t-contenu');
-  el.innerHTML='';
-  t.contenu.forEach(item=>{
-    if(item.type==='texte') el.innerHTML+=`<p style="font-size:17px;color:#4d6050;line-height:1.85;margin-bottom:12px;">${item.texte}</p>`;
-    else if(item.type==='highlight') el.innerHTML+=`<div class="highlight ${item.classe||''}">${item.texte}</div>`;
-    else if(item.type==='stat') el.innerHTML+=`<div class="stat-item"><div class="stat-dot"></div><div><div class="stat-text">${item.texte}</div><div class="stat-source">${item.source}</div></div></div>`;
-  });
-  const isLast = theorieIdx===theorie.length-1;
-  document.querySelector('#phase-theorie .btn').textContent = isLast ? 'Piates, Yoga et système nerveux 🧘' : 'Continuer →';
-}
-
-function nextTheorie() {
-  if(theorieIdx<theorie.length-1){theorieIdx++;renderTheorie();window.scrollTo(0,0);}
-  else{showPhase('pilates');}
-}
-
-// Etats
-const ec = document.getElementById('etats-container');
-etats.forEach((e,i)=>{
-  const div = document.createElement('button');
-  div.className='etat-btn';
-  div.id='etat-'+i;
-  div.style.cssText=`background:${e.bg};border-color:${e.border};`;
-  div.innerHTML=`
-    <div class="etat-icone" style="background:${e.couleur};">${e.icone}</div>
-    <div>
-      <div class="etat-titre">${e.titre}</div>
-      <div class="etat-desc" style="color:${e.couleur.replace(')', ',0.8)').replace('rgb','rgba')};">${e.desc}</div>
-    </div>`;
-  div.onclick=()=>{
-    document.querySelectorAll('.etat-btn').forEach(b=>{b.classList.remove('selected');b.style.borderColor=etats[parseInt(b.id.replace('etat-',''))].border;});
-    div.classList.add('selected');
-    div.style.borderColor=e.couleur;
-    selectedEtat=i;
-    document.getElementById('btn-etat').disabled=false;
-  };
-  ec.appendChild(div);
-});
-
-function showSuggestions() {
-  if(selectedEtat===null)return;
-  const e = etats[selectedEtat];
-  const s = e.suggestions;
-  const header = document.getElementById('suggestions-header');
-  header.innerHTML=`
-    <div style="display:inline-block;background:${e.couleur};color:white;border-radius:20px;padding:6px 16px;font-size:12px;font-family:'Jost',sans-serif;margin-bottom:12px;">${e.titre}</div>
-    <h2 style="font-size:18px;color:#2d4030;margin-bottom:8px;">${s.titre}</h2>
-    <p style="font-size:14px;color:#507060;margin:0;">${s.desc}</p>`;
-
-  const sc = document.getElementById('suggestions-container');
-  sc.innerHTML='';
-  s.mouvements.forEach(m=>{
-    sc.innerHTML+=`
-      <div class="mouvement-card" style="background:${m.bg};border-color:${m.border};${m.star?'border-width:2px;':''}">
-        ${m.star?`<div style="display:inline-block;background:linear-gradient(135deg,#80c8a8,#90b8d0);color:white;border-radius:12px;padding:3px 12px;font-size:10px;font-family:'Jost',sans-serif;margin-bottom:8px;letter-spacing:0.05em;">RECOMMANDATION PRIORITAIRE</div>`:''}
-        <div class="mouvement-nom" style="color:${m.couleur};">${m.nom}</div>
-        <div class="mouvement-detail" style="color:${m.couleur}88;">${m.detail}</div>
-        <div class="mouvement-duree" style="background:${m.border};color:white;">${m.duree}</div>
-      </div>`;
-  });
-  showPhase('suggestions');
-}
-
-function renderCycle() {
-  const el=document.getElementById('cycle-container');
-  el.innerHTML='';
-  cyclePhases.forEach(ph=>{
-    el.innerHTML+=`
-      <div class="cycle-phase" style="background:${ph.bg};border-color:${ph.border};">
-        <div class="cycle-label" style="color:${ph.couleur};">${ph.label}</div>
-        <div class="cycle-sports">${ph.texte}</div>
-      </div>`;
-  });
-}
-
-function renderJournal() {
-  const q=journalQuestions[journalIdx];
-  document.getElementById('j-label').textContent=(q.partie||'Journal')+' · '+(journalIdx+1)+'/'+journalQuestions.length;
-  document.getElementById('j-progress').style.width=((journalIdx+1)/journalQuestions.length*100)+'%';
-  document.getElementById('j-question').textContent=q.q;
-  document.getElementById('j-sous').textContent=q.sous||'';document.getElementById('j-sous').style.display=q.sous?'block':'none';(function(){var x=document.getElementById('j-exemple');if(x){x.textContent=q.ex?('Par exemple : '+q.ex):'';x.style.display=q.ex?'block':'none';}})();
-  document.getElementById('j-textarea').value='';
-  document.getElementById('j-textarea').placeholder=q.placeholder;
-  document.getElementById('btn-j-next').textContent=journalIdx<journalQuestions.length-1?'Continuer →':'Voir le bilan du cycle 🌙';
-}
-
-function checkJournal(){
-  // Journal libre : le bouton reste accessible
-}
-
-function nextJournal(){
-  const val=document.getElementById('j-textarea').value.trim();
-  if(val) journalReponses.push({q:journalQuestions[journalIdx].q,r:val});
-  if(journalIdx<journalQuestions.length-1){journalIdx++;renderJournal();window.scrollTo(0,0);}
-  else{showPhase('cycle');}
-}
-
-function showFin(){
-  const rc=document.getElementById('recap-container');
-  rc.innerHTML='';
-  journalReponses.forEach((r,i)=>{
-    rc.innerHTML+=`<div class="recap-box" ${i<journalReponses.length-1?'style="margin-bottom:10px;"':''}><div class="recap-q">${r.q}</div><div class="recap-r">"${r.r}"</div></div>`;
-  });
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-fin').classList.add('active');
-  window.scrollTo(0,0);
-}
-
-renderTheorie();
-
-function telechargerReponses(){
-  var recap=document.getElementById('recap-container');
-  var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  var contenu=recap?recap.innerHTML:'<p>Aucune reponse enregistree.</p>';
-  var css='body{font-family:Georgia,serif;font-size:16px;color:#3d2d50;padding:40px;max-width:600px;margin:0 auto;line-height:1.8;}'
-    +'h1{font-size:22px;font-weight:bold;color:#3d2d50;margin-bottom:6px;border-bottom:2px solid #c8a060;padding-bottom:8px;}'
-    +'.programme{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#c8a060;margin-bottom:8px;}'
-    +'.date{font-size:13px;color:#9a84a8;margin-bottom:30px;}'
-    +'.recap-box{background:#fdf8ee;border-radius:8px;padding:14px 18px;border-left:3px solid #c8a060;margin-bottom:14px;}'
-    +'.recap-q{font-size:11px;color:#b0a080;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}'
-    +'.recap-r{font-size:15px;color:#3d2d50;line-height:1.65;}'
-    +'.footer{margin-top:40px;padding-top:16px;border-top:1px solid #e8d8c0;font-size:12px;color:#b0a080;text-align:center;}';
-  var body='<div class="programme">L\'Effet Papillon</div>'
-    +'<h1>Jour 9 · Le mouvement</h1>'
-    +'<div class="date">Mes reponses du '+date+'</div>'
-    +contenu
-    +'<div class="footer">@alarenverse.coaching</div>';
-  var fullhtml='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+css+'</style></head><body>'+body+'</body></html>';
-  var blob=new Blob([fullhtml],{type:'text/html;charset=utf-8'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url;
-  a.download='jour9-mouvement-mes-reponses.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-</script>
-<script>
-/* Mémoire du programme : tes réponses restent sur cet appareil */
 (function(){
-  var JOUR='j9', TITRE="Le mouvement";
-  function lab(el){
-    var n=el,d=0;
-    while(n&&d<4){
-      var p=n.previousElementSibling;
-      while(p){
-        if(!/^(TEXTAREA|INPUT|BUTTON|SCRIPT|BR|SVG)$/i.test(p.tagName)&&!(p.classList&&p.classList.contains('exemple'))){
-          var t=(p.textContent||'').replace(/\s+/g,' ').trim();
-          if(t.length>6)return t.slice(0,180);
-        }
-        p=p.previousElementSibling;
-      }
-      n=n.parentElement;d++;
-    }
-    return el.placeholder||'';
-  }
-  function collecte(){
-    var items=[];
-    try{ if(typeof journalReponses!=='undefined'&&Array.isArray(journalReponses)) journalReponses.forEach(function(x){ if(x&&x.r) items.push({q:String(x.q||''),r:String(x.r)}); }); }catch(e){}
+  'use strict';
+  var CLE='alarenverse_module1';
 
-    document.querySelectorAll('textarea, input[type=text]').forEach(function(el){
-      if(el.id==='e-textarea'||el.id==='j-textarea'||(el.closest&&el.closest('.realise-jour')))return;
-      var v=(el.value||'').trim(); if(!v)return;
-      items.push({q:lab(el),r:v});
-    });
+  /* ---------- Données ---------- */
+  function nouveau(){return {i:0,last:0,max:0,rep:{vie:[],pour:[],mouv:[],plaisir:[],maison:[]},cartes:{},fini:false,debut:new Date().toISOString()};}
+  var S=null;
+  try{S=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){S=null;}
+  if(!S||typeof S!=='object')S={};
+  if(!S.t9||typeof S.t9!=='object')S.t9=nouveau();
+  var P=S.t9;
+  ['rep','cartes'].forEach(function(k){if(!P[k]||typeof P[k]!=='object')P[k]={};});
+  ['vie','pour','mouv','plaisir','maison'].forEach(function(k){if(!Array.isArray(P.rep[k]))P.rep[k]=[];});
+  function R(){return P.rep;}
+  function sauver(){try{localStorage.setItem(CLE,JSON.stringify(S));}catch(e){}}
+
+  /* Chemins du type "moments.0.age" */
+  function get(k){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+  function set(k,v){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]=/^\d+$/.test(p[i+1])?[]:{};o=o[p[i]];}o[p[p.length-1]]=v;}
+  function rempli(k){var x=get(k);if(Array.isArray(x))return x.length>0;return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function plein(x){return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function vide(x){return x===undefined||x===null;}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+
+  /* ---------- Typographie française ---------- */
+  function typo(s){return s.replace(/ ([?!:;»%])/g,' $1').replace(/« /g,'« ');}
+  function fixTypo(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+    while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.nodeName))continue;L.push(n);}
+    L.forEach(function(n){var t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
+    root.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=typo(e.placeholder);});
+  }
+
+  /* ---------- Petits morceaux ---------- */
+  function ex(a,lab){return '<div class="exemple"><span>'+(lab||'Par exemple :')+'</span>'+a.map(function(x){return '<p>« '+x+' »</p>';}).join('')+'</div>';}
+  function exPlus(a){return ex(a.slice(0,2))+'<button class="lien plus-ex" data-act="plusEx">Voir d\'autres exemples</button><div class="ex-plus" hidden>'+ex(a.slice(2),'Et aussi :')+'</div>';}
+  function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"J'écris ici...")+'"></textarea>';}
+  function pills(k,list){return '<div class="pills">'+list.map(function(x){return '<button class="pill" data-m="'+k+'" data-v="'+esc(x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function opts(k,list){return '<div class="opts">'+list.map(function(x){return '<button class="opt" data-o="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function autre(listeK,k,ph){return '<input type="text" class="autre" data-k="'+k+'" data-autre="'+listeK+'" placeholder="'+esc(ph)+'">';}
+  function flip(id,cls){var r=!!P.cartes[id];return '<button class="flip '+(cls||'')+' '+(r?'dos':'devant')+'" data-flip="'+id+'"><div class="face">'+(r?FL[id].b:FL[id].d)+'</div></button>';}
+  function rap(txt){return '<div class="rappel">'+txt+'</div>';}
+  function situChip(){return '';}
+  function dateFr(iso){try{return new Date(iso||Date.now()).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function lib(L,v){var a=L.filter(function(x){return x[0]===v;})[0];return a?a[1]:'';}
+  function liste(k,L,ak){var r=R(),l=(r[k]||[]).filter(function(c){return c!=='autre';}).map(function(c){return lib(L,c)||c;});if((r[k]||[]).indexOf('autre')>=0&&plein(r[ak]))l.push(r[ak].trim());return l;}
+  function echelle(k,o){
+    var x=R()[k],v=vide(x);
+    return '<div class="echelle" data-e="'+k+'"><div class="num" id="num-'+k+'">'+(v?'?':x+o.suf)+'</div><div class="mot" id="mot-'+k+'">'+(v?'Fais glisser le curseur':o.mot(x))+'</div>'
+      +'<input type="range" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'" data-k="'+k+'" value="'+(v?o.init:x)+'" class="'+(v?'vierge':'')+'" aria-label="'+o.aria+'">'
+      +'<div class="ech-l"><span>'+o.g+'</span><span>'+o.d+'</span></div></div>';
+  }
+  function majEchelle(root,k,o){
+    var x=R()[k],n=root.querySelector('#num-'+k);if(!n)return;var v=vide(x);
+    n.textContent=v?'?':x+o.suf;root.querySelector('#mot-'+k).textContent=v?'Fais glisser le curseur':o.mot(x);
+    var r=root.querySelector('input[data-k="'+k+'"]');if(r&&!v)r.classList.remove('vierge');
+  }
+
+  function deux(a,b){return [a,b].filter(plein).map(function(x){return x.trim();}).join('\n');}
+  function cmpHTML(a,b,av,ap,m){return '<div class="cmp">'+(!vide(a)?'<div class="bulle"><span>'+av+'</span><b>'+a+'</b></div><div class="fleche">→</div>':'')+'<div class="bulle now"><span>'+ap+'</span><b>'+b+'</b></div></div>'+(m?'<p class="cmp-msg">'+m+'</p>':'');}
+  function pillsMax(k,list,mx){return pills(k,list).replace('<div class="pills">','<div class="pills" data-max="'+mx+'">')+'<p class="max-msg" hidden>Tu as déjà choisi '+mx+' mots. Retire-en un pour en choisir un autre.</p>';}
+  /* ---------- Contenus ---------- */
+  var VIE=[['seule','🌙 Je vis seule'],['couple','💞 En couple, sans enfant'],['famille','🏠 En couple, avec enfants'],['solo','🧸 Maman solo'],['separee','💔 Séparée ou divorcée'],['recomposee','🧩 Famille recomposée'],['aidante','🤲 J\'aide un proche âgé ou malade'],['salariee','💼 Salariée'],['independante','🚀 Indépendante'],['reconstruction','🌱 Je me reconstruis après une rupture']];
+  /* Ses exemples changent selon sa vie */
+  var EX={
+    frein:{tous:["Le temps : mes journées sont pleines du matin au soir.","La fatigue, surtout le soir."],
+      seule:"Personne ne m'attend, alors je repousse toujours à plus tard.",
+      couple:"Le soir, on se pose devant une série, et je n'ose pas dire que j'ai envie de sortir marcher.",
+      famille:"Entre le travail, les devoirs et le repas, il ne reste aucune heure pour moi.",
+      solo:"Le soir, je suis seule avec les enfants, je ne peux pas sortir.",
+      separee:"Les semaines où j'ai les enfants, tout passe avant. Les autres, je suis trop vidée.",
+      recomposee:"Nos plannings changent chaque semaine, je n'arrive pas à garder un créneau.",
+      aidante:"Mon temps libre part dans les trajets et les rendez-vous de mon père.",
+      salariee:"Je sors du travail lessivée, et la salle est à l'opposé de chez moi.",
+      independante:"Chaque heure où je bouge, je me dis que je devrais travailler.",
+      reconstruction:"Depuis la rupture, je n'ai plus goût à ce que j'aimais faire."},
+    declic:{tous:["Quand j'aurai bu mon café du matin.","Quand je rentrerai du travail, avant d'enlever mes chaussures."],
+      seule:"Quand j'aurai bu mon café, avant d'ouvrir mon téléphone.",
+      couple:"Quand il lancera sa série, je sortirai marcher dix minutes.",
+      famille:"Quand les enfants seront couchés.",
+      solo:"Quand les enfants seront à l'école, avant de commencer ma journée.",
+      separee:"Quand je déposerai les enfants chez leur père.",
+      recomposee:"Quand la maison se videra, le mercredi après-midi.",
+      aidante:"Quand je sortirai de chez ma mère, avant de reprendre la voiture.",
+      salariee:"Quand je sortirai du travail, avant de rentrer.",
+      independante:"Quand j'aurai envoyé mon dernier mail de la matinée.",
+      reconstruction:"Quand je me lèverai, avant que la journée me rattrape."},
+    transmets:{tous:["Avec ma meilleure amie, on se motive pour marcher le samedi.","Je parle du sport comme d'une corvée, et les autres l'entendent."],
+      seule:"Mes amies me voient toujours annuler nos sorties sportives.",
+      couple:"On se dit depuis des mois qu'on va s'y remettre à deux.",
+      famille:"Je dis à mes enfants que le sport, c'est important, et ils me voient surtout épuisée sur le canapé.",
+      solo:"Mes enfants bougent beaucoup, et moi je les regarde depuis le banc.",
+      separee:"Chez leur père, ils font du sport. Chez moi, on souffle.",
+      recomposee:"Chacun a son activité, et aucune ne se fait ensemble.",
+      aidante:"Je pousse mon père à marcher tous les matins, et moi je ne marche plus.",
+      salariee:"Au travail, je suis celle qui prend l'ascenseur en riant.",
+      independante:"Mes clientes me voient assise derrière mon écran du matin au soir.",
+      reconstruction:"Mes proches me proposent de sortir bouger, et je décline."}
+  };
+  var POUR=[['tete','Me vider la tête'],['forme','Garder la forme'],['faut','Parce qu\'il faut'],['plaisir','Pour le plaisir'],['dos','Pour mon dos, mes tensions'],['monde','Voir du monde'],['plus','Je ne bouge presque plus en ce moment'],['autre','Autre']];
+  var REL=[['force','Je me force, y compris quand mon corps dit non'],['evite','J\'évite, alors que ça me ferait du bien'],['depend','Ça dépend des périodes'],['envie','Je bouge quand j\'en ai envie, sans pression']];
+  var AVANT=[['tendue','Tendue, nouée'],['lourde','Lourde, fatiguée'],['agitee','Agitée'],['molle','Molle, sans élan'],['bien','Plutôt bien']];
+  var APRES=[['chaude','Plus chaude, plus réveillée'],['legere','Plus légère'],['presente','Plus présente dans mon corps'],['pareil','Pareil qu\'avant'],['fatiguee','Plus fatiguée']];
+  var PLAISIR=[['playlist','Ma playlist préférée'],['podcast','Un podcast que je garde pour ça'],['lieu','Un bel endroit pour marcher'],['amie','Une amie avec moi'],['tenue','Une tenue dans laquelle je me sens bien'],['fierte','Mon « je l\'ai fait ! » à la fin'],['autre','Autre']];
+  var MAISON=[['plaisir','Un plaisir'],['obligation','Une obligation'],['recompense','Une récompense'],['punition','Une punition'],['silence','Un sujet dont on ne parlait pas']];
+  var CYCLE=[['oui','Oui, nettement'],['peu','Un peu'],['non','Je ne le remarque pas'],['sans','Je n\'ai plus de cycle, ou il est irrégulier']];
+  /* La minute de mouvement : quatre gestes, faisables assise */
+  var MINUTE=['Roule tes épaules vers l\'arrière, lentement','Étire tes bras vers le plafond et grandis-toi','Penche doucement la tête d\'un côté, puis de l\'autre','Secoue tes mains, tes bras, tes jambes'];
+  /* Les mouvements */
+  var MOUV={
+    'marche-rapide':['Marche rapide ou randonnée','30 à 45 minutes, à un rythme qui te fait sentir vivante. En nature si tu peux.'],
+    fractionne:['Fractionné','Des efforts courts et intenses, avec des récupérations entre deux.'],
+    course:['Course à pied','À ton allure, pour le plaisir de sentir ton corps avancer.'],
+    natation:['Natation','L\'effort du cœur, avec une respiration rythmée. Un des sports les plus complets.'],
+    muscu:['Renforcement, charges lourdes','Tu peux aller vers des charges plus importantes. Le travail de force nourrit aussi l\'estime de soi et le sentiment d\'être capable.'],
+    collectif:['Sport collectif','Bouger à plusieurs, pour l\'élan et pour le lien.'],
+    marche:['Marche','20 à 30 minutes, à allure modérée. Porte ton attention sur tes sensations : le sol sous tes pieds, l\'air sur ta peau.'],
+    velo:['Vélo tranquille','L\'alternance régulière des jambes crée un rythme qui apaise.'],
+    danse:['Danse libre','Une musique que tu aimes, et ton corps bouge comme il veut. Une des façons les plus naturelles de laisser sortir ce qui est là.'],
+    'muscu-moy':['Renforcement, charges moyennes','Séries plus longues, mouvements contrôlés. Te concentrer sur la technique détourne ta tête des pensées anxieuses.'],
+    pilates:['Pilates','Muscles profonds, respiration lente, attention portée à ton corps. Des mouvements lents et contrôlés, qui t\'aident à retrouver la sensation de ton corps.'],
+    yoga:['Yoga doux','Des postures tenues longtemps, en respiration profonde. Le yoga nidra, lui, est une relaxation profonde, allongée.'],
+    etirements:['Étirements','15 minutes d\'étirements lents, à l\'écoute des sensations, sans objectif à atteindre.'],
+    'marche-lente':['Marche lente dans la nature','Sans montre et sans but. Tu marches, tu regardes, tu respires.'],
+    'muscu-douce':['Renforcement très doux','Charges légères, mouvements lents, peu de séries. Le but : garder le lien avec ton corps.'],
+    'pilates-v':['Pilates','Il s\'adapte : tu intensifies quand tu vas bien, tu ralentis quand tu es épuisée.'],
+    'muscu-v':['Renforcement','Charges lourdes les jours d\'énergie. Charges légères et mouvements lents les jours de fatigue.'],
+    'marche-v':['Marche','Rapide ou lente, selon ton jour.']
+  };
+  /* Les quatre états : [clé, emoji, titre, description, ce que j'en dis, mouvements] */
+  var ETATS=[
+    ['posee','🟢','Posée, en sécurité','J\'ai de l\'élan, de la motivation, je me sens stable.','Ton corps a les ressources pour encaisser l\'effort et en tirer du bon. Tu peux y aller franchement, si tu en as envie.',['marche-rapide','fractionne','course','natation','muscu','collectif']],
+    ['agitee','🟠','Agitée, anxieuse, sur le qui-vive','Mon esprit s\'emballe, mon corps est tendu.','Quand tu es sur le qui-vive, un rythme régulier et prévisible aide souvent à redescendre.',['marche','velo','danse','muscu-moy']],
+    ['aplat','🔴','Épuisée, à plat, vidée','Je n\'ai plus d\'élan, tout me coûte.','Quand tu es à plat, un mouvement doux suffit. Il réveille ton corps sans te demander l\'énergie que tu n\'as pas.',['pilates','yoga','etirements','marche-lente','muscu-douce']],
+    ['variable','🔄','C\'est variable, ça dépend des jours','Certains jours je me sens bien, d\'autres je suis à plat.','Quand ton énergie varie, la clé est de regarder où tu en es avant de choisir, plutôt que de suivre une routine fixe.',['pilates-v','muscu-v','marche-v','danse']]
+  ];
+  var SCI_FRONT='<div class="f-emo">🔬</div><div class="f-txt">La science</div><div class="f-hint">Touche pour découvrir ↻</div>';
+  function mol(e,n){return '<div class="f-emo">'+e+'</div><div class="f-txt">'+n+'</div><div class="f-hint">Touche pour découvrir ↻</div>';}
+  function molDos(n,t){return '<p class="ph-w avant">'+n+'</p><p class="ph-w fort">'+t+'</p>';}
+  function idee(p){return '<p class="ph-p">« '+p+' »</p><div class="f-hint sombre">Touche pour voir ce qu\'on en sait ↻</div>';}
+  function ideeDos(p,o){return '<p class="ph-w avant">« '+p+' »</p><p class="ph-w fort">'+o+'</p>';}
+  var FL={
+    m0:{d:mol('🎯','La dopamine'),b:molDos('La dopamine','La molécule de la motivation et du plaisir. Elle grimpe après une vingtaine de minutes de mouvement. C\'est pour ça que bouger peut casser un état d\'apathie ou de tristesse, y compris les jours où tu n\'en as aucune envie au départ.')},
+    m1:{d:mol('☀️','La sérotonine'),b:molDos('La sérotonine','Celle qui stabilise l\'humeur. Elle se fabrique pendant et après l\'effort. C\'est le même messager que ciblent les antidépresseurs.')},
+    m2:{d:mol('🌱','De nouveaux neurones'),b:molDos('De nouveaux neurones','Le Dr Ratey appelle le mouvement « l\'engrais miracle du cerveau ». En bougeant, tu stimules la fabrication de nouveaux neurones, dans la zone qui gère la mémoire et les émotions. Tu muscles ton corps, et ta tête avec.')},
+    i0:{d:idee('Je suis trop crevée pour bouger.'),b:ideeDos('Je suis trop crevée pour bouger.','Parfois ton corps a besoin de repos. Parfois il a besoin de bouger pour se réveiller. Les deux existent, et apprendre à les distinguer, c\'est un vrai pouvoir.')},
+    i1:{d:idee('Dix minutes, ça ne sert à rien.'),b:ideeDos('Dix minutes, ça ne sert à rien.','Un mouvement doux et court compte. Dix minutes, c\'est déjà dix minutes qui peuvent relancer ton énergie.')},
+    i2:{d:idee('Les autres s\'y mettent facilement. Moi, je manque de volonté.'),b:ideeDos('Les autres s\'y mettent facilement. Moi, je manque de volonté.','C\'est le démarrage qui coince, rarement la suite. Il te manque souvent l\'amorce, et l\'amorce se travaille.')},
+    y0:{d:mol('🌑','Les règles'),b:molDos('Les règles','Du jour 1 au jour 5. Énergie basse, corps en travail. C\'est le moment du yoga doux, des étirements, de la marche lente. L\'intense peut attendre si ton corps te le demande.')},
+    y1:{d:mol('🌱','Après les règles'),b:molDos('Après les règles','Du jour 6 au jour 13. L\'énergie remonte. Beaucoup de femmes s\'y sentent plus fortes et récupèrent mieux : une bonne fenêtre pour les efforts intenses, si tu en as envie.')},
+    y2:{d:mol('☀️','L\'ovulation'),b:molDos('L\'ovulation','Du jour 14 au jour 16. Pic d\'énergie et de coordination pour beaucoup : sports collectifs, danse, activités à plusieurs. Tes ligaments peuvent être un peu plus souples, alors échauffe-toi bien.')},
+    y3:{d:mol('🍂','Avant les règles'),b:molDos('Avant les règles','Du jour 17 au jour 28. L\'énergie redescend peu à peu. Pilates, yoga, marche. Sur les derniers jours, écoute ton corps et repose-toi si besoin : c\'est hormonal, ta volonté n\'y est pour rien.')},
+    sN:{d:SCI_FRONT,b:'<p>Une analyse de 218 essais, avec plus de 14 000 personnes, a comparé les façons de bouger face à la dépression. La marche ou la course, le yoga et le renforcement ressortent en tête. Les auteurs les rangent parmi les soins de base, aux côtés de la psychothérapie et des antidépresseurs.</p><div class="src">Noetel et al., 2024 (méta-analyse, BMJ)</div><p>Ce que j\'en garde pour toi : bouger prend soin de ta tête autant que de ton corps. Bouger s\'ajoute à un traitement, il ne le remplace pas.</p>'},
+    sO:{d:SCI_FRONT,b:'<p>Des chercheurs ont suivi 36 jeunes adultes en bonne santé, sédentaires et fatigués en permanence. Pendant six semaines, un groupe a bougé doucement, un autre à intensité modérée, le troisième n\'a rien changé. Les deux groupes actifs ont gagné en énergie. Et c\'est l\'effort doux qui a le plus fait baisser la fatigue.</p><div class="src">Puetz, Flowers et O\'Connor, 2008 (essai contrôlé)</div><p>C\'est une petite étude, je la garde comme une piste : quand tu es à plat, doux suffit.</p>'},
+    sJ:{d:SCI_FRONT,b:'<p>Une équipe de Johns Hopkins a étudié des personnes atteintes de la maladie de Parkinson, chez qui la dopamine manque. Selon qu\'elles avaient pris ou non leur traitement, elles n\'évaluaient pas de la même façon l\'effort qu\'elles venaient de fournir. Les chercheurs en tirent une piste : la dopamine jouerait dans le fait qu\'un effort paraisse facile ou épuisant.</p><div class="src">Padmanabhan et al., 2023</div><p>Ce que j\'en garde pour toi : si bouger te coûte plus qu\'à ta copine qui adore le sport, la volonté n\'explique pas tout.</p>'},
+    sI:{d:SCI_FRONT,b:'<p>On lit souvent que le sport intense rajoute du stress à un corps déjà tendu. Une synthèse de 97 revues, soit plus de mille essais, dit autre chose : bouger aide face à l\'anxiété, à la déprime et au stress, et une intensité plus élevée allait avec de meilleurs résultats.</p><div class="src">Singh et al., 2023 (synthèse de méta-analyses)</div><p>Ce que j\'en garde pour toi : aucun mouvement n\'est interdit. Ton état du jour t\'aide à choisir celui qui te fait du bien, et ton envie compte autant que l\'intensité.</p>'},
+    sM:{d:SCI_FRONT,b:'<p>Une analyse de 78 études a cherché si la performance change selon la phase du cycle. En moyenne, l\'écart est minime, avec un léger creux au tout début du cycle, et les études sont de qualité inégale. Les auteurs conseillent de partir de ce que chaque femme observe chez elle.</p><div class="src">McNulty et al., 2020 (méta-analyse)</div><p>Ce que j\'en garde pour toi : ces quatre phases sont des repères. Ton ressenti passe en premier.</p>'}
+  };
+
+  /* ---------- Constructeurs ---------- */
+  function T(id,ch,html,extra){var s={id:id,ch:ch,type:'theorie',html:function(){return '<div class="corps-slide">'+(typeof html==='function'?html():html)+'</div>';}};if(extra)for(var k in extra)s[k]=extra[k];return s;}
+  function C(id,ch,lettre,mot,phr,emo,cls){return {id:id,ch:ch,type:'chap',bouton:'On y va',html:function(){return '<div class="chap '+(cls||'i')+'"><div class="lettre'+(emo?' emo':'')+'">'+lettre+'</div><div class="mot a" style="--d:3">'+mot+'</div><div class="phr a" style="--d:5">'+phr+'</div></div>';}};}
+  function Q(o){
+    return {id:o.id,ch:o.ch,type:'q',k:o.k,requis:o.requis,ok:o.ok,skip:o.skip,maj:o.maj,bind:o.bind,bouton:o.bouton,
+      html:function(){
+        return situChip(o.ch)+'<div class="carte-q a" style="--d:1">'
+          +'<div class="etiquette">'+(o.lab||'À toi')+'</div>'
+          +(o.rappel?o.rappel():'')
+          +'<div class="question">'+(typeof o.q==='function'?o.q():o.q)+'</div>'
+          +(o.sous?'<div class="sous">'+(typeof o.sous==='function'?o.sous():o.sous)+'</div>':'')
+          +(o.ex?ex(o.ex):'')
+          +(o.champ?o.champ():ta(o.k,o.ph,o.rows))
+          +(o.extra?o.extra():'')
+          +'</div>';
+      }};
+  }
+  function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
+
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
+  var FIL_N=9;
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
+  /* ---------- Thématique 9 : morceaux ---------- */
+  /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
+  var VIE_CONNUE=false,VIE_EDIT=false;
+  function syncVie(){try{var v=JSON.parse(localStorage.getItem('alarenverse_vie')||'null');if(v&&Array.isArray(v.vie)&&v.vie.length){P.rep.vie=v.vie.slice();return true;}}catch(e){}return false;}
+  VIE_CONNUE=syncVie();
+  function aVie(k){return (R().vie||[]).indexOf(k)>=0;}
+  function exVie(o){
+    var a=[],sans=!(R().vie||[]).length;
+    VIE.forEach(function(x){if(aVie(x[0])&&o[x[0]]&&a.length<2)a.push(o[x[0]]);});
+    var reste=o.tous.slice();while(a.length<2&&reste.length)a.push(reste.shift());
+    if(sans)reste=reste.concat([o.couple,o.salariee,o.seule]);
+    reste=reste.slice(0,sans?3:2);
+    return reste.length?exPlus(a.concat(reste)):ex(a);
+  }
+  function vieLigne(){
+    var v=R().vie||[];if(!VIE_CONNUE||!v.length)return '';
+    return '<div class="ma-vie a" style="--d:6">Tes exemples sont choisis pour ta vie<b>'+v.map(function(k){return lib(VIE,k);}).filter(plein).join(' · ')+'</b><button class="lien" data-t2="vie">Ma situation a changé</button></div>';
+  }
+  function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
+  function facultatif(){return R().plus!=='oui';}
+
+  var Q_POUR="Quand je bouge, c'est surtout pour",Q_REL="Ma relation au mouvement",Q_FREIN="Ce qui m'empêche de bouger",Q_DIT="Ce que je me dis à ce moment-là",
+      Q_AVANT="Mon corps avant ma minute",Q_APRES="Mon corps après ma minute",Q_ETAT="Mon état du jour",Q_MOUV="Le mouvement qui me fait envie",
+      Q_DECLIC="Mon premier pas : quand",Q_PAS="Mon premier pas : 5 minutes de",Q_PLAISIR="Mon plaisir tout de suite",Q_CORPS="Ce que mon corps me dirait",
+      Q_PETITE="Petite, le mouvement qui me rendait heureuse",Q_MAISON="À la maison, le mouvement c'était",Q_PHRASE="La phrase qui m'est restée",Q_ECOLE="De l'école, je garde",
+      Q_AUTRES="Quand je bouge devant les autres",Q_TRANSMETS="Ce que je transmets sur le mouvement",Q_CYCLE="Mon énergie au fil de mon cycle";
+  function estVide(){var r=P.rep;return Object.keys(r).every(function(k){if(k==='vie')return true;var v=r[k];if(Array.isArray(v))return !v.length;return !plein(v);});}
+  /* Reprendre ce qui a déjà été répondu sur cet appareil (ancienne page) */
+  (function(){try{
+    var c=lireCarnet(),j=c.j9,r=P.rep;
+    if(j&&estVide()){
+      var plus=false;
+      (j.items||[]).forEach(function(it){
+        var q=String(it.q||''),v=String(it.r||'');if(!plein(v))return;
+        if(/^Aujourd'hui, quand tu bouges/.test(q)){r.pour=['autre'];r.pour_autre=v;}
+        else if(/^Est-ce que tu as tendance à te forcer/.test(q))r.rel_t=v;
+        else if(/^Quand tu ne bouges pas/.test(q))r.frein=v;
+        else if(/^Quel mouvement as-tu choisi/.test(q)){r.mouv=['autre'];r.mouv_autre=v;}
+        else if(/^Si ton corps pouvait/.test(q))r.corps=v;
+        else if(/^Petite, quel mouvement/.test(q)){r.petite=v;plus=true;}
+        else if(/^À la maison, le mouvement/.test(q)){r.maison_t=v;plus=true;}
+        else if(/^Quelle phrase entendue/.test(q)){r.phrase=v;plus=true;}
+        else if(/^À l'école/.test(q)){r.ecole=v;plus=true;}
+        else if(/^Comment tu te sens quand tu bouges devant/.test(q)){r.autres=v;plus=true;}
+        else if(/^Et autour de toi/.test(q)){r.transmets=v;plus=true;}
+      });
+      if(plus)r.plus='oui';
+    }
+    var z=(c.realise||{}).j9;if(z){['r1','r2','r3'].forEach(function(k){if(!plein(r[k])&&plein(z[k]))r[k]=z[k];});}
+    if(!P.pause&&!P.fini&&c.pause&&c.pause['jour9-mouvement'])P.pause=c.pause['jour9-mouvement'].date||new Date().toISOString();
+  }catch(e){}})();
+
+  /* Son état du jour, et les mouvements qui vont avec */
+  function etat(){var k=R().etat;return ETATS.filter(function(e){return e[0]===k;})[0]||null;}
+  function etatNom(){var e=etat();return e?e[2]:'';}
+  function etatOpts(){
+    return '<div class="gestes etats">'+opts('etat',ETATS.map(function(e){return [e[0],e[1]+' '+e[2]+'<small>'+e[3]+'</small>'];}))+'</div>';
+  }
+  function mouvPills(e,sel){
+    return '<div class="mouvs">'+e[5].map(function(id){var m=MOUV[id];
+      return '<button class="pill mv'+(sel.indexOf(id)>=0?' sel':'')+'" data-m="mouv" data-v="'+id+'"><b>'+m[0]+'</b><span>'+m[1]+'</span></button>';}).join('')+'</div>';
+  }
+  /* Les mouvements de son état, puis ceux des autres états, repliés tant qu'elle n'y a rien choisi */
+  function mouvHTML(){
+    var e=etat()||ETATS[3],sel=R().mouv||[],autres=ETATS.filter(function(x){return x[0]!==e[0];});
+    var ouvert=sel.some(function(id){return id!=='autre'&&MOUV[id]&&e[5].indexOf(id)<0;});
+    return mouvPills(e,sel)
+      +'<button class="lien autres-b" data-t9="autres">'+(ouvert?'Masquer les autres états':'Voir les mouvements des autres états')+'</button>'
+      +'<div class="autres-etats" id="autres-etats"'+(ouvert?'':' hidden')+'>'
+      +autres.map(function(x){return '<div class="mini-l">'+x[1]+' '+x[2]+'</div>'+mouvPills(x,sel);}).join('')+'</div>';
+  }
+  function mouvListe(){
+    var r=R(),l=(r.mouv||[]).filter(function(c){return c!=='autre'&&MOUV[c];}).map(function(c){return MOUV[c][0];});
+    l=l.filter(function(x,i){return l.indexOf(x)===i;});
+    if((r.mouv||[]).indexOf('autre')>=0&&plein(r.mouv_autre))l.push(r.mouv_autre.trim());
+    return l;
+  }
+  function relTexte(){var r=R();return deux(lib(REL,r.rel),r.rel_t);}
+  function maisonTexte(){var r=R();return deux(liste('maison',MAISON).join(' · '),r.maison_t);}
+  function cycleTexte(){var r=R();return deux(lib(CYCLE,r.cycle),r.cycle_t);}
+
+  /* La minute de mouvement */
+  var MIN_T=0;
+  /* Le petit dessin animé de chaque geste : une femme assise qui fait le mouvement */
+  function geste(k,t){
+    return '<svg class="gst g'+k+'" viewBox="0 0 80 80" width="'+t+'" height="'+t+'" aria-hidden="true">'
+      +'<rect x="20" y="67" width="40" height="6" rx="3" fill="#e6d3e0"/>'
+      +'<g class="g-corps">'
+      +'<path class="g-bras g-bg" d="M31 41Q23 50 26 61" stroke="#3d2e45" stroke-width="5.5" stroke-linecap="round" fill="none"/>'
+      +'<path class="g-bras g-bd" d="M49 41Q57 50 54 61" stroke="#3d2e45" stroke-width="5.5" stroke-linecap="round" fill="none"/>'
+      +'<rect x="29" y="36" width="22" height="32" rx="9" fill="#a0644d"/>'
+      +'<g class="g-tete"><circle cx="40" cy="24" r="11" fill="#f6d9c4"/><path d="M29 24q0-14 11-14t11 14q-5-7-11-7t-11 7z" fill="#4a2f3a"/>'
+      +'<circle cx="36" cy="25.5" r="1.4" fill="#3d2e45"/><circle cx="44" cy="25.5" r="1.4" fill="#3d2e45"/><path d="M37 29.5q3 2.5 6 0" stroke="#8a3f3a" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>'
+      +'</g></svg>';
+  }
+  function gestesHTML(){
+    return '<div class="min-intro">Quatre gestes, quinze secondes chacun. Tous se font assise.</div><div class="gestes-min">'
+      +MINUTE.map(function(g,k){return '<div class="gm">'+geste(k,54)+'<span>'+g+'</span></div>';}).join('')+'</div>';
+  }
+  function minuteHTML(){
+    var m=R().minute;
+    if(m==='oui')return '<div class="min-fait">🌿 Une minute de mouvement, c\'est fait.</div><button class="lien" data-t9="minute">La refaire</button>';
+    if(m==='tard')return gestesHTML()+'<div class="min-fait">Tu la feras plus tard. Elle t\'attend ici.</div><button class="btn second" data-t9="minute">Je lance ma minute</button>';
+    return gestesHTML()+'<button class="btn" data-t9="minute">Je lance ma minute</button><button class="lien" data-t9="tard">Je la ferai plus tard</button>';
+  }
+  function minuteArret(){clearInterval(MIN_T);MIN_T=0;}
+  function minuteZone(){return document.getElementById('minute');}
+  function minuteLancer(){
+    var z=minuteZone();if(!z)return;minuteArret();
+    var pas=(window.ALV_PAS_MINUTE||15)*1000,total=pas*MINUTE.length,t0=Date.now(),vu=-1;
+    z.innerHTML='<div class="min-n" id="min-n"></div><div class="min-geste" id="min-geste"></div><div class="min-barre"><i id="min-i"></i></div><button class="lien" data-t9="stop">Arrêter</button>';
+    function tic(){
+      var g=document.getElementById('min-geste'),i=document.getElementById('min-i'),n=document.getElementById('min-n');
+      if(!g||!i){minuteArret();return;}
+      var e=Date.now()-t0;
+      if(e>=total){minuteArret();set('minute','oui');sauver();miroirJ9();z.innerHTML=minuteHTML();var a=document.getElementById('apres-z');if(a)a.hidden=false;fixTypo(z);majNav();return;}
+      var k=Math.min(MINUTE.length-1,Math.floor(e/pas));
+      if(k!==vu){vu=k;g.innerHTML=geste(k,104)+'<span>'+MINUTE[k]+'</span>';n.textContent='Geste '+(k+1)+' sur '+MINUTE.length;fixTypo(g);}
+      i.style.width=Math.round(e/total*100)+'%';
+    }
+    tic();MIN_T=setInterval(tic,200);
+  }
+
+  /* Miroir vers le carnet : ses réponses restent visibles comme avant */
+  function itemsJ9(){
+    var items=[],r=R();
+    function add(q,v){if(plein(v))items.push({q:q,r:String(v).trim()});}
+    add(Q_POUR,liste('pour',POUR,'pour_autre').join(' · '));add(Q_REL,relTexte());add(Q_FREIN,r.frein);add(Q_DIT,r.dit);
+    add(Q_AVANT,lib(AVANT,r.avant));if(r.minute==='oui')add(Q_APRES,lib(APRES,r.apres));
+    add(Q_ETAT,etatNom());add(Q_MOUV,mouvListe().join(' · '));
+    add(Q_DECLIC,r.declic);add(Q_PAS,r.pas);add(Q_PLAISIR,liste('plaisir',PLAISIR,'plaisir_autre').join(' · '));add(Q_CORPS,r.corps);
+    if(!facultatif()){add(Q_PETITE,r.petite);add(Q_MAISON,maisonTexte());add(Q_PHRASE,r.phrase);add(Q_ECOLE,r.ecole);add(Q_AUTRES,r.autres);add(Q_TRANSMETS,r.transmets);add(Q_CYCLE,cycleTexte());}
     return items;
   }
-  function sauver(){
+  function miroirJ9(){
     try{
-      var items=collecte(); if(!items.length)return;
-      var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');
-      var ancien=(c[JOUR]&&c[JOUR].items)||[],neuf={};
-      items.forEach(function(i){neuf[i.q]=1;});
-      c[JOUR]={titre:TITRE,date:new Date().toISOString(),items:ancien.filter(function(i){return !neuf[i.q];}).concat(items)};
+      var k='alarenverse_carnet',c=lireCarnet(),r=R(),items=itemsJ9();
+      if(items.length)c.j9={titre:'Le mouvement',date:(c.j9&&c.j9.date)||new Date().toISOString(),items:items};
+      if(plein(r.r1)||plein(r.r2)||plein(r.r3)){
+        c.realise=c.realise||{};
+        c.realise.j9={titre:'Le mouvement',date:(c.realise.j9&&c.realise.j9.date)||new Date().toISOString(),r1:(r.r1||'').trim(),r2:(r.r2||'').trim(),r3:(r.r3||'').trim()};
+      }
+      filMiroir(c);
       localStorage.setItem(k,JSON.stringify(c));
+      if((r.vie||[]).length&&(!VIE_CONNUE||VIE_EDIT))localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
     }catch(e){}
   }
-  var t;function bientot(){clearTimeout(t);t=setTimeout(sauver,600);}
-  document.addEventListener('input',bientot,true);
-  document.addEventListener('click',bientot,true);
-  window.addEventListener('pagehide',sauver);
-})();
-</script>
-<script>
-/* Ce que je réalise aujourd'hui : trois questions pour fermer la journée, rassemblées ensuite aux bilans et dans le carnet */
-(function(){
-  var N=9, EX=["Je réalise que je fais du sport pour me punir, pas pour me faire du bien.", "De la lassitude.", "J'ai envie de bouger pour moi, pas contre moi."], CLE='j'+N;
-  var Q=[["Aujourd'hui, je réalise que…","Ce que je fais, ce que je porte, ce que je ne voyais pas."],["Quand je le vois, je ressens…",""],["Ce que j'ai envie de lâcher, ou de faire autrement…",""]];
-  var LAB=['Je réalise que','Je ressens',"J'ai envie de lâcher, ou de faire autrement"];
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}');}catch(e){return {};}}
-  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');}
-  function titre(){var p=document.title.split(' · ');return p.length>1?p[1]:'';}
-  function valeurs(){var v=[];for(var i=1;i<=3;i++){var el=document.getElementById('rl-'+i);v.push(el?el.value.trim():'');}return v;}
-  function sauver(){
-    try{
-      var v=valeurs(),c=lire();c.realise=c.realise||{};
-      if(v[0]||v[1]||v[2])c.realise[CLE]={titre:titre(),date:new Date().toISOString(),r1:v[0],r2:v[1],r3:v[2]};
-      else delete c.realise[CLE];
-      localStorage.setItem('alarenverse_carnet',JSON.stringify(c));
-      var ok=document.getElementById('rl-ok');if(ok)ok.style.opacity=(v[0]||v[1]||v[2])?1:0;
-    }catch(e){}
+  function effacerMiroir(){
+    try{var k='alarenverse_carnet',c=lireCarnet();delete c.j9;if(c.realise)delete c.realise.j9;filEffacer(c);localStorage.setItem(k,JSON.stringify(c));}catch(e){}
   }
-  function installer(){
-    if(N===1&&location.hash==='#j30')return;
-    var fin=document.getElementById('phase-fin');if(!fin||document.getElementById('realise-jour'))return;
-    if(!document.getElementById('realise-style')){var st=document.createElement('style');st.id='realise-style';st.textContent=".realise-jour{background:linear-gradient(135deg,#faf5fc,#fdf7f9);border:1px solid rgba(160,128,200,0.3);border-left:4px solid #a080c8;border-radius:16px;padding:18px 18px 12px;margin:18px auto 8px;max-width:560px;width:100%;text-align:left;box-sizing:border-box}.rl-label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7d5fa8;margin-bottom:8px}.rl-intro{font-family:'Jost',sans-serif;font-size:15px;color:#5d4868;line-height:1.6;margin-bottom:10px}.rl-ex{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.6;color:#6d5878;background:rgba(255,255,255,0.7);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 12px}.rl-q{font-family:'Lora',serif;font-size:16px;color:#3d2d50;margin:10px 0 6px;line-height:1.4}.rl-t{width:100%;box-sizing:border-box;border:2px solid rgba(160,128,200,0.28);border-radius:12px;padding:11px 14px;font-size:16px;font-family:'Lora',serif;color:#3d2d50;background:white;outline:none;resize:vertical;line-height:1.6;margin:0}.rl-t:focus{border-color:#a080c8}.rl-ok{font-family:'Jost',sans-serif;font-size:13px;color:#7d5fa8;opacity:0;transition:opacity .3s;text-align:right;min-height:18px;margin-top:4px}";document.head.appendChild(st);}
-    var box=document.createElement('div');box.className='realise-jour';box.id='realise-jour';
-    var h='<div class="rl-label">✍️ Ce que je réalise aujourd\'hui</div>'
-      +'<div class="rl-intro">Avant de refermer cette journée. Une ligne suffit, tu remplis ce qui te parle.</div>'
-      +'<div class="rl-ex">Par exemple : « '+EX[0]+' » « '+EX[1]+' » « '+EX[2]+' »</div>';
-    for(var i=0;i<3;i++)h+='<div class="rl-q">'+Q[i][0]+'</div><textarea class="rl-t" id="rl-'+(i+1)+'" rows="2" placeholder="'+Q[i][0].replace('…','...')+'"></textarea>';
-    box.innerHTML=h+'<div class="rl-ok" id="rl-ok">Gardé dans ton carnet ✓</div>';
-    var ancre=document.getElementById('preuve-jour')||fin.querySelector('button[onclick^="telechargerReponses"]');
-    if(ancre&&ancre.parentNode)ancre.parentNode.insertBefore(box,ancre);else fin.appendChild(box);
-    var r=(lire().realise||{})[CLE]||{},t;
-    ['r1','r2','r3'].forEach(function(k,i){var el=document.getElementById('rl-'+(i+1));el.value=r[k]||'';
-      el.addEventListener('input',function(){clearTimeout(t);t=setTimeout(sauver,400);});el.addEventListener('blur',sauver);});
-    var ok=document.getElementById('rl-ok');ok.style.opacity=(r.r1||r.r2||r.r3)?1:0;
-    window.addEventListener('pagehide',sauver);
+
+  /* ---------- Les slides ---------- */
+  var SL=[
+    {id:'cover',ch:'o',type:'cover',nonav:true,html:function(){
+      var fini=P.fini,enCours=!fini&&P.last>0,pause=!fini&&!!P.pause;
+      var b=fini?'<button class="btn" data-act="carte">Voir ma carte</button><button class="lien" data-act="revoir">Revoir la thématique</button>'
+        :enCours?'<button class="btn" data-act="reprendre">Reprendre où j\'en étais</button><button class="lien" data-act="revoir">Recommencer du début</button>'
+        :'<button class="btn" data-act="commencer">Je commence</button>';
+      if(pause)b='<div class="pause-box"><div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p></div><button class="btn" data-act="fermer">Fermer la page</button><p class="pause-msg" id="pause-msg" hidden></p><button class="lien" data-act="depause">Finalement, je veux bien regarder</button>';
+      else if(!fini)b+='<button class="lien pause-l" data-act="pause">🌙 Ce thème, c\'est trop pour moi en ce moment</button>';
+      return '<div class="cover"><div class="cov-pap">🌿</div>'
+        +'<div class="surtitre a" style="--d:1">L\'Effet Papillon · Thématique 9</div>'
+        +'<h1 class="a" style="--d:2">Le mouvement</h1>'
+        +'<div class="cov-mots a" style="--d:3">Toi et le mouvement · Ta tête · Ton énergie · Ton mouvement du jour</div>'
+        +'<p class="txt a" style="--d:4">Bouger, c\'est bien plus qu\'une histoire de forme ou de silhouette. C\'est l\'un des outils les plus puissants que tu aies pour réguler tes émotions et prendre soin de ta tête.</p>'
+        +'<div class="a" style="--d:5">'+b+'</div>'
+        +'<p class="hint a" style="--d:6">Garde-toi une vingtaine de minutes, dans un endroit où tu peux bouger un peu. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p></div>';
+    }},
+    T('t0','o','<p class="grand petit a">Ton corps est fait pour bouger.</p>'
+      +'<p class="txt a" style="--d:1">Mais pas n\'importe comment, ni n\'importe quand. Tout est là : choisir le bon mouvement au bon moment, selon ton état du jour, ton cycle, ce dont ton corps a vraiment besoin.</p>'
+      +pilote('Tu ne bouges plus, ou tu bouges parce qu\'il faut.',2)),
+    T('t1','o',function(){return '<div class="petit-titre a">Ce que tu vas faire</div>'
+      +'<div class="gains"><div class="gain a" style="--d:1"><b>1 · Toi et le mouvement</b>Tu regardes pourquoi tu bouges, ou ce qui t\'en empêche.</div>'
+      +'<div class="gain a" style="--d:2"><b>2 · Ta tête</b>Ce que bouger change à l\'intérieur, et une minute pour le sentir tout de suite.</div>'
+      +'<div class="gain a" style="--d:3"><b>3 · Ton énergie</b>Fatiguée, ou en manque de mouvement ? Tu apprends à faire la différence.</div>'
+      +'<div class="gain a" style="--d:4"><b>4 · Ton mouvement du jour</b>Tu choisis selon ton état, et tu prépares ton premier pas.</div></div>'
+      +'<p class="txt a" style="--d:5">À la fin, tu repars avec ta carte « Mon mouvement, à ma façon ».</p>'
+      +vieLigne();}),
+    Q({id:'qv',ch:'o',k:'vie',lab:'Avant de commencer · Ta vie',skip:function(){return VIE_CONNUE&&!VIE_EDIT;},ok:function(){return (R().vie||[]).length>0;},q:'Où en es-tu dans ta vie, en ce moment ?',sous:'Coche tout ce qui te correspond. Tes exemples seront choisis pour ta vie à toi.',
+      champ:function(){return '<div class="vie">'+pills('vie',VIE)+'</div>';}}),
+
+    C('c1c','c1','1','Toi et le mouvement','Où tu en es, aujourd\'hui.'),
+    Q({id:'qpour',ch:'c1',k:'pour',lab:'À toi · Pourquoi tu bouges',ok:function(){return (R().pour||[]).length>0;},q:'Aujourd\'hui, quand tu bouges, c\'est surtout pour quoi ?',sous:'Coche tout ce qui est vrai pour toi en ce moment.',
+      champ:function(){return pills('pour',POUR)+autre('pour','pour_autre','Quand je bouge, c\'est surtout pour...');}}),
+    Q({id:'qrel',ch:'c1',k:'rel',lab:'À toi · Ta relation au mouvement',ok:function(){return plein(R().rel)||plein(R().rel_t);},q:'Te forcer, ou éviter ?',sous:'Tu peux te forcer à bouger quand ton corps dit non. Tu peux aussi éviter le mouvement alors qu\'il te ferait du bien.',
+      champ:function(){return opts('rel',REL)
+        +'<div class="rl"><div class="mini-l">Si tu veux préciser</div>'+ex(['Je vais courir malade, sinon je culpabilise.','Je sais que marcher me ferait du bien, et je reste sur le canapé en me disant que dix minutes, ça ne sert à rien.'])+ta('rel_t','Ma relation au mouvement, c\'est plutôt...',2)+'</div>';}}),
+
+    C('c2c','c2','2','Ta tête','Ce que bouger change, à l\'intérieur.',false,'r'),
+    T('c2a','c2',function(){return '<div class="petit-titre a">Ce que bouger fait vraiment à ton cerveau</div>'
+      +'<p class="txt a" style="--d:1">Quand tu bouges, ton cerveau libère tout un cocktail de molécules qui agissent directement sur ton moral. Ta condition physique, ton poids, tes performances n\'y changent rien. Retourne chaque carte.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('m'+n,'ph')+'</div>';}).join('');}),
+    SCI('c2s','c2','sN'),
+    {id:'qmin',ch:'c2',type:'q',ok:function(){return plein(R().minute);},html:function(){
+      var fait=R().minute==='oui';
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">Pratique · Ta minute</div>'
+        +'<div class="question">Sens-le tout de suite</div>'
+        +'<div class="sous">Une minute de mouvement, là où tu es. Tu peux rester assise.</div>'
+        +'<div class="rl"><div class="mini-l">Avant : comment est ton corps ?</div>'+opts('avant',AVANT)+'</div>'
+        +'<div class="minute" id="minute">'+minuteHTML()+'</div>'
+        +'<div class="rl" id="apres-z"'+(fait?'':' hidden')+'><div class="mini-l">Et maintenant ?</div>'+opts('apres',APRES)+'</div>'
+        +'</div>';
+    }},
+
+    C('c3c','c3','3','Ton énergie','Fatiguée, ou en manque de mouvement ?',false,'b'),
+    T('c3a','c3',function(){return '<div class="petit-titre a">Quand tu crois être épuisée</div>'
+      +'<p class="txt a" style="--d:1">Voilà quelque chose de contre-intuitif : tout est fluctuant. Ton énergie ne se vide pas comme un réservoir. Un corps immobile depuis trop longtemps stagne, et cette stagnation, on la ressent comme de la fatigue.</p>'
+      +'<p class="txt a" style="--d:2">Retourne les phrases que tu te dis.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+3)+'">'+flip('i'+n,'ph pens')+'</div>';}).join('')
+      +'<div class="doux-box a" style="--d:6">🌱 La prochaine fois que tu te dis « je suis trop crevée pour bouger », pose-toi la question : mon corps a besoin de repos, ou de bouger pour se réveiller ?</div>';}),
+    SCI('c3s','c3','sO'),
+    Q({id:'qfrein',ch:'c3',k:'frein',lab:'À toi · Ce qui te retient',ok:function(){return plein(R().frein)||plein(R().dit);},q:'Quand tu ne bouges pas, qu\'est-ce qui t\'en empêche ?',sous:'Puis ce que tu te dis à ce moment-là.',
+      champ:function(){return '<div class="rl"><div class="mini-l">Ce qui m\'en empêche</div>'+exVie(EX.frein)+ta('frein','Ce qui m\'en empêche...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que je me dis</div>'+ex(['Si ce n\'est pas une vraie séance d\'une heure, ça ne compte pas.','Je n\'ai aucune volonté.'])+ta('dit','Je me dis...',2)+'</div>';}}),
+    T('c3b','c3',function(){return '<div class="petit-titre a">Pourquoi c\'est plus dur pour certaines</div>'
+      +'<p class="txt a" style="--d:1">Tu t\'es peut-être déjà demandé pourquoi certaines bougent si facilement, alors que pour toi c\'est une montagne à chaque fois. La volonté et la discipline n\'expliquent pas tout : il y a aussi une histoire de chimie du cerveau.</p>'
+      +'<p class="txt a" style="--d:2">La dopamine lance le tout premier pas. Souvent, tu as l\'énergie pour la séance entière, et il te manque l\'impulsion pour commencer.</p>'
+      +'<div class="a" style="--d:3">'+flip('sJ','sci')+'</div>';}),
+
+    C('c4c','c4','4','Ton mouvement du jour','Écoute d\'abord, bouge ensuite.',false,'a'),
+    Q({id:'qetat',ch:'c4',k:'etat',auto:true,lab:'À toi · Ton état du jour',ok:function(){return plein(R().etat);},q:'Comment te sens-tu en ce moment ?',sous:'Choisis l\'état qui te ressemble le plus aujourd\'hui.',
+      champ:etatOpts}),
+    Q({id:'qmouv',ch:'c4',k:'mouv',lab:'À toi · Ton mouvement du jour',ok:function(){return mouvListe().length>0;},
+      rappel:function(){var e=etat();return e?rap(e[1]+' '+e[2]):'';},
+      q:'Lequel te fait envie aujourd\'hui ?',sous:function(){return (etat()||ETATS[3])[4];},
+      champ:function(){return mouvHTML()+pills('mouv',[['autre','Autre']])+autre('mouv','mouv_autre','Mon mouvement à moi...')
+        +'<div class="doux-box">💡 Choisir le doux un jour d\'épuisement, c\'est de l\'intelligence corporelle. Et les jours où tu as l\'envie et l\'énergie, l\'intense a toute sa place.</div>';}}),
+    SCI('c4s','c4','sI'),
+    T('c4b','c4','<div class="petit-titre a">« J\'arrive pas à m\'y mettre »</div>'
+      +'<p class="txt a" style="--d:1">Ton cerveau a besoin d\'une récompense rapide pour ancrer un comportement. Or, quand tu commences, la récompense met des semaines à arriver. En attendant, c\'est difficile et inconfortable, alors il décroche. Tu n\'es pas faible : ta chimie n\'a pas encore trouvé sa récompense.</p>'
+      +'<p class="txt a" style="--d:2">Les chercheurs sur les habitudes, Wendy Wood en tête, le montrent : la motivation et la discipline comptent moins que deux choses.</p>'
+      +'<div class="gains"><div class="gain a" style="--d:3"><b>Un plaisir tout de suite</b>Ta playlist préférée, un podcast que tu gardes pour ça, un bel endroit pour marcher.</div>'
+      +'<div class="gain a" style="--d:4"><b>Moins de friction</b>Tes affaires prêtes la veille, quelque chose de proche et de simple.</div></div>'
+      +'<div class="doux-box a" style="--d:5">🎁 Pour démarrer, la récompense par paliers marche très bien : « Quand j\'aurai fait trois séances, je m\'offre cette jolie brassière. » C\'est un échafaudage. Petit à petit, la vraie récompense prend le relais : te sentir plus claire, plus fière, plus vivante après avoir bougé.</div>'
+      +'<p class="txt a" style="--d:6">Et plus tu bouges, plus ça devient facile. Ce qui te coûte beaucoup aujourd\'hui deviendra plus naturel, séance après séance.</p>'),
+    Q({id:'qpas',ch:'c4',k:'pas',lab:'À toi · Ton premier pas',ok:function(){return plein(R().declic)||plein(R().pas);},q:'Ton premier pas de 5 minutes',sous:'« Je commence par 5 minutes. Si je n\'ai vraiment plus envie, j\'arrête. » Le plus souvent, il te manquait l\'amorce.',
+      champ:function(){return '<div class="rl"><div class="mini-l">Quand…</div>'+exVie(EX.declic)+ta('declic','Quand...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">… alors je bouge 5 minutes</div>'+ex(['Je marche autour du pâté de maisons.','Je déroule mon tapis et je m\'étire.','Je mets une chanson et je danse dans la cuisine.'])+ta('pas','Alors je...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Mon plaisir tout de suite</div>'+pills('plaisir',PLAISIR)+autre('plaisir','plaisir_autre','Mon plaisir à moi...')+'</div>';}}),
+    Q({id:'qcorps',ch:'c4',k:'corps',lab:'À toi · Ton corps te parle',ok:function(){return plein(R().corps);},q:'Si ton corps pouvait te dire une chose sur la façon dont tu le fais bouger, que te dirait-il ?',
+      champ:function(){return ex(['Arrête de me pousser à bout, j\'ai besoin de douceur.','J\'ai envie de jouer, comme quand j\'étais petite.','Sors-moi de cette chaise.'])+ta('corps','Mon corps me dirait...');}}),
+    {id:'pl0',ch:'c4',type:'theorie',nonav:true,html:function(){
+      return '<div class="corps-slide"><div class="emoji-hero a">🌿</div><p class="grand petit a" style="--d:1;text-align:center">L\'essentiel est fait.</p>'
+        +'<p class="txt a" style="--d:2;text-align:center">Tu peux t\'arrêter ici et découvrir ta carte.</p>'
+        +'<p class="txt a" style="--d:3;text-align:center">Si tu as encore quelques minutes, tu peux aller plus loin : le mouvement dans ton histoire, et le mouvement selon ton cycle.</p>'
+        +'<div class="a" style="--d:4"><button class="btn" data-t2="fin">Je découvre ma carte</button><button class="btn second" data-t2="plus">Je vais plus loin (facultatif)</button><button class="lien" data-t2="retour">← Retour</button></div></div>';
+    }},
+    Q({id:'p1',ch:'c4',k:'petite',lab:'Pour aller plus loin · Ton histoire',skip:facultatif,q:'Petite, quel mouvement te rendait heureuse, sans que personne ne te le demande ?',
+      champ:function(){return ex(['Faire la roue dans le jardin jusqu\'à en avoir le tournis.','Danser dans ma chambre devant le miroir.','Grimper aux arbres avec mon frère.'])+ta('petite','Petite, j\'adorais...');}}),
+    Q({id:'p2',ch:'c4',k:'maison',lab:'Pour aller plus loin · Ton histoire',skip:facultatif,ok:function(){return (R().maison||[]).length>0||plein(R().maison_t);},q:'À la maison, le mouvement, c\'était plutôt quoi ?',
+      champ:function(){return pills('maison',MAISON)+ex(['Une obligation : mon père nous faisait courir le dimanche, qu\'on le veuille ou non.','Le sport, c\'était pour garder la ligne. Ma mère en parlait comme d\'une corvée.'])+ta('maison_t','À la maison, le mouvement c\'était...',2);}}),
+    Q({id:'p3',ch:'c4',k:'phrase',lab:'Pour aller plus loin · Ton histoire',skip:facultatif,ok:function(){return plein(R().phrase)||plein(R().ecole);},q:'Quelle phrase entendue sur ton corps ou sur le sport t\'est restée ?',
+      champ:function(){return ex(['Toi, tu n\'es pas sportive.','Tiens-toi droite, rentre ton ventre.'])+ta('phrase','La phrase qui m\'est restée...',2)
+        +'<div class="rl"><div class="mini-l">Et de l\'école : la gym, les équipes, les vestiaires ?</div>'+ex(['J\'étais choisie en dernier. Depuis, je déteste bouger devant les autres.','J\'adorais l\'athlétisme, c\'était le seul endroit où je me sentais forte.'])+ta('ecole','De l\'école, je garde...',2)+'</div>';}}),
+    Q({id:'p4',ch:'c4',k:'autres',lab:'Pour aller plus loin · Avec les autres',skip:facultatif,ok:function(){return plein(R().autres)||plein(R().transmets);},q:'Comment te sens-tu quand tu bouges devant les autres ?',sous:'Au cours, à la salle, dehors.',
+      champ:function(){return ex(['Je me compare tout le temps aux autres femmes du cours.','Bien, en fait : en groupe, je me motive plus facilement que seule.'])+ta('autres','Devant les autres, je me sens...',2)
+        +'<div class="rl"><div class="mini-l">Et autour de toi, qu\'est-ce que tu transmets sur le mouvement ?</div>'+exVie(EX.transmets)+ta('transmets','Autour de moi, je transmets...',2)+'</div>';}}),
+    T('pc','c4',function(){return '<div class="petit-titre a">Le mouvement selon ton cycle</div>'
+      +'<p class="txt a" style="--d:1">Ton énergie physique change au fil du mois. Adapter ton mouvement à ton cycle, c\'est travailler avec ton corps. Retourne chaque phase.</p>'
+      +[0,1,2,3].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('y'+n,'ph')+'</div>';}).join('')
+      +'<div class="doux-box a" style="--d:6">💡 T\'adapter à ton cycle, c\'est bouger plus intelligemment, plus longtemps, avec plus de plaisir. Tu restes en mouvement, autrement.</div>'
+      +'<div class="a" style="--d:7">'+flip('sM','sci')+'</div>';},{skip:facultatif}),
+    Q({id:'pcy',ch:'c4',k:'cycle',lab:'Pour aller plus loin · Ton cycle',skip:facultatif,ok:function(){return plein(R().cycle)||plein(R().cycle_t);},q:'Et toi, ton énergie change-t-elle au fil de ton cycle ?',
+      champ:function(){return opts('cycle',CYCLE)+'<div class="rl"><div class="mini-l">Ce que tu as remarqué</div>'+ex(['La semaine avant mes règles, je n\'ai envie que de marcher.','Dans les jours qui suivent mes règles, j\'ai envie de tout donner.'])+ta('cycle_t','Ce que j\'ai remarqué...',2)+'</div>';}}),
+
+    C('fc','f','🌿','Le mouvement','Regarde ce que tu viens de poser.',true,'f'),
+    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3)||!vide(r.fil);},maj:filMaj,html:function(){
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">Avant de finir</div>'
+        +'<div class="question">Ce que je réalise</div>'
+        +'<div class="sous">Tu viens de regarder ta façon de bouger. Prends une minute pour noter ce que ça t\'apprend sur toi.</div>'
+        +ex(['Je réalise que je bouge pour me punir, rarement pour me faire du bien.','Je réalise que j\'attends d\'avoir une heure devant moi, alors que cinq minutes suffisent pour commencer.'])
+        +'<div class="rl"><div class="mini-l">Je réalise que</div>'+ta('r1','Ce que je fais, ce que je porte, ce que je ne voyais pas...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Quand je le vois, je ressens</div>'+ta('r2','Par exemple : de l\'envie, et un peu d\'appréhension.',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que j\'ai envie de lâcher, ou de faire autrement</div>'+ta('r3','Par exemple : l\'idée qu\'une séance doit durer une heure pour compter.',2)+'</div>'
+        +filHTML()
+        +'</div>';
+    }},
+    {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ9();},html:function(){
+      return '<div class="fin-intro"><p class="grand petit a">Tu viens de choisir ton mouvement 🌿</p><p class="txt a" style="--d:1">Tu as regardé ton lien au mouvement, tu as écouté ton état du jour, et tu repars avec ton premier pas.</p></div>'
+        +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'+(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>')+''
+        +'<div class="doux-box a" style="--d:4">🔑 Écoute d\'abord, bouge ensuite. Quand tu es à plat, commence doux : Pilates, yoga, marche lente. Quand tu te sens ancrée, tu peux aller vers plus intense, si tu en as envie.</div>'
+        +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>La gratitude.</div>'
+        +'<button class="lien" data-act="revoir">Revoir la thématique</button>'
+        +'<button class="lien" data-act="effacer">Effacer mes réponses de cette thématique</button>'
+        +'<div class="sources"><b>Sources</b><br>Noetel, M., Sanders, T., Gallardo-Gómez, D., et al. (2024). Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials. BMJ, 384, e075847.<br>Randolph, D. D. &amp; O\'Connor, P. J. (2017). Stair walking is more energizing than low dose caffeine in sleep deprived young women. Physiology &amp; Behavior.<br>Puetz, T. W., Flowers, S. S. &amp; O\'Connor, P. J. (2008). A randomized controlled trial of the effect of aerobic exercise training on feelings of energy and fatigue in sedentary young adults with persistent fatigue. Psychotherapy and Psychosomatics, 77(3), 167-174.<br>Singh, B., Olds, T., Curtis, R., et al. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews. British Journal of Sports Medicine, 57(18), 1203-1209.<br>Padmanabhan, P., Casamento-Moran, A., Kim, A., et al. (2023). Dopamine facilitates the translation of physical exertion into assessments of effort. npj Parkinson\'s Disease, 9(1).<br>McNulty, K. L., Elliott-Sale, K. J., Dolan, E., et al. (2020). The effects of menstrual cycle phase on exercise performance in eumenorrheic women: a systematic review and meta-analysis. Sports Medicine, 50(10), 1813-1827.<br>Wood, W. &amp; Rünger, D. (2016). Psychology of habit. Annual Review of Psychology, 67, 289-314.<br>Ratey, J. J. (2008). Spark: The revolutionary new science of exercise and the brain. Little, Brown.</div>';
+    }}
+  ];
+  var IDX={};SL.forEach(function(s,n){IDX[s.id]=n;});
+  SL[IDX.qetat].auto=true;
+  var STATIONS=[0,IDX.c1c,IDX.c2c,IDX.c3c,IDX.c4c];
+  var CHS={o:0,c1:1,c2:2,c3:3,c4:4,f:4};
+
+  /* ---------- Carte ---------- */
+  function ligne(l,t){return plein(t)?'<div class="tk-l"><div class="tk-k">'+l+'</div><div class="tk-v">'+escBr(t)+'</div></div>':'';}
+  function sec(titre,lettre,contenu){return contenu?'<div class="tk-sec"><div class="tk-h">'+(lettre?'<b>'+lettre+'</b>':'')+titre+'</div>'+contenu+'</div>':'';}
+  function premierPas(){
+    var r=R(),a=plein(r.declic)?r.declic.trim():'',b=plein(r.pas)?r.pas.trim():'';
+    if(!a&&!b)return '';
+    return deux(a,b)+'\nSi au bout de 5 minutes je n\'ai plus envie, j\'arrête.';
   }
-  /* Les réponses de la carte rejoignent aussi le fichier « Télécharger mes réponses » du jour */
-  if(!window.__realiseBlob){
-    window.__realiseBlob=1;var B=window.Blob;
-    var section=function(){
-      var v=valeurs();if(!(v[0]||v[1]||v[2]))return '';
-      var s='<div data-realise="1" style="margin-top:26px;"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#a080c8;margin-bottom:8px;">Ce que je réalise aujourd\'hui</div>';
-      v.forEach(function(x,i){if(x)s+='<div style="background:#f8f3fb;border-left:3px solid #a080c8;border-radius:8px;padding:12px 16px;margin-bottom:10px;"><div style="font-size:11px;color:#9a84a8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+LAB[i]+'</div><div style="font-size:15px;line-height:1.6;">'+esc(x)+'</div></div>';});
-      return s+'</div>';
-    };
-    var NB=function(parts,opts){
-      try{
-        if(parts&&parts.length===1&&typeof parts[0]==='string'&&/text\/html/.test((opts&&opts.type)||'')
-           &&parts[0].indexOf('data-realise')<0&&parts[0].indexOf('<h1>Mon carnet</h1>')<0){
-          var k=parts[0].lastIndexOf('<div class="footer"'),s=section();
-          if(k>-1&&s)parts=[parts[0].slice(0,k)+s+parts[0].slice(k)];
-        }
-      }catch(e){}
-      return new B(parts,opts);
-    };
-    NB.prototype=B.prototype;window.Blob=NB;
+  function carteHTML(){
+    var r=R();
+    var h='<div class="ticket" data-nom="mon-mouvement-a-ma-facon"><div class="tk-top"><div class="tk-sur">L\'Effet Papillon · Thématique 9</div><div class="tk-titre">Mon mouvement, à ma façon</div><div class="tk-date">'+dateFr(P.date)+'</div></div>';
+    h+=sec('Moi et le mouvement','1',ligne('Quand je bouge, c\'est surtout pour',liste('pour',POUR,'pour_autre').join(' · '))+ligne('Ma relation au mouvement',relTexte()));
+    h+=sec('Ma tête','2',ligne('Mon corps avant ma minute',lib(AVANT,r.avant))+(r.minute==='oui'?ligne('Mon corps après ma minute',lib(APRES,r.apres)):''));
+    h+=sec('Mon énergie','3',ligne('Ce qui m\'empêche de bouger',r.frein)+ligne('Ce que je me dis',r.dit)+((plein(r.frein)||plein(r.dit))?ligne('Ma question en conscience','Mon corps a besoin de repos, ou de bouger pour se réveiller ?'):''));
+    h+=sec('Mon mouvement du jour','4',ligne('Mon état du jour',etatNom())+ligne('Ce qui me fait envie',mouvListe().join('\n'))+ligne('Mon premier pas',premierPas())+ligne('Mon plaisir tout de suite',liste('plaisir',PLAISIR,'plaisir_autre').join(' · '))+ligne('Ce que mon corps me dirait',r.corps));
+    if(!facultatif())h+=sec('Pour aller plus loin','✦',ligne('Petite, j\'adorais',r.petite)+ligne('À la maison, le mouvement c\'était',maisonTexte())+ligne('La phrase qui m\'est restée',r.phrase)+ligne('De l\'école, je garde',r.ecole)+ligne('Devant les autres',r.autres)+ligne('Ce que je transmets',r.transmets)+ligne('Mon énergie au fil de mon cycle',cycleTexte()));
+    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J\'ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
+    h+='<div class="tk-phrase">J\'ai envie de bouger pour moi, pas contre moi.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
+    return h;
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installer);else installer();
-})();
-</script>
-<style id="pause-theme-css">
-  .pause-lien{display:block;margin:14px auto 0;background:none;border:none;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.5;color:#7a6a88;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
-  .card.en-pause>:not(.pause-box){display:none !important}
-  .pause-box{display:none;text-align:center}
-  .card.en-pause>.pause-box{display:block}
-  .pause-box .pause-emo{font-size:34px;line-height:1;margin-bottom:12px}
-  .pause-box p{font-size:17px;line-height:1.7;margin:0 0 10px}
-  .pause-box .btn{margin-left:auto;margin-right:auto}
-  .pause-box .pause-msg{font-size:16.5px;line-height:1.6;font-style:normal;color:#4a3f5a;background:#f6f1fa;border-radius:16px;padding:13px 15px;margin:14px 0 4px}
-</style>
-<script id="pause-theme">
-(function(){
-  var carte=document.querySelector('#phase-intro .card');if(!carte)return;
-  var btn=carte.querySelector('.btn');if(!btn)return;
-  var cle=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||document.title;
-  var lab=carte.querySelector('.label');var titre=lab?lab.textContent.trim():document.title;
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
-  function ecrire(on){try{var c=lire();c.pause=c.pause||{};if(on)c.pause[cle]={titre:titre,date:new Date().toISOString()};else delete c.pause[cle];localStorage.setItem('alarenverse_carnet',JSON.stringify(c));}catch(e){}}
-  var lien=document.createElement('button');lien.type='button';lien.className='pause-lien';
-  lien.textContent='🌙 Ce thème, c\'est trop pour moi en ce moment';
-  btn.insertAdjacentElement('afterend',lien);
-  var box=document.createElement('div');box.className='pause-box';
-  box.innerHTML='<div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p><button type="button" class="btn pause-fermer">Fermer la page</button><p class="pause-msg" hidden></p><button type="button" class="pause-lien pause-reprendre">Finalement, je veux bien regarder</button>';
-  carte.appendChild(box);
-  function pause(on){carte.classList.toggle('en-pause',on);ecrire(on);box.querySelector('.pause-fermer').style.display='';box.querySelector('.pause-msg').hidden=true;try{window.scrollTo(0,0);}catch(e){}}
-  lien.addEventListener('click',function(){pause(true);});
-  box.querySelector('.pause-reprendre').addEventListener('click',function(){pause(false);});
-  box.querySelector('.pause-fermer').addEventListener('click',function(){
-    var msg=box.querySelector('.pause-msg'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
-    msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';
-    msg.hidden=false;this.style.display='none';
+  function telecharger(){
+    var tk=document.querySelector('.ticket');if(!tk)return;
+    var css=document.getElementById('css-ticket').textContent;
+    var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mon mouvement, à ma façon · L\'Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{padding:24px 16px;background:#fdf6f0}'+css+'</style></head><body>'+tk.outerHTML+'</body></html>';
+    try{var bl=new Blob([html],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='mon-mouvement-a-ma-facon.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
+  }
+
+  /* ---------- Moteur ---------- */
+  var scene=document.getElementById('scene'),nav=document.getElementById('nav'),btnS=document.getElementById('btnSuivant'),btnR=document.getElementById('btnRetour');
+  var pap=document.getElementById('pap'),plein_=document.getElementById('plein');
+  var sts=[].slice.call(document.querySelectorAll('.st'));
+  function root(){return scene.firstElementChild;}
+  function remplir(rt){rt.querySelectorAll('textarea[data-k],input[type=text][data-k]').forEach(function(el){var x=get(el.dataset.k);el.value=(x==null?'':x);});}
+  function majSlide(){
+    var rt=root(),s=SL[P.i];if(!rt)return;
+    rt.querySelectorAll('.pill[data-m]').forEach(function(p){p.classList.toggle('sel',(get(p.dataset.m)||[]).indexOf(p.dataset.v)>=0);});
+    rt.querySelectorAll('.opt[data-o]').forEach(function(p){p.classList.toggle('sel',get(p.dataset.o)===p.dataset.v);});
+    rt.querySelectorAll('[data-autre]').forEach(function(el){el.style.display=(get(el.dataset.autre)||[]).indexOf('autre')>=0?'block':'none';});
+    if(s.maj)s.maj(rt);
+    fixTypo(rt);majNav();
+  }
+  function estRempli(s){return s.ok?s.ok():(s.k?rempli(s.k):true);}
+  function majNav(){
+    var s=SL[P.i];
+    nav.style.display=s.nonav?'none':'flex';
+    btnR.style.visibility=P.i===0?'hidden':'visible';
+    var f=estRempli(s);
+    btnS.disabled=!!s.requis&&!f;
+    btnS.textContent=s.bouton||((s.k||s.ok)&&!s.requis&&!f?'Je passe':'Continuer');
+  }
+  function majRail(){
+    var s=SL[P.i],frac=Math.min(1,P.i/IDX.carte);
+    pap.style.left=(10+frac*80)+'%';plein_.style.width=(frac*80)+'%';
+    var ch=CHS[s.ch];
+    sts.forEach(function(b,n){b.classList.toggle('fait',P.i>=STATIONS[n]);b.classList.toggle('ici',ch===n);b.disabled=STATIONS[n]>P.max;});
+  }
+  function rendre(){
+    var s=SL[P.i];
+    scene.innerHTML='<div class="slide s-'+s.type+'" data-id="'+s.id+'">'+s.html()+'</div>';
+    var rt=root();remplir(rt);if(s.bind)s.bind(rt);majSlide();majRail();window.scrollTo(0,0);
+  }
+  function aller(j){
+    P.i=Math.max(0,Math.min(SL.length-1,j));
+    if(P.i>0){P.last=P.i;P.max=Math.max(P.max||0,P.i);}
+    sauver();miroirJ9();rendre();
+  }
+  function suivant(){if(btnS.disabled)return;var j=P.i+1;while(j<SL.length&&SL[j].skip&&SL[j].skip())j++;aller(j);}
+  function precedent(){var j=P.i-1;while(j>0&&SL[j].skip&&SL[j].skip())j--;aller(j);}
+  btnS.addEventListener('click',suivant);
+  btnR.addEventListener('click',precedent);
+  sts.forEach(function(b,n){b.addEventListener('click',function(){if(!b.disabled)aller(STATIONS[n]);});});
+
+  scene.addEventListener('input',function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.k)return;
+    set(el.dataset.k,el.type==='range'?+el.value:el.value);sauver();
+    if(el.type==='range')majSlide();
+    else{
+      var m=el.closest('.moment');if(m){var n=el.dataset.k.split('.')[1],x=R().moments[+n]||{};m.classList.toggle('plein',plein(x.fait)||plein(x.appris));}
+      majNav();
+    }
+  });
+  scene.addEventListener('pointerup',function(e){
+    var el=e.target;if(el.type==='range'&&el.dataset.k&&vide(get(el.dataset.k))){set(el.dataset.k,+el.value);sauver();majSlide();}
+  });
+  scene.addEventListener('click',function(e){
+    var t=e.target;
+    var p=t.closest('.pill[data-m]');
+    if(p){var k=p.dataset.m,a=(get(k)||[]).slice(),i=a.indexOf(p.dataset.v),mx=+(p.parentNode.dataset.max||0);if(i>=0)a.splice(i,1);else if(mx&&a.length>=mx){var mm=root().querySelector('.max-msg');if(mm){mm.hidden=false;clearTimeout(mm._t);mm._t=setTimeout(function(){mm.hidden=true;},2800);}return;}else a.push(p.dataset.v);set(k,a);
+      sauver();majSlide();return;}
+    var o=t.closest('.opt[data-o]');
+    if(o){set(o.dataset.o,o.dataset.v);sauver();majSlide();return;}
+    var f=t.closest('.flip');
+    if(f){
+      var id=f.dataset.flip;if(f.classList.contains('anim'))return;
+      f.classList.add('anim');
+      setTimeout(function(){
+        P.cartes[id]=!P.cartes[id];sauver();
+        f.classList.remove('devant','dos');f.classList.add(P.cartes[id]?'dos':'devant');
+        f.querySelector('.face').innerHTML=P.cartes[id]?FL[id].b:FL[id].d;
+        fixTypo(f);requestAnimationFrame(function(){f.classList.remove('anim');});
+      },170);
+      return;
+    }
+    var ac=t.closest('[data-act]');
+    if(ac)action(ac.dataset.act,ac);
+  });
+
+  function miroirPause(){
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');c.pause=c.pause||{};
+      if(P.pause)c.pause['jour9-mouvement']={titre:'Le mouvement',date:P.pause};else delete c.pause['jour9-mouvement'];
+      localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+  }
+  function fermerPage(){
+    var msg=document.getElementById('pause-msg'),bt=document.querySelector('[data-act="fermer"]'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    if(msg){msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';msg.hidden=false;fixTypo(msg);}
+    if(bt)bt.style.display='none';
     if(cadre)return;
     setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  }
+  function action(act,el){
+    if(act==='pause'){P.pause=new Date().toISOString();sauver();miroirPause();rendre();return;}
+    if(act==='depause'){delete P.pause;sauver();miroirPause();rendre();return;}
+    if(act==='fermer'){fermerPage();return;}
+    if(act==='plusEx'){var n=el.nextElementSibling;if(n){n.hidden=false;fixTypo(n);}el.remove();return;}
+    if(act==='commencer'||act==='revoir'){aller(1);}
+    else if(act==='reprendre'){aller(P.last||1);}
+    else if(act==='carte'){aller(IDX.carte);}
+    else if(act==='dl'){telecharger();}
+    else if(act==='effacer'){
+      if(el.dataset.sure){S.t9=nouveau();P=S.t9;effacerMiroir();sauver();aller(0);}
+      else{el.dataset.sure='1';el.textContent='Sûre ? Touche encore pour effacer tes réponses';}
+    }
+  }
+
+  /* Le passage facultatif « Pour aller plus loin » */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t2]');if(!b)return;var a=b.dataset.t2;
+    if(a==='plus'){set('plus','oui');sauver();aller(P.i+1);}
+    else if(a==='fin'){set('plus','non');sauver();aller(IDX.fc);}
+    else if(a==='retour'){precedent();}
+    else if(a==='vie'){VIE_EDIT=true;aller(IDX.qv);}
   });
-  var c=lire();if(c.pause&&c.pause[cle])carte.classList.add('en-pause');
+  /* Le portrait : une réponse, et on passe à la suivante */
+  var autoT=0;
+  scene.addEventListener('click',function(e){
+    var o=e.target.closest('.opt[data-o]');if(!o)return;var s=SL[P.i];if(!s.auto)return;var id=s.id;
+    clearTimeout(autoT);autoT=setTimeout(function(){if(SL[P.i].id===id)suivant();},420);
+  });
+  /* La minute de mouvement */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t9]');if(!b)return;var a=b.dataset.t9,z=minuteZone();
+    if(a==='minute'){minuteLancer();}
+    else if(a==='tard'){minuteArret();set('minute','tard');sauver();if(z){z.innerHTML=minuteHTML();fixTypo(z);}majNav();}
+    else if(a==='stop'){minuteArret();if(z){z.innerHTML=minuteHTML();fixTypo(z);}majNav();}
+    else if(a==='autres'){var x=document.getElementById('autres-etats');if(x){x.hidden=!x.hidden;b.textContent=x.hidden?'Voir les mouvements des autres états':'Masquer les autres états';fixTypo(b);}}
+  });
+  window.addEventListener('pagehide',miroirJ9);
+
+  P.i=0;
+  rendre();
 })();
 </script>
 </body>
