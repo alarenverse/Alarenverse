@@ -3,601 +3,1037 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jour 10 · La gratitude · L'Effet Papillon</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<title>Thématique 10 · La gratitude · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32;--brique:#a0644d}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf8ee 0%,#fdf5f0 45%,#fdf0f8 100%);min-height:100vh;font-size:18px;font-style:normal;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
-  header{width:100%;max-width:600px;padding-top:36px;text-align:center;margin-bottom:6px}
-  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#b0a070;margin-bottom:8px}
-  h1{font-size:clamp(18px,4.5vw,28px);font-weight:300;color:#3d3020;line-height:1.3}
-  .sep{width:40px;height:2px;background:linear-gradient(90deg,#c8a870,#e8a0b4);margin:12px auto 0;border-radius:2px}
-  .phase{display:none}
-  .phase.active{display:flex;flex-direction:column;align-items:center;animation:fadeUp 0.5s ease}
-  .card{background:white;border-radius:24px;padding:32px 26px;box-shadow:0 8px 40px rgba(200,160,80,0.12);border:1px solid rgba(220,180,100,0.2);max-width:560px;width:100%;margin-top:18px}
-  .emoji-hero{font-size:48px;display:block;text-align:center;margin-bottom:14px}
-  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#c8a870;text-align:center;margin-bottom:10px}
-  h2{font-size:20px;font-weight:300;color:#3d3020;text-align:center;margin-bottom:14px;line-height:1.4}
-  h3{font-size:24px;font-weight:300;color:#3d3020;margin-bottom:14px;line-height:1.4}
-  p{color:#6d5830;font-size:20px;line-height:1.85;margin-bottom:12px;font-style:italic}
-  p.small{font-size:18px;color:#8a7850}
-  .btn{background:linear-gradient(135deg,#c8a870,#e8a0b4);color:white;border:none;border-radius:50px;padding:14px 42px;font-size:15px;cursor:pointer;font-family:'Lora',serif;letter-spacing:0.05em;box-shadow:0 4px 20px rgba(200,160,80,0.3);display:block;margin:20px auto 0;transition:transform 0.2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:disabled{background:rgba(200,160,80,0.25);color:#b8a880;box-shadow:none;cursor:not-allowed;transform:none}
-  .hint{font-size:12px;color:#b8a880;text-align:center;margin-top:14px;font-family:'Jost',sans-serif}
-  .progress-wrap{max-width:560px;width:100%;margin-top:18px}
-  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#a09060;margin-bottom:8px;font-family:'Jost',sans-serif}
-  .progress-track{height:3px;background:rgba(200,160,80,0.2);border-radius:4px;overflow:hidden}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;justify-content:center}
-  .chip{background:#fdf8ee;border:2px solid rgba(200,168,112,0.4);border-radius:50px;padding:7px 14px;font-size:15px;font-family:'Jost',sans-serif;color:#6d5830;cursor:pointer;transition:all 0.15s;user-select:none;font-style:normal}
-  .chip.sel{background:linear-gradient(135deg,#c8a870,#e8a0b4);border-color:transparent;color:white}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#c8a870,#e8a0b4);border-radius:4px;transition:width 0.4s ease}
-  .highlight{background:linear-gradient(135deg,#fdf8ee,#fdf5f0);border-radius:14px;padding:14px 18px;border-left:3px solid #c8a870;font-size:17px;color:#253050;line-height:1.8;margin-bottom:12px;font-style:normal}
-  .highlight.rose{border-left-color:#e8a0b4;background:linear-gradient(135deg,#fdf0f8,#fdf5f5)}
-  .highlight.vert{border-left-color:#80c8a8;background:linear-gradient(135deg,#eaf5f0,#f0f8f4)}
-  .stat-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(200,160,80,0.12)}
-  .stat-item:last-child{border-bottom:none}
-  .stat-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#c8a870,#e8a0b4);flex-shrink:0;margin-top:6px}
-  .stat-text{font-size:17px;color:#253050;line-height:1.7;font-style:normal}
-  .stat-source{font-size:11px;color:#b0a070;margin-top:3px;font-style:italic}
-  .source-cite{margin-top:16px;padding-top:14px;border-top:1px solid rgba(200,160,80,0.15);font-size:11px;color:#b0a070;font-family:'Jost',sans-serif}
-  .preview-item{display:flex;align-items:center;gap:12px;background:rgba(200,160,80,0.06);border:1px solid rgba(200,160,80,0.15);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-  .preview-item span:last-child{font-size:13px;color:#907050;font-family:'Jost',sans-serif}
+  html{background:#f3eef8}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;min-height:100dvh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;color:var(--texte)}
+  button{font:inherit;color:inherit}
 
-  /* Journal */
-  textarea{width:100%;border:2px solid rgba(200,160,80,0.3);border-radius:14px;padding:14px 16px;font-size:14px;font-family:'Lora',serif;color:#3d3020;line-height:1.7;outline:none;resize:vertical;background:#fdfaf4}
-  textarea:focus{border-color:#c8a870}
-  .journal-q{font-size:17px;color:#3d3020;line-height:1.65;text-align:center;margin-bottom:6px}
-  .journal-sous{font-size:13px;color:#a09060;text-align:center;margin-bottom:16px;font-family:'Jost',sans-serif}
-  .journal-exemple{background:rgba(200,160,80,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:#8a7040;line-height:1.6;margin-bottom:14px;border-left:2px solid rgba(200,160,80,0.3)}
+  /* Le chemin du papillon */
+  .rail{position:sticky;top:0;z-index:20;width:100%;max-width:560px;background:rgba(255,252,249,0.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:4px 6px 6px}
+  .stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:54px}
+  .ligne,.ligne-pleine{position:absolute;left:10%;top:29px;height:3px;border-radius:3px}
+  .ligne{right:10%;background:rgba(194,131,106,0.18)}
+  .ligne-pleine{width:0;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .6s ease}
+  .papillon{position:absolute;top:2px;left:10%;font-size:19px;line-height:1;transform:translateX(-50%);transition:left .6s ease;animation:battre 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes battre{0%,100%{margin-top:0}50%{margin-top:-3px}}
+  .st{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:23px;font-family:'Jost',sans-serif;font-size:12px;color:var(--pale);position:relative;z-index:1;cursor:pointer}
+  .st:disabled{cursor:default}
+  .st .pt{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35);transition:all .3s}
+  .st.fait .pt{background:var(--terra);border-color:var(--terra)}
+  .st.fait{color:var(--texte)}
+  .st.ici{color:var(--fonce);font-weight:500}
+  .st.ici .pt{box-shadow:0 0 0 4px rgba(194,131,106,0.2)}
+  .tour-l{display:none;text-align:center;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);padding:12px 0 8px}
+  .rail.tour .stations{display:none}
+  .rail.tour .tour-l{display:block}
 
-  /* Gratitude envers soi */
-  .soi-item{background:white;border-radius:16px;padding:18px 20px;border:1px solid rgba(232,160,180,0.2);margin-bottom:12px;box-shadow:0 2px 12px rgba(200,140,160,0.08)}
-  .soi-categorie{font-family:'Jost',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.15em;color:#e8a0b4;margin-bottom:6px}
-  .soi-question{font-size:17px;color:#3d3020;line-height:1.6;margin-bottom:10px}
-  .soi-textarea{width:100%;border:1px solid rgba(232,160,180,0.3);border-radius:10px;padding:10px 14px;font-size:13px;font-family:'Lora',serif;color:#3d3020;line-height:1.6;outline:none;resize:none;background:#fdf8fc}
-  .soi-textarea:focus{border-color:#e8a0b4}
+  main{width:100%;max-width:560px;display:flex;flex-direction:column;flex:1}
+  .slide{min-height:calc(100vh - 186px);min-height:calc(100svh - 186px);display:flex;flex-direction:column;justify-content:center;padding:26px 2px 6px}
+  .corps-slide{flex:1;display:flex;flex-direction:column;justify-content:center}
 
-  /* Difficile */
-  .difficile-btn{background:transparent;border:2px solid rgba(200,160,80,0.25);border-radius:14px;padding:14px 18px;width:100%;cursor:pointer;font-family:'Lora',serif;text-align:left;margin-bottom:10px;transition:all 0.2s;display:flex;align-items:flex-start;gap:12px}
-  .difficile-btn:hover{border-color:#c8a870;background:rgba(200,160,80,0.04)}
-  .difficile-btn.open{border-color:#c8a870;background:linear-gradient(135deg,#fdf8ee,#fdf5f0)}
-  .difficile-titre{font-size:17px;color:#253050;line-height:1.5;font-style:italic}
-  .difficile-reponse{font-size:13px;color:#8a7050;line-height:1.65;margin-top:8px;padding-top:8px;border-top:1px solid rgba(200,160,80,0.2);display:none;font-style:normal}
-  .difficile-btn.open .difficile-reponse{display:block}
+  /* Apparitions */
+  .a{animation:monte .6s ease both;animation-delay:calc(var(--d,0) * 140ms)}
+  @keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  .recap-box{background:linear-gradient(135deg,#fdf8ee,#fdf0f8);border-radius:14px;padding:14px 18px;border:1px solid rgba(200,160,80,0.2);margin-bottom:10px}
-  .recap-q{font-size:11px;color:#b0a070;font-family:'Jost',sans-serif;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em}
-  .recap-r{font-size:17px;color:#253050;line-height:1.65;font-style:italic}
-  .suite-box{background:linear-gradient(135deg,#fdf8ee,#fdf0f8);border-radius:20px;padding:22px;border:1px solid rgba(200,160,80,0.25);text-align:center;margin-top:14px;max-width:560px;width:100%}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  .exemple{font-size:14.5px;line-height:1.6;font-style:italic;text-align:left;background:rgba(255,255,255,0.65);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 10px;opacity:0.92}
+  /* Textes */
+  .txt{font-size:19px;line-height:1.75;color:var(--texte);margin-bottom:14px}
+  .grand{font-size:clamp(25px,7vw,31px);font-weight:600;color:var(--titre);line-height:1.3;margin:4px 0 16px}
+  .grand.petit{font-size:clamp(22px,6vw,26px)}
+  .grand.fonce{color:var(--fonce)}
+  .sous{font-family:'Jost',sans-serif;font-size:15px;color:var(--doux);line-height:1.55;margin-bottom:12px}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:12px}
+  .citation{font-style:italic;font-size:21px;color:var(--fonce);line-height:1.5;padding:16px 18px;background:rgba(255,255,255,0.75);border-radius:18px;border-left:3px solid var(--terra);margin:6px 0 14px}
+  .doux-box{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:18px;padding:15px 17px;font-size:17.5px;line-height:1.7;color:var(--titre);margin:6px 0 16px}
+  .grosse-q{font-size:clamp(26px,7.4vw,32px);font-weight:600;color:var(--fonce);line-height:1.3;text-align:center;padding:26px 14px;background:white;border-radius:24px;box-shadow:0 12px 36px rgba(194,131,106,0.13);margin:10px 0 8px}
+  .emoji-hero{font-size:46px;text-align:center;margin-bottom:10px;line-height:1}
+
+  /* Couverture */
+  .cover{text-align:center}
+  .cov-pap{font-size:54px;line-height:1;margin-bottom:12px;animation:monte .6s ease both}
+  @keyframes flotte{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  .cover h1{font-size:clamp(32px,9vw,42px);font-weight:600;color:var(--titre);line-height:1.15;margin-bottom:10px}
+  .cov-mots{font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--brique);margin-bottom:22px}
+  .cover .txt{max-width:440px;margin:0 auto 8px}
+
+  /* Boutons */
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:14px auto 0;text-align:center;max-width:100%;transition:transform .2s,opacity .2s}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:rgba(194,131,106,0.22);color:#b89a92;box-shadow:none;cursor:not-allowed}
+  .btn.second{background:white;color:var(--brique);border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:16px;padding:12px 24px}
+  .lien{display:block;margin:14px auto 0;background:none;border:none;color:var(--brique);font-family:'Jost',sans-serif;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px 8px}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:16px;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-bottom:6px}
+  .nav .btn{margin:0;min-width:150px}
+  .retour{background:none;border:none;color:var(--doux);font-family:'Jost',sans-serif;font-size:15px;padding:12px 6px;cursor:pointer}
+
+  /* Carte question */
+  .carte-q{background:white;border-radius:24px;padding:24px 20px 18px;box-shadow:0 10px 36px rgba(194,131,106,0.10);border:1px solid rgba(194,131,106,0.15)}
+  .etiquette{display:inline-flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:white;background:linear-gradient(135deg,#b0654a,#a8804a);padding:5px 12px;border-radius:50px;margin-bottom:14px}
+  .question{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px}
+  .exemple{font-size:15.5px;line-height:1.6;font-style:italic;background:rgba(253,248,238,0.95);border-left:2px solid rgba(200,168,112,0.7);border-radius:0 12px 12px 0;padding:9px 13px;margin:2px 0 12px;color:var(--texte)}
+  .exemple span{font-style:normal;font-family:'Jost',sans-serif;font-size:13px;color:var(--brique);margin-right:2px}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:14px;padding:12px 14px;font-size:16.5px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:4px;transition:border-color .2s}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  input.autre{margin-top:4px}
+  .rappel{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);background:var(--champ);border:1.5px dashed rgba(194,131,106,0.45);border-radius:14px;padding:10px 13px;margin-bottom:14px;line-height:1.55}
+  .rappel b{font-family:'Lora',serif;font-style:italic;font-weight:500;color:var(--titre);font-size:15.5px}
+  .situ{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin:0 4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .situ b{font-weight:500;color:var(--texte)}
+  .retour-msg{display:none;font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;animation:monte .4s ease both}
+  .retour-msg.vu{display:block}
+
+  /* Choix */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 15px;font-size:15px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.35;max-width:100%;transition:all .2s}
+  .pill.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white;transform:scale(1.04)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
+  .opt{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 16px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35;transition:all .2s}
+  .opt.sel{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .coche{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:none;border:2px dashed rgba(194,131,106,0.4);border-radius:50px;padding:8px 14px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--brique);cursor:pointer}
+  .coche.sel{background:var(--champ);border-style:solid;border-color:var(--terra)}
+
+  /* Tuiles IRA */
+  .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 22px}
+  .tuile{background:white;border-radius:20px;padding:16px 4px 14px;text-align:center;box-shadow:0 8px 26px rgba(194,131,106,0.12)}
+  .tuile b{display:block;font-size:44px;line-height:1;font-weight:600;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tuile span{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--texte);margin-top:6px}
+
+  /* Elle ira */
+  .elleira{position:relative;text-align:center;padding:20px 0 26px;overflow:hidden}
+  .ei-ira{font-size:64px;font-weight:600;letter-spacing:.08em;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .ei-elle{font-size:clamp(30px,9vw,38px);font-style:italic;color:var(--fonce);margin-top:12px}
+  
+  /* Chapitres */
+  .chap{background:linear-gradient(160deg,#fffaf6,#fbefe8);border:1px solid rgba(194,131,106,0.2);border-radius:30px;padding:48px 22px 42px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(194,131,106,0.13)}
+  .chap::before,.chap::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+  .chap::before{width:230px;height:230px;top:-70px;right:-70px;background:radial-gradient(circle,rgba(200,168,112,0.38),transparent 70%)}
+  .chap::after{width:190px;height:190px;bottom:-70px;left:-60px;background:radial-gradient(circle,rgba(194,131,106,0.22),transparent 70%)}
+  .chap.r::before{background:radial-gradient(circle,rgba(214,150,140,0.4),transparent 70%)}
+  .chap.a::before{background:radial-gradient(circle,rgba(184,90,50,0.28),transparent 70%)}
+  .chap.b::before,.chap.f::before{background:radial-gradient(circle,rgba(160,128,200,0.32),transparent 70%)}
+  .chap .lettre{position:relative;font-size:130px;font-weight:600;line-height:1;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,.9,.3,1.3) both}
+  .chap.a .lettre{background-image:linear-gradient(135deg,#b85a32,#c8a870)}
+  .chap .lettre.emo{color:initial;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:96px}
+  @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+  .chap .mot{position:relative;font-family:'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--fonce);margin-top:10px}
+  .chap .phr{position:relative;font-size:21px;font-style:italic;color:var(--titre);margin-top:18px;line-height:1.45}
+
+  /* Cartes à toucher */
+  .tap{display:block;width:100%;text-align:left;background:white;border:2px solid rgba(194,131,106,0.22);border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+  .tap-t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--titre);line-height:1.35}
+  .tap-t .ic{font-size:22px}
+  .tap-t .plus{margin-left:auto;font-family:'Jost',sans-serif;font-size:22px;color:var(--terra);transition:transform .25s}
+  .tap-c{display:none;font-size:15.5px;line-height:1.65;font-style:italic;color:var(--texte);padding-top:10px}
+  .tap.ouvert{border-color:var(--terra);background:var(--champ)}
+  .tap.ouvert .tap-c{display:block;animation:monte .35s ease both}
+  .tap.ouvert .plus{transform:rotate(45deg)}
+
+  /* Cartes qui se retournent */
+  .flip{display:block;width:100%;border:none;background:none;padding:0;text-align:left;cursor:pointer;perspective:900px;margin-bottom:12px}
+  .flip .face{border-radius:20px;padding:18px 18px;transition:transform .17s ease;transform-origin:center}
+  .flip.anim .face{transform:rotateY(90deg)}
+  .flip.devant .face{background:linear-gradient(135deg,#a85e44,#a07a48);color:white;box-shadow:0 8px 24px rgba(160,100,77,0.25)}
+  .flip.dos .face{background:white;border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.sci.devant .face{background:linear-gradient(135deg,#7f62a8,#a0644d)}
+  .f-emo{font-size:28px;line-height:1;margin-bottom:8px}
+  .f-txt{font-size:19px;font-weight:600;line-height:1.35}
+  .f-hint{font-family:'Jost',sans-serif;font-size:13px;opacity:.92;margin-top:8px}
+  .d-l{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-top:8px}
+  .d-l:first-child{margin-top:0}
+  .d-t{font-size:16.5px;line-height:1.5;color:var(--titre)}
+  .d-t.fort{color:var(--fonce);font-weight:600}
+  .flip.dos p{font-size:16.5px;line-height:1.65;color:var(--titre);margin-bottom:6px}
+  .src{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--brique);margin-bottom:12px}
+  .src:last-child{margin-bottom:0}
+  .compteur{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:4px}
+
+  /* Petit arrêt */
+  .note{position:relative;background:#fffdf7;border-radius:6px 22px 22px 22px;padding:28px 20px 18px;box-shadow:0 12px 34px rgba(160,120,70,0.14);border:1px solid rgba(200,168,112,0.3);transform:rotate(-.6deg)}
+  .scotch{position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,168,112,0.45);border-radius:3px}
+  .note-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .note textarea{background:white}
+
+  /* Ressentir */
+  .ressens{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding-left:4px}
+  .ressens span{font-size:19px;font-style:italic;color:var(--titre);line-height:1.5}
+  .kit{display:flex;gap:14px;align-items:center;background:white;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-size:17.5px;line-height:1.6;color:var(--titre);margin:6px 0 12px}
+  .kit>span{font-size:34px;line-height:1}
+  .fenetre{border-radius:22px;overflow:hidden;margin:4px 0 16px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-family:'Jost',sans-serif;font-size:15px}
+  .zf{padding:13px 16px;display:flex;align-items:center;gap:8px;color:var(--titre)}
+  .zf.haut{background:#f7dcd3}
+  .zf.milieu{background:#eef3e6;padding:22px 16px;font-size:16.5px;font-weight:500;position:relative}
+  .zf.bas{background:#e6e3f3}
+  .souffle-wrap{position:relative;height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .souffle{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3cdb9,#b0654a);box-shadow:0 0 0 14px rgba(194,131,106,0.12);animation:souffle 10s ease-in-out infinite}
+  @keyframes souffle{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+  .souffle-mots{position:absolute;inset:0;display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:white;pointer-events:none}
+  .souffle-mots span{grid-area:1/1}
+  .m-in{animation:min 10s infinite}
+  .m-out{animation:mout 10s infinite}
+  @keyframes min{0%,37%{opacity:1}42%,100%{opacity:0}}
+  @keyframes mout{0%,37%{opacity:0}42%,95%{opacity:1}100%{opacity:0}}
+  .ancrage{font-size:16.5px;line-height:1.65;color:var(--titre);text-align:center;margin-bottom:6px}
+
+  /* Corps */
+  .corps{display:block;width:100%;max-width:190px;margin:4px auto 8px}
+  .zone{cursor:pointer;outline:none}
+  .zone .hit{fill:transparent}
+  .zone .pt{fill:white;stroke:var(--terra);stroke-width:2.5;transition:all .25s}
+  .zone .halo{fill:var(--terra);opacity:0;transform-box:fill-box;transform-origin:center}
+  .zone.sel .pt{fill:var(--fonce);stroke:var(--fonce)}
+  .zone.sel .halo{animation:halo 1.8s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.3);opacity:0}}
+
+  /* Agir */
+  .chemins{background:white;border-radius:22px;padding:16px 16px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);margin:4px 0 16px}
+  .ch-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+  .nd{background:var(--champ);border:1.5px solid rgba(194,131,106,0.3);border-radius:50px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--titre)}
+  .nd.chaud{background:#f7dcd3;border-color:#e6a995}
+  .nd.choix{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .fl{color:var(--terra);font-size:15px}
+  .ch-note{font-size:15px;font-style:italic;color:var(--doux);margin-bottom:14px}
+  .puces{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+  .puces span{background:white;border-radius:16px;padding:12px 15px;font-size:16.5px;color:var(--titre);box-shadow:0 5px 16px rgba(194,131,106,0.10);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .puces span::before{content:'🚩';font-size:15px;line-height:1.5}
+  .puces span.sans::before{content:'•';color:var(--terra);font-size:18px;line-height:1.3}
+  .temps{display:flex;gap:14px;align-items:flex-start;background:white;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:10px;font-size:17px;line-height:1.6;color:var(--texte)}
+  .temps b{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:18px}
+  .temps strong{color:var(--titre)}
+
+  /* Boucle */
+  .oignon{position:relative;width:200px;height:200px;margin:4px auto 22px}
+  .oignon i{position:absolute;border-radius:50%;background:rgba(232,190,168,0.32);border:2px solid rgba(194,131,106,0.4);inset:calc((5 - var(--n)) * 20px);animation:pele 7.5s ease-in-out infinite;animation-delay:calc((5 - var(--n)) * 0.9s)}
+  @keyframes pele{0%,8%{opacity:1;transform:scale(1)}18%{opacity:0;transform:scale(1.12)}62%{opacity:0;transform:scale(1)}74%,100%{opacity:1}}
+  .oignon b{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-weight:500;font-size:16px;color:var(--fonce)}
+  .oignon.mini{width:130px;height:130px}
+  .oignon.mini i{inset:calc((5 - var(--n)) * 13px)}
+  .piste{background:white;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:12px}
+  .piste-t{font-size:18px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .piste p{font-size:16.5px;line-height:1.65;color:var(--texte)}
+  .reponse-role{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.6;color:var(--titre);animation:monte .4s ease both}
+  .reponse-role b{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);font-weight:500;margin-bottom:4px}
+
+  /* Échelle */
+  .echelle{text-align:center;margin:6px 0 4px}
+  .echelle .num{font-size:66px;font-weight:600;color:var(--fonce);line-height:1}
+  .echelle .mot{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--doux);margin-top:6px;min-height:22px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);outline:none;margin:24px 0 8px;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range].vierge::-webkit-slider-thumb{border-color:#d9b5a5}
+  input[type=range].vierge::-moz-range-thumb{border-color:#d9b5a5}
+  .ech-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale)}
+  .cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;animation:monte .4s ease both}
+  .bulle{background:var(--champ);border:2px solid rgba(194,131,106,0.3);border-radius:20px;padding:10px 16px;text-align:center;min-width:104px}
+  .bulle span{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+  .bulle b{font-size:34px;color:var(--titre)}
+  .bulle.now{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent}
+  .bulle.now span,.bulle.now b{color:white}
+  .fleche{font-size:24px;color:var(--terra)}
+  .cmp-msg{font-size:16.5px;line-height:1.6;color:var(--titre);text-align:center}
+
+  /* Fin */
+  .fin-intro{text-align:center;margin-bottom:18px}
+  .sources{font-family:'Jost',sans-serif;font-size:12px;line-height:1.6;color:var(--pale);margin-top:26px;padding-top:14px;border-top:1px solid rgba(194,131,106,0.18)}
+  .sources b{font-weight:500;color:var(--doux)}
+
+  /* Thème mis de côté */
+  .pause-l{margin-top:18px}
+  .pause-box{background:white;border-radius:20px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);max-width:440px;margin:14px auto 0;text-align:center}
+  .pause-emo{font-size:30px;line-height:1;margin-bottom:8px}
+  .pause-box p{font-size:17px;line-height:1.65;color:var(--titre);margin-bottom:8px}
+  .pause-msg{font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:16px;padding:13px 15px;max-width:440px;margin:14px auto 4px;text-align:center;animation:monte .4s ease both}
+
+  /* Thématique 8 · Ta voix intérieure */
+  .exemple span{display:block;margin-bottom:3px}
+  .exemple p{margin:0 0 7px}
+  .exemple p:last-child{margin-bottom:0}
+  .plus-ex{margin:-4px auto 12px;font-size:14px}
+  .mini-l{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin:8px 0 6px}
+  .gains{display:flex;flex-direction:column;gap:9px;margin:4px 0 14px}
+  .gain{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .gain b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:14px;color:var(--brique);margin-bottom:2px}
+  .vie .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vie .pill{border-radius:16px;text-align:left;padding:11px 12px;font-size:14.5px;min-height:54px}
+  .carte-q .pills{margin-bottom:12px}
+  .carte-q .hint{margin-top:10px}
+  .rl{margin-top:10px}
+  .doux-box.suite b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fin-intro{text-align:center}
+  .ma-vie{text-align:center;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);margin-top:6px;line-height:1.5}
+  .ma-vie b{display:block;font-weight:400;font-size:14.5px;color:var(--doux)}
+  .ma-vie .lien{margin:2px auto 0;font-size:13.5px}
+  .cinq{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
+  .cinq div{display:flex;gap:12px;align-items:center;background:white;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .cinq b{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-family:'Jost',sans-serif;font-weight:500;font-size:15px}
+  .cinq span{font-size:17px;font-weight:600;line-height:1.35;color:var(--titre)}
+  .cinq small{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;color:var(--doux)}
+  .note-s{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);line-height:1.55;margin:4px 0 0}
+  .cmp-zone .cmp{animation:none}
+  .cmp-zone .bulle{min-width:118px;padding:11px 10px}
+  .cmp-zone .bulle b{font-size:17px;line-height:1.3;font-weight:600}
+  .corps-ech .num{display:none}
+  .corps-ech .mot{font-family:'Lora',serif;font-size:23px;font-style:italic;font-weight:600;color:var(--brique);margin:10px 0 16px;min-height:32px}
+  .prep span{font-weight:400;font-size:16px;line-height:1.45}
+  .prep strong{font-weight:600;color:var(--titre)}
+  .cinq.prep div{align-items:flex-start}
+  .trois-r{margin:6px 0 14px;display:flex;flex-direction:column;gap:9px}
+  .trois-r p{background:white;border-radius:16px;padding:13px 16px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:18.5px;line-height:1.4;color:var(--brique);text-align:center;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .bases .pills{display:flex;flex-direction:column;gap:8px}
+  .bases .pill{border-radius:16px;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4}
+  .doux-box .src{margin-top:8px}
+  .zone-c{margin-top:14px;font-size:15.5px}
+  .scan-r{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .scan-r span{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);background:rgba(194,131,106,.10);border-radius:50px;padding:5px 11px}
+  .soins{display:flex;flex-direction:column;gap:12px;margin:4px 0 6px}
+  .soin{background:var(--champ);border:1px solid rgba(194,131,106,.2);border-radius:18px;padding:12px 14px}
+  .soin .pill{font-size:15.5px;font-weight:500;text-align:left}
+  .soin p{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--texte);margin:8px 0 0}
+  .soin p.soin-c{font-size:13.5px;color:var(--doux);font-style:italic}
+  .fchemin{background:white;border-radius:18px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px}
+  .fch-l{margin-bottom:12px}
+  .fch-n{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);line-height:1.35}
+  .fch-n b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(194,131,106,.16);color:var(--brique);font-weight:500;font-size:12px;margin-right:7px}
+  .fch-t{position:relative;height:6px;border-radius:6px;background:rgba(194,131,106,.18);margin:9px 8px 6px}
+  .fch-t i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);box-shadow:0 2px 6px rgba(160,100,77,.35)}
+  .fch-m{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:15.5px;color:var(--brique)}
+  .fchemin .ech-l{margin-top:2px;gap:10px}
+  .fchemin .ech-l span:last-child{text-align:right}
+  .realises{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
+  .rea{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10);overflow-wrap:anywhere}
+  .rea small,.gestes .opt small{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .gestes .opt{font-size:15.5px;overflow-wrap:anywhere}
+  .gestes .opt.sel small{color:rgba(255,255,255,.85)}
+  .gestes{margin-bottom:12px}
+  .mini-b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .mini-b.bas{margin-top:10px}
+  .roue{display:flex;flex-direction:column;gap:12px;margin:6px 0 8px}
+  .roue-n{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--titre);margin-bottom:6px}
+  .roue .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
+  .roue .opt{padding:10px 0;text-align:center;min-height:44px;border-radius:14px;font-size:16px}
+  .barres{background:white;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px;display:flex;flex-direction:column;gap:11px}
+  .ba-n{display:flex;justify-content:space-between;gap:10px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--titre)}
+  .ba-n b{font-weight:400;color:var(--doux);font-size:13.5px;white-space:nowrap}
+  .ba-t{height:8px;border-radius:8px;background:rgba(194,131,106,.16);margin-top:5px;overflow:hidden}
+  .ba-t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c2836a,#a8804a)}
+  .mon-geste{display:block;margin-top:8px;font-style:italic;color:var(--brique);overflow-wrap:anywhere}
+  .flip.ph .ph-p{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.5;color:var(--brique);margin-bottom:8px}
+  .flip.ph .ph-w{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--doux);margin:0}
+  .flip.ph .ph-w.fort{font-size:16px;color:var(--texte)}
+  .flip.ph .ph-w.avant{font-style:italic;margin-bottom:10px;opacity:.85}
+  .flip.pens.devant .face{background:white;color:var(--texte);border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.pens.devant .ph-p{margin-bottom:4px}
+  .flip.pens.dos .face{background:linear-gradient(135deg,rgba(194,131,106,.13),rgba(168,128,74,.13));border:2px solid rgba(194,131,106,0.35)}
+  .f-hint.sombre{color:var(--doux);opacity:1}
+  .voix-e{font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8483a;margin-bottom:6px}
+  .voix-e.vert{color:#4c7a52}
+  .ma-phrase{background:white;border-left:4px solid var(--brique);border-radius:0 16px 16px 0;padding:11px 14px;margin:2px 0 14px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.5;color:var(--titre);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .ma-phrase small,.aa-l small,.doux-l small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .avant-apres{margin:6px 0 12px}
+  .aa-l{background:white;border-radius:16px;padding:12px 14px;font-family:'Lora',serif;font-style:italic;font-size:16.5px;line-height:1.5;color:var(--doux);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .aa-l.apres{color:var(--titre);font-weight:600;border:2px solid rgba(194,131,106,0.45)}
+  .aa-f{text-align:center;font-size:20px;color:var(--brique);line-height:1;margin:6px 0}
+  .douxs{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+  .doux-l .pill{display:block;width:100%;text-align:left;font-family:'Lora',serif;font-style:italic;font-size:16px;line-height:1.5;padding:12px 14px;border-radius:16px;white-space:normal}
+  @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
+
+  /* ----- Pratique minutée et cartes ----- */
+  .mouvs{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .pill.mv{display:block;width:100%;text-align:left;border-radius:16px;padding:11px 14px;white-space:normal;line-height:1.35}
+  .pill.mv b{display:block;font-weight:600}
+  .pill.mv span{display:block;font-size:13.5px;opacity:.85;margin-top:2px;font-weight:400}
+  .minute{margin:16px 0 6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.75);border:1.5px dashed rgba(160,100,77,.4);text-align:center}
+  .min-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+  .min-geste{font-size:19px;line-height:1.35;font-weight:600;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .min-intro{font-size:15px;line-height:1.45;margin-bottom:10px}
+  .gestes-min{display:grid;gap:8px;text-align:left;margin-bottom:14px}
+  .gm{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px 6px 6px;border:1px solid rgba(160,100,77,.18)}
+  .gm svg{flex:none}
+  .gm span{font-size:15px;line-height:1.35}
+  .gst .g-bras,.gst .g-tete,.gst .g-corps{transform-box:fill-box}
+  .gst.g0 .g-bras{animation:g-epaule 1.8s ease-in-out infinite}
+  @keyframes g-epaule{0%,100%{transform:translate(0,0)}30%{transform:translate(0,-5px)}60%{transform:translate(0,-5px) rotate(4deg)}}
+  .gst.g1 .g-bg{transform-origin:100% 0;animation:g-leve-g 3s ease-in-out infinite}
+  .gst.g1 .g-bd{transform-origin:0 0;animation:g-leve-d 3s ease-in-out infinite}
+  .gst.g1 .g-corps{transform-origin:50% 100%;animation:g-grandit 3s ease-in-out infinite}
+  @keyframes g-leve-g{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(142deg)}}
+  @keyframes g-leve-d{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(-142deg)}}
+  @keyframes g-grandit{0%,12%,100%{transform:scaleY(1)}45%,80%{transform:scaleY(1.05)}}
+  .gst.g2 .g-tete{transform-origin:50% 100%;animation:g-tete 3.6s ease-in-out infinite}
+  @keyframes g-tete{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+  .gst.g3 .g-bg{transform-origin:100% 0;animation:g-secoue .16s linear infinite alternate}
+  .gst.g3 .g-bd{transform-origin:0 0;animation:g-secoue .16s linear infinite alternate-reverse}
+  .gst.g3 .g-corps{animation:g-vibre .12s linear infinite alternate}
+  @keyframes g-secoue{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+  @keyframes g-vibre{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+  .autres-b{display:block;margin:2px auto 8px}
+  .autres-etats .mini-l{margin-top:12px}
+  .min-barre{height:10px;border-radius:10px;background:rgba(160,100,77,.15);overflow:hidden;margin:12px 0 4px}
+  .min-barre i{display:block;height:100%;width:0;border-radius:10px;background:#ffc364;transition:width .2s linear}
+  .min-fait{font-size:16.5px;line-height:1.45;margin-bottom:4px}
+  .etats .opt small{display:block;font-size:13.5px;opacity:.85;margin-top:3px;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.35}
+
+  .min-geste.court{min-height:76px;font-size:18px}
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
+
+  @media (prefers-reduced-motion:reduce){
+    .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
+    .vol{display:none}
+  }
+</style>
+<style id="css-ticket">
+  .tk-board{margin:4px auto 14px;max-width:320px}.tk-board img{display:block;width:100%;height:auto}
+  .ticket{background:white;border-radius:22px;box-shadow:0 12px 40px rgba(194,131,106,0.14);border:1px solid rgba(194,131,106,0.2);overflow:hidden;max-width:560px;margin:0 auto;color:#5d4868;font-family:'Lora',serif;text-align:left}
+  .tk-top{background:linear-gradient(135deg,#9e5a40,#8f6a3c);color:white;padding:22px 20px 18px;text-align:center}
+  .tk-sur{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .tk-titre{font-size:32px;font-weight:600;margin-top:6px;line-height:1.1}
+  .tk-date{font-family:'Jost',sans-serif;font-size:13px;margin-top:6px}
+  .tk-sec{padding:16px 20px 6px;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sec:first-of-type{border-top:none}
+  .tk-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#3d2e45;margin-bottom:12px}
+  .tk-h b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:16px;flex-shrink:0}
+  .tk-l{margin-bottom:12px}
+  .tk-k{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a0644d;margin-bottom:2px}
+  .tk-v{font-size:16.5px;line-height:1.55;color:#3d2e45}
+  .tk-phrase{padding:22px 20px 8px;text-align:center;font-size:21px;font-weight:600;font-style:italic;color:#b85a32;background:#fdf3ec;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
 
-<header>
-  <div class="surtitre">L'Effet Papillon</div>
-  <h1>Sortir du pilote automatique</h1>
-  <div class="sep"></div>
-</header>
-
-<!-- INTRO -->
-<div class="phase active" id="phase-intro">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">💛</span>
-    <div class="label">Jour 10 · La gratitude</div>
-    <h2>La gratitude, ce n'est pas de la pensée positive</h2>
-    <p>On t'a sûrement déjà dit de "compter tes bénédictions" ou de "voir le bon côté des choses". Oublie ça. Ce n'est pas du tout de ça qu'on parle. La vraie gratitude, la profonde, c'est un outil qui change le cerveau, et elle marche, même quand tu vas mal.</p>
-    <p class="small" style="margin-bottom:20px;">Mais à une condition : la pratiquer pour de vrai, pas en surface. Aujourd'hui on voit ce que la science en dit, pourquoi c'est si dur quand on souffre, et comment la pratiquer sans jamais te mentir à toi-même.</p>
-    <div id="preview-container" style="text-align:left;margin-bottom:22px;"></div>
-    <button class="btn" onclick="showPhase('theorie')">Commencer 💛</button>
-    <p class="hint">Théorie · Journal guidé · Gratitude envers soi · ~25 min</p>
+<div class="rail" id="rail">
+  <div class="stations" id="stations">
+    <div class="ligne"></div><div class="ligne-pleine" id="plein"></div>
+    <div class="papillon" id="pap">🦋</div>
+    <button class="st" data-st="0"><span class="pt"></span>Toi</button>
+    <button class="st" data-st="1"><span class="pt"></span>Règle</button>
+    <button class="st" data-st="2"><span class="pt"></span>Cerveau</button>
+    <button class="st" data-st="3"><span class="pt"></span>Profond</button>
+    <button class="st" data-st="4"><span class="pt"></span>Merci</button>
   </div>
 </div>
 
-<!-- THÉORIE -->
-<div class="phase" id="phase-theorie">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="t-label">Théorie · 1/3</span>
-      <span id="t-titre-small"></span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="t-progress" style="width:33%"></div></div>
+<main>
+  <div id="scene"></div>
+  <div class="nav" id="nav">
+    <button class="retour" id="btnRetour">← Retour</button>
+    <button class="btn" id="btnSuivant">Continuer</button>
   </div>
-  <div class="card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-      <span id="t-emoji" style="font-size:32px;"></span>
-      <h3 id="t-titre" style="margin-bottom:0;"></h3>
-    </div>
-    <div id="t-contenu"></div>
-    <div id="t-source" class="source-cite"></div>
-    <button class="btn" onclick="nextTheorie()">Continuer →</button>
-  </div>
-</div>
+</main>
 
-<!-- QUAND C'EST DIFFICILE -->
-<div class="phase" id="phase-difficile">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🌧️</span>
-    <h2>Quand la gratitude semble impossible</h2>
-    <p style="text-align:center;margin-bottom:8px;">Clique sur ce qui te ressemble. Ces résistances sont normales, et elles ont des réponses.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">La gratitude forcée fait plus de mal que de bien. Voici comment l'approcher autrement.</p>
-    <div id="difficile-container"></div>
-    <button class="btn" onclick="showPhase('journal')">Passer au journal de gratitude 📖</button>
-  </div>
-</div>
-
-<!-- JOURNAL GUIDÉ -->
-<div class="phase" id="phase-journal">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="j-label">La gratitude dans ton histoire · 1/9</span>
-      <span style="font-family:'Jost',sans-serif;">📖 Gratitude profonde</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="j-progress" style="width:11%"></div></div>
-  </div>
-  <div class="card">
-    <p class="journal-q" id="j-question"></p>
-    <p class="journal-sous" id="j-sous"></p>
-    <div class="chips" id="j-chips" style="display:none"></div>
-    <div class="journal-exemple" id="j-exemple" style="display:none;"></div>
-    <textarea id="j-textarea" rows="5" placeholder="" oninput="checkJournal()"></textarea>
-    <button class="btn" id="btn-j-next" style="width:100%;margin-top:12px;" onclick="nextJournal()">Continuer →</button>
-  </div>
-</div>
-
-<!-- GRATITUDE ENVERS SOI -->
-<div class="phase" id="phase-soi">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🪞</span>
-    <h2>La gratitude envers toi-même</h2>
-    <p style="text-align:center;margin-bottom:8px;">La gratitude qu'on s'accorde à soi-même est souvent la plus difficile, et la plus puissante.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">Réponds à ces questions avec la même douceur que tu aurais pour quelqu'un que tu aimes.</p>
-
-    <div class="highlight rose" style="margin-bottom:20px;">
-      <strong>Pourquoi la gratitude envers soi est si difficile</strong><br><br>
-      On apprend facilement à être reconnaissante pour les autres, pour la nature, pour les petits moments de vie. Mais se remercier soi-même, pour sa résilience, ses efforts, sa douceur, ça heurte souvent quelque chose. La voix critique dit : "Tu n'as rien fait d'exceptionnel." Mais tenir debout, prendre soin de soi, avancer malgré tout, c'est déjà beaucoup.
-    </div>
-
-    <div id="soi-container"></div>
-    <button class="btn" id="btn-soi" onclick="showFin()">Terminer le Jour 10 💛</button>
-  </div>
-</div>
-
-<!-- FIN -->
-<div class="phase" id="phase-fin">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🌟</span>
-    <h2>Tu viens de nourrir ton cerveau</h2>
-    <p>La gratitude que tu viens de pratiquer n'est pas de l'optimisme naïf. Tu viens d'entraîner ton attention à remarquer aussi ce qui est bon. Et la gratitude envers toi-même, c'est peut-être ce qu'il y a de plus rare et de plus précieux.</p>
-
-    <div style="background:linear-gradient(135deg,#fdf8ee,#fdf0f8);border-radius:16px;padding:20px;border:1px solid rgba(200,160,80,0.2);text-align:left;margin-top:16px;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#c8a870;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;">💛 Tes réflexions du jour</div>
-      <div id="recap-container"></div>
-    </div>
-
-    <div class="highlight" style="margin-top:16px;text-align:left;">
-      🔑 <strong>À retenir :</strong> La gratitude, ce n'est pas une liste. C'est une seule chose, vraiment ressentie, avec ses détails : pourquoi elle compte, ce qu'elle t'apporte. C'est la profondeur qui fait la différence, pas la quantité.
-    </div>
-  </div>
-      <button class="btn" onclick="telechargerReponses()" style="margin-top:12px;background:linear-gradient(135deg,#c8a060,#a080c8);">
-      📥 Télécharger mes réponses
-    </button>
-    <p style="font-size:14px;color:#9a84a8;text-align:center;margin-top:8px;font-family:'Jost',sans-serif;">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l'aperçu pour enregistrer en PDF.</p>
-  
-  <div class="suite-box">
-    <div style="font-size:26px;margin-bottom:8px;">🗓️</div>
-    <p style="font-size:14px;color:#907050;"><strong style="color:#3d3020;">Demain, Jour 11 :</strong> les relations nourrissantes</p>
-    <p class="hint" style="margin-top:6px;">Encore 20 thématiques à ouvrir, à ton rythme 🌸</p>
-  </div>
-</div>
+<noscript><p class="txt" style="text-align:center;margin-top:40px">Pour faire cette thématique, active JavaScript dans ton navigateur.</p></noscript>
 
 <script>
-const theorie = [
-  {
-    emoji:"🧠", titre:"Ce que la gratitude fait vraiment à ton cerveau",
-    source:"Dr Robert Emmons, UC Davis / Dr Martin Seligman",
-    contenu:[
-      {type:"texte", texte:"La gratitude, ce n'est pas une posture spirituelle ni un exercice de pensée positive un peu naïf. C'est une vraie pratique qui change le cerveau, avec des effets qu'on peut mesurer. Rien à voir avec le \"vois le bon côté des choses\"."},
-      {type:"stat", texte:"Pratiquée régulièrement, la gratitude réveille la zone du cerveau liée aux décisions, à la régulation des émotions et à l'empathie",source:"Dr Glenn Fox, USC Brain and Creativity Institute"},
-      {type:"stat", texte:"En imagerie, la gratitude active des zones du cerveau liées au lien avec les autres et à la récompense",source:"Fox et al., 2015"},
-      {type:"highlight", texte:"💡 Voilà pourquoi c'est si puissant : notre cerveau est naturellement programmé pour retenir bien plus longtemps le négatif que le positif : un vieux réflexe de survie. La gratitude vient rééquilibrer ça, doucement. Ce n'est pas de la naïveté. C'est entraîner ton cerveau à voir aussi le bon, pas seulement le menaçant."},
-    ]
-  },
-  {
-    emoji:"🔬", titre:"Gratitude de surface vs gratitude profonde",
-    source:"Sonja Lyubomirsky, The How of Happiness",
-    contenu:[
-      {type:"texte", texte:"\"Liste 3 choses positives par jour\", c'est la version la plus connue de la gratitude. C'est aussi la moins efficace quand on la fait machinalement, en cochant une case. Parce que le cerveau s'y habitue et finit par ne plus rien ressentir."},
-      {type:"highlight", texte:"❌ Gratitude de surface : \"Aujourd'hui j'ai bien mangé. Il faisait beau. Ma journée s'est bien passée.\" → Le cerveau s'habitue vite, et la pratique perd tout son effet en quelques semaines."},
-      {type:"highlight", texte:"✅ Gratitude profonde : \"Aujourd'hui ma collègue a pris le temps de m'écouter. Ça m'a fait sentir moins seule dans ce moment difficile. Et ça me rappelle que je mérite d'être vue et entendue.\" → Là, ça touche vraiment quelque chose, et ça laisse une trace.", classe:"vert"},
-      {type:"texte", texte:"Tu sens la différence ? La gratitude profonde nomme précisément la personne ou le moment, et surtout elle explore pourquoi ça compte, ce que ça te dit de toi et de tes besoins. C'est cette profondeur-là qui change réellement quelque chose en toi."},
-    ]
-  },
-  {
-    emoji:"🌧️", titre:"Quand on va mal, la gratitude qui ne nie pas la douleur",
-    source:"Dr Brené Brown, The Gifts of Imperfection",
-    contenu:[
-      {type:"texte", texte:"Quand on est en dépression, épuisée ou en grande souffrance, la gratitude peut sembler une insulte. \"Sois reconnaissante\" peut sonner comme \"arrête de te plaindre\". Ce n'est absolument pas ce qu'on te demande ici. On ne va pas te demander de faire semblant."},
-      {type:"highlight", texte:"💡 La règle d'or : la gratitude ne nie jamais la douleur. Elle vit à côté d'elle. Ce n'est pas \"tout va bien\". C'est \"malgré ce qui est dur, il y a aussi ça\". Les deux peuvent être vraies en même temps : ta souffrance ET un petit quelque chose de bon. L'un n'efface pas l'autre."},
-      {type:"texte", texte:"Et quand la gratitude classique te semble impossible, il y a une porte plus douce : être reconnaissante pour les choses toutes simples. Laisse les grandes joies de côté, regarde l'ordinaire qui aurait pu être autrement. L'eau chaude de la douche. Le fait de pouvoir respirer. Un moment de silence. Un café encore chaud."},
-      {type:"highlight", texte:"🌱 Brené Brown parle de \"pratiquer\" la gratitude plutôt que de la \"ressentir\", parce que dans les moments durs, elle ne vient pas toute seule. On la choisit, volontairement, comme un geste de soin envers soi. Surtout sans en faire une obligation d'être heureuse. Plutôt comme une main qu'on se tend à soi-même.", classe:"vert"},
-    ]
-  },
-];
-
-const difficiles = [
-  {
-    titre:"\"Je n'arrive pas à ressentir de la gratitude quand je suis au fond.\"",
-    reponse:"C'est normal et valide. Dans ces moments-là, commence par la plus petite chose possible, pas une joie, juste quelque chose de neutre qui aurait pu être absent. L'eau chaude. Un toit. Un moment sans douleur. La gratitude ne demande pas d'être heureuse. Elle demande juste de remarquer ce qui est là."
-  },
-  {
-    titre:"\"Ça me semble faux, comme si je me forçais à voir le bon côté.\"",
-    reponse:"La gratitude forcée ne fonctionne pas, tu as raison de le sentir. La vraie pratique n'est pas de nier ce qui est difficile, mais de tenir les deux simultanément : 'C'est dur ET il y a aussi ça.' Commence par des choses authentiquement vraies pour toi, même minuscules."
-  },
-  {
-    titre:"\"Ma vie est difficile en ce moment, il n'y a pas grand chose à remarquer.\"",
-    reponse:"Le cerveau en souffrance a du mal à percevoir ce qui va, c'est neurologique, pas une défaillance de caractère. Essaie de te demander non pas 'qu'est-ce qui est bien ?' mais 'qu'est-ce qui aurait pu être pire et ne l'est pas ?' C'est souvent une porte d'entrée plus honnête."
-  },
-  {
-    titre:"\"J'ai du mal à être reconnaissante envers les personnes qui me font du mal.\"",
-    reponse:"La gratitude ne demande pas de pardonner ou d'ignorer la douleur infligée par les autres. Tu n'as pas à être reconnaissante envers eux. Dirige ta pratique vers d'autres personnes, vers la nature, vers des situations, ou vers toi-même."
-  },
-  {
-    titre:"\"Je fais ça depuis des semaines et je ne sens rien de différent.\"",
-    reponse:"La gratitude mécanique, lister 3 choses rapidement sans y plonger vraiment, perd son effet en quelques semaines. L'effet vient de la profondeur : une seule chose, décrite avec détail, avec l'émotion qu'elle génère, et pourquoi elle compte pour toi."
-  },
-];
-
-const journalQuestions = [
-  {"partie": "La gratitude dans ton histoire", "q": "Quand tu étais petite, comment on parlait de gratitude chez toi ?", "sous": "Coche ce qui te parle. En dessous, un souvenir, si tu en as un.", "exemple": "Par exemple : « Quand je pleurais, on me disait que d'autres enfants n'avaient même pas à manger. J'ai appris à me taire. » « Ma grand-mère remerciait pour chaque repas, ça me touchait. »", "placeholder": "Un souvenir, une phrase entendue...", "chips": ["« Dis merci ! » à chaque fois", "« Tu as de la chance, d'autres n'ont rien »", "« Ne te plains pas »", "On se remerciait pour de vrai", "Les mercis étaient rares", "On n'en parlait pas"]},
-  {"partie": "La gratitude dans ton histoire", "q": "Quelle différence fais-tu entre la gratitude qu'on t'a demandée et celle que tu ressens pour de vrai ?", "sous": "", "exemple": "Par exemple : « Celle qu'on m'a demandée me faisait taire. Celle que je ressens me réchauffe, comme quand ma fille m'a prise dans ses bras sans raison. » « Celle qu'on attendait de moi, c'était dire merci poliment. Celle que je ressens, c'est quand j'ai la gorge serrée tellement ça me touche. »", "placeholder": "Celle qu'on m'a demandée... / Celle que je ressens..."},
-  {"partie": "La gratitude profonde", "q": "Une personne qui t'a aidée, soutenue ou vue récemment, qui est-ce ?", "sous": "Un petit geste compte aussi. Un mot, une présence, un regard peut suffire.", "exemple": "Par exemple : « Ma voisine, qui a gardé mon fils une heure sans que je demande. » « Mon collègue, qui a remarqué que je n'allais pas bien. » « Ma sœur, qui m'a écrit juste pour prendre des nouvelles. »", "placeholder": "Cette personne c'est... / Ce qu'elle a fait c'est..."},
-  {"partie": "La gratitude profonde", "q": "Pourquoi ce geste compte-t-il pour toi ? Qu'est-ce qu'il dit de ce dont tu as besoin ?", "sous": "C'est ici que la gratitude devient profonde. Prends le temps d'aller vraiment dans le détail.", "exemple": "Par exemple : « Parce que je me suis sentie vue. J'ai besoin qu'on remarque que je porte beaucoup. » « Parce que je n'ai pas eu à demander. J'ai besoin d'aide sans devoir me justifier. »", "placeholder": "Ça compte parce que... / Ça me rappelle que..."},
-  {"partie": "La gratitude profonde", "q": "Une chose ordinaire de ta journée, neutre, simple, que tu aurais pu ne pas avoir.", "sous": "Ça n'a besoin d'être ni beau ni émouvant. Ce qui compte, c'est que ce soit vrai.", "exemple": "Par exemple : « L'eau chaude de la douche ce matin. » « Mon café bu encore chaud, pour une fois. » « Mes jambes, qui m'ont portée toute la journée. »", "placeholder": "Cette chose simple c'est..."},
-  {"partie": "La gratitude profonde", "q": "Qu'est-ce que ça t'a fait, de chercher ce qui est bon ?", "sous": "Toutes les réponses sont justes. Ça peut être doux, étrange, difficile, ou rien du tout.", "exemple": "Par exemple : « Ça m'a fait du bien de repenser à ce moment. » « J'ai eu du mal à trouver, et ça m'a rendue un peu triste. »", "placeholder": "Ce que ça m'a fait c'est..."},
-  {"partie": "Recevoir et donner", "q": "Quand quelqu'un fait quelque chose pour toi, qu'est-ce que tu fais ?", "sous": "Coche ce qui te parle. En dessous, raconte, si tu veux.", "exemple": "Par exemple : « Ma voisine m'a apporté un repas. J'ai passé la soirée à me demander quoi lui offrir en retour. » « Je dis toujours “non merci, ça va”, alors que je suis épuisée. »", "placeholder": "Quand on fait quelque chose pour moi...", "chips": ["Je minimise : « Il ne fallait pas »", "Je rends tout de suite la pareille", "Je me sens redevable", "Je refuse l'aide", "Je me demande ce qu'on attend de moi", "Je l'accueille, et ça me touche"]},
-  {"partie": "Recevoir et donner", "q": "Te souviens-tu d'un merci reçu qui t'a vraiment touchée ? Qu'est-ce qu'il disait de toi ?", "sous": "", "exemple": "Par exemple : « Une collègue m'a écrit : “Sans toi, ce projet n'aurait pas tenu.” J'ai compris que j'ai besoin qu'on voie ce que je porte en coulisses. » « Ma fille m'a dit : “Merci d'être venue à mon spectacle.” Ça m'a rappelé que ma présence compte plus que tout ce que je fais. »", "placeholder": "Ce merci-là... / Il disait de moi que..."},
-  {"partie": "Recevoir et donner", "q": "À qui aimerais-tu dire merci, sans l'avoir jamais fait ? Qu'est-ce que tu lui dirais ?", "sous": "", "exemple": "Par exemple : « À ma prof de français, qui a cru en moi quand personne ne le faisait. » « À ma meilleure amie, qui était là pendant ma séparation. Je lui dirais que sans elle, je ne sais pas comment j'aurais tenu. »", "placeholder": "J'aimerais dire merci à... / Je lui dirais..."}
-];
-
-const soiQuestions = [
-  {ex:"« D'avoir tenu la semaine où mon fils était malade tout en assurant au travail. » « D'avoir traversé l'anniversaire de la mort de mon père sans m'effondrer. »",
-    categorie:"Résilience",
-    question:"Pour quelle difficulté que tu as traversée ces dernières semaines est-ce que tu mérites de te féliciter, même si personne d'autre ne l'a remarqué ?"
-  },
-  {ex:"« Anticiper l'humeur de tout le monde au petit-déjeuner. » « Garder mon calme en réunion alors que je bouillonne. »",
-    categorie:"Effort invisible",
-    question:"Qu'est-ce que tu fais chaque jour qui demande de l'énergie et que tu ne te reconnais jamais ?"
-  },
-  {ex:"« Hier, j'ai oublié un rendez-vous et je me suis dit : ça arrive. Avant, je me serais traitée d'idiote. »",
-    categorie:"Douceur envers soi",
-    question:"Dans quel moment récent as-tu été un peu plus douce envers toi-même qu'avant ?"
-  },
-  {ex:"« Merci à mon côté perfectionniste : il m'a permis de réussir mes études quand tout était instable à la maison. » « Merci à ma sensibilité, qu'on m'a souvent reprochée : c'est elle qui me fait sentir quand quelqu'un va mal. »",
-    categorie:"Réconciliation",
-    question:"Une partie de toi que tu as longtemps critiquée, et qui t'a pourtant aidée à tenir : qu'est-ce que tu as envie de lui dire merci ?"
-  },
-];
-
-let theorieIdx = 0;
-let journalIdx = 0;
-let journalReponses = [];
-let jChoix = [];
-let soiReponses = {};
-let soiCount = 0;
-
-function showPhase(id) {
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-'+id).classList.add('active');
-  window.scrollTo(0,0);
-  if(id==='difficile') renderDifficile();
-  if(id==='soi') renderSoi();
-  if(id==='journal') renderJournal();
-}
-
-// Preview
-const pc = document.getElementById('preview-container');
-[
-  {e:'🧠', t:'Ce que la gratitude fait vraiment au cerveau'},
-  {e:'🔬', t:'Gratitude de surface vs gratitude profonde'},
-  {e:'🌧️', t:'Quand c\'est difficile, et comment quand même l\'approcher'},
-  {e:'🌧️', t:'Les résistances les plus courantes'},
-  {e:'📖', t:'Journal de gratitude profonde guidé'},
-  {e:'🪞', t:'Gratitude envers toi-même'},
-].forEach(item=>{
-  pc.innerHTML+=`<div class="preview-item"><span style="font-size:16px;">${item.e}</span><span>${item.t}</span></div>`;
-});
-
-function renderTheorie() {
-  const t = theorie[theorieIdx];
-  document.getElementById('t-label').textContent=`Théorie · ${theorieIdx+1}/${theorie.length}`;
-  document.getElementById('t-titre-small').textContent=t.emoji+' '+t.titre;
-  document.getElementById('t-progress').style.width=((theorieIdx+1)/theorie.length*100)+'%';
-  document.getElementById('t-emoji').textContent=t.emoji;
-  document.getElementById('t-titre').textContent=t.titre;
-  document.getElementById('t-source').textContent=t.source?'📚 '+t.source:'';
-  const el=document.getElementById('t-contenu');
-  el.innerHTML='';
-  t.contenu.forEach(item=>{
-    if(item.type==='texte') el.innerHTML+=`<p style="font-size:17px;color:#6d5830;line-height:1.85;margin-bottom:12px;">${item.texte}</p>`;
-    else if(item.type==='highlight') el.innerHTML+=`<div class="highlight ${item.classe||''}">${item.texte}</div>`;
-    else if(item.type==='stat') el.innerHTML+=`<div class="stat-item"><div class="stat-dot"></div><div><div class="stat-text">${item.texte}</div><div class="stat-source">${item.source}</div></div></div>`;
-  });
-  const isLast=theorieIdx===theorie.length-1;
-  document.querySelector('#phase-theorie .btn').textContent=isLast?'Quand c\'est difficile 🌧️':'Continuer →';
-}
-
-function nextTheorie() {
-  if(theorieIdx<theorie.length-1){theorieIdx++;renderTheorie();window.scrollTo(0,0);}
-  else{showPhase('difficile');}
-}
-
-function renderDifficile() {
-  const el=document.getElementById('difficile-container');
-  el.innerHTML='';
-  difficiles.forEach((d,i)=>{
-    el.innerHTML+=`
-      <button class="difficile-btn" id="diff-${i}" onclick="toggleDiff(${i})">
-        <div style="flex:1;">
-          <div class="difficile-titre">${d.titre}</div>
-          <div class="difficile-reponse">${d.reponse}</div>
-        </div>
-      </button>`;
-  });
-}
-
-function toggleDiff(i) {
-  const btn=document.getElementById('diff-'+i);
-  btn.classList.toggle('open');
-}
-
-function renderJournal() {
-  const q=journalQuestions[journalIdx];
-  document.getElementById('j-label').textContent=(q.partie||'Journal')+' · '+(journalIdx+1)+'/'+journalQuestions.length;
-  document.getElementById('j-progress').style.width=((journalIdx+1)/journalQuestions.length*100)+'%';
-  document.getElementById('j-question').textContent=q.q;
-  document.getElementById('j-sous').textContent=q.sous||'';document.getElementById('j-sous').style.display=q.sous?'block':'none';
-  jChoix=[];const jc=document.getElementById('j-chips');jc.innerHTML='';jc.style.display=q.chips?'flex':'none';
-  (q.chips||[]).forEach(function(txt){const ch=document.createElement('div');ch.className='chip';ch.textContent=txt;ch.onclick=function(){const i=jChoix.indexOf(txt);if(i>-1){jChoix.splice(i,1);ch.classList.remove('sel');}else{jChoix.push(txt);ch.classList.add('sel');}};jc.appendChild(ch);});
-  const exempleEl=document.getElementById('j-exemple');
-  if(q.exemple){exempleEl.textContent=q.exemple;exempleEl.style.display='block';}
-  else{exempleEl.style.display='none';}
-  document.getElementById('j-textarea').value='';
-  document.getElementById('j-textarea').placeholder=q.placeholder;
-  const isLast=journalIdx===journalQuestions.length-1;
-  document.getElementById('btn-j-next').textContent=isLast?'Passer à la gratitude envers moi 🪞':'Continuer →';
-}
-
-function checkJournal(){
-  // Journal libre, bouton toujours accessible
-}
-
-function nextJournal(){
-  const txt=document.getElementById('j-textarea').value.trim();
-  const val=jChoix.concat(txt?[txt]:[]).join(' · ');
-  if(val) journalReponses.push({q:journalQuestions[journalIdx].q,r:val});
-  if(journalIdx<journalQuestions.length-1){journalIdx++;renderJournal();window.scrollTo(0,0);}
-  else{showPhase('soi');}
-}
-
-function renderSoi() {
-  const el=document.getElementById('soi-container');
-  el.innerHTML='';
-  soiQuestions.forEach((q,i)=>{
-    el.innerHTML+=`
-      <div class="soi-item">
-        <div class="soi-categorie">${q.categorie}</div>
-        <div class="soi-question">${q.question}</div>
-        <div class="exemple">Par exemple : ${q.ex}</div>
-        <textarea class="soi-textarea" id="soi-${i}" rows="3" placeholder="Écris librement..." oninput="checkSoi()"></textarea>
-      </div>`;
-  });
-}
-
-function checkSoi() {
-  // Gratitude envers soi libre, bouton toujours accessible
-}
-
-function showFin() {
-  // Collecter les réponses soi
-  soiQuestions.forEach((q,i)=>{
-    const val=document.getElementById('soi-'+i)?.value.trim();
-    if(val) soiReponses[q.categorie]=val;
-  });
-
-  const rc=document.getElementById('recap-container');
-  rc.innerHTML='';
-
-  journalReponses.forEach((r,i)=>{
-    rc.innerHTML+=`<div class="recap-box" style="margin-bottom:10px;"><div class="recap-q">${r.q}</div><div class="recap-r">"${r.r}"</div></div>`;
-  });
-
-  Object.entries(soiReponses).forEach(([cat,val])=>{
-    rc.innerHTML+=`<div class="recap-box" style="margin-bottom:10px;"><div class="recap-q">Gratitude envers moi, ${cat}</div><div class="recap-r">"${val}"</div></div>`;
-  });
-
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-fin').classList.add('active');
-  window.scrollTo(0,0);
-}
-
-renderTheorie();
-
-function telechargerReponses(){
-  var recap=document.getElementById('recap-container');
-  var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  var contenu=recap?recap.innerHTML:'<p>Aucune reponse enregistree.</p>';
-  var css='body{font-family:Georgia,serif;font-size:16px;color:#3d2d50;padding:40px;max-width:600px;margin:0 auto;line-height:1.8;}'
-    +'h1{font-size:22px;font-weight:bold;color:#3d2d50;margin-bottom:6px;border-bottom:2px solid #c8a060;padding-bottom:8px;}'
-    +'.programme{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#c8a060;margin-bottom:8px;}'
-    +'.date{font-size:13px;color:#9a84a8;margin-bottom:30px;}'
-    +'.recap-box{background:#fdf8ee;border-radius:8px;padding:14px 18px;border-left:3px solid #c8a060;margin-bottom:14px;}'
-    +'.recap-q{font-size:11px;color:#b0a080;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}'
-    +'.recap-r{font-size:15px;color:#3d2d50;line-height:1.65;}'
-    +'.footer{margin-top:40px;padding-top:16px;border-top:1px solid #e8d8c0;font-size:12px;color:#b0a080;text-align:center;}';
-  var body='<div class="programme">L\'Effet Papillon</div>'
-    +'<h1>Jour 10 · La gratitude</h1>'
-    +'<div class="date">Mes reponses du '+date+'</div>'
-    +contenu
-    +'<div class="footer">@alarenverse.coaching</div>';
-  var fullhtml='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+css+'</style></head><body>'+body+'</body></html>';
-  var blob=new Blob([fullhtml],{type:'text/html;charset=utf-8'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url;
-  a.download='jour10-gratitude-mes-reponses.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-</script>
-<script>
-/* Mémoire du programme : tes réponses restent sur cet appareil */
 (function(){
-  var JOUR='j10', TITRE="La gratitude";
-  function lab(el){
-    var n=el,d=0;
-    while(n&&d<4){
-      var p=n.previousElementSibling;
-      while(p){
-        if(!/^(TEXTAREA|INPUT|BUTTON|SCRIPT|BR|SVG)$/i.test(p.tagName)&&!(p.classList&&p.classList.contains('exemple'))){
-          var t=(p.textContent||'').replace(/\s+/g,' ').trim();
-          if(t.length>6)return t.slice(0,180);
-        }
-        p=p.previousElementSibling;
-      }
-      n=n.parentElement;d++;
-    }
-    return el.placeholder||'';
-  }
-  function collecte(){
-    var items=[];
-    try{ if(typeof journalReponses!=='undefined'&&Array.isArray(journalReponses)) journalReponses.forEach(function(x){ if(x&&x.r) items.push({q:String(x.q||''),r:String(x.r)}); }); }catch(e){}
+  'use strict';
+  var CLE='alarenverse_module1';
 
-    document.querySelectorAll('textarea, input[type=text]').forEach(function(el){
-      if(el.id==='e-textarea'||el.id==='j-textarea'||(el.closest&&el.closest('.realise-jour')))return;
-      var v=(el.value||'').trim(); if(!v)return;
-      items.push({q:lab(el),r:v});
-    });
+  /* ---------- Données ---------- */
+  function nouveau(){return {i:0,last:0,max:0,rep:{vie:[],mot:[],ordinaire:[],besoin:[],recois:[],hist:[]},cartes:{},fini:false,debut:new Date().toISOString()};}
+  var S=null;
+  try{S=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){S=null;}
+  if(!S||typeof S!=='object')S={};
+  if(!S.t10||typeof S.t10!=='object')S.t10=nouveau();
+  var P=S.t10;
+  ['rep','cartes'].forEach(function(k){if(!P[k]||typeof P[k]!=='object')P[k]={};});
+  ['vie','mot','ordinaire','besoin','recois','hist'].forEach(function(k){if(!Array.isArray(P.rep[k]))P.rep[k]=[];});
+  function R(){return P.rep;}
+  function sauver(){try{localStorage.setItem(CLE,JSON.stringify(S));}catch(e){}}
+
+  /* Chemins du type "moments.0.age" */
+  function get(k){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+  function set(k,v){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]=/^\d+$/.test(p[i+1])?[]:{};o=o[p[i]];}o[p[p.length-1]]=v;}
+  function rempli(k){var x=get(k);if(Array.isArray(x))return x.length>0;return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function plein(x){return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function vide(x){return x===undefined||x===null;}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+
+  /* ---------- Typographie française ---------- */
+  function typo(s){return s.replace(/ ([?!:;»%])/g,' $1').replace(/« /g,'« ');}
+  function fixTypo(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+    while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.nodeName))continue;L.push(n);}
+    L.forEach(function(n){var t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
+    root.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=typo(e.placeholder);});
+  }
+
+  /* ---------- Petits morceaux ---------- */
+  function ex(a,lab){return '<div class="exemple"><span>'+(lab||'Par exemple :')+'</span>'+a.map(function(x){return '<p>« '+x+' »</p>';}).join('')+'</div>';}
+  function exPlus(a){return ex(a.slice(0,2))+'<button class="lien plus-ex" data-act="plusEx">Voir d\'autres exemples</button><div class="ex-plus" hidden>'+ex(a.slice(2),'Et aussi :')+'</div>';}
+  function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"J'écris ici...")+'"></textarea>';}
+  function pills(k,list){return '<div class="pills">'+list.map(function(x){return '<button class="pill" data-m="'+k+'" data-v="'+esc(x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function opts(k,list){return '<div class="opts">'+list.map(function(x){return '<button class="opt" data-o="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function autre(listeK,k,ph){return '<input type="text" class="autre" data-k="'+k+'" data-autre="'+listeK+'" placeholder="'+esc(ph)+'">';}
+  function flip(id,cls){var r=!!P.cartes[id];return '<button class="flip '+(cls||'')+' '+(r?'dos':'devant')+'" data-flip="'+id+'"><div class="face">'+(r?FL[id].b:FL[id].d)+'</div></button>';}
+  function rap(txt){return '<div class="rappel">'+txt+'</div>';}
+  function situChip(){return '';}
+  function dateFr(iso){try{return new Date(iso||Date.now()).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function lib(L,v){var a=L.filter(function(x){return x[0]===v;})[0];return a?a[1]:'';}
+  function liste(k,L,ak){var r=R(),l=(r[k]||[]).filter(function(c){return c!=='autre';}).map(function(c){return lib(L,c)||c;});if((r[k]||[]).indexOf('autre')>=0&&plein(r[ak]))l.push(r[ak].trim());return l;}
+  function echelle(k,o){
+    var x=R()[k],v=vide(x);
+    return '<div class="echelle" data-e="'+k+'"><div class="num" id="num-'+k+'">'+(v?'?':x+o.suf)+'</div><div class="mot" id="mot-'+k+'">'+(v?'Fais glisser le curseur':o.mot(x))+'</div>'
+      +'<input type="range" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'" data-k="'+k+'" value="'+(v?o.init:x)+'" class="'+(v?'vierge':'')+'" aria-label="'+o.aria+'">'
+      +'<div class="ech-l"><span>'+o.g+'</span><span>'+o.d+'</span></div></div>';
+  }
+  function majEchelle(root,k,o){
+    var x=R()[k],n=root.querySelector('#num-'+k);if(!n)return;var v=vide(x);
+    n.textContent=v?'?':x+o.suf;root.querySelector('#mot-'+k).textContent=v?'Fais glisser le curseur':o.mot(x);
+    var r=root.querySelector('input[data-k="'+k+'"]');if(r&&!v)r.classList.remove('vierge');
+  }
+
+  function deux(a,b){return [a,b].filter(plein).map(function(x){return x.trim();}).join('\n');}
+  function cmpHTML(a,b,av,ap,m){return '<div class="cmp">'+(!vide(a)?'<div class="bulle"><span>'+av+'</span><b>'+a+'</b></div><div class="fleche">→</div>':'')+'<div class="bulle now"><span>'+ap+'</span><b>'+b+'</b></div></div>'+(m?'<p class="cmp-msg">'+m+'</p>':'');}
+  function pillsMax(k,list,mx){return pills(k,list).replace('<div class="pills">','<div class="pills" data-max="'+mx+'">')+'<p class="max-msg" hidden>Tu as déjà choisi '+mx+' mots. Retire-en un pour en choisir un autre.</p>';}
+  /* ---------- Contenus ---------- */
+  var VIE=[['seule','🌙 Je vis seule'],['couple','💞 En couple, sans enfant'],['famille','🏠 En couple, avec enfants'],['solo','🧸 Maman solo'],['separee','💔 Séparée ou divorcée'],['recomposee','🧩 Famille recomposée'],['aidante','🤲 J’aide un proche âgé ou malade'],['salariee','💼 Salariée'],['independante','🚀 Indépendante'],['reconstruction','🌱 Je me reconstruis après une rupture']];
+  /* Ses exemples changent selon sa vie */
+  var EX={
+    aussi:{tous:["Mon café bu encore chaud, pour une fois.","Le message d’une amie, arrivé au bon moment."],
+      seule:"Le calme de mon appartement le dimanche matin.",
+      couple:"Sa main posée sur mon épaule quand je suis rentrée.",
+      famille:"Le fou rire de mes enfants à table, au milieu du chaos.",
+      solo:"Mon fils qui s’est endormi contre moi sur le canapé.",
+      separee:"Une soirée entière sans avoir à négocier quoi que ce soit.",
+      recomposee:"Sa fille qui m’a demandé de l’aide pour ses devoirs.",
+      aidante:"Ma mère qui m’a reconnue et m’a souri.",
+      salariee:"Une collègue qui m’a gardé une part de gâteau.",
+      independante:"Une cliente qui m’a écrit que mon travail l’avait aidée.",
+      reconstruction:"Une nuit complète, la première depuis longtemps."},
+    qui:{tous:["Mon collègue, qui a remarqué que je n’allais pas bien.","Ma sœur, qui m’a écrit pour prendre de mes nouvelles."],
+      seule:"Mon amie, qui m’a appelée dimanche sans raison particulière.",
+      couple:"Mon compagnon, qui a préparé le repas sans que je le demande.",
+      famille:"Ma belle-mère, qui a pris les enfants tout un samedi.",
+      solo:"Ma voisine, qui a gardé mon fils une heure pour que je souffle.",
+      separee:"Mon frère, qui est venu monter les meubles du nouvel appartement.",
+      recomposee:"Son ex-femme, qui a échangé un week-end pour m’arranger.",
+      aidante:"L’aide à domicile de mon père, qui me raconte ses bonnes journées.",
+      salariee:"Ma responsable, qui a repris un dossier quand j’étais débordée.",
+      independante:"Une consœur, qui m’a recommandée à une cliente.",
+      reconstruction:"Mon amie d’enfance, qui m’a hébergée les premières semaines."},
+    recois:{tous:["Je réponds toujours « non merci, ça va », alors que je suis épuisée.","Une amie m’a offert un café, et j’ai insisté pour payer le suivant."],
+      seule:"Quand on m’invite, je me demande toujours ce que je dois apporter en échange.",
+      couple:"Quand il s’occupe de tout un soir, je passe la soirée à vérifier que c’est bien fait.",
+      famille:"Ma mère propose de garder les enfants, et je réponds que je vais me débrouiller.",
+      solo:"Ma voisine m’a apporté un repas. J’ai passé la soirée à chercher quoi lui offrir en retour.",
+      separee:"Mes parents m’aident pour les trajets des enfants, et je me sens redevable à chaque fois.",
+      recomposee:"Quand sa famille m’aide, j’ai l’impression de devoir le mériter.",
+      aidante:"Ma sœur propose de prendre le relais un week-end, et je trouve une raison de refuser.",
+      salariee:"Un collègue me propose son aide, et je réponds que c’est bon, j’ai presque fini.",
+      independante:"Une cliente me fait un compliment, et je réponds que c’était facile.",
+      reconstruction:"Mes amies me tendent la main, et j’ai peur d’être un poids."},
+    invisible:{tous:["Garder mon calme en réunion alors que je bouillonne.","Penser aux anniversaires de tout le monde."],
+      seule:"Tout décider seule, du plus petit achat au plus gros choix.",
+      couple:"Sentir son humeur dès qu’il passe la porte, et m’y ajuster.",
+      famille:"Anticiper l’humeur de tout le monde au petit-déjeuner.",
+      solo:"Tenir les deux rôles, du matin au coucher.",
+      separee:"Rester cordiale avec leur père à chaque passage de relais.",
+      recomposee:"Trouver ma place sans prendre celle de personne.",
+      aidante:"Rester patiente quand ma mère me pose la même question pour la cinquième fois.",
+      salariee:"Sourire aux clients alors que ma journée a mal commencé.",
+      independante:"Me mettre au travail sans personne pour me le demander.",
+      reconstruction:"Me lever chaque matin et faire ce qu’il y a à faire."}
+  };
+  var MOT=[['faux','Ça sonne faux, comme si je me forçais'],['plainte','J’entends « arrête de te plaindre »'],['rien','Je ne ressens rien'],['dette','Je me sens redevable'],['chaud','Ça me réchauffe'],['deja','Je le fais déjà, un peu machinalement'],['autre','Autre']];
+  var ORDI=[['eau','L’eau chaude de la douche'],['cafe','Un café encore chaud'],['jambes','Mes jambes, qui me portent'],['toit','Un toit, un lit'],['silence','Un moment de silence'],['lumiere','La lumière du matin'],['autre','Autre']];
+  var BESOIN=[['vue','Être vue'],['aidee','Être aidée sans avoir à demander'],['ecoutee','Être écoutée'],['moins-seule','Me sentir moins seule'],['compte','Savoir que je compte'],['autre','Autre']];
+  var FAIT=[['doux','C’est doux'],['etrange','C’est étrange'],['difficile','C’est difficile à trouver'],['triste','Ça me serre un peu le cœur'],['rien','Rien de spécial']];
+  var CORPS=[['poitrine','Dans la poitrine'],['gorge','Dans la gorge'],['ventre','Dans le ventre'],['epaules','Mes épaules se relâchent'],['rien','Je ne sens rien de précis']];
+  var RECOIS=[['minimise','Je minimise : « Il ne fallait pas »'],['rends','Je rends tout de suite la pareille'],['redevable','Je me sens redevable'],['refuse','Je refuse l’aide'],['attend','Je me demande ce qu’on attend de moi'],['accueille','Je l’accueille, et ça me touche']];
+  var MERCI=[['garde','Je le garde pour moi, pour l’instant'],['ecris','J’ai envie de lui écrire'],['dis','J’ai envie de lui dire de vive voix']];
+  var HIST=[['dis','« Dis merci ! » à chaque fois'],['chance','« Tu as de la chance, d’autres n’ont rien »'],['plains','« Ne te plains pas »'],['vrai','On se remerciait pour de vrai'],['rares','Les mercis étaient rares'],['silence','On n’en parlait pas']];
+  /* Les vingt secondes : ce qui s'affiche pendant qu'elle reste avec le moment */
+  var SAVOURE=['Revois la scène.','Laisse la sensation s’installer.','Remarque où ça se pose dans ton corps.'];
+
+  /* Les cartes à retourner */
+  var SCI_FRONT='<div class="f-emo">🔬</div><div class="f-txt">La science</div><div class="f-hint">Touche pour découvrir ↻</div>';
+  function mol(e,n){return '<div class="f-emo">'+e+'</div><div class="f-txt">'+n+'</div><div class="f-hint">Touche pour découvrir ↻</div>';}
+  function molDos(n,t){return '<p class="ph-w avant">'+n+'</p><p class="ph-w fort">'+t+'</p>';}
+  function idee(p){return '<p class="ph-p">« '+p+' »</p><div class="f-hint sombre">Touche pour voir la réponse ↻</div>';}
+  function ideeDos(p,o){return '<p class="ph-w avant">« '+p+' »</p><p class="ph-w fort">'+o+'</p>';}
+  var FL={
+    n0:{d:mol('⚖️','Ton cerveau retient le négatif'),b:molDos('Un vieux réflexe de survie','Ton cerveau garde plus fort et plus longtemps ce qui a fait mal ou peur. Repérer le danger passait avant savourer. La gratitude rééquilibre, doucement : tu l’entraînes à voir aussi ce qui est bon.')},
+    n1:{d:mol('✨','Ce qui s’allume'),b:molDos('Dans ton cerveau','En imagerie, ressentir de la gratitude active des zones liées au lien avec les autres, à la valeur que tu donnes aux choses et au sens de ce qui est juste.')},
+    n2:{d:mol('🎯','Ce que tu entraînes'),b:molDos('Ton attention','La gratitude n’efface rien de ce qui est dur. Elle entraîne ton attention à remarquer aussi ce qui est là, et qui passe inaperçu en pilote automatique.')},
+    d0:{d:mol('🌫️','La gratitude de surface'),b:molDos('En surface','« J’ai bien mangé. Il faisait beau. Ma journée s’est bien passée. » Répétée machinalement, comme une case à cocher, elle perd vite sa fraîcheur, et tu ne ressens plus grand-chose.')},
+    d1:{d:mol('🌊','La gratitude profonde'),b:molDos('En profondeur','« Ma collègue a pris le temps de m’écouter. Je me suis sentie moins seule dans ce moment difficile. Ça me rappelle que j’ai besoin d’être vue et entendue. » Une seule chose, avec ses détails : là, ça laisse une trace.')},
+    r0:{d:idee('Je n’arrive pas à ressentir de la gratitude quand je suis au fond.'),b:ideeDos('Je n’arrive pas à ressentir de la gratitude quand je suis au fond.','C’est normal. Dans ces moments-là, pars de la plus petite chose possible : quelque chose de neutre, qui aurait pu manquer. L’eau chaude. Un toit. Un moment sans douleur. La gratitude te demande seulement de remarquer ce qui est là, sans t’obliger à être heureuse.')},
+    r1:{d:idee('Ça me semble faux, comme si je me forçais à voir le bon côté.'),b:ideeDos('Ça me semble faux, comme si je me forçais à voir le bon côté.','Tu as raison de le sentir : la gratitude forcée ne marche pas. La vraie pratique tient les deux ensemble : « C’est dur, et il y a aussi ça. » Pars de choses vraies pour toi, y compris minuscules.')},
+    r2:{d:idee('Ma vie est difficile en ce moment, il n’y a pas grand-chose à remarquer.'),b:ideeDos('Ma vie est difficile en ce moment, il n’y a pas grand-chose à remarquer.','Quand on souffre, le cerveau perçoit moins bien ce qui va. Ton caractère n’y est pour rien. Essaie une autre question : « Qu’est-ce qui aurait pu être pire, et ne l’est pas ? » C’est souvent une porte d’entrée plus honnête.')},
+    r3:{d:idee('J’ai du mal à être reconnaissante envers les personnes qui me font du mal.'),b:ideeDos('J’ai du mal à être reconnaissante envers les personnes qui me font du mal.','La gratitude ne te demande ni de pardonner, ni d’oublier le mal qu’on t’a fait. Tu ne dois rien à ces personnes. Tourne ta pratique ailleurs : vers d’autres gens, vers la nature, vers des situations, ou vers toi.')},
+    r4:{d:idee('Je le fais depuis des semaines et je ne sens rien de différent.'),b:ideeDos('Je le fais depuis des semaines et je ne sens rien de différent.','Lister trois choses à toute vitesse finit par tourner à vide. L’effet vient de la profondeur : une seule chose, décrite avec ses détails, ce qu’elle te fait, et pourquoi elle compte pour toi.')},
+    sF:{d:SCI_FRONT,b:'<p>Des chercheurs ont fait ressentir de la gratitude à 23 personnes pendant qu’ils observaient leur cerveau en imagerie. Plus la gratitude ressentie était forte, plus deux zones s’activaient : des régions liées au sens moral, à la valeur qu’on donne aux choses et à la capacité de se mettre à la place de l’autre.</p><div class="src">Fox, Kaplan, Damasio et Damasio, 2015</div><p>Une autre équipe a suivi des personnes en début de psychothérapie. Celles qui avaient écrit des lettres de gratitude montraient, trois mois plus tard, un cerveau plus sensible à la gratitude.</p><div class="src">Kini et al., 2016</div><p>Ce que j’en garde pour toi : la gratitude se voit dans le cerveau, et elle semble s’entraîner. Ce sont de petites études, à prendre comme des pistes.</p>'},
+    sC:{d:SCI_FRONT,b:'<p>La gratitude soigne-t-elle la dépression ou l’anxiété ? Une analyse de 27 études, avec plus de 3 600 personnes, répond avec prudence : les exercices de gratitude aident un peu, et l’effet reste modeste. Les auteurs conseillent de s’appuyer d’abord sur des soins qui ont fait leurs preuves.</p><div class="src">Cregg et Cheavens, 2021 (méta-analyse)</div><p>Ce que j’en garde pour toi : la gratitude est un appui. Si tu traverses une période très sombre, elle s’ajoute à un accompagnement, elle ne le remplace pas.</p>'},
+    sL:{d:SCI_FRONT,b:'<p>Pendant six semaines, des étudiants ont noté cinq choses pour lesquelles ils étaient reconnaissants. Ceux qui le faisaient une fois par semaine se sont sentis plus heureux. Ceux qui le faisaient trois fois par semaine, non. L’explication proposée : répété trop souvent, l’exercice perd sa fraîcheur et devient une corvée.</p><div class="src">Lyubomirsky, Sheldon et Schkade, 2005</div><p>Ce que j’en garde pour toi : mieux vaut une gratitude rare et ressentie qu’une liste faite machinalement.</p>'},
+    sK:{d:SCI_FRONT,b:'<p>Des chercheurs ont demandé à des centaines de personnes d’écrire une lettre de remerciement, puis de deviner la réaction de celui ou celle qui la recevrait. Elles se trompaient dans le même sens : elles imaginaient de la gêne, et sous-estimaient à quel point l’autre serait surpris, touché et heureux.</p><div class="src">Kumar et Epley, 2018</div><p>Ce que j’en garde pour toi : le merci que tu n’oses pas dire fait souvent plus de bien que tu ne l’imagines.</p>'}
+  };
+  /* ---------- Constructeurs ---------- */
+  function T(id,ch,html,extra){var s={id:id,ch:ch,type:'theorie',html:function(){return '<div class="corps-slide">'+(typeof html==='function'?html():html)+'</div>';}};if(extra)for(var k in extra)s[k]=extra[k];return s;}
+  function C(id,ch,lettre,mot,phr,emo,cls){return {id:id,ch:ch,type:'chap',bouton:'On y va',html:function(){return '<div class="chap '+(cls||'i')+'"><div class="lettre'+(emo?' emo':'')+'">'+lettre+'</div><div class="mot a" style="--d:3">'+mot+'</div><div class="phr a" style="--d:5">'+phr+'</div></div>';}};}
+  function Q(o){
+    return {id:o.id,ch:o.ch,type:'q',k:o.k,requis:o.requis,ok:o.ok,skip:o.skip,maj:o.maj,bind:o.bind,bouton:o.bouton,
+      html:function(){
+        return situChip(o.ch)+'<div class="carte-q a" style="--d:1">'
+          +'<div class="etiquette">'+(o.lab||'À toi')+'</div>'
+          +(o.rappel?o.rappel():'')
+          +'<div class="question">'+(typeof o.q==='function'?o.q():o.q)+'</div>'
+          +(o.sous?'<div class="sous">'+(typeof o.sous==='function'?o.sous():o.sous)+'</div>':'')
+          +(o.ex?ex(o.ex):'')
+          +(o.champ?o.champ():ta(o.k,o.ph,o.rows))
+          +(o.extra?o.extra():'')
+          +'</div>';
+      }};
+  }
+  function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
+
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
+  var FIL_N=10;
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
+  /* ---------- Thématique 10 : morceaux ---------- */
+  /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
+  var VIE_CONNUE=false,VIE_EDIT=false;
+  function syncVie(){try{var v=JSON.parse(localStorage.getItem('alarenverse_vie')||'null');if(v&&Array.isArray(v.vie)&&v.vie.length){P.rep.vie=v.vie.slice();return true;}}catch(e){}return false;}
+  VIE_CONNUE=syncVie();
+  function aVie(k){return (R().vie||[]).indexOf(k)>=0;}
+  function exVie(o){
+    var a=[],sans=!(R().vie||[]).length;
+    VIE.forEach(function(x){if(aVie(x[0])&&o[x[0]]&&a.length<2)a.push(o[x[0]]);});
+    var reste=o.tous.slice();while(a.length<2&&reste.length)a.push(reste.shift());
+    if(sans)reste=reste.concat([o.couple,o.salariee,o.seule]);
+    reste=reste.slice(0,sans?3:2);
+    return reste.length?exPlus(a.concat(reste)):ex(a);
+  }
+  function vieLigne(){
+    var v=R().vie||[];if(!VIE_CONNUE||!v.length)return '';
+    return '<div class="ma-vie a" style="--d:6">Tes exemples sont choisis pour ta vie<b>'+v.map(function(k){return lib(VIE,k);}).filter(plein).join(' · ')+'</b><button class="lien" data-t2="vie">Ma situation a changé</button></div>';
+  }
+  function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
+  function facultatif(){return R().plus!=='oui';}
+
+  var Q_MOT="Quand on me dit d’être reconnaissante",Q_DUR="Ce qui est dur pour moi en ce moment",Q_AUSSI="Et il y a aussi",
+      Q_ORDI="Une chose ordinaire que j’aurais pu ne pas avoir",Q_QUI="Une personne qui m’a aidée, soutenue ou vue",Q_PQ="Pourquoi ce geste compte pour moi",
+      Q_BESOIN="Ce dont j’ai besoin",Q_CORPS="Où je sens ce moment dans mon corps",Q_FAIT="Chercher ce qui est bon, ça me fait",
+      Q_RECOIS="Quand on fait quelque chose pour moi",Q_MERCI="Le merci que je n’ai jamais dit",Q_MERCI2="Ce que j’en fais",
+      Q_SOI1="Je me félicite d’avoir traversé",Q_SOI2="Ce que je fais sans jamais me le reconnaître",Q_SOI3="Un moment où j’ai été plus douce avec moi",Q_SOI4="Merci à cette partie de moi",
+      Q_HIST="Petite, la gratitude chez moi",Q_DIFF="La gratitude qu’on m’a demandée, et celle que je ressens",Q_RECU="Un merci reçu qui m’a touchée";
+  function estVide(){var r=P.rep;return Object.keys(r).every(function(k){if(k==='vie')return true;var v=r[k];if(Array.isArray(v))return !v.length;return !plein(v);});}
+  /* Reprendre ce qui a déjà été répondu sur cet appareil (ancienne page) */
+  (function(){try{
+    var c=lireCarnet(),j=c.j10,r=P.rep;
+    if(j&&estVide()){
+      var plus=false;
+      (j.items||[]).forEach(function(it){
+        var q=String(it.q||''),v=String(it.r||'');if(!plein(v))return;
+        if(/^Quand tu étais petite, comment on parlait/.test(q)){r.hist_t=v;plus=true;}
+        else if(/^Quelle différence fais-tu/.test(q)){r.diff=v;plus=true;}
+        else if(/^Une personne qui t.a aidée/.test(q))r.qui=v;
+        else if(/^Pourquoi ce geste compte/.test(q))r.pourquoi=v;
+        else if(/^Une chose ordinaire/.test(q))r.ordinaire_t=v;
+        else if(/^Qu.est-ce que ça t.a fait/.test(q))r.fait_t=v;
+        else if(/^Quand quelqu.un fait quelque chose pour toi/.test(q))r.recois_t=v;
+        else if(/^Te souviens-tu d.un merci reçu/.test(q)){r.merci_recu=v;plus=true;}
+        else if(/^À qui aimerais-tu dire merci/.test(q))r.merci_quoi=v;
+        else if(/Résilience/.test(q))r.soi1=v;
+        else if(/Effort invisible/.test(q))r.soi2=v;
+        else if(/Douceur envers soi/.test(q))r.soi3=v;
+        else if(/Réconciliation/.test(q))r.soi4=v;
+      });
+      if(plus)r.plus='oui';
+    }
+    var z=(c.realise||{}).j10;if(z){['r1','r2','r3'].forEach(function(k){if(!plein(r[k])&&plein(z[k]))r[k]=z[k];});}
+    if(!P.pause&&!P.fini&&c.pause&&c.pause['jour10-gratitude'])P.pause=c.pause['jour10-gratitude'].date||new Date().toISOString();
+  }catch(e){}})();
+
+  function motTexte(){return liste('mot',MOT,'mot_autre').join(' · ');}
+  function ordiTexte(){var r=R();return deux(liste('ordinaire',ORDI,'ordinaire_autre').join(' · '),r.ordinaire_t);}
+  function besoinTexte(){return liste('besoin',BESOIN,'besoin_autre').join(' · ');}
+  function faitTexte(){var r=R();return deux(lib(FAIT,r.fait),r.fait_t);}
+  function recoisTexte(){var r=R();return deux(liste('recois',RECOIS).join(' · '),r.recois_t);}
+  function merciTexte(){var r=R();return deux(r.merci_qui,r.merci_quoi);}
+  function histTexte(){var r=R();return deux(liste('hist',HIST).join(' · '),r.hist_t);}
+
+  /* Les vingt secondes : rester avec le moment */
+  var PAU_T=0;
+  function pauseHTML(){
+    var m=R().savoure;
+    if(m==='oui')return '<div class="min-fait">💛 Vingt secondes avec ce moment, c’est fait.</div><button class="lien" data-t10="pause">Recommencer</button>';
+    if(m==='tard')return '<div class="min-fait">Tu le feras plus tard. Ce moment t’attend ici.</div><button class="btn second" data-t10="pause">Je prends vingt secondes</button>';
+    return '<div class="min-intro">Ferme les yeux si tu veux. Repense à ce geste, à cette personne, comme si tu y étais.</div><button class="btn" data-t10="pause">Je prends vingt secondes</button><button class="lien" data-t10="tard">Je le ferai plus tard</button>';
+  }
+  function pauseArret(){clearInterval(PAU_T);PAU_T=0;}
+  function pauseZone(){return document.getElementById('minute');}
+  function pauseLancer(){
+    var z=pauseZone();if(!z)return;pauseArret();
+    var total=(window.ALV_PAUSE||20)*1000,t0=Date.now(),vu=-1;
+    z.innerHTML='<div class="min-geste court" id="min-geste"></div><div class="min-barre"><i id="min-i"></i></div><button class="lien" data-t10="stop">Arrêter</button>';
+    function tic(){
+      var g=document.getElementById('min-geste'),i=document.getElementById('min-i');
+      if(!g||!i){pauseArret();return;}
+      var e=Date.now()-t0;
+      if(e>=total){pauseArret();set('savoure','oui');sauver();miroirJ10();z.innerHTML=pauseHTML();var a=document.getElementById('apres-z');if(a)a.hidden=false;fixTypo(z);majNav();return;}
+      var k=Math.min(SAVOURE.length-1,Math.floor(e/total*SAVOURE.length));
+      if(k!==vu){vu=k;g.textContent=SAVOURE[k];fixTypo(g);}
+      i.style.width=Math.round(e/total*100)+'%';
+    }
+    tic();PAU_T=setInterval(tic,200);
+  }
+
+  /* Miroir vers le carnet : ses réponses restent visibles comme avant */
+  function itemsJ10(){
+    var items=[],r=R();
+    function add(q,v){if(plein(v))items.push({q:q,r:String(v).trim()});}
+    add(Q_MOT,motTexte());add(Q_DUR,r.dur);add(Q_AUSSI,r.aussi);add(Q_ORDI,ordiTexte());
+    add(Q_QUI,r.qui);add(Q_PQ,r.pourquoi);add(Q_BESOIN,besoinTexte());if(r.savoure==='oui')add(Q_CORPS,lib(CORPS,r.corps));add(Q_FAIT,faitTexte());
+    add(Q_RECOIS,recoisTexte());add(Q_MERCI,merciTexte());add(Q_MERCI2,lib(MERCI,r.merci));
+    add(Q_SOI1,r.soi1);add(Q_SOI2,r.soi2);add(Q_SOI3,r.soi3);add(Q_SOI4,r.soi4);
+    if(!facultatif()){add(Q_HIST,histTexte());add(Q_DIFF,r.diff);add(Q_RECU,r.merci_recu);}
     return items;
   }
-  function sauver(){
+  function miroirJ10(){
     try{
-      var items=collecte(); if(!items.length)return;
-      var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');
-      var ancien=(c[JOUR]&&c[JOUR].items)||[],neuf={};
-      items.forEach(function(i){neuf[i.q]=1;});
-      c[JOUR]={titre:TITRE,date:new Date().toISOString(),items:ancien.filter(function(i){return !neuf[i.q];}).concat(items)};
+      var k='alarenverse_carnet',c=lireCarnet(),r=R(),items=itemsJ10();
+      if(items.length)c.j10={titre:'La gratitude',date:(c.j10&&c.j10.date)||new Date().toISOString(),items:items};
+      if(plein(r.r1)||plein(r.r2)||plein(r.r3)){
+        c.realise=c.realise||{};
+        c.realise.j10={titre:'La gratitude',date:(c.realise.j10&&c.realise.j10.date)||new Date().toISOString(),r1:(r.r1||'').trim(),r2:(r.r2||'').trim(),r3:(r.r3||'').trim()};
+      }
+      filMiroir(c);
       localStorage.setItem(k,JSON.stringify(c));
+      if((r.vie||[]).length&&(!VIE_CONNUE||VIE_EDIT))localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
     }catch(e){}
   }
-  var t;function bientot(){clearTimeout(t);t=setTimeout(sauver,600);}
-  document.addEventListener('input',bientot,true);
-  document.addEventListener('click',bientot,true);
-  window.addEventListener('pagehide',sauver);
-})();
-</script>
-<script>
-/* Ce que je réalise aujourd'hui : trois questions pour fermer la journée, rassemblées ensuite aux bilans et dans le carnet */
-(function(){
-  var N=10, EX=["Je réalise que je ne remarque presque jamais ce qui va bien.", "De la douceur, et un peu d'émotion.", "J'ai envie de lâcher l'idée que tout doit être parfait pour que je sois contente."], CLE='j'+N;
-  var Q=[["Aujourd'hui, je réalise que…","Ce que je fais, ce que je porte, ce que je ne voyais pas."],["Quand je le vois, je ressens…",""],["Ce que j'ai envie de lâcher, ou de faire autrement…",""]];
-  var LAB=['Je réalise que','Je ressens',"J'ai envie de lâcher, ou de faire autrement"];
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}');}catch(e){return {};}}
-  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');}
-  function titre(){var p=document.title.split(' · ');return p.length>1?p[1]:'';}
-  function valeurs(){var v=[];for(var i=1;i<=3;i++){var el=document.getElementById('rl-'+i);v.push(el?el.value.trim():'');}return v;}
-  function sauver(){
-    try{
-      var v=valeurs(),c=lire();c.realise=c.realise||{};
-      if(v[0]||v[1]||v[2])c.realise[CLE]={titre:titre(),date:new Date().toISOString(),r1:v[0],r2:v[1],r3:v[2]};
-      else delete c.realise[CLE];
-      localStorage.setItem('alarenverse_carnet',JSON.stringify(c));
-      var ok=document.getElementById('rl-ok');if(ok)ok.style.opacity=(v[0]||v[1]||v[2])?1:0;
-    }catch(e){}
+  function effacerMiroir(){
+    try{var k='alarenverse_carnet',c=lireCarnet();delete c.j10;if(c.realise)delete c.realise.j10;filEffacer(c);localStorage.setItem(k,JSON.stringify(c));}catch(e){}
   }
-  function installer(){
-    if(N===1&&location.hash==='#j30')return;
-    var fin=document.getElementById('phase-fin');if(!fin||document.getElementById('realise-jour'))return;
-    if(!document.getElementById('realise-style')){var st=document.createElement('style');st.id='realise-style';st.textContent=".realise-jour{background:linear-gradient(135deg,#faf5fc,#fdf7f9);border:1px solid rgba(160,128,200,0.3);border-left:4px solid #a080c8;border-radius:16px;padding:18px 18px 12px;margin:18px auto 8px;max-width:560px;width:100%;text-align:left;box-sizing:border-box}.rl-label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7d5fa8;margin-bottom:8px}.rl-intro{font-family:'Jost',sans-serif;font-size:15px;color:#5d4868;line-height:1.6;margin-bottom:10px}.rl-ex{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.6;color:#6d5878;background:rgba(255,255,255,0.7);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 12px}.rl-q{font-family:'Lora',serif;font-size:16px;color:#3d2d50;margin:10px 0 6px;line-height:1.4}.rl-t{width:100%;box-sizing:border-box;border:2px solid rgba(160,128,200,0.28);border-radius:12px;padding:11px 14px;font-size:16px;font-family:'Lora',serif;color:#3d2d50;background:white;outline:none;resize:vertical;line-height:1.6;margin:0}.rl-t:focus{border-color:#a080c8}.rl-ok{font-family:'Jost',sans-serif;font-size:13px;color:#7d5fa8;opacity:0;transition:opacity .3s;text-align:right;min-height:18px;margin-top:4px}";document.head.appendChild(st);}
-    var box=document.createElement('div');box.className='realise-jour';box.id='realise-jour';
-    var h='<div class="rl-label">✍️ Ce que je réalise aujourd\'hui</div>'
-      +'<div class="rl-intro">Avant de refermer cette journée. Une ligne suffit, tu remplis ce qui te parle.</div>'
-      +'<div class="rl-ex">Par exemple : « '+EX[0]+' » « '+EX[1]+' » « '+EX[2]+' »</div>';
-    for(var i=0;i<3;i++)h+='<div class="rl-q">'+Q[i][0]+'</div><textarea class="rl-t" id="rl-'+(i+1)+'" rows="2" placeholder="'+Q[i][0].replace('…','...')+'"></textarea>';
-    box.innerHTML=h+'<div class="rl-ok" id="rl-ok">Gardé dans ton carnet ✓</div>';
-    var ancre=document.getElementById('preuve-jour')||fin.querySelector('button[onclick^="telechargerReponses"]');
-    if(ancre&&ancre.parentNode)ancre.parentNode.insertBefore(box,ancre);else fin.appendChild(box);
-    var r=(lire().realise||{})[CLE]||{},t;
-    ['r1','r2','r3'].forEach(function(k,i){var el=document.getElementById('rl-'+(i+1));el.value=r[k]||'';
-      el.addEventListener('input',function(){clearTimeout(t);t=setTimeout(sauver,400);});el.addEventListener('blur',sauver);});
-    var ok=document.getElementById('rl-ok');ok.style.opacity=(r.r1||r.r2||r.r3)?1:0;
-    window.addEventListener('pagehide',sauver);
+
+  /* ---------- Les slides ---------- */
+  var SL=[
+    {id:'cover',ch:'o',type:'cover',nonav:true,html:function(){
+      var fini=P.fini,enCours=!fini&&P.last>0,pause=!fini&&!!P.pause;
+      var b=fini?'<button class="btn" data-act="carte">Voir ma carte</button><button class="lien" data-act="revoir">Revoir la thématique</button>'
+        :enCours?'<button class="btn" data-act="reprendre">Reprendre où j’en étais</button><button class="lien" data-act="revoir">Recommencer du début</button>'
+        :'<button class="btn" data-act="commencer">Je commence</button>';
+      if(pause)b='<div class="pause-box"><div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l’instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd’hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p></div><button class="btn" data-act="fermer">Fermer la page</button><p class="pause-msg" id="pause-msg" hidden></p><button class="lien" data-act="depause">Finalement, je veux bien regarder</button>';
+      else if(!fini)b+='<button class="lien pause-l" data-act="pause">🌙 Ce thème, c’est trop pour moi en ce moment</button>';
+      return '<div class="cover"><div class="cov-pap">💛</div>'
+        +'<div class="surtitre a" style="--d:1">L’Effet Papillon · Thématique 10</div>'
+        +'<h1 class="a" style="--d:2">La gratitude</h1>'
+        +'<div class="cov-mots a" style="--d:3">Toi et la gratitude · Ton cerveau · La gratitude profonde · Recevoir, donner, et toi</div>'
+        +'<p class="txt a" style="--d:4">On t’a sûrement déjà dit de « voir le bon côté des choses ». Ici, on parle d’autre chose : une gratitude profonde, qui laisse toute sa place à ce qui est dur.</p>'
+        +'<div class="a" style="--d:5">'+b+'</div>'
+        +'<p class="hint a" style="--d:6">Garde-toi une vingtaine de minutes au calme. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p></div>';
+    }},
+    T('t0','o','<p class="grand petit a">La gratitude, la vraie, ne te demande jamais de te mentir.</p>'
+      +'<p class="txt a" style="--d:1">Elle a peu à voir avec la pensée positive. Elle se pratique, elle s’entraîne, et elle reste honnête, y compris les jours où tu vas mal.</p>'
+      +pilote('Tu dis merci par politesse, et tu passes à côté de ce qui te fait vraiment du bien.',2)),
+    T('t1','o',function(){return '<div class="petit-titre a">Ce que tu vas faire</div>'
+      +'<div class="gains"><div class="gain a" style="--d:1"><b>1 · Toi et la gratitude</b>Ce que ce mot réveille chez toi, et la règle d’or : elle ne nie jamais ce qui est dur.</div>'
+      +'<div class="gain a" style="--d:2"><b>2 · Ton cerveau</b>Pourquoi il retient surtout le négatif, et comment l’entraîner à voir aussi le reste.</div>'
+      +'<div class="gain a" style="--d:3"><b>3 · La gratitude profonde</b>Tu passes d’une liste en surface à une seule chose, vraiment ressentie.</div>'
+      +'<div class="gain a" style="--d:4"><b>4 · Recevoir, donner, et toi</b>Les mercis que tu reçois, ceux que tu n’as jamais dits, et ceux que tu te dois.</div></div>'
+      +'<p class="txt a" style="--d:5">À la fin, tu repars avec ta carte « Ma gratitude, en vrai ».</p>'
+      +vieLigne();}),
+    Q({id:'qv',ch:'o',k:'vie',lab:'Avant de commencer · Ta vie',skip:function(){return VIE_CONNUE&&!VIE_EDIT;},ok:function(){return (R().vie||[]).length>0;},q:'Où en es-tu dans ta vie, en ce moment ?',sous:'Coche tout ce qui te correspond. Tes exemples seront choisis pour ta vie à toi.',
+      champ:function(){return '<div class="vie">'+pills('vie',VIE)+'</div>';}}),
+
+    C('c1c','c1','1','Toi et la gratitude','Ce que ce mot réveille chez toi.'),
+    Q({id:'qmot',ch:'c1',k:'mot',lab:'À toi · Ce que ça réveille',ok:function(){return (R().mot||[]).length>0;},q:'Quand on te dit « sois reconnaissante », qu’est-ce que ça te fait ?',sous:'Coche tout ce qui est vrai pour toi.',
+      champ:function(){return pills('mot',MOT)+autre('mot','mot_autre','Ce que ça me fait...');}}),
+    T('c1a','c1','<div class="petit-titre a">La règle d’or</div>'
+      +'<p class="txt a" style="--d:1">Quand on est épuisée ou qu’on souffre, « sois reconnaissante » peut sonner comme « arrête de te plaindre ». Ici, on te demande tout autre chose, et sûrement pas de faire semblant.</p>'
+      +'<div class="doux-box a" style="--d:2">💡 La gratitude ne nie jamais la douleur. Elle vit à côté d’elle. « Tout va bien » serait un mensonge. « C’est dur, et il y a aussi ça » : voilà la phrase. Les deux peuvent être vraies en même temps, et l’une n’efface pas l’autre.</div>'
+      +'<p class="txt a" style="--d:3">La chercheuse Brené Brown parle de « pratiquer » la gratitude plutôt que d’attendre de la ressentir. Dans les moments durs, elle vient rarement toute seule. Tu la choisis, comme une main que tu te tends.</p>'),
+    Q({id:'qdeux',ch:'c1',k:'dur',lab:'À toi · Les deux en même temps',ok:function(){return plein(R().dur)||plein(R().aussi);},q:'C’est dur, et il y a aussi ça',sous:'Écris les deux. Aucune des deux phrases n’annule l’autre.',
+      champ:function(){return '<div class="rl"><div class="mini-l">Ce qui est dur pour moi en ce moment</div>'+ex(['Je suis fatiguée depuis des semaines.','Je me sens seule pour tout porter.'])+ta('dur','Ce qui est dur...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Et il y a aussi</div>'+exVie(EX.aussi)+ta('aussi','Et il y a aussi...',2)+'</div>';}}),
+
+    C('c2c','c2','2','Ton cerveau','Il retient surtout ce qui fait mal.',false,'r'),
+    T('c2a','c2',function(){return '<div class="petit-titre a">Ce que la gratitude entraîne</div>'
+      +'<p class="txt a" style="--d:1">La gratitude est étudiée depuis plus de vingt ans par des chercheurs comme Robert Emmons, Martin Seligman ou Sonja Lyubomirsky. Retourne les trois cartes.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('n'+n,'ph')+'</div>';}).join('');}),
+    SCI('c2s','c2','sF'),
+    Q({id:'qord',ch:'c2',k:'ordinaire',lab:'Pratique · L’ordinaire',ok:function(){return (R().ordinaire||[]).length>0||plein(R().ordinaire_t);},q:'Une chose ordinaire de ta journée, que tu aurais pu ne pas avoir',sous:'Quand les grandes joies sont loin, regarde le tout simple. Ça n’a besoin d’être ni beau ni émouvant : il suffit que ce soit vrai.',
+      champ:function(){return pills('ordinaire',ORDI)+autre('ordinaire','ordinaire_autre','Ma chose toute simple...')
+        +'<div class="rl"><div class="mini-l">Ce que ça change pour moi qu’elle soit là</div>'+ex(['Sans eau chaude, ma journée commencerait dans le froid.','Mes jambes m’ont portée toute la journée sans que j’y pense.'])+ta('ordinaire_t','Ce que ça change pour moi...',2)+'</div>';}}),
+    SCI('c2t','c2','sC'),
+
+    C('c3c','c3','3','La gratitude profonde','Une seule chose, vraiment ressentie.',false,'b'),
+    T('c3a','c3',function(){return '<div class="petit-titre a">En surface, ou en profondeur</div>'
+      +'<p class="txt a" style="--d:1">« Note trois choses positives » : c’est la version la plus connue. Faite machinalement, c’est aussi celle qui s’use le plus vite. Retourne les deux cartes et sens la différence.</p>'
+      +[0,1].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('d'+n,'ph')+'</div>';}).join('')
+      +'<p class="txt a" style="--d:4">La gratitude profonde nomme la personne ou le moment. Elle cherche pourquoi ça compte, et ce que ça dit de tes besoins.</p>'
+      +'<div class="a" style="--d:5">'+flip('sL','sci')+'</div>';}),
+    Q({id:'qqui',ch:'c3',k:'qui',lab:'À toi · Une personne',ok:function(){return plein(R().qui);},q:'Une personne qui t’a aidée, soutenue ou vue récemment : qui est-ce ?',sous:'Un petit geste compte aussi. Un mot, une présence, un regard peuvent suffire.',
+      champ:function(){return exVie(EX.qui)+ta('qui','Cette personne, c’est... Ce qu’elle a fait, c’est...');}}),
+    Q({id:'qpq',ch:'c3',k:'pourquoi',lab:'À toi · Pourquoi ça compte',ok:function(){return plein(R().pourquoi)||(R().besoin||[]).length>0;},
+      rappel:function(){var q=R().qui;return plein(q)?rap(esc(q.trim())):'';},
+      q:'Pourquoi ce geste compte-t-il pour toi ?',sous:'C’est ici que la gratitude devient profonde. Va dans le détail.',
+      champ:function(){return ex(['Je me suis sentie vue. J’ai besoin qu’on remarque que je porte beaucoup.','Je n’ai pas eu à demander. J’ai besoin d’aide sans devoir me justifier.'])+ta('pourquoi','Ça compte parce que...')
+        +'<div class="rl"><div class="mini-l">Ce que ça dit de ce dont j’ai besoin</div>'+pills('besoin',BESOIN)+autre('besoin','besoin_autre','Mon besoin à moi...')+'</div>';}}),
+    {id:'qsav',ch:'c3',type:'q',ok:function(){return plein(R().savoure);},html:function(){
+      var fait=R().savoure==='oui';
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">Pratique · Vingt secondes</div>'
+        +'<div class="question">Laisse-le descendre</div>'
+        +'<div class="sous">Tu viens de nommer un geste qui compte. Avant la suite, reste un instant avec lui.</div>'
+        +'<div class="minute" id="minute">'+pauseHTML()+'</div>'
+        +'<div class="rl" id="apres-z"'+(fait?'':' hidden')+'><div class="mini-l">Où est-ce que tu le sens ?</div>'+opts('corps',CORPS)+'</div>'
+        +'</div>';
+    }},
+    Q({id:'qfait',ch:'c3',k:'fait',lab:'À toi · Ce que ça te fait',ok:function(){return plein(R().fait)||plein(R().fait_t);},q:'Qu’est-ce que ça t’a fait, de chercher ce qui est bon ?',sous:'Toutes les réponses sont justes.',
+      champ:function(){return opts('fait',FAIT)+'<div class="rl"><div class="mini-l">Si tu veux préciser</div>'+ex(['Ça m’a fait du bien de repenser à ce moment.','J’ai eu du mal à trouver, et ça m’a serré le cœur.'])+ta('fait_t','Ce que ça m’a fait...',2)+'</div>';}}),
+    T('c3r','c3',function(){return '<div class="petit-titre a">Quand la gratitude coince</div>'
+      +'<p class="txt a" style="--d:1">Ces résistances sont normales, et chacune a sa réponse. Retourne celles qui te ressemblent.</p>'
+      +[0,1,2,3,4].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('r'+n,'ph pens')+'</div>';}).join('');}),
+
+    C('c4c','c4','4','Recevoir, donner, et toi','Les mercis qui circulent, et ceux qui restent coincés.',false,'a'),
+    Q({id:'qrec',ch:'c4',k:'recois',lab:'À toi · Recevoir',ok:function(){return (R().recois||[]).length>0||plein(R().recois_t);},q:'Quand quelqu’un fait quelque chose pour toi, qu’est-ce que tu fais ?',sous:'Coche ce qui te parle.',
+      champ:function(){return pills('recois',RECOIS)+'<div class="rl"><div class="mini-l">Si tu veux raconter</div>'+exVie(EX.recois)+ta('recois_t','Quand on fait quelque chose pour moi...',2)+'</div>';}}),
+    T('c4a','c4',function(){return '<div class="petit-titre a">Le merci qu’on n’ose pas dire</div>'
+      +'<p class="txt a" style="--d:1">On garde souvent pour soi les mercis les plus importants, par peur de gêner ou de paraître ridicule.</p>'
+      +'<div class="a" style="--d:2">'+flip('sK','sci')+'</div>';}),
+    Q({id:'qmerci',ch:'c4',k:'merci_qui',lab:'À toi · Un merci jamais dit',ok:function(){return plein(R().merci_qui)||plein(R().merci_quoi);},q:'À qui aimerais-tu dire merci, sans l’avoir jamais fait ?',
+      champ:function(){return ex(['À ma prof de français, qui a cru en moi quand personne ne le faisait.','À ma meilleure amie, présente pendant ma séparation.'])+ta('merci_qui','J’aimerais dire merci à...',2)
+        +'<div class="rl"><div class="mini-l">Ce que je lui dirais</div>'+ex(['Sans toi, je ne sais pas comment j’aurais tenu.','Tu as vu quelque chose en moi avant que je le voie.'])+ta('merci_quoi','Je lui dirais...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que j’en fais</div>'+opts('merci',MERCI)+'</div>';}}),
+    T('c4b','c4','<div class="petit-titre a">La gratitude envers toi</div>'
+      +'<p class="txt a" style="--d:1">On apprend facilement à remercier les autres. Se remercier soi, pour sa résilience, ses efforts, sa douceur, heurte souvent quelque chose. La voix critique répond : « Tu n’as rien fait d’exceptionnel. »</p>'
+      +'<div class="doux-box a" style="--d:2">🪞 Tenir debout, prendre soin de toi, avancer malgré tout : c’est déjà beaucoup. Réponds à la suite avec la douceur que tu aurais pour quelqu’un que tu aimes.</div>'),
+    Q({id:'qsoi',ch:'c4',k:'soi1',lab:'À toi · Ce que tu as traversé',ok:function(){return plein(R().soi1)||plein(R().soi2);},q:'Pour quelle difficulté traversée ces dernières semaines mérites-tu de te féliciter ?',sous:'Y compris si personne d’autre ne l’a remarqué.',
+      champ:function(){return ex(['D’avoir assuré au travail la semaine où tout déraillait à la maison.','D’avoir traversé un anniversaire difficile sans m’effondrer.'])+ta('soi1','Je me félicite d’avoir...',2)
+        +'<div class="rl"><div class="mini-l">Ce que tu fais souvent, qui te coûte de l’énergie, et que tu ne te reconnais jamais</div>'+exVie(EX.invisible)+ta('soi2','Ce que je fais sans jamais me le reconnaître...',2)+'</div>';}}),
+    Q({id:'qsoi2',ch:'c4',k:'soi3',lab:'À toi · Merci à toi',ok:function(){return plein(R().soi3)||plein(R().soi4);},q:'Dans quel moment récent as-tu été un peu plus douce envers toi qu’avant ?',
+      champ:function(){return ex(['J’ai oublié un rendez-vous et je me suis dit : ça arrive. Avant, je me serais traitée d’idiote.','J’ai fait une sieste un samedi sans me justifier.'])+ta('soi3','J’ai été plus douce avec moi quand...',2)
+        +'<div class="rl"><div class="mini-l">Une partie de toi longtemps critiquée, et qui t’a pourtant aidée à tenir : que veux-tu lui dire ?</div>'+ex(['Merci à mon côté perfectionniste : il m’a permis de réussir mes études quand tout était instable.','Merci à ma sensibilité, qu’on m’a souvent reprochée : c’est elle qui me fait sentir quand quelqu’un va mal.'])+ta('soi4','Merci à...',2)+'</div>';}}),
+    {id:'pl0',ch:'c4',type:'theorie',nonav:true,html:function(){
+      return '<div class="corps-slide"><div class="emoji-hero a">💛</div><p class="grand petit a" style="--d:1;text-align:center">L’essentiel est fait.</p>'
+        +'<p class="txt a" style="--d:2;text-align:center">Tu peux t’arrêter ici et découvrir ta carte.</p>'
+        +'<p class="txt a" style="--d:3;text-align:center">Si tu as encore quelques minutes, tu peux aller plus loin : la gratitude dans ton histoire, et un merci reçu qui t’a marquée.</p>'
+        +'<div class="a" style="--d:4"><button class="btn" data-t2="fin">Je découvre ma carte</button><button class="btn second" data-t2="plus">Je vais plus loin (facultatif)</button><button class="lien" data-t2="retour">← Retour</button></div></div>';
+    }},
+    Q({id:'p1',ch:'c4',k:'hist',lab:'Pour aller plus loin · Ton histoire',skip:facultatif,ok:function(){return (R().hist||[]).length>0||plein(R().hist_t);},q:'Quand tu étais petite, comment parlait-on de gratitude chez toi ?',sous:'Coche ce qui te parle.',
+      champ:function(){return pills('hist',HIST)+ex(['Quand je pleurais, on me disait que d’autres enfants n’avaient rien à manger. J’ai appris à me taire.','Ma grand-mère remerciait pour chaque repas, ça me touchait.'])+ta('hist_t','Un souvenir, une phrase entendue...',2);}}),
+    Q({id:'p2',ch:'c4',k:'diff',lab:'Pour aller plus loin · Ton histoire',skip:facultatif,q:'Quelle différence fais-tu entre la gratitude qu’on t’a demandée et celle que tu ressens pour de vrai ?',
+      champ:function(){return ex(['Celle qu’on m’a demandée me faisait taire. Celle que je ressens me réchauffe.','Celle qu’on attendait de moi, c’était un merci poli. Celle que je ressens me serre la gorge tellement ça me touche.'])+ta('diff','Celle qu’on m’a demandée... Celle que je ressens...');}}),
+    Q({id:'p3',ch:'c4',k:'merci_recu',lab:'Pour aller plus loin · Un merci reçu',skip:facultatif,q:'Te souviens-tu d’un merci reçu qui t’a vraiment touchée ? Que disait-il de toi ?',
+      champ:function(){return ex(['Une collègue m’a écrit : « Sans toi, ce projet n’aurait pas tenu. » J’ai compris que j’ai besoin qu’on voie ce que je porte en coulisses.','Une amie m’a dit : « Merci d’être venue. » Ça m’a rappelé que ma présence compte.'])+ta('merci_recu','Ce merci-là... Il disait de moi que...');}}),
+
+    C('fc','f','💛','La gratitude','Regarde ce que tu viens de poser.',true,'f'),
+    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3)||!vide(r.fil);},maj:filMaj,html:function(){
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">Avant de finir</div>'
+        +'<div class="question">Ce que je réalise</div>'
+        +'<div class="sous">Tu viens de regarder ta façon de remercier, et de recevoir. Prends une minute pour noter ce que ça t’apprend sur toi.</div>'
+        +ex(['Je réalise que je remercie tout le monde, sauf moi.','Je réalise que je refuse l’aide parce que j’ai peur de devoir quelque chose.'])
+        +'<div class="rl"><div class="mini-l">Je réalise que</div>'+ta('r1','Ce que je fais, ce que je porte, ce que je ne voyais pas...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Quand je le vois, je ressens</div>'+ta('r2','Par exemple : de la tendresse, et un peu de tristesse.',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que j’ai envie de lâcher, ou de faire autrement</div>'+ta('r3','Par exemple : l’habitude de répondre « il ne fallait pas ».',2)+'</div>'
+        +filHTML()
+        +'</div>';
+    }},
+    {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ10();},html:function(){
+      return '<div class="fin-intro"><p class="grand petit a">Tu viens d’entraîner ton regard 💛</p><p class="txt a" style="--d:1">Tu as regardé ce que la gratitude réveille chez toi, tu as nommé une chose en profondeur, et tu t’es remerciée, toi aussi.</p></div>'
+        +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'+(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>')+''
+        +'<div class="doux-box a" style="--d:4">🔑 La gratitude profonde tient en une seule chose, vraiment ressentie, avec ses détails : pourquoi elle compte, ce qu’elle t’apporte. La profondeur compte plus que la quantité.</div>'
+        +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>Les relations nourrissantes.</div>'
+        +'<button class="lien" data-act="revoir">Revoir la thématique</button>'
+        +'<button class="lien" data-act="effacer">Effacer mes réponses de cette thématique</button>'
+        +'<div class="sources"><b>Sources</b><br>Fox, G. R., Kaplan, J., Damasio, H. &amp; Damasio, A. (2015). Neural correlates of gratitude. Frontiers in Psychology, 6, 1491.<br>Kini, P., Wong, J., McInnis, S., Gabana, N. &amp; Brown, J. W. (2016). The effects of gratitude expression on neural activity. NeuroImage, 128, 1-10.<br>Cregg, D. R. &amp; Cheavens, J. S. (2021). Gratitude interventions: Effective self-help? A meta-analysis of the impact on symptoms of depression and anxiety. Journal of Happiness Studies, 22(1), 413-445.<br>Lyubomirsky, S., Sheldon, K. M. &amp; Schkade, D. (2005). Pursuing happiness: The architecture of sustainable change. Review of General Psychology, 9(2), 111-131.<br>Kumar, A. &amp; Epley, N. (2018). Undervaluing gratitude: Expressers misunderstand the consequences of showing appreciation. Psychological Science, 29(9), 1423-1435.<br>Baumeister, R. F., Bratslavsky, E., Finkenauer, C. &amp; Vohs, K. D. (2001). Bad is stronger than good. Review of General Psychology, 5(4), 323-370.<br>Emmons, R. A. &amp; McCullough, M. E. (2003). Counting blessings versus burdens. Journal of Personality and Social Psychology, 84(2), 377-389.<br>Brown, B. (2010). The Gifts of Imperfection. Hazelden.</div>';
+    }}
+  ];
+  var IDX={};SL.forEach(function(s,n){IDX[s.id]=n;});
+  var STATIONS=[0,IDX.c1c,IDX.c2c,IDX.c3c,IDX.c4c];
+  var CHS={o:0,c1:1,c2:2,c3:3,c4:4,f:4};
+
+  /* ---------- Carte ---------- */
+  function ligne(l,t){return plein(t)?'<div class="tk-l"><div class="tk-k">'+l+'</div><div class="tk-v">'+escBr(t)+'</div></div>':'';}
+  function sec(titre,lettre,contenu){return contenu?'<div class="tk-sec"><div class="tk-h">'+(lettre?'<b>'+lettre+'</b>':'')+titre+'</div>'+contenu+'</div>':'';}
+  function carteHTML(){
+    var r=R();
+    var h='<div class="ticket" data-nom="ma-gratitude-en-vrai"><div class="tk-top"><div class="tk-sur">L’Effet Papillon · Thématique 10</div><div class="tk-titre">Ma gratitude, en vrai</div><div class="tk-date">'+dateFr(P.date)+'</div></div>';
+    h+=sec('Moi et la gratitude','1',ligne('Quand on me dit d’être reconnaissante',motTexte())+ligne('Ce qui est dur en ce moment',r.dur)+ligne('Et il y a aussi',r.aussi));
+    h+=sec('Mon cerveau','2',ligne('Une chose ordinaire que j’aurais pu ne pas avoir',ordiTexte()));
+    h+=sec('Ma gratitude profonde','3',ligne('Une personne qui m’a aidée, soutenue ou vue',r.qui)+ligne('Pourquoi ce geste compte',r.pourquoi)+ligne('Ce dont j’ai besoin',besoinTexte())+(r.savoure==='oui'?ligne('Où je le sens',lib(CORPS,r.corps)):'')+ligne('Chercher ce qui est bon, ça me fait',faitTexte()));
+    h+=sec('Recevoir, donner, et moi','4',ligne('Quand on fait quelque chose pour moi',recoisTexte())+ligne('Le merci que je n’ai jamais dit',merciTexte())+ligne('Ce que j’en fais',lib(MERCI,r.merci))+ligne('Je me félicite d’avoir traversé',r.soi1)+ligne('Ce que je fais sans jamais me le reconnaître',r.soi2)+ligne('Un moment où j’ai été plus douce avec moi',r.soi3)+ligne('Merci à cette partie de moi',r.soi4));
+    if(!facultatif())h+=sec('Pour aller plus loin','✦',ligne('Petite, la gratitude chez moi',histTexte())+ligne('Celle qu’on m’a demandée, celle que je ressens',r.diff)+ligne('Un merci reçu qui m’a touchée',r.merci_recu));
+    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J’ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
+    h+='<div class="tk-phrase">Je remarque aussi ce qui est bon, sans me mentir.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
+    return h;
   }
-  /* Les réponses de la carte rejoignent aussi le fichier « Télécharger mes réponses » du jour */
-  if(!window.__realiseBlob){
-    window.__realiseBlob=1;var B=window.Blob;
-    var section=function(){
-      var v=valeurs();if(!(v[0]||v[1]||v[2]))return '';
-      var s='<div data-realise="1" style="margin-top:26px;"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#a080c8;margin-bottom:8px;">Ce que je réalise aujourd\'hui</div>';
-      v.forEach(function(x,i){if(x)s+='<div style="background:#f8f3fb;border-left:3px solid #a080c8;border-radius:8px;padding:12px 16px;margin-bottom:10px;"><div style="font-size:11px;color:#9a84a8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+LAB[i]+'</div><div style="font-size:15px;line-height:1.6;">'+esc(x)+'</div></div>';});
-      return s+'</div>';
-    };
-    var NB=function(parts,opts){
-      try{
-        if(parts&&parts.length===1&&typeof parts[0]==='string'&&/text\/html/.test((opts&&opts.type)||'')
-           &&parts[0].indexOf('data-realise')<0&&parts[0].indexOf('<h1>Mon carnet</h1>')<0){
-          var k=parts[0].lastIndexOf('<div class="footer"'),s=section();
-          if(k>-1&&s)parts=[parts[0].slice(0,k)+s+parts[0].slice(k)];
-        }
-      }catch(e){}
-      return new B(parts,opts);
-    };
-    NB.prototype=B.prototype;window.Blob=NB;
+
+  function telecharger(){
+    var tk=document.querySelector('.ticket');if(!tk)return;
+    var css=document.getElementById('css-ticket').textContent;
+    var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ma gratitude, en vrai · L\'Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{padding:24px 16px;background:#fdf6f0}'+css+'</style></head><body>'+tk.outerHTML+'</body></html>';
+    try{var bl=new Blob([html],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='ma-gratitude-en-vrai.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installer);else installer();
-})();
-</script>
-<style id="pause-theme-css">
-  .pause-lien{display:block;margin:14px auto 0;background:none;border:none;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.5;color:#7a6a88;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
-  .card.en-pause>:not(.pause-box){display:none !important}
-  .pause-box{display:none;text-align:center}
-  .card.en-pause>.pause-box{display:block}
-  .pause-box .pause-emo{font-size:34px;line-height:1;margin-bottom:12px}
-  .pause-box p{font-size:17px;line-height:1.7;margin:0 0 10px}
-  .pause-box .btn{margin-left:auto;margin-right:auto}
-  .pause-box .pause-msg{font-size:16.5px;line-height:1.6;font-style:normal;color:#4a3f5a;background:#f6f1fa;border-radius:16px;padding:13px 15px;margin:14px 0 4px}
-</style>
-<script id="pause-theme">
-(function(){
-  var carte=document.querySelector('#phase-intro .card');if(!carte)return;
-  var btn=carte.querySelector('.btn');if(!btn)return;
-  var cle=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||document.title;
-  var lab=carte.querySelector('.label');var titre=lab?lab.textContent.trim():document.title;
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
-  function ecrire(on){try{var c=lire();c.pause=c.pause||{};if(on)c.pause[cle]={titre:titre,date:new Date().toISOString()};else delete c.pause[cle];localStorage.setItem('alarenverse_carnet',JSON.stringify(c));}catch(e){}}
-  var lien=document.createElement('button');lien.type='button';lien.className='pause-lien';
-  lien.textContent='🌙 Ce thème, c\'est trop pour moi en ce moment';
-  btn.insertAdjacentElement('afterend',lien);
-  var box=document.createElement('div');box.className='pause-box';
-  box.innerHTML='<div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p><button type="button" class="btn pause-fermer">Fermer la page</button><p class="pause-msg" hidden></p><button type="button" class="pause-lien pause-reprendre">Finalement, je veux bien regarder</button>';
-  carte.appendChild(box);
-  function pause(on){carte.classList.toggle('en-pause',on);ecrire(on);box.querySelector('.pause-fermer').style.display='';box.querySelector('.pause-msg').hidden=true;try{window.scrollTo(0,0);}catch(e){}}
-  lien.addEventListener('click',function(){pause(true);});
-  box.querySelector('.pause-reprendre').addEventListener('click',function(){pause(false);});
-  box.querySelector('.pause-fermer').addEventListener('click',function(){
-    var msg=box.querySelector('.pause-msg'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
-    msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';
-    msg.hidden=false;this.style.display='none';
+
+  /* ---------- Moteur ---------- */
+  var scene=document.getElementById('scene'),nav=document.getElementById('nav'),btnS=document.getElementById('btnSuivant'),btnR=document.getElementById('btnRetour');
+  var pap=document.getElementById('pap'),plein_=document.getElementById('plein');
+  var sts=[].slice.call(document.querySelectorAll('.st'));
+  function root(){return scene.firstElementChild;}
+  function remplir(rt){rt.querySelectorAll('textarea[data-k],input[type=text][data-k]').forEach(function(el){var x=get(el.dataset.k);el.value=(x==null?'':x);});}
+  function majSlide(){
+    var rt=root(),s=SL[P.i];if(!rt)return;
+    rt.querySelectorAll('.pill[data-m]').forEach(function(p){p.classList.toggle('sel',(get(p.dataset.m)||[]).indexOf(p.dataset.v)>=0);});
+    rt.querySelectorAll('.opt[data-o]').forEach(function(p){p.classList.toggle('sel',get(p.dataset.o)===p.dataset.v);});
+    rt.querySelectorAll('[data-autre]').forEach(function(el){el.style.display=(get(el.dataset.autre)||[]).indexOf('autre')>=0?'block':'none';});
+    if(s.maj)s.maj(rt);
+    fixTypo(rt);majNav();
+  }
+  function estRempli(s){return s.ok?s.ok():(s.k?rempli(s.k):true);}
+  function majNav(){
+    var s=SL[P.i];
+    nav.style.display=s.nonav?'none':'flex';
+    btnR.style.visibility=P.i===0?'hidden':'visible';
+    var f=estRempli(s);
+    btnS.disabled=!!s.requis&&!f;
+    btnS.textContent=s.bouton||((s.k||s.ok)&&!s.requis&&!f?'Je passe':'Continuer');
+  }
+  function majRail(){
+    var s=SL[P.i],frac=Math.min(1,P.i/IDX.carte);
+    pap.style.left=(10+frac*80)+'%';plein_.style.width=(frac*80)+'%';
+    var ch=CHS[s.ch];
+    sts.forEach(function(b,n){b.classList.toggle('fait',P.i>=STATIONS[n]);b.classList.toggle('ici',ch===n);b.disabled=STATIONS[n]>P.max;});
+  }
+  function rendre(){
+    var s=SL[P.i];
+    scene.innerHTML='<div class="slide s-'+s.type+'" data-id="'+s.id+'">'+s.html()+'</div>';
+    var rt=root();remplir(rt);if(s.bind)s.bind(rt);majSlide();majRail();window.scrollTo(0,0);
+  }
+  function aller(j){
+    P.i=Math.max(0,Math.min(SL.length-1,j));
+    if(P.i>0){P.last=P.i;P.max=Math.max(P.max||0,P.i);}
+    sauver();miroirJ10();rendre();
+  }
+  function suivant(){if(btnS.disabled)return;var j=P.i+1;while(j<SL.length&&SL[j].skip&&SL[j].skip())j++;aller(j);}
+  function precedent(){var j=P.i-1;while(j>0&&SL[j].skip&&SL[j].skip())j--;aller(j);}
+  btnS.addEventListener('click',suivant);
+  btnR.addEventListener('click',precedent);
+  sts.forEach(function(b,n){b.addEventListener('click',function(){if(!b.disabled)aller(STATIONS[n]);});});
+
+  scene.addEventListener('input',function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.k)return;
+    set(el.dataset.k,el.type==='range'?+el.value:el.value);sauver();
+    if(el.type==='range')majSlide();
+    else{
+      var m=el.closest('.moment');if(m){var n=el.dataset.k.split('.')[1],x=R().moments[+n]||{};m.classList.toggle('plein',plein(x.fait)||plein(x.appris));}
+      majNav();
+    }
+  });
+  scene.addEventListener('pointerup',function(e){
+    var el=e.target;if(el.type==='range'&&el.dataset.k&&vide(get(el.dataset.k))){set(el.dataset.k,+el.value);sauver();majSlide();}
+  });
+  scene.addEventListener('click',function(e){
+    var t=e.target;
+    var p=t.closest('.pill[data-m]');
+    if(p){var k=p.dataset.m,a=(get(k)||[]).slice(),i=a.indexOf(p.dataset.v),mx=+(p.parentNode.dataset.max||0);if(i>=0)a.splice(i,1);else if(mx&&a.length>=mx){var mm=root().querySelector('.max-msg');if(mm){mm.hidden=false;clearTimeout(mm._t);mm._t=setTimeout(function(){mm.hidden=true;},2800);}return;}else a.push(p.dataset.v);set(k,a);
+      sauver();majSlide();return;}
+    var o=t.closest('.opt[data-o]');
+    if(o){set(o.dataset.o,o.dataset.v);sauver();majSlide();return;}
+    var f=t.closest('.flip');
+    if(f){
+      var id=f.dataset.flip;if(f.classList.contains('anim'))return;
+      f.classList.add('anim');
+      setTimeout(function(){
+        P.cartes[id]=!P.cartes[id];sauver();
+        f.classList.remove('devant','dos');f.classList.add(P.cartes[id]?'dos':'devant');
+        f.querySelector('.face').innerHTML=P.cartes[id]?FL[id].b:FL[id].d;
+        fixTypo(f);requestAnimationFrame(function(){f.classList.remove('anim');});
+      },170);
+      return;
+    }
+    var ac=t.closest('[data-act]');
+    if(ac)action(ac.dataset.act,ac);
+  });
+
+  function miroirPause(){
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');c.pause=c.pause||{};
+      if(P.pause)c.pause['jour10-gratitude']={titre:'La gratitude',date:P.pause};else delete c.pause['jour10-gratitude'];
+      localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+  }
+  function fermerPage(){
+    var msg=document.getElementById('pause-msg'),bt=document.querySelector('[data-act="fermer"]'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    if(msg){msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';msg.hidden=false;fixTypo(msg);}
+    if(bt)bt.style.display='none';
     if(cadre)return;
     setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  }
+  function action(act,el){
+    if(act==='pause'){P.pause=new Date().toISOString();sauver();miroirPause();rendre();return;}
+    if(act==='depause'){delete P.pause;sauver();miroirPause();rendre();return;}
+    if(act==='fermer'){fermerPage();return;}
+    if(act==='plusEx'){var n=el.nextElementSibling;if(n){n.hidden=false;fixTypo(n);}el.remove();return;}
+    if(act==='commencer'||act==='revoir'){aller(1);}
+    else if(act==='reprendre'){aller(P.last||1);}
+    else if(act==='carte'){aller(IDX.carte);}
+    else if(act==='dl'){telecharger();}
+    else if(act==='effacer'){
+      if(el.dataset.sure){S.t10=nouveau();P=S.t10;effacerMiroir();sauver();aller(0);}
+      else{el.dataset.sure='1';el.textContent='Sûre ? Touche encore pour effacer tes réponses';}
+    }
+  }
+
+  /* Le passage facultatif « Pour aller plus loin » */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t2]');if(!b)return;var a=b.dataset.t2;
+    if(a==='plus'){set('plus','oui');sauver();aller(P.i+1);}
+    else if(a==='fin'){set('plus','non');sauver();aller(IDX.fc);}
+    else if(a==='retour'){precedent();}
+    else if(a==='vie'){VIE_EDIT=true;aller(IDX.qv);}
   });
-  var c=lire();if(c.pause&&c.pause[cle])carte.classList.add('en-pause');
+  /* Le portrait : une réponse, et on passe à la suivante */
+  var autoT=0;
+  scene.addEventListener('click',function(e){
+    var o=e.target.closest('.opt[data-o]');if(!o)return;var s=SL[P.i];if(!s.auto)return;var id=s.id;
+    clearTimeout(autoT);autoT=setTimeout(function(){if(SL[P.i].id===id)suivant();},420);
+  });
+  /* Les vingt secondes avec le moment */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t10]');if(!b)return;var a=b.dataset.t10,z=pauseZone();
+    if(a==='pause'){pauseLancer();}
+    else if(a==='tard'){pauseArret();set('savoure','tard');sauver();if(z){z.innerHTML=pauseHTML();fixTypo(z);}majNav();}
+    else if(a==='stop'){pauseArret();if(z){z.innerHTML=pauseHTML();fixTypo(z);}majNav();}
+  });
+  window.addEventListener('pagehide',miroirJ10);
+
+  P.i=0;
+  rendre();
 })();
 </script>
 </body>
