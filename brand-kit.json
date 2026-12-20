@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -345,6 +345,10 @@
     {
       "date": "2026-12-19",
       "retour": "« Tout est bon » : ép. 9 v2, ép. 10 v2, ép. 11 v2 et ép. 12 v3 validées (voix téléphone ≈ +1 à +3 LU au-dessus de sa voix normale = bon niveau ; blanc accéléré + petit zoom de relance sur une coupe où elle bouge = OK)."
+    },
+    {
+      "date": "2026-12-20",
+      "retour": "B-roll « 5 personnes » + « 8 choses » : hook B pour les deux (« CES 5 PERSONNES / TE VIDENT EN SILENCE » ; « TU TE SENS VIDÉE / SANS RAISON ? / J'AI ARRÊTÉ ÇA : »). Hook à voir DÈS la 1re image ; cartes trop rapides à 2,2 s → ralenti + ~3,5 s par carte. Textes revus avec elle (voir ecriture_textes). Carte profil mise à jour (voir fin_cta)."
     }
   ],
   "rendu": {
@@ -400,7 +404,7 @@
     "« poc » bois sec pour une apparition de texte (le « pop » bulle = « naze »)"
   ],
   "placement_textes": "Hook, phrases clés et machine à écrire TOUJOURS en haut de l’écran (les gens ne regardent pas en bas), même si ça couvre un peu le visage. Sous-titres en bas. GROS PLAN (selfie en voiture, visage qui remplit le haut) : hook en étiquettes jaunes SOUS LE MENTON (sur le haut du pull) ; phrases clés et machine à écrire tout en haut, sur le plafond, AU-DESSUS de sa tête (jamais sur ses lunettes / son front) ; sous-titres en bas ; carte de fin (profil ou partage) sous le menton, un peu plus petite (560 px). ELLE ASSISE, TÊTE TOUT EN HAUT DU CADRE : hook, phrases clés (jaunes) et machine à écrire SUR SA TÊTE, tout en haut (elle ne veut PAS les phrases sur son haut/décolleté, 2026-12-06). Seul un schéma trop grand (triangle) reste plus bas. Sous-titres en bas.",
-  "fin_cta": "Carte profil Instagram (photo, chiffres, bio, lien) + bouton Suivre/S’abonner cliqué (souris ou doigt) → Abonné(e), followers +1. Plus de boutons J’aime/Partager.",
+  "fin_cta": "Carte profil Instagram (photo, chiffres, bio, lien) + bouton Suivre/S’abonner cliqué (souris ou doigt) → Abonné(e), followers +1. Plus de boutons J’aime/Partager. MISE À JOUR 2026-12-20 (sa capture) : mise en page Instagram actuelle = nom à côté de la photo « Deb’ | Coach pour femmes | Suisse Romande », puis 73 publications / 548 followers (549 après le clic) / 196 suivi(e)s ; bio « Je t’aide à sortir du mode pilote automatique et à reprendre ENFIN le lead sur ta vie. 🦋Pour ne plus être le second rôle, mais le PREMIER… plus » ; lien « www.alarenverse.ch et 1 autre lien ». Code partagé : tools/profilecard.py (🦋 et icône lien découpés de sa capture). Photo de profil : nouvelle photo (cheveux longs au vent, haut rose) — lui demander le fichier, sa capture a la bulle « Rédigez votre note » sur le front (pas réparable proprement). Pas de badge pointillé (Meta Verified, visible seulement par elle).",
   "voix_interieure": "Passage en noir et blanc cinéma (bandes noires, contraste, grain, vignettage) synchronisé avec l’effet de voix.",
   "livraison": "Fichier ≈ 30 Mo pour 1 min en HEVC HDR : se télécharge bien. Éviter > 60 Mo.",
   "regle_inspiration": "Reprendre l’IDÉE d’un reel modèle, jamais sa typo ni ses couleurs : toujours SA typo (hook DM Serif Display + Unbounded crème #FFF4AA / menthe, sous-titres Inter + Anton jaune #FFEC96, listes en DM Serif Display) et SA façon de monter (sous-titres, petits zooms, fin profil Instagram en bas du cadre).",
@@ -464,5 +468,15 @@
     }
   },
   "nouvelle_DA_hook": "Nouvelle DA du hook (2026-12) : étiquettes jaunes #FFEC96 arrondies, texte Anton MAJUSCULES brun #4B2E1E, GROS (104 à 130 selon la longueur), 2 lignes max, centrées, sur/au-dessus de sa tête. Pour mettre à jour un ancien reel sans tout remonter : rehook.py (SDR) / rehook_hlg.py (HDR HLG) posent le calque sur la vidéo finie et recopient le son.",
-  "cta_enregistrer": "Quand elle dit « Enregistre ce réel… » : carte blanche arrondie EN HAUT (au-dessus de sa tête) avec le signet Instagram vide + « Enregistrer » ; un doigt/curseur clique (clic habituel), le signet se remplit et le texte devient « Enregistré » (petit rebond), puis la carte disparaît à la fin de la phrase. Validé comme proposition le 2026-12-18 (ép. 10)."
+  "cta_enregistrer": "Quand elle dit « Enregistre ce réel… » : carte blanche arrondie EN HAUT (au-dessus de sa tête) avec le signet Instagram vide + « Enregistrer » ; un doigt/curseur clique (clic habituel), le signet se remplit et le texte devient « Enregistré » (petit rebond), puis la carte disparaît à la fin de la phrase. Validé comme proposition le 2026-12-18 (ép. 10).",
+  "format_broll_liste": {
+    "idee": "Reel b-roll sans parole (elle pose dans le fauteuil orange) : au lieu de mettre la liste dans la légende, le texte défile À L'ÉCRAN (inspiré des reels « 5 people I stopped… » / « 8 things I no longer do… »).",
+    "hook": "Étiquettes jaunes #FFEC96 / Anton brun, VISIBLE EN ENTIER DÈS LA 1re IMAGE (pas d'entrée animée : « il faut tout de suite qu'on voie le hook visuel », 2026-12-20), au-dessus de sa tête, ~2,3 s, puis il se range en petit en haut (rappel) pendant la liste.",
+    "cartes": "Une carte par point : crème dépolie (flou + teinte), titre DM Serif Display brun, sous-ligne DM Serif italique, numéro dans une étiquette jaune à cheval sur le haut, petits points de progression. Elles glissent de la droite vers la gauche (entrent, s'arrêtent au centre, repartent à gauche). Retour à la ligne équilibré, coupe après la ponctuation.",
+    "rythme": "LISIBILITÉ : ~3,5 s par carte (2,2 s = trop rapide, « j'arrive pas à lire », 2026-12-20). Si le rush est trop court : ralenti doux des images (tools/slowmo.py, interpolation de mouvement, vitesse ~0,67) plutôt que de raccourcir le texte.",
+    "fin": "Phrase de fin (ou question qui fait commenter : « Et toi, tu arrêtes laquelle en premier ? / Dis-le-moi en commentaire. » — elle adore) puis carte profil + clic Suivre, gel ~1,7 s.",
+    "son": "Livré sans son (elle met sa musique sur Instagram) sauf demande.",
+    "fichiers": "edit64.py (paramètres ep64.json « 5 personnes », ep65.json « 8 choses »), tools/slowmo.py, tools/profilecard.py, tools/mockhook.py (4 hooks en images)."
+  },
+  "ecriture_textes": "Traductions / adaptations de reels anglais : écrire comme ELLE parle, en français naturel, jamais du mot à mot qui « fait IA » (2026-12-20 : « ils t'étudient » → « ils t'observent » ; « tu repars lourde, pas heureuse » → « Tu repars lourde. » ; « elle te rendra à toi-même » refusé). Phrases courtes, au féminin, en « tu ». Ne jamais faire la prétentieuse ni juger les autres (« fréquenter les gens négatifs » refusé → parler de ce qu'ELLE ressent). Garder ses mots exacts quand elle les donne."
 }
