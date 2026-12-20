@@ -353,6 +353,10 @@
     {
       "date": "2026-12-20",
       "retour": "« 5 personnes » et « 8 choses » validés (rythme ralenti ~3,5 s par carte = OK). Point 5 du « 5 personnes » : version A « Ceux qui te ramènent à l'ancienne toi ». Carte profil : sa nouvelle photo (profil-avatar.jpg) — à garder telle quelle."
+    },
+    {
+      "date": "2026-12-20",
+      "retour": "Reel événement « Ta nouvelle ERA 2027 » v1 : hook A, ses images seulement, noms des intervenantes sans Instagram (« tu mets les noms, je vais les taguer »), lien en bio = Google Form (clic sur « et 1 autre lien »). Reprise « Le soir… » : 1re prise jusqu'à « entourée de femmes incroyables », puis 2e prise dès « parce qu'une vision… » (« essaye et on corrige si jamais »). Voir reel_evenement."
     }
   ],
   "rendu": {
@@ -482,5 +486,17 @@
     "son": "Livré sans son (elle met sa musique sur Instagram) sauf demande.",
     "fichiers": "edit64.py (paramètres ep64.json « 5 personnes », ep65.json « 8 choses »), tools/slowmo.py, tools/profilecard.py, tools/mockhook.py (4 hooks en images)."
   },
-  "ecriture_textes": "Traductions / adaptations de reels anglais : écrire comme ELLE parle, en français naturel, jamais du mot à mot qui « fait IA » (2026-12-20 : « ils t'étudient » → « ils t'observent » ; « tu repars lourde, pas heureuse » → « Tu repars lourde. » ; « elle te rendra à toi-même » refusé). Phrases courtes, au féminin, en « tu ». Ne jamais faire la prétentieuse ni juger les autres (« fréquenter les gens négatifs » refusé → parler de ce qu'ELLE ressent). Garder ses mots exacts quand elle les donne. Ne jamais sous-entendre qu'elle est « au-dessus » ou que les autres devraient évoluer comme elle (« Ceux qui ne grandissent pas avec toi / Ton évolution les dérange » refusé → « Ceux qui te ramènent à l'ancienne toi / « T'as changé… » Oui, et c'est OK. »). Pour une phrase à changer : PROPOSER 2-3 versions d'abord, ne pas refaire la vidéo avant son choix."
+  "ecriture_textes": "Traductions / adaptations de reels anglais : écrire comme ELLE parle, en français naturel, jamais du mot à mot qui « fait IA » (2026-12-20 : « ils t'étudient » → « ils t'observent » ; « tu repars lourde, pas heureuse » → « Tu repars lourde. » ; « elle te rendra à toi-même » refusé). Phrases courtes, au féminin, en « tu ». Ne jamais faire la prétentieuse ni juger les autres (« fréquenter les gens négatifs » refusé → parler de ce qu'ELLE ressent). Garder ses mots exacts quand elle les donne. Ne jamais sous-entendre qu'elle est « au-dessus » ou que les autres devraient évoluer comme elle (« Ceux qui ne grandissent pas avec toi / Ton évolution les dérange » refusé → « Ceux qui te ramènent à l'ancienne toi / « T'as changé… » Oui, et c'est OK. »). Pour une phrase à changer : PROPOSER 2-3 versions d'abord, ne pas refaire la vidéo avant son choix.",
+  "reel_evenement": {
+    "exemple": "« Ta nouvelle ERA 2027 » (2026-12-20) : journée entre femmes, samedi 6 février 2027, Chexbres, 8h30–18h30, 8 places, 4 intervenantes (Kim Witmer – Power Flow, Ludivine Wuille – Cycle & périnée, Anaëlle Heymes – Yoga doux, Debora Soares – organisatrice).",
+    "intention": "Qualitatif mais PAS extravagant : le but est que ça donne envie. Garder les meilleurs passages (elle se répète beaucoup : dernière prise gardée, ordre d'origine).",
+    "images": "UNIQUEMENT ses images à elle (affiche + posts des intervenantes) : jamais de photo inventée ou générée.",
+    "intervenantes": "Carte verticale dégradé bleu-gris → lavande (couleurs de ses posts), photo ronde (cerclée rose #F3C9EC) recadrée de SON post, NOM en Playfair Display Black blanc, atelier en Playfair Black rose (ombre douce). PAS de texte de présentation, PAS d'Instagram : seulement photo + nom (elle tague elle-même). Carte en haut au moment où elle cite la personne.",
+    "affiche": "Recadrage de son affiche (titre ERA + date + lieu) en haut quand elle annonce la date ; en fin, l'affiche + bandeau italique « Ta nouvelle ère ne t'attend pas, / elle se choisit. ».",
+    "infos": "Infos pratiques en étiquettes jaunes du hook (#FFEC96 / Anton brun) : « IL RESTE 8 PLACES », « TOUT INCLUS / SUR CANDIDATURE », « TARIF PRÉFÉRENTIEL / JUSQU'AU 31 DÉCEMBRE », « 8 PLACES ».",
+    "hook": "Hook texte à son idée : « ALERTE AUX FEMMES / DE LA RIVIERA VAUDOISE », visible dès la 1re image ; sous-titres dès sa 1re phrase (le hook ne dit pas la même chose qu'elle).",
+    "phrases_cles": "Gluten jaune + étoiles, TOUJOURS ses mots exacts (« CE QU'ON VEUT / LAISSER DERRIÈRE », « UN BRUNCH PRÉPARÉ PAR / UN TRAITEUR D'EXCEPTION », « VIENS SEULE »…), jamais reformulées.",
+    "lien_bio": "Le lien pour candidater = un Google Form (PAS alarenverse.ch) : fin = carte profil (fin_cta) + clic sur « et 1 autre lien ». Légende terminée par « Le lien pour candidater est dans ma bio 🤍 ».",
+    "fichiers": "era.py (cartes, affiche, étiquettes, carte profil + clic sur le lien) + edit65.py (montage, dérivé du script de la série) dans le dossier de travail."
+  }
 }
