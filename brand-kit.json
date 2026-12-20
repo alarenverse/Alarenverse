@@ -357,6 +357,10 @@
     {
       "date": "2026-12-20",
       "retour": "Reel événement « Ta nouvelle ERA 2027 » v1 : hook A, ses images seulement, noms des intervenantes sans Instagram (« tu mets les noms, je vais les taguer »), lien en bio = Google Form (clic sur « et 1 autre lien »). Reprise « Le soir… » : 1re prise jusqu'à « entourée de femmes incroyables », puis 2e prise dès « parce qu'une vision… » (« essaye et on corrige si jamais »). Voir reel_evenement."
+    },
+    {
+      "date": "2026-12-20",
+      "retour": "Reel ERA v1 refusé : « c'est la seule vidéo que je voulais dans une DA proche de la couverture de l'événement, pas comme mes autres montages habituels ». 2 maquettes (A voile ciel / B cartes ciel) → A choisie, « un poil plus opaque ». v2 refaite dans la DA de l'affiche (voir reel_evenement.DA). Puis : « Ou alors pas de ciel mais juste l'écriture ?? » + « c'est la SEULE VIDÉO où tu fais des trucs comme ça différents » → v2 sans voile, juste l'écriture ; DA réservée à cette vidéo."
     }
   ],
   "rendu": {
@@ -489,14 +493,15 @@
   "ecriture_textes": "Traductions / adaptations de reels anglais : écrire comme ELLE parle, en français naturel, jamais du mot à mot qui « fait IA » (2026-12-20 : « ils t'étudient » → « ils t'observent » ; « tu repars lourde, pas heureuse » → « Tu repars lourde. » ; « elle te rendra à toi-même » refusé). Phrases courtes, au féminin, en « tu ». Ne jamais faire la prétentieuse ni juger les autres (« fréquenter les gens négatifs » refusé → parler de ce qu'ELLE ressent). Garder ses mots exacts quand elle les donne. Ne jamais sous-entendre qu'elle est « au-dessus » ou que les autres devraient évoluer comme elle (« Ceux qui ne grandissent pas avec toi / Ton évolution les dérange » refusé → « Ceux qui te ramènent à l'ancienne toi / « T'as changé… » Oui, et c'est OK. »). Pour une phrase à changer : PROPOSER 2-3 versions d'abord, ne pas refaire la vidéo avant son choix.",
   "reel_evenement": {
     "exemple": "« Ta nouvelle ERA 2027 » (2026-12-20) : journée entre femmes, samedi 6 février 2027, Chexbres, 8h30–18h30, 8 places, 4 intervenantes (Kim Witmer – Power Flow, Ludivine Wuille – Cycle & périnée, Anaëlle Heymes – Yoga doux, Debora Soares – organisatrice).",
-    "intention": "Qualitatif mais PAS extravagant : le but est que ça donne envie. Garder les meilleurs passages (elle se répète beaucoup : dernière prise gardée, ordre d'origine).",
+    "intention": "Qualitatif mais PAS extravagant : le but est que ça donne envie. Garder les meilleurs passages (elle se répète beaucoup : dernière prise gardée, ordre d'origine). Ne PAS reprendre cette DA ailleurs sans qu'elle le demande.",
     "images": "UNIQUEMENT ses images à elle (affiche + posts des intervenantes) : jamais de photo inventée ou générée.",
     "intervenantes": "Carte verticale dégradé bleu-gris → lavande (couleurs de ses posts), photo ronde (cerclée rose #F3C9EC) recadrée de SON post, NOM en Playfair Display Black blanc, atelier en Playfair Black rose (ombre douce). PAS de texte de présentation, PAS d'Instagram : seulement photo + nom (elle tague elle-même). Carte en haut au moment où elle cite la personne.",
     "affiche": "Recadrage de son affiche (titre ERA + date + lieu) en haut quand elle annonce la date ; en fin, l'affiche + bandeau italique « Ta nouvelle ère ne t'attend pas, / elle se choisit. ».",
-    "infos": "Infos pratiques en étiquettes jaunes du hook (#FFEC96 / Anton brun) : « IL RESTE 8 PLACES », « TOUT INCLUS / SUR CANDIDATURE », « TARIF PRÉFÉRENTIEL / JUSQU'AU 31 DÉCEMBRE », « 8 PLACES ».",
-    "hook": "Hook texte à son idée : « ALERTE AUX FEMMES / DE LA RIVIERA VAUDOISE », visible dès la 1re image ; sous-titres dès sa 1re phrase (le hook ne dit pas la même chose qu'elle).",
-    "phrases_cles": "Gluten jaune + étoiles, TOUJOURS ses mots exacts (« CE QU'ON VEUT / LAISSER DERRIÈRE », « UN BRUNCH PRÉPARÉ PAR / UN TRAITEUR D'EXCEPTION », « VIENS SEULE »…), jamais reformulées.",
+    "infos": "Infos pratiques dans la DA de l'affiche : « IL RESTE / 8 PLACES », « TOUT EST INCLUS / SUR CANDIDATURE », « TARIF PRÉFÉRENTIEL / JUSQU'AU / 31 DÉCEMBRE », « 8 PLACES ».",
+    "hook": "Hook texte à son idée, DA affiche : « ALERTE » (petite ligne rose) / « AUX FEMMES DE LA » / « RIVIERA » (mauve, très grand) / « VAUDOISE », visible dès la 1re image ; sous-titres dès sa 1re phrase.",
+    "phrases_cles": "TOUJOURS ses mots exacts, jamais reformulés (« ce qu'on veut / laisser derrière », « dans ta tête, / c'est un rêve », « dans ton corps, / c'est une direction », « viens / seule »…).",
     "lien_bio": "Le lien pour candidater = un Google Form (PAS alarenverse.ch) : fin = carte profil (fin_cta) + clic sur « et 1 autre lien ». Légende terminée par « Le lien pour candidater est dans ma bio 🤍 ».",
-    "fichiers": "era.py (cartes, affiche, étiquettes, carte profil + clic sur le lien) + edit65.py (montage, dérivé du script de la série) dans le dossier de travail."
+    "fichiers": "era.py (cartes, affiche, étiquettes, carte profil + clic sur le lien) + edit65.py (montage, dérivé du script de la série) dans le dossier de travail.",
+    "DA": "EXCEPTION UNIQUE : SEULEMENT la vidéo « Ta nouvelle ERA 2027 » (sa demande du 2026-12-20 : « c'est la SEULE vidéo où tu fais des trucs comme ça différents »). Tous les autres reels gardent son style habituel (étiquettes jaunes, Gluten, machine à écrire, Inter + Anton). Pour cette vidéo : DA de la couverture de l'événement, SANS voile « ciel » (essayé, elle préfère « juste l'écriture ») : petite ligne en capitales espacées rose clair #F3C9EC (Montserrat ExtraBold, comme la date de l'affiche), titres Playfair Display Black blanc, mot fort en mauve #AD7E92 (comme « ERA »), ombre douce dense pour rester lisible sur les feuilles ; phrases clés Playfair italique blanc, dernière ligne Playfair Black Italic rose ; sous-titres Montserrat SemiBold blanc + mot fort Playfair Black Italic rose ; apparitions en fondu + légère montée (pas de pop) ; pas de machine à écrire ni clavier/paillettes. Textes en haut à y≈150–160."
   }
 }
