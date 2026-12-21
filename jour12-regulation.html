@@ -3,731 +3,979 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jour 12 · La régulation émotionnelle · L'Effet Papillon</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<title>Thématique 12 · La régulation émotionnelle · Partie 1 : Comprendre · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32;--brique:#a0644d}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Lora',serif;background:linear-gradient(160deg,#f0f5fa 0%,#f5f0f8 45%,#f0f8f5 100%);min-height:100vh;font-size:18px;font-style:normal;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
-  header{width:100%;max-width:600px;padding-top:36px;text-align:center;margin-bottom:6px}
-  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#8898b0;margin-bottom:8px}
-  h1{font-size:clamp(18px,4.5vw,28px);font-weight:300;color:#1d2d40;line-height:1.3}
-  .sep{width:40px;height:2px;background:linear-gradient(90deg,#6090c0,#a080c8);margin:12px auto 0;border-radius:2px}
-  .phase{display:none}
-  .phase.active{display:flex;flex-direction:column;align-items:center;animation:fadeUp 0.5s ease}
-  .card{background:white;border-radius:24px;padding:32px 26px;box-shadow:0 8px 40px rgba(80,120,180,0.11);border:1px solid rgba(80,140,200,0.15);max-width:560px;width:100%;margin-top:18px}
-  .emoji-hero{font-size:48px;display:block;text-align:center;margin-bottom:14px}
-  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#6090c0;text-align:center;margin-bottom:10px}
-  h2{font-size:20px;font-weight:300;color:#1d2d40;text-align:center;margin-bottom:14px;line-height:1.4}
-  h3{font-size:24px;font-weight:300;color:#1d2d40;margin-bottom:14px;line-height:1.4}
-  p{color:#405068;font-size:20px;line-height:1.85;margin-bottom:12px;font-style:italic}
-  p.small{font-size:18px;color:#607088}
-  .btn{background:linear-gradient(135deg,#6090c0,#a080c8);color:white;border:none;border-radius:50px;padding:14px 42px;font-size:15px;cursor:pointer;font-family:'Lora',serif;letter-spacing:0.05em;box-shadow:0 4px 20px rgba(80,120,180,0.3);display:block;margin:20px auto 0;transition:transform 0.2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:disabled{background:rgba(80,140,200,0.25);color:#90a8c0;box-shadow:none;cursor:not-allowed;transform:none}
-  .hint{font-size:12px;color:#90a8c0;text-align:center;margin-top:14px;font-family:'Jost',sans-serif}
-  .progress-wrap{max-width:560px;width:100%;margin-top:18px}
-  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#7090b0;margin-bottom:8px;font-family:'Jost',sans-serif}
-  .progress-track{height:3px;background:rgba(80,140,200,0.18);border-radius:4px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#6090c0,#a080c8);border-radius:4px;transition:width 0.4s ease}
-  .hl{background:linear-gradient(135deg,#eef4fb,#f0eefa);border-radius:14px;padding:14px 18px;border-left:3px solid #6090c0;font-size:17px;color:#253050;line-height:1.8;margin-bottom:12px;font-style:normal}
-  .hl.violet{border-left-color:#a080c8;background:linear-gradient(135deg,#f0eefa,#f5f0fd)}
-  .hl.vert{border-left-color:#80c8a8;background:linear-gradient(135deg,#eaf5f0,#f0f8f4)}
-  .hl.rouge{border-left-color:#e8857a;background:linear-gradient(135deg,#fde8e6,#fdf0ee)}
-  .hl.or{border-left-color:#c8a870;background:linear-gradient(135deg,#fdf8ee,#fdf5f0)}
-  .stat-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(80,140,200,0.1)}
-  .stat-item:last-child{border-bottom:none}
-  .stat-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#6090c0,#a080c8);flex-shrink:0;margin-top:6px}
-  .stat-text{font-size:17px;color:#253050;line-height:1.7;font-style:normal}
-  .stat-source{font-size:11px;color:#8098b8;margin-top:3px;font-style:italic}
-  .source-cite{margin-top:16px;padding-top:14px;border-top:1px solid rgba(80,140,200,0.12);font-size:11px;color:#8098b8;font-family:'Jost',sans-serif}
-  .preview-item{display:flex;align-items:center;gap:12px;background:rgba(80,140,200,0.05);border:1px solid rgba(80,140,200,0.13);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-  .preview-item span:last-child{font-size:13px;color:#506880;font-family:'Jost',sans-serif}
+  html{background:#f3eef8}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;min-height:100dvh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;color:var(--texte)}
+  button{font:inherit;color:inherit}
 
-  /* Fenêtre de tolérance */
-  .fenetre-wrap{border-radius:18px;overflow:hidden;border:1px solid rgba(80,140,200,0.2);margin-bottom:16px}
-  .fenetre-zone{padding:16px 18px;text-align:center}
-  .fenetre-label{font-family:'Jost',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:6px;font-weight:600}
-  .fenetre-desc{font-size:13px;line-height:1.65;font-style:normal}
-  .fenetre-exemples{font-size:12px;margin-top:6px;opacity:0.8}
+  /* Le chemin du papillon */
+  .rail{position:sticky;top:0;z-index:20;width:100%;max-width:560px;background:rgba(255,252,249,0.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:4px 6px 6px}
+  .stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:54px}
+  .ligne,.ligne-pleine{position:absolute;left:10%;top:29px;height:3px;border-radius:3px}
+  .ligne{right:10%;background:rgba(194,131,106,0.18)}
+  .ligne-pleine{width:0;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .6s ease}
+  .papillon{position:absolute;top:2px;left:10%;font-size:19px;line-height:1;transform:translateX(-50%);transition:left .6s ease;animation:battre 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes battre{0%,100%{margin-top:0}50%{margin-top:-3px}}
+  .st{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:23px;font-family:'Jost',sans-serif;font-size:12px;color:var(--pale);position:relative;z-index:1;cursor:pointer}
+  .st:disabled{cursor:default}
+  .st .pt{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35);transition:all .3s}
+  .st.fait .pt{background:var(--terra);border-color:var(--terra)}
+  .st.fait{color:var(--texte)}
+  .st.ici{color:var(--fonce);font-weight:500}
+  .st.ici .pt{box-shadow:0 0 0 4px rgba(194,131,106,0.2)}
+  .tour-l{display:none;text-align:center;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);padding:12px 0 8px}
+  .rail.tour .stations{display:none}
+  .rail.tour .tour-l{display:block}
 
-  /* Émotions primaires/secondaires */
-  .emotion-tab{display:flex;gap:8px;margin-bottom:16px}
-  .tab-btn{flex:1;padding:10px;border:2px solid rgba(80,140,200,0.2);border-radius:12px;background:transparent;cursor:pointer;font-family:'Lora',serif;font-size:14px;color:#405068;transition:all 0.2s;font-style:italic}
-  .tab-btn.active{background:linear-gradient(135deg,#6090c0,#a080c8);color:white;border-color:transparent}
-  .emotion-content{display:none}
-  .emotion-content.active{display:block;animation:fadeUp 0.3s ease}
-  .emotion-card{border-radius:14px;padding:14px 18px;margin-bottom:10px;border:1px solid}
-  .emotion-nom{font-size:17px;color:#1d2d40;margin-bottom:4px}
-  .emotion-def{font-size:13px;line-height:1.65;font-style:normal}
+  main{width:100%;max-width:560px;display:flex;flex-direction:column;flex:1}
+  .slide{min-height:calc(100vh - 186px);min-height:calc(100svh - 186px);display:flex;flex-direction:column;justify-content:center;padding:26px 2px 6px}
+  .corps-slide{flex:1;display:flex;flex-direction:column;justify-content:center}
 
-  /* Sens */
-  .sens-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-  .sens-card{border-radius:14px;padding:14px 16px;border:1px solid;cursor:pointer;transition:all 0.2s}
-  .sens-card:hover{transform:translateY(-2px)}
-  .sens-titre{font-size:14px;color:#1d2d40;margin-bottom:4px}
-  .sens-desc{font-size:12px;line-height:1.6;font-style:normal}
+  /* Apparitions */
+  .a{animation:monte .6s ease both;animation-delay:calc(var(--d,0) * 140ms)}
+  @keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* État selector */
-  .etat-btn{border-radius:16px;padding:14px 18px;width:100%;cursor:pointer;font-family:'Lora',serif;text-align:left;margin-bottom:10px;border:2px solid transparent;display:flex;align-items:center;gap:14px;transition:all 0.2s}
-  .etat-btn.selected{transform:translateX(4px)}
-  .etat-pastille{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;font-size:10px;font-weight:700;color:white;letter-spacing:0.05em}
-  .etat-titre-txt{font-size:17px;color:#1d2d40;margin-bottom:3px}
-  .etat-sous{font-size:12px;line-height:1.5;font-style:normal}
+  /* Textes */
+  .txt{font-size:19px;line-height:1.75;color:var(--texte);margin-bottom:14px}
+  .grand{font-size:clamp(25px,7vw,31px);font-weight:600;color:var(--titre);line-height:1.3;margin:4px 0 16px}
+  .grand.petit{font-size:clamp(22px,6vw,26px)}
+  .grand.fonce{color:var(--fonce)}
+  .sous{font-family:'Jost',sans-serif;font-size:15px;color:var(--doux);line-height:1.55;margin-bottom:12px}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:12px}
+  .citation{font-style:italic;font-size:21px;color:var(--fonce);line-height:1.5;padding:16px 18px;background:rgba(255,255,255,0.75);border-radius:18px;border-left:3px solid var(--terra);margin:6px 0 14px}
+  .doux-box{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:18px;padding:15px 17px;font-size:17.5px;line-height:1.7;color:var(--titre);margin:6px 0 16px}
+  .grosse-q{font-size:clamp(26px,7.4vw,32px);font-weight:600;color:var(--fonce);line-height:1.3;text-align:center;padding:26px 14px;background:white;border-radius:24px;box-shadow:0 12px 36px rgba(194,131,106,0.13);margin:10px 0 8px}
+  .emoji-hero{font-size:46px;text-align:center;margin-bottom:10px;line-height:1}
 
-  /* Outils */
-  .outil-card{border-radius:16px;padding:18px 20px;margin-bottom:12px;border:1px solid;transition:all 0.2s}
-  .outil-badge{font-family:'Jost',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;padding:3px 10px;border-radius:10px;display:inline-block;color:white;margin-bottom:8px}
-  .outil-nom{font-size:17px;color:#1d2d40;margin-bottom:6px}
-  .outil-desc{font-size:13px;line-height:1.7;font-style:normal;color:#405068}
-  .outil-comment{font-size:12px;margin-top:8px;padding:8px 12px;border-radius:8px;line-height:1.6}
+  /* Couverture */
+  .cover{text-align:center}
+  .cov-pap{font-size:54px;line-height:1;margin-bottom:12px;animation:monte .6s ease both}
+  @keyframes flotte{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  .cover h1{font-size:clamp(32px,9vw,42px);font-weight:600;color:var(--titre);line-height:1.15;margin-bottom:10px}
+  .cov-mots{font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--brique);margin-bottom:22px}
+  .cover .txt{max-width:440px;margin:0 auto 8px}
 
-  .recap-box{background:linear-gradient(135deg,#eef4fb,#f0eefa);border-radius:14px;padding:14px 18px;border:1px solid rgba(80,140,200,0.15);margin-bottom:10px}
-  .recap-q{font-size:11px;color:#8098b8;font-family:'Jost',sans-serif;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em}
-  .recap-r{font-size:17px;color:#253050;line-height:1.65;font-style:italic}
-  .suite-box{background:linear-gradient(135deg,#eef4fb,#f0eefa);border-radius:20px;padding:22px;border:1px solid rgba(80,140,200,0.18);text-align:center;margin-top:14px;max-width:560px;width:100%}
-  textarea{width:100%;border:2px solid rgba(80,140,200,0.25);border-radius:14px;padding:14px 16px;font-size:14px;font-family:'Lora',serif;color:#1d2d40;line-height:1.7;outline:none;resize:vertical;background:#f4f8fd}
-  textarea:focus{border-color:#6090c0}
-  .e-q{font-size:17px;color:#1d2d40;line-height:1.65;text-align:center;margin-bottom:12px}
-  .e-intro{font-size:15px;color:#4a6a8a;line-height:1.65;text-align:center;margin-bottom:16px;font-family:'Jost',sans-serif}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  .exemple{font-size:14.5px;line-height:1.6;font-style:italic;text-align:left;background:rgba(255,255,255,0.65);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 10px;opacity:0.92}
+  /* Boutons */
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:14px auto 0;text-align:center;max-width:100%;transition:transform .2s,opacity .2s}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:rgba(194,131,106,0.22);color:#b89a92;box-shadow:none;cursor:not-allowed}
+  .btn.second{background:white;color:var(--brique);border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:16px;padding:12px 24px}
+  .lien{display:block;margin:14px auto 0;background:none;border:none;color:var(--brique);font-family:'Jost',sans-serif;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px 8px}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:16px;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-bottom:6px}
+  .nav .btn{margin:0;min-width:150px}
+  .retour{background:none;border:none;color:var(--doux);font-family:'Jost',sans-serif;font-size:15px;padding:12px 6px;cursor:pointer}
+
+  /* Carte question */
+  .carte-q{background:white;border-radius:24px;padding:24px 20px 18px;box-shadow:0 10px 36px rgba(194,131,106,0.10);border:1px solid rgba(194,131,106,0.15)}
+  .etiquette{display:inline-flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:white;background:linear-gradient(135deg,#b0654a,#a8804a);padding:5px 12px;border-radius:50px;margin-bottom:14px}
+  .question{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px}
+  .exemple{font-size:15.5px;line-height:1.6;font-style:italic;background:rgba(253,248,238,0.95);border-left:2px solid rgba(200,168,112,0.7);border-radius:0 12px 12px 0;padding:9px 13px;margin:2px 0 12px;color:var(--texte)}
+  .exemple span{font-style:normal;font-family:'Jost',sans-serif;font-size:13px;color:var(--brique);margin-right:2px}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:14px;padding:12px 14px;font-size:16.5px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:4px;transition:border-color .2s}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  input.autre{margin-top:4px}
+  .rappel{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);background:var(--champ);border:1.5px dashed rgba(194,131,106,0.45);border-radius:14px;padding:10px 13px;margin-bottom:14px;line-height:1.55}
+  .rappel b{font-family:'Lora',serif;font-style:italic;font-weight:500;color:var(--titre);font-size:15.5px}
+  .situ{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin:0 4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .situ b{font-weight:500;color:var(--texte)}
+  .retour-msg{display:none;font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;animation:monte .4s ease both}
+  .retour-msg.vu{display:block}
+
+  /* Choix */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 15px;font-size:15px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.35;max-width:100%;transition:all .2s}
+  .pill.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white;transform:scale(1.04)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
+  .opt{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 16px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35;transition:all .2s}
+  .opt.sel{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .coche{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:none;border:2px dashed rgba(194,131,106,0.4);border-radius:50px;padding:8px 14px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--brique);cursor:pointer}
+  .coche.sel{background:var(--champ);border-style:solid;border-color:var(--terra)}
+
+  /* Tuiles IRA */
+  .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 22px}
+  .tuile{background:white;border-radius:20px;padding:16px 4px 14px;text-align:center;box-shadow:0 8px 26px rgba(194,131,106,0.12)}
+  .tuile b{display:block;font-size:44px;line-height:1;font-weight:600;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tuile span{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--texte);margin-top:6px}
+
+  /* Elle ira */
+  .elleira{position:relative;text-align:center;padding:20px 0 26px;overflow:hidden}
+  .ei-ira{font-size:64px;font-weight:600;letter-spacing:.08em;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .ei-elle{font-size:clamp(30px,9vw,38px);font-style:italic;color:var(--fonce);margin-top:12px}
+  
+  /* Chapitres */
+  .chap{background:linear-gradient(160deg,#fffaf6,#fbefe8);border:1px solid rgba(194,131,106,0.2);border-radius:30px;padding:48px 22px 42px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(194,131,106,0.13)}
+  .chap::before,.chap::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+  .chap::before{width:230px;height:230px;top:-70px;right:-70px;background:radial-gradient(circle,rgba(200,168,112,0.38),transparent 70%)}
+  .chap::after{width:190px;height:190px;bottom:-70px;left:-60px;background:radial-gradient(circle,rgba(194,131,106,0.22),transparent 70%)}
+  .chap.r::before{background:radial-gradient(circle,rgba(214,150,140,0.4),transparent 70%)}
+  .chap.a::before{background:radial-gradient(circle,rgba(184,90,50,0.28),transparent 70%)}
+  .chap.b::before,.chap.f::before{background:radial-gradient(circle,rgba(160,128,200,0.32),transparent 70%)}
+  .chap .lettre{position:relative;font-size:130px;font-weight:600;line-height:1;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,.9,.3,1.3) both}
+  .chap.a .lettre{background-image:linear-gradient(135deg,#b85a32,#c8a870)}
+  .chap .lettre.emo{color:initial;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:96px}
+  @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+  .chap .mot{position:relative;font-family:'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--fonce);margin-top:10px}
+  .chap .phr{position:relative;font-size:21px;font-style:italic;color:var(--titre);margin-top:18px;line-height:1.45}
+
+  /* Cartes à toucher */
+  .tap{display:block;width:100%;text-align:left;background:white;border:2px solid rgba(194,131,106,0.22);border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+  .tap-t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--titre);line-height:1.35}
+  .tap-t .ic{font-size:22px}
+  .tap-t .plus{margin-left:auto;font-family:'Jost',sans-serif;font-size:22px;color:var(--terra);transition:transform .25s}
+  .tap-c{display:none;font-size:15.5px;line-height:1.65;font-style:italic;color:var(--texte);padding-top:10px}
+  .tap.ouvert{border-color:var(--terra);background:var(--champ)}
+  .tap.ouvert .tap-c{display:block;animation:monte .35s ease both}
+  .tap.ouvert .plus{transform:rotate(45deg)}
+
+  /* Cartes qui se retournent */
+  .flip{display:block;width:100%;border:none;background:none;padding:0;text-align:left;cursor:pointer;perspective:900px;margin-bottom:12px}
+  .flip .face{border-radius:20px;padding:18px 18px;transition:transform .17s ease;transform-origin:center}
+  .flip.anim .face{transform:rotateY(90deg)}
+  .flip.devant .face{background:linear-gradient(135deg,#a85e44,#a07a48);color:white;box-shadow:0 8px 24px rgba(160,100,77,0.25)}
+  .flip.dos .face{background:white;border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.sci.devant .face{background:linear-gradient(135deg,#7f62a8,#a0644d)}
+  .f-emo{font-size:28px;line-height:1;margin-bottom:8px}
+  .f-txt{font-size:19px;font-weight:600;line-height:1.35}
+  .f-hint{font-family:'Jost',sans-serif;font-size:13px;opacity:.92;margin-top:8px}
+  .d-l{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-top:8px}
+  .d-l:first-child{margin-top:0}
+  .d-t{font-size:16.5px;line-height:1.5;color:var(--titre)}
+  .d-t.fort{color:var(--fonce);font-weight:600}
+  .flip.dos p{font-size:16.5px;line-height:1.65;color:var(--titre);margin-bottom:6px}
+  .src{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--brique);margin-bottom:12px}
+  .src:last-child{margin-bottom:0}
+  .compteur{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:4px}
+
+  /* Petit arrêt */
+  .note{position:relative;background:#fffdf7;border-radius:6px 22px 22px 22px;padding:28px 20px 18px;box-shadow:0 12px 34px rgba(160,120,70,0.14);border:1px solid rgba(200,168,112,0.3);transform:rotate(-.6deg)}
+  .scotch{position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,168,112,0.45);border-radius:3px}
+  .note-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .note textarea{background:white}
+
+  /* Ressentir */
+  .ressens{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding-left:4px}
+  .ressens span{font-size:19px;font-style:italic;color:var(--titre);line-height:1.5}
+  .kit{display:flex;gap:14px;align-items:center;background:white;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-size:17.5px;line-height:1.6;color:var(--titre);margin:6px 0 12px}
+  .kit>span{font-size:34px;line-height:1}
+  .fenetre{border-radius:22px;overflow:hidden;margin:4px 0 16px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-family:'Jost',sans-serif;font-size:15px}
+  .zf{padding:13px 16px;display:flex;align-items:center;gap:8px;color:var(--titre)}
+  .zf.haut{background:#f7dcd3}
+  .zf.milieu{background:#eef3e6;padding:22px 16px;font-size:16.5px;font-weight:500;position:relative}
+  .zf.bas{background:#e6e3f3}
+  .souffle-wrap{position:relative;height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .souffle{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3cdb9,#b0654a);box-shadow:0 0 0 14px rgba(194,131,106,0.12);animation:souffle 10s ease-in-out infinite}
+  @keyframes souffle{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+  .souffle-mots{position:absolute;inset:0;display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:white;pointer-events:none}
+  .souffle-mots span{grid-area:1/1}
+  .m-in{animation:min 10s infinite}
+  .m-out{animation:mout 10s infinite}
+  @keyframes min{0%,37%{opacity:1}42%,100%{opacity:0}}
+  @keyframes mout{0%,37%{opacity:0}42%,95%{opacity:1}100%{opacity:0}}
+  .ancrage{font-size:16.5px;line-height:1.65;color:var(--titre);text-align:center;margin-bottom:6px}
+
+  /* Corps */
+  .corps{display:block;width:100%;max-width:190px;margin:4px auto 8px}
+  .zone{cursor:pointer;outline:none}
+  .zone .hit{fill:transparent}
+  .zone .pt{fill:white;stroke:var(--terra);stroke-width:2.5;transition:all .25s}
+  .zone .halo{fill:var(--terra);opacity:0;transform-box:fill-box;transform-origin:center}
+  .zone.sel .pt{fill:var(--fonce);stroke:var(--fonce)}
+  .zone.sel .halo{animation:halo 1.8s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.3);opacity:0}}
+
+  /* Agir */
+  .chemins{background:white;border-radius:22px;padding:16px 16px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);margin:4px 0 16px}
+  .ch-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+  .nd{background:var(--champ);border:1.5px solid rgba(194,131,106,0.3);border-radius:50px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--titre)}
+  .nd.chaud{background:#f7dcd3;border-color:#e6a995}
+  .nd.choix{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .fl{color:var(--terra);font-size:15px}
+  .ch-note{font-size:15px;font-style:italic;color:var(--doux);margin-bottom:14px}
+  .puces{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+  .puces span{background:white;border-radius:16px;padding:12px 15px;font-size:16.5px;color:var(--titre);box-shadow:0 5px 16px rgba(194,131,106,0.10);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .puces span::before{content:'🚩';font-size:15px;line-height:1.5}
+  .puces span.sans::before{content:'•';color:var(--terra);font-size:18px;line-height:1.3}
+  .temps{display:flex;gap:14px;align-items:flex-start;background:white;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:10px;font-size:17px;line-height:1.6;color:var(--texte)}
+  .temps b{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:18px}
+  .temps strong{color:var(--titre)}
+
+  /* Boucle */
+  .oignon{position:relative;width:200px;height:200px;margin:4px auto 22px}
+  .oignon i{position:absolute;border-radius:50%;background:rgba(232,190,168,0.32);border:2px solid rgba(194,131,106,0.4);inset:calc((5 - var(--n)) * 20px);animation:pele 7.5s ease-in-out infinite;animation-delay:calc((5 - var(--n)) * 0.9s)}
+  @keyframes pele{0%,8%{opacity:1;transform:scale(1)}18%{opacity:0;transform:scale(1.12)}62%{opacity:0;transform:scale(1)}74%,100%{opacity:1}}
+  .oignon b{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-weight:500;font-size:16px;color:var(--fonce)}
+  .oignon.mini{width:130px;height:130px}
+  .oignon.mini i{inset:calc((5 - var(--n)) * 13px)}
+  .piste{background:white;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:12px}
+  .piste-t{font-size:18px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .piste p{font-size:16.5px;line-height:1.65;color:var(--texte)}
+  .reponse-role{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.6;color:var(--titre);animation:monte .4s ease both}
+  .reponse-role b{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);font-weight:500;margin-bottom:4px}
+
+  /* Échelle */
+  .echelle{text-align:center;margin:6px 0 4px}
+  .echelle .num{font-size:66px;font-weight:600;color:var(--fonce);line-height:1}
+  .echelle .mot{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--doux);margin-top:6px;min-height:22px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);outline:none;margin:24px 0 8px;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range].vierge::-webkit-slider-thumb{border-color:#d9b5a5}
+  input[type=range].vierge::-moz-range-thumb{border-color:#d9b5a5}
+  .ech-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale)}
+  .cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;animation:monte .4s ease both}
+  .bulle{background:var(--champ);border:2px solid rgba(194,131,106,0.3);border-radius:20px;padding:10px 16px;text-align:center;min-width:104px}
+  .bulle span{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+  .bulle b{font-size:34px;color:var(--titre)}
+  .bulle.now{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent}
+  .bulle.now span,.bulle.now b{color:white}
+  .fleche{font-size:24px;color:var(--terra)}
+  .cmp-msg{font-size:16.5px;line-height:1.6;color:var(--titre);text-align:center}
+
+  /* Fin */
+  .fin-intro{text-align:center;margin-bottom:18px}
+  .sources{font-family:'Jost',sans-serif;font-size:12px;line-height:1.6;color:var(--pale);margin-top:26px;padding-top:14px;border-top:1px solid rgba(194,131,106,0.18)}
+  .sources b{font-weight:500;color:var(--doux)}
+
+  /* Thème mis de côté */
+  .pause-l{margin-top:18px}
+  .pause-box{background:white;border-radius:20px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);max-width:440px;margin:14px auto 0;text-align:center}
+  .pause-emo{font-size:30px;line-height:1;margin-bottom:8px}
+  .pause-box p{font-size:17px;line-height:1.65;color:var(--titre);margin-bottom:8px}
+  .pause-msg{font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:16px;padding:13px 15px;max-width:440px;margin:14px auto 4px;text-align:center;animation:monte .4s ease both}
+
+  /* Thématique 8 · Ta voix intérieure */
+  .exemple span{display:block;margin-bottom:3px}
+  .exemple p{margin:0 0 7px}
+  .exemple p:last-child{margin-bottom:0}
+  .plus-ex{margin:-4px auto 12px;font-size:14px}
+  .mini-l{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin:8px 0 6px}
+  .gains{display:flex;flex-direction:column;gap:9px;margin:4px 0 14px}
+  .gain{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .gain b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:14px;color:var(--brique);margin-bottom:2px}
+  .vie .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vie .pill{border-radius:16px;text-align:left;padding:11px 12px;font-size:14.5px;min-height:54px}
+  .carte-q .pills{margin-bottom:12px}
+  .carte-q .hint{margin-top:10px}
+  .rl{margin-top:10px}
+  .doux-box.suite b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fin-intro{text-align:center}
+  .ma-vie{text-align:center;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);margin-top:6px;line-height:1.5}
+  .ma-vie b{display:block;font-weight:400;font-size:14.5px;color:var(--doux)}
+  .ma-vie .lien{margin:2px auto 0;font-size:13.5px}
+  .cinq{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
+  .cinq div{display:flex;gap:12px;align-items:center;background:white;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .cinq b{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-family:'Jost',sans-serif;font-weight:500;font-size:15px}
+  .cinq span{font-size:17px;font-weight:600;line-height:1.35;color:var(--titre)}
+  .cinq small{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;color:var(--doux)}
+  .note-s{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);line-height:1.55;margin:4px 0 0}
+  .cmp-zone .cmp{animation:none}
+  .cmp-zone .bulle{min-width:118px;padding:11px 10px}
+  .cmp-zone .bulle b{font-size:17px;line-height:1.3;font-weight:600}
+  .corps-ech .num{display:none}
+  .corps-ech .mot{font-family:'Lora',serif;font-size:23px;font-style:italic;font-weight:600;color:var(--brique);margin:10px 0 16px;min-height:32px}
+  .prep span{font-weight:400;font-size:16px;line-height:1.45}
+  .prep strong{font-weight:600;color:var(--titre)}
+  .cinq.prep div{align-items:flex-start}
+  .trois-r{margin:6px 0 14px;display:flex;flex-direction:column;gap:9px}
+  .trois-r p{background:white;border-radius:16px;padding:13px 16px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:18.5px;line-height:1.4;color:var(--brique);text-align:center;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .bases .pills{display:flex;flex-direction:column;gap:8px}
+  .bases .pill{border-radius:16px;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4}
+  .doux-box .src{margin-top:8px}
+  .zone-c{margin-top:14px;font-size:15.5px}
+  .scan-r{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .scan-r span{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);background:rgba(194,131,106,.10);border-radius:50px;padding:5px 11px}
+  .soins{display:flex;flex-direction:column;gap:12px;margin:4px 0 6px}
+  .soin{background:var(--champ);border:1px solid rgba(194,131,106,.2);border-radius:18px;padding:12px 14px}
+  .soin .pill{font-size:15.5px;font-weight:500;text-align:left}
+  .soin p{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--texte);margin:8px 0 0}
+  .soin p.soin-c{font-size:13.5px;color:var(--doux);font-style:italic}
+  .fchemin{background:white;border-radius:18px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px}
+  .fch-l{margin-bottom:12px}
+  .fch-n{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);line-height:1.35}
+  .fch-n b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(194,131,106,.16);color:var(--brique);font-weight:500;font-size:12px;margin-right:7px}
+  .fch-t{position:relative;height:6px;border-radius:6px;background:rgba(194,131,106,.18);margin:9px 8px 6px}
+  .fch-t i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);box-shadow:0 2px 6px rgba(160,100,77,.35)}
+  .fch-m{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:15.5px;color:var(--brique)}
+  .fchemin .ech-l{margin-top:2px;gap:10px}
+  .fchemin .ech-l span:last-child{text-align:right}
+  .realises{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
+  .rea{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10);overflow-wrap:anywhere}
+  .rea small,.gestes .opt small{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .gestes .opt{font-size:15.5px;overflow-wrap:anywhere}
+  .gestes .opt.sel small{color:rgba(255,255,255,.85)}
+  .gestes{margin-bottom:12px}
+  .mini-b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .mini-b.bas{margin-top:10px}
+  .roue{display:flex;flex-direction:column;gap:12px;margin:6px 0 8px}
+  .roue-n{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--titre);margin-bottom:6px}
+  .roue .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
+  .roue .opt{padding:10px 0;text-align:center;min-height:44px;border-radius:14px;font-size:16px}
+  .barres{background:white;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px;display:flex;flex-direction:column;gap:11px}
+  .ba-n{display:flex;justify-content:space-between;gap:10px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--titre)}
+  .ba-n b{font-weight:400;color:var(--doux);font-size:13.5px;white-space:nowrap}
+  .ba-t{height:8px;border-radius:8px;background:rgba(194,131,106,.16);margin-top:5px;overflow:hidden}
+  .ba-t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c2836a,#a8804a)}
+  .mon-geste{display:block;margin-top:8px;font-style:italic;color:var(--brique);overflow-wrap:anywhere}
+  .flip.ph .ph-p{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.5;color:var(--brique);margin-bottom:8px}
+  .flip.ph .ph-w{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--doux);margin:0}
+  .flip.ph .ph-w.fort{font-size:16px;color:var(--texte)}
+  .flip.ph .ph-w.avant{font-style:italic;margin-bottom:10px;opacity:.85}
+  .flip.pens.devant .face{background:white;color:var(--texte);border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.pens.devant .ph-p{margin-bottom:4px}
+  .flip.pens.dos .face{background:linear-gradient(135deg,rgba(194,131,106,.13),rgba(168,128,74,.13));border:2px solid rgba(194,131,106,0.35)}
+  .f-hint.sombre{color:var(--doux);opacity:1}
+  .voix-e{font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8483a;margin-bottom:6px}
+  .voix-e.vert{color:#4c7a52}
+  .ma-phrase{background:white;border-left:4px solid var(--brique);border-radius:0 16px 16px 0;padding:11px 14px;margin:2px 0 14px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.5;color:var(--titre);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .ma-phrase small,.aa-l small,.doux-l small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .avant-apres{margin:6px 0 12px}
+  .aa-l{background:white;border-radius:16px;padding:12px 14px;font-family:'Lora',serif;font-style:italic;font-size:16.5px;line-height:1.5;color:var(--doux);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .aa-l.apres{color:var(--titre);font-weight:600;border:2px solid rgba(194,131,106,0.45)}
+  .aa-f{text-align:center;font-size:20px;color:var(--brique);line-height:1;margin:6px 0}
+  .douxs{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+  .doux-l .pill{display:block;width:100%;text-align:left;font-family:'Lora',serif;font-style:italic;font-size:16px;line-height:1.5;padding:12px 14px;border-radius:16px;white-space:normal}
+  @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
+
+  /* ----- Pratique minutée et cartes ----- */
+  .mouvs{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .pill.mv{display:block;width:100%;text-align:left;border-radius:16px;padding:11px 14px;white-space:normal;line-height:1.35}
+  .pill.mv b{display:block;font-weight:600}
+  .pill.mv span{display:block;font-size:13.5px;opacity:.85;margin-top:2px;font-weight:400}
+  .minute{margin:16px 0 6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.75);border:1.5px dashed rgba(160,100,77,.4);text-align:center}
+  .min-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+  .min-geste{font-size:19px;line-height:1.35;font-weight:600;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .min-intro{font-size:15px;line-height:1.45;margin-bottom:10px}
+  .gestes-min{display:grid;gap:8px;text-align:left;margin-bottom:14px}
+  .gm{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px 6px 6px;border:1px solid rgba(160,100,77,.18)}
+  .gm svg{flex:none}
+  .gm span{font-size:15px;line-height:1.35}
+  .gst .g-bras,.gst .g-tete,.gst .g-corps{transform-box:fill-box}
+  .gst.g0 .g-bras{animation:g-epaule 1.8s ease-in-out infinite}
+  @keyframes g-epaule{0%,100%{transform:translate(0,0)}30%{transform:translate(0,-5px)}60%{transform:translate(0,-5px) rotate(4deg)}}
+  .gst.g1 .g-bg{transform-origin:100% 0;animation:g-leve-g 3s ease-in-out infinite}
+  .gst.g1 .g-bd{transform-origin:0 0;animation:g-leve-d 3s ease-in-out infinite}
+  .gst.g1 .g-corps{transform-origin:50% 100%;animation:g-grandit 3s ease-in-out infinite}
+  @keyframes g-leve-g{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(142deg)}}
+  @keyframes g-leve-d{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(-142deg)}}
+  @keyframes g-grandit{0%,12%,100%{transform:scaleY(1)}45%,80%{transform:scaleY(1.05)}}
+  .gst.g2 .g-tete{transform-origin:50% 100%;animation:g-tete 3.6s ease-in-out infinite}
+  @keyframes g-tete{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+  .gst.g3 .g-bg{transform-origin:100% 0;animation:g-secoue .16s linear infinite alternate}
+  .gst.g3 .g-bd{transform-origin:0 0;animation:g-secoue .16s linear infinite alternate-reverse}
+  .gst.g3 .g-corps{animation:g-vibre .12s linear infinite alternate}
+  @keyframes g-secoue{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+  @keyframes g-vibre{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+  .autres-b{display:block;margin:2px auto 8px}
+  .autres-etats .mini-l{margin-top:12px}
+  .min-barre{height:10px;border-radius:10px;background:rgba(160,100,77,.15);overflow:hidden;margin:12px 0 4px}
+  .min-barre i{display:block;height:100%;width:0;border-radius:10px;background:#ffc364;transition:width .2s linear}
+  .min-fait{font-size:16.5px;line-height:1.45;margin-bottom:4px}
+  .etats .opt small{display:block;font-size:13.5px;opacity:.85;margin-top:3px;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.35}
+
+  .min-geste.court{min-height:76px;font-size:18px}
+
+  /* ----- la carte des relations ----- */
+  .zone-r{background:#fff;border:1px solid rgba(160,100,77,.18);border-radius:18px;padding:12px 14px;margin-top:10px;text-align:left}
+  .zr-t{font-family:'Lora',serif;font-size:17px;font-weight:600;color:#3d2e45}
+  .zr-s{font-size:13.5px;line-height:1.4;color:#8a7090;margin:2px 0 8px}
+  .zr-l{display:flex;flex-wrap:wrap;gap:6px}
+  .zr-l:empty{display:none}
+  .zr-n{font-family:'Jost',sans-serif;font-size:14.5px;font-weight:500;color:#3d2e45;background:#fbf3ec;border:1px solid rgba(160,100,77,.3);border-radius:50px;padding:6px 10px 6px 13px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+  .zr-n span{color:#a0644d;font-weight:600;margin-left:4px}
+  .zr-a{display:flex;gap:8px;margin-top:8px}
+  .zr-in{flex:1;min-width:0;font-family:'Jost',sans-serif;font-size:16px;color:#3d2e45;border:1.5px solid rgba(160,100,77,.3);border-radius:12px;padding:9px 12px;background:#fdf6f0}
+  .zr-b{flex:none;font-family:'Jost',sans-serif;font-size:14.5px;font-weight:600;color:#fff;background:#a0644d;border:none;border-radius:12px;padding:9px 14px;cursor:pointer}
+  /* Thématique 12 · La régulation émotionnelle, en trois parties */
+  .trois-p{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 0 12px;font-family:'Jost',sans-serif;font-size:12.5px}
+  .trois-p span{padding:4px 10px;border-radius:99px;background:white;color:var(--pale);border:1px solid rgba(194,131,106,0.22)}
+  .trois-p span.fait{color:var(--doux)}
+  .trois-p span.ici{background:var(--brique);color:white;border-color:var(--brique)}
+  .gain.ici{border:2px solid rgba(194,131,106,0.45)}
+  .vague{display:block;width:100%;max-width:340px;height:auto;margin:2px auto 14px}
+  .vague text{font-family:'Jost',sans-serif;font-size:11.5px;fill:#8a7090}
+  .flips2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .flips2 .flip{height:100%}
+  .flips2 .flip .f-txt{font-size:15.5px}
+  .flip.ph .ph-w.geste{margin-top:10px}
+  @media (max-width:350px){.flips2{grid-template-columns:1fr}}
+  .boite{margin:0 0 16px}
+  .boite-t{font-family:'Jost',sans-serif;font-weight:500;font-size:15.5px;color:var(--titre);margin-bottom:2px}
+  .boite-i{font-size:16px;color:var(--doux);font-style:italic;margin-bottom:8px}
+  .outil{background:white;border-radius:16px;padding:12px 15px;margin:0 0 9px;box-shadow:0 6px 18px rgba(194,131,106,0.10);text-align:left}
+  .outil b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:15px;color:var(--brique);margin-bottom:3px}
+  .outil p{font-size:16.5px;line-height:1.5;color:var(--texte);margin:0}
+  .outil span{display:block;font-family:'Jost',sans-serif;font-size:13.5px;line-height:1.5;color:var(--doux);margin-top:6px}
+  #autres-etats{margin-top:12px}
+  .resp12{text-align:center;margin:8px 0 4px}
+  .sf-rond{width:150px;height:150px;border-radius:50%;margin:10px auto 12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fdf1e8,#e9cdbd);box-shadow:0 10px 30px rgba(194,131,106,0.25);transform:scale(.62);transition:transform 4s ease-in-out}
+  .sf-rond.grand{transform:scale(1)}
+  .resp12.fait .sf-rond{transform:scale(.8);background:radial-gradient(circle at 35% 30%,#f3f8ef,#cfe0c4)}
+  .sf-mot{font-family:'Jost',sans-serif;font-weight:500;font-size:19px;color:var(--titre)}
+  .sf-cpt{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);margin-bottom:10px;min-height:22px}
+  .resp12 .btn.second{margin-top:2px}
+  .onglets{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 14px}
+  .onglet{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 13px;font-size:14.5px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.3;transition:all .2s}
+  .onglet.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white}
+  .petit-note{font-size:15px;color:var(--doux);text-align:center;margin-top:2px}
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
+
+  @media (prefers-reduced-motion:reduce){
+    .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
+    .vol{display:none}
+  }
+</style>
+<style id="css-ticket">
+  .tk-board{margin:4px auto 14px;max-width:320px}.tk-board img{display:block;width:100%;height:auto}
+  .ticket{background:white;border-radius:22px;box-shadow:0 12px 40px rgba(194,131,106,0.14);border:1px solid rgba(194,131,106,0.2);overflow:hidden;max-width:560px;margin:0 auto;color:#5d4868;font-family:'Lora',serif;text-align:left}
+  .tk-top{background:linear-gradient(135deg,#9e5a40,#8f6a3c);color:white;padding:22px 20px 18px;text-align:center}
+  .tk-sur{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .tk-titre{font-size:32px;font-weight:600;margin-top:6px;line-height:1.1}
+  .tk-date{font-family:'Jost',sans-serif;font-size:13px;margin-top:6px}
+  .tk-sec{padding:16px 20px 6px;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sec:first-of-type{border-top:none}
+  .tk-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#3d2e45;margin-bottom:12px}
+  .tk-h b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:16px;flex-shrink:0}
+  .tk-l{margin-bottom:12px}
+  .tk-k{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a0644d;margin-bottom:2px}
+  .tk-v{font-size:16.5px;line-height:1.55;color:#3d2e45}
+  .tk-phrase{padding:22px 20px 8px;text-align:center;font-size:21px;font-weight:600;font-style:italic;color:#b85a32;background:#fdf3ec;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
-<header>
-  <div class="surtitre">L'Effet Papillon</div>
-  <h1>Sortir du pilote automatique</h1>
-  <div class="sep"></div>
-</header>
 
-<!-- INTRO -->
-<div class="phase active" id="phase-intro">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🌊</span>
-    <div class="label">Jour 12 · La régulation émotionnelle</div>
-    <h2>Les émotions ne sont pas le problème, c'est de ne pas savoir quoi en faire</h2>
-    <p>Réguler ses émotions ne signifie pas les supprimer, les contrôler ou faire comme si elles n'étaient pas là. Ça signifie apprendre à les traverser sans en être submergée, et sans blesser ce qui compte pour toi.</p>
-    <p class="small" style="margin-bottom:20px;">Aujourd'hui on regarde ce qui se passe vraiment dans le cerveau quand une émotion monte, comment une émotion peut en cacher une autre, comment la reconnaître dans le corps, et surtout les outils qui marchent pour de vrai.</p>
-    <div id="preview-container" style="text-align:left;margin:18px 0;"></div>
-    <button class="btn" onclick="showPhase('theorie')">Commencer 🌊</button>
-    <p class="hint">Théorie · Émotions primaires & secondaires · Sens · État · Boîte à outils · ~25 min</p>
+<div class="rail" id="rail">
+  <div class="stations" id="stations">
+    <div class="ligne"></div><div class="ligne-pleine" id="plein"></div>
+    <div class="papillon" id="pap">🦋</div>
+    <button class="st" data-st="0"><span class="pt"></span>Toi</button>
+    <button class="st" data-st="1"><span class="pt"></span>Fenêtre</button>
+    <button class="st" data-st="2"><span class="pt"></span>Vague</button>
+    <button class="st" data-st="3"><span class="pt"></span>Appuis</button>
   </div>
 </div>
 
-<!-- THÉORIE -->
-<div class="phase" id="phase-theorie">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="t-label">Théorie · 1/3</span>
-      <span id="t-titre-small"></span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="t-progress" style="width:33%"></div></div>
+<main>
+  <div id="scene"></div>
+  <div class="nav" id="nav">
+    <button class="retour" id="btnRetour">← Retour</button>
+    <button class="btn" id="btnSuivant">Continuer</button>
   </div>
-  <div class="card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-      <span id="t-emoji" style="font-size:32px;"></span>
-      <h3 id="t-titre" style="margin-bottom:0;"></h3>
-    </div>
-    <div id="t-contenu"></div>
-    <div id="t-source" class="source-cite"></div>
-    <button class="btn" onclick="nextTheorie()">Continuer →</button>
-  </div>
-</div>
+</main>
 
-<!-- ÉMOTIONS PRIMAIRES / SECONDAIRES -->
-<div class="phase" id="phase-emotions">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🔬</span>
-    <h2>Émotions primaires et émotions secondaires</h2>
-    <p style="text-align:center;margin-bottom:6px;">C'est une distinction fondamentale, et souvent la clé pour comprendre pourquoi on réagit de façon disproportionnée dans certaines situations.</p>
-    <p class="small" style="text-align:center;margin-bottom:18px;">Explore les deux catégories en cliquant sur les onglets.</p>
-
-    <div class="emotion-tab">
-      <button class="tab-btn active" onclick="switchTab('primaires')">Émotions primaires</button>
-      <button class="tab-btn" onclick="switchTab('secondaires')">Émotions secondaires</button>
-    </div>
-
-    <div class="emotion-content active" id="tab-primaires">
-      <div class="hl" style="margin-bottom:14px;">
-        Les émotions primaires sont <strong>immédiates, instinctives, universelles</strong>. Elles surgissent directement en réponse à un événement, avant même que le cerveau conscient ait le temps d'analyser. Elles sont biologiques, communes à toutes les cultures humaines.
-      </div>
-      <div class="emotion-card" style="background:#fde8e6;border-color:rgba(232,133,122,0.3);">
-        <div class="emotion-nom" style="color:#c04030;">Peur</div>
-        <div class="emotion-def" style="color:#804040;">Réponse immédiate à une menace perçue, réelle ou anticipée. Active le système nerveux sympathique. Message : "Quelque chose me menace, je dois me protéger."</div>
-      </div>
-      <div class="emotion-card" style="background:#fdf3e6;border-color:rgba(232,168,92,0.3);">
-        <div class="emotion-nom" style="color:#c07020;">Colère</div>
-        <div class="emotion-def" style="color:#805020;">Réponse à une injustice, une limite franchie, une frustration. Message : "Quelque chose n'est pas juste. J'ai besoin de me défendre ou de changer quelque chose."</div>
-      </div>
-      <div class="emotion-card" style="background:#eef4fb;border-color:rgba(100,150,200,0.3);">
-        <div class="emotion-nom" style="color:#304070;">Tristesse</div>
-        <div class="emotion-def" style="color:#506080;">Réponse à une perte, d'une personne, d'un espoir, d'une version de soi. Message : "J'ai perdu quelque chose d'important. J'ai besoin de temps pour intégrer."</div>
-      </div>
-      <div class="emotion-card" style="background:#fdf8ee;border-color:rgba(200,168,112,0.3);">
-        <div class="emotion-nom" style="color:#806020;">Joie</div>
-        <div class="emotion-def" style="color:#706040;">Réponse à quelque chose de bon, de beau, de satisfaisant. Message : "Ceci est précieux. Savoure-le."</div>
-      </div>
-      <div class="emotion-card" style="background:#f0eefa;border-color:rgba(160,128,200,0.3);">
-        <div class="emotion-nom" style="color:#604090;">Dégoût</div>
-        <div class="emotion-def" style="color:#806090;">Réponse à quelque chose qui transgresse nos valeurs ou nous semble nocif. Message : "Ceci n'est pas bon pour moi. Je dois m'en éloigner."</div>
-      </div>
-      <div class="emotion-card" style="background:#eaf5f0;border-color:rgba(128,200,168,0.3);">
-        <div class="emotion-nom" style="color:#306050;">Surprise</div>
-        <div class="emotion-def" style="color:#508070;">Réponse à l'inattendu, peut être positive ou négative. Message : "Quelque chose d'imprévu se passe. Je dois réévaluer."</div>
-      </div>
-    </div>
-
-    <div class="emotion-content" id="tab-secondaires">
-      <div class="hl violet" style="margin-bottom:14px;">
-        Les émotions secondaires sont des <strong>émotions sur les émotions</strong>. Elles apparaissent en réponse à une émotion primaire, souvent parce qu'on a appris que cette première émotion était "inacceptable", dangereuse ou honteuse. C'est là que la régulation devient complexe.
-      </div>
-      <div class="hl rouge" style="margin-bottom:14px;">
-        <strong>Exemple concret :</strong> Tu ressens de la tristesse (primaire). Puis tu ressens de la honte d'être triste (secondaire). Puis de la colère contre toi-même d'avoir honte (tertiaire). Tu ne sais plus ce que tu ressens vraiment, et tu es épuisée.<br><br>
-        C'est pourquoi nommer l'émotion primaire en premier est si important : c'est là que se trouve le vrai message.
-      </div>
-      <div class="emotion-card" style="background:#fde8e6;border-color:rgba(232,133,122,0.3);">
-        <div class="emotion-nom" style="color:#c04030;">Honte d'être en colère</div>
-        <div class="emotion-def" style="color:#804040;">Très fréquent chez les femmes, on a appris que la colère féminine est "laide" ou "inappropriée". On refoule la colère et on ressent de la honte à la place.</div>
-      </div>
-      <div class="emotion-card" style="background:#f0eefa;border-color:rgba(160,128,200,0.3);">
-        <div class="emotion-nom" style="color:#604090;">Culpabilité d'être triste</div>
-        <div class="emotion-def" style="color:#806090;">"Je n'ai pas le droit d'être triste, d'autres ont des vrais problèmes." La tristesse primaire est niée et remplacée par de la culpabilité : une émotion secondaire qui bloque le traitement de la vraie douleur.</div>
-      </div>
-      <div class="emotion-card" style="background:#fdf3e6;border-color:rgba(232,168,92,0.3);">
-        <div class="emotion-nom" style="color:#c07020;">Anxiété sur la joie</div>
-        <div class="emotion-def" style="color:#805020;">"Quand les choses vont bien, c'est que quelque chose de mauvais va arriver." La joie primaire déclenche de l'anxiété secondaire, souvent chez des personnes ayant vécu des traumatismes ou des pertes répétées.</div>
-      </div>
-      <div class="emotion-card" style="background:#eef4fb;border-color:rgba(100,150,200,0.3);">
-        <div class="emotion-nom" style="color:#304070;">Colère contre soi d'avoir peur</div>
-        <div class="emotion-def" style="color:#506080;">"Je suis ridicule d'avoir peur de ça." La peur primaire est jugée et remplacée par de l'auto-critique : ce qui empêche de prendre soin de la vraie vulnérabilité.</div>
-      </div>
-      <div class="hl vert" style="margin-top:8px;">
-        <strong>La clé :</strong> quand tu remarques une émotion intense ou confuse, demande-toi, "Quelle est l'émotion primaire en dessous ? Qu'est-ce que je ressentais avant de commencer à me juger pour ce que je ressentais ?"
-      </div>
-    </div>
-
-    <button class="btn" onclick="showPhase('sens')">Reconnaître ses émotions par le corps →</button>
-  </div>
-</div>
-
-<!-- PAR LES SENS -->
-<div class="phase" id="phase-sens">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🫀</span>
-    <h2>Reconnaître ses émotions par les sens</h2>
-    <p style="text-align:center;margin-bottom:6px;">Avant de pouvoir réguler une émotion, il faut la reconnaître. Et le corps parle souvent avant le mental.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">Explore chaque sens, comment l'émotion s'y manifeste et comment l'utiliser pour réguler.</p>
-
-    <div class="sens-grid">
-      <div class="sens-card" style="background:#fdf8f0;border-color:rgba(200,168,112,0.3);" onclick="toggleSens(this)">
-        <div class="sens-titre" style="color:#806030;">Vue</div>
-        <div class="sens-desc" style="color:#907050;">Clique pour explorer</div>
-        <div class="sens-detail" style="display:none;margin-top:8px;font-size:12px;color:#907050;line-height:1.65;">
-          <strong>Signal :</strong> Regard qui se fige, vision tunnel, larmes qui montent, regard fuyant.<br><br>
-          <strong>Outil :</strong> La technique du "5-4-3-2-1", nommer 5 choses que tu vois autour de toi. Ancre le cerveau dans le présent et interrompt la spirale de pensées.
-        </div>
-      </div>
-      <div class="sens-card" style="background:#f0f8f4;border-color:rgba(128,200,168,0.3);" onclick="toggleSens(this)">
-        <div class="sens-titre" style="color:#306050;">Ouïe</div>
-        <div class="sens-desc" style="color:#508070;">Clique pour explorer</div>
-        <div class="sens-detail" style="display:none;margin-top:8px;font-size:12px;color:#508070;line-height:1.65;">
-          <strong>Signal :</strong> Hypersensibilité aux sons, oreilles qui bourdonnent, voix qui tremble, silence intérieur ou au contraire pensées bruyantes.<br><br>
-          <strong>Outil :</strong> Musique consciente, choisir une chanson et écouter uniquement les instruments, pas les paroles. Ou hum-mer doucement : les vibrations stimulent le nerf vague.
-        </div>
-      </div>
-      <div class="sens-card" style="background:#f0eefa;border-color:rgba(160,128,200,0.3);" onclick="toggleSens(this)">
-        <div class="sens-titre" style="color:#504090;">Toucher</div>
-        <div class="sens-desc" style="color:#706090;">Clique pour explorer</div>
-        <div class="sens-detail" style="display:none;margin-top:8px;font-size:12px;color:#706090;line-height:1.65;">
-          <strong>Signal :</strong> Tensions dans les épaules, la mâchoire, le ventre. Besoin de se recroqueviller ou au contraire de bouger.<br><br>
-          <strong>Outil :</strong> Poser une main sur le cœur et une sur le ventre. Sentir sa propre chaleur. Le toucher auto-compassionnel libère de l'ocytocine et active le nerf vague.
-        </div>
-      </div>
-      <div class="sens-card" style="background:#fde8e6;border-color:rgba(232,133,122,0.3);" onclick="toggleSens(this)">
-        <div class="sens-titre" style="color:#803030;">Odorat</div>
-        <div class="sens-desc" style="color:#904040;">Clique pour explorer</div>
-        <div class="sens-detail" style="display:none;margin-top:8px;font-size:12px;color:#904040;line-height:1.65;">
-          <strong>Signal :</strong> L'odorat est directement relié au système limbique, centre des émotions. Certaines odeurs déclenchent des émotions intenses presque instantanément.<br><br>
-          <strong>Outil :</strong> Sentir quelque chose que tu associes à la sécurité ou à la douceur : une crème, un parfum, une tisane. Active immédiatement le système parasympathique.
-        </div>
-      </div>
-      <div class="sens-card" style="background:#eef4fb;border-color:rgba(100,150,200,0.3);" onclick="toggleSens(this)" style="grid-column:span 2;">
-        <div class="sens-titre" style="color:#304070;">Goût & Bouche</div>
-        <div class="sens-desc" style="color:#506080;">Clique pour explorer</div>
-        <div class="sens-detail" style="display:none;margin-top:8px;font-size:12px;color:#506080;line-height:1.65;">
-          <strong>Signal :</strong> Gorge sèche, goût amer, envies alimentaires compulsives lors des états émotionnels intenses : le corps cherche à se réguler par la bouche.<br><br>
-          <strong>Outil :</strong> Boire de l'eau froide lentement (active le nerf vague), sucer un glaçon, ou mâcher lentement quelque chose : le mouvement de mastication a un effet régulateur documenté.
-        </div>
-      </div>
-      <div class="sens-card" style="background:#fdf3e6;border-color:rgba(232,168,92,0.3);" onclick="toggleSens(this)" style="grid-column:span 2;">
-        <div class="sens-titre" style="color:#805020;">Proprioception : le sens du corps dans l'espace</div>
-        <div class="sens-desc" style="color:#906030;">Clique pour explorer</div>
-        <div class="sens-detail" style="display:none;margin-top:8px;font-size:12px;color:#906030;line-height:1.65;">
-          <strong>Signal :</strong> Se sentir déconnectée de son corps, "hors de soi", ou au contraire trop dans sa tête. Mauvaise coordination, gaucherie inhabituelle lors des états de stress.<br><br>
-          <strong>Outil :</strong> Appuyer fermement les pieds au sol. Se frotter les mains. Presser les paumes l'une contre l'autre. Ces gestes de "grounding" ramènent la conscience dans le corps, essentiel en cas de dissociation légère ou de freeze.
-        </div>
-      </div>
-    </div>
-
-    <button class="btn" onclick="showPhase('etat')">Identifier mon état et mes outils →</button>
-  </div>
-</div>
-
-<!-- ÉTAT + OUTILS -->
-<div class="phase" id="phase-etat">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🧰</span>
-    <h2>Ma boîte à outils de régulation</h2>
-    <p style="text-align:center;margin-bottom:6px;">Choisis l'état qui te ressemble le plus en ce moment. Tu recevras les outils les plus adaptés à ce dont ton système nerveux a besoin.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">Les outils ne sont pas universels : ce qui marche dépend de ton état de départ. Tu pourras ensuite explorer librement les outils des autres états, sans rien recommencer.</p>
-    <div id="etats-container"></div>
-    <button class="btn" id="btn-etat" disabled onclick="showOutils()">Voir mes outils →</button>
-  </div>
-</div>
-
-<!-- OUTILS -->
-<div class="phase" id="phase-outils">
-  <div class="card" style="margin-top:24px;">
-    <div id="outils-header" style="text-align:center;margin-bottom:20px;"></div>
-    <div id="outils-container"></div>
-    <button class="btn" onclick="showPhase('reflexion');renderE()">Ma réflexion du jour ✍️</button>
-  </div>
-</div>
-
-<!-- RÉFLEXION -->
-<div class="phase" id="phase-reflexion">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="e-label">Mon lien à cette émotion · 1/12</span>
-      <span style="font-family:'Jost',sans-serif;">✍️ Ma réflexion du jour</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="e-progress" style="width:8%"></div></div>
-  </div>
-  <div class="card">
-    <p class="e-intro" id="e-intro">Aujourd'hui, on va un peu plus loin : ton lien à cette émotion, ce qui est difficile, et d'où ça vient. Tu peux passer une question à tout moment.</p>
-    <p class="e-q" id="e-question"></p>
-    <div class="exemple" id="e-exemple" style="display:none"></div>
-    <textarea id="e-textarea" rows="5" placeholder=""></textarea>
-    <button class="btn" id="btn-e" style="width:100%;margin-top:12px;" onclick="nextE()">Continuer →</button>
-  </div>
-</div>
-
-<!-- FIN -->
-<div class="phase" id="phase-fin">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">🌊</span>
-    <h2>Tu as maintenant une carte et des outils</h2>
-    <p>La régulation émotionnelle n'est pas un talent inné, c'est une compétence qui s'apprend, se pratique et se renforce. Tu viens de faire un grand pas.</p>
-    <div style="background:linear-gradient(135deg,#eef4fb,#f0eefa);border-radius:16px;padding:20px;border:1px solid rgba(80,140,200,0.15);text-align:left;margin-top:16px;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#6090c0;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;">✍️ Tes réflexions du jour</div>
-      <div id="recap-container"></div>
-    </div>
-    <div class="hl" style="margin-top:16px;text-align:left;">
-      🔑 <strong>À retenir :</strong> Avant de réguler une émotion, nomme-la d'abord, primaire ou secondaire ? Demande-toi si elle en cache une autre plus profonde. Rappelle-toi qu'une vague monte puis redescend si tu ne l'alimentes pas. Et choisis ton outil selon ta zone, corps d'abord si c'est intense.
-    </div>
-  </div>
-      <button class="btn" onclick="telechargerReponses()" style="margin-top:12px;background:linear-gradient(135deg,#c8a060,#a080c8);">
-      📥 Télécharger mes réponses
-    </button>
-    <p style="font-size:14px;color:#9a84a8;text-align:center;margin-top:8px;font-family:'Jost',sans-serif;">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l'aperçu pour enregistrer en PDF.</p>
-  
-  <div class="suite-box">
-    <div style="font-size:26px;margin-bottom:8px;">🗓️</div>
-    <p style="font-size:14px;color:#506880;"><strong style="color:#1d2d40;">Demain, Jour 13 :</strong> la co-régulation</p>
-    <p class="hint" style="margin-top:6px;">Encore 18 thématiques à ouvrir, à ton rythme 🌸</p>
-  </div>
-</div>
+<noscript><p class="txt" style="text-align:center;margin-top:40px">Pour faire cette thématique, active JavaScript dans ton navigateur.</p></noscript>
 
 <script>
-const theorie=[
-  {emoji:"🪟",titre:"La fenêtre de tolérance · rester dans la zone",source:"Dr Dan Siegel / Dr Peter Levine",contenu:[
-    {type:"texte",texte:"Dan Siegel a décrit quelque chose de très utile : ce qu'il appelle la \"fenêtre de tolérance\". C'est la zone dans laquelle ton système nerveux arrive à traiter les émotions sans être débordé. Tant que tu es dedans, tu peux ressentir, réfléchir, réguler. Tu restes toi."},
-    {type:"fenetre"},
-    {type:"texte",texte:"Et l'objectif, ce n'est pas de rester dans cette fenêtre tout le temps, c'est impossible. Les émotions fortes nous en font sortir, et c'est parfaitement normal. Le vrai but, c'est d'apprendre à y revenir. Encore et encore. C'est ça, réguler."},
-    {type:"hl",texte:"💡 Plus ta fenêtre est large, plus tu peux traverser des émotions intenses sans te sentir submergée. Et la bonne nouvelle, c'est qu'elle s'élargit, avec le temps, les pratiques corporelles, la régulation répétée. Elle n'est pas figée. Tu peux l'agrandir."},
-  ]},
-  {emoji:"🧬",titre:"La neurologie de la régulation, ce qui se passe dans le cerveau",source:"Dr Lisa Feldman Barrett, How Emotions Are Made / Dr Jill Bolte Taylor",contenu:[
-    {type:"texte",texte:"Contrairement à ce qu'on pensait, les émotions ne sont pas des réponses automatiques pré-programmées. Elles sont construites par le cerveau en temps réel, à partir de sensations corporelles, d'expériences passées et du contexte présent."},
-    {type:"stat",texte:"Le cortex préfrontal, zone de régulation et de prise de décision, se déconnecte partiellement quand l'amygdale est activée. C'est pour ça qu'on \"perd la tête\" sous le coup d'une émotion forte, ce n'est pas de la faiblesse, c'est de la neurologie",source:"Dr Joseph LeDoux, The Emotional Brain"},
-    {type:"hl",texte:"🌊 <strong>Une émotion fonctionne comme une vague</strong><br><br>Elle monte, elle atteint un pic, puis elle redescend. C'est sa nature même. Une émotion n'est pas un état permanent, c'est un mouvement qui traverse.<br><br>Ce qui la fait durer des heures, ce n'est plus l'émotion elle-même. C'est le récit que tu te racontes autour. Tu rejoues la scène, tu nourris la pensée, et tu redéclenches la vague encore et encore.<br><br>Concrètement : si tu arrives à observer l'émotion sans l'alimenter, en respirant avec elle, tu vas la sentir perdre de son intensité. Ça prend plus ou moins de temps selon les fois, mais elle finit par redescendre.",classe:"or"},
-    {type:"hl",texte:"🎭 <strong>Une émotion peut en cacher une autre</strong><br><br>Souvent ce qu'on ressent en surface n'est pas l'émotion première. La colère cache souvent de la tristesse ou de la peur. L'indifférence cache parfois une douleur trop intense à ressentir. L'anxiété peut couvrir de la colère qu'on n'a pas le droit d'exprimer.<br><br>Exemples concrets :<br>· Tu es furieuse contre quelqu'un → en dessous, tu es blessée ou triste de ne pas te sentir vue<br>· Tu te sens \"vide\" et sans réaction → en dessous, quelque chose est peut-être trop douloureux à ressentir<br>· Tu es anxieuse sans raison apparente → en dessous, parfois une colère qu'on a appris à réprimer<br><br>La question clé : <em>\"Est-ce que cette émotion en cache une autre, plus vulnérable, plus profonde ?\"</em>"},
-    {type:"stat",texte:"L'imagerie cérébrale le confirme : mettre un mot sur une émotion calme presque aussitôt la zone d'alarme du cerveau. C'est le \"name it to tame it\" de Dan Siegel, nomme-le pour l'apaiser",source:"Dr Matthew Lieberman, UCLA"},
-    {type:"hl",texte:"🧠 La régulation fonctionne dans les deux sens : du haut vers le bas (cerveau → corps, par la pensée) et du bas vers le haut (corps → cerveau, par la respiration, le mouvement, le toucher). Quand l'émotion est très intense : le corps d'abord. Toujours.",classe:"vert"},
-  ]},
-  {emoji:"⚡",titre:"Les stratégies qui fonctionnent vraiment, et pourquoi",source:"Dr James Gross, Process Model of Emotion Regulation / DBT Linehan",contenu:[
-    {type:"texte",texte:"Toutes les stratégies de régulation ne se valent pas. Certaines fonctionnent à court terme mais aggravent à long terme. D'autres sont plus lentes à apprendre mais transforment durablement."},
-    {type:"hl",texte:"❌ Ce qui ne fonctionne pas sur le long terme : la suppression (faire semblant de ne pas ressentir), la rumination (retourner l'émotion sans fin), la distraction permanente. Ces stratégies réduisent l'émotion à court terme mais l'amplifient sur la durée et épuisent le système nerveux."},
-    {type:"hl",texte:"✅ Ce qui fonctionne : la régulation somatique (corps d'abord, respiration, mouvement, toucher), la réévaluation cognitive (changer sa lecture d'une situation), l'acceptation (laisser l'émotion être là sans la combattre), et l'expression dans un cadre sécurisé (écriture, thérapie, conversation de confiance).",classe:"vert"},
-    {type:"hl",texte:"💡 La clé : choisir la stratégie en fonction de l'intensité de l'émotion. Quand c'est très intense, corps d'abord. Quand c'est plus modéré, le cognitif peut aider. Quand c'est chronique, l'acceptation et l'expression sont essentielles.",classe:"or"},
-  ]},
-];
-
-const etats=[
-  {id:"hyper",titre:"Hyperactivée · agitée, anxieuse, submergée",sous:"Mon système nerveux s'emballe. Pensées en boucle, corps tendu, respiration courte.",couleur:"#e8a85c",bg:"#fdf3e6",border:"rgba(232,168,92,0.3)",
-    outils:[
-      {nom:"Respiration 4-6",desc:"Inspire 4 secondes par le nez, expire 6 secondes par la bouche. Répète 5 à 10 fois. Active directement le nerf vague et freine le système nerveux sympathique.",comment:"C'est l'outil le plus immédiat pour sortir de l'hyperactivation. Tu le pratiques depuis le Jour 3.",bg:"#fdf3e6",border:"#e8a85c",couleur:"#604020"},
-      {nom:"Grounding sensoriel, 5-4-3-2-1",desc:"Nomme 5 choses que tu vois, 4 que tu touches, 3 que tu entends, 2 que tu sens, 1 que tu goûtes. Ancre le cerveau dans le présent et interrompt la spirale anxieuse.",comment:"Particulièrement efficace lors des attaques d'anxiété ou des pensées ruminantes.",bg:"#fdf3e6",border:"#e8a85c",couleur:"#604020"},
-      {nom:"Mouvement bilatéral rythmique",desc:"Marche, balance-toi d'un pied sur l'autre, ou tapote alternativement tes genoux gauche et droite. Le mouvement bilatéral régule le système nerveux en activant les deux hémisphères du cerveau.",comment:"C'est le principe de l'EMDR, utilisé en thérapie des traumatismes. À portée de main à tout moment.",bg:"#fdf3e6",border:"#e8a85c",couleur:"#604020"},
-      {nom:"Nommer l'émotion primaire à voix haute",desc:"\"Je ressens de la peur.\" \"Je suis en colère.\" Dire l'émotion à voix haute ou l'écrire réduit l'activation de l'amygdale quasi immédiatement : le name it to tame it de Dan Siegel.",comment:"Commence toujours par chercher l'émotion primaire, pas la secondaire.",bg:"#fdf3e6",border:"#e8a85c",couleur:"#604020"},
-    ]
-  },
-  {id:"hypo",titre:"Hypoactivée · vide, gelée, déconnectée",sous:"Je me sens à plat, absente, sans énergie ni réactions. Mode freeze.",couleur:"#90b8d0",bg:"#eef4fb",border:"rgba(144,184,208,0.3)",
-    outils:[
-      {nom:"Activation douce, commencer par bouger",desc:"Des mouvements légers et lents, étirements, balancement, marche très douce. Le freeze est un état de conservation d'énergie : le réveiller progressivement, sans forcer.",comment:"Ne pas commencer par un sport intense, ça peut aggraver la dissociation. Commencer très doucement.",bg:"#eef4fb",border:"#90b8d0",couleur:"#304050"},
-      {nom:"Stimulation sensorielle douce",desc:"Eau froide sur les poignets ou le visage, une crème parfumée, une boisson chaude entre les mains. Les sensations physiques contrastées ramènent dans le corps.",comment:"L'odorat est particulièrement efficace, il est directement relié au système limbique.",bg:"#eef4fb",border:"#90b8d0",couleur:"#304050"},
-      {nom:"Contact humain, co-régulation",desc:"Si possible, être en présence physique d'une personne de confiance. Un regard, une voix douce, une main sur l'épaule. Le système nerveux se régule dans la relation, c'est la co-régulation.",comment:"On en parlera en détail demain, Jour 13.",bg:"#eef4fb",border:"#90b8d0",couleur:"#304050"},
-      {nom:"Respiration activante, expiration courte",desc:"Inverse de la 4-6 : inspire profondément et expire par petits coups brefs (comme souffler des bougies). Cette technique active légèrement le système sympathique pour sortir du freeze.",comment:"Utilise avec douceur, l'objectif est de réveiller, pas de sur-stimuler.",bg:"#eef4fb",border:"#90b8d0",couleur:"#304050"},
-    ]
-  },
-  {id:"fenetre",titre:"Dans ma fenêtre · stable mais veux approfondir",sous:"Je me sens relativement bien aujourd'hui. Je veux apprendre à réguler en prévention.",couleur:"#80c8a8",bg:"#eaf5f0",border:"rgba(128,200,168,0.3)",
-    outils:[
-      {nom:"Journal émotionnel quotidien",desc:"5 minutes chaque soir : quelle émotion primaire ai-je ressentie aujourd'hui ? Dans quelle zone de ma fenêtre étais-je ? Qu'est-ce qui m'a aidée ou pas ? Cette pratique entraîne la conscience émotionnelle.",comment:"La régularité prime sur la durée. 5 minutes par jour > 30 minutes une fois par semaine.",bg:"#eaf5f0",border:"#80c8a8",couleur:"#305040"},
-      {nom:"Pratique de l'acceptation radicale",desc:"Choisir délibérément d'accueillir une émotion sans chercher à la changer, \"Cette émotion est là. Je la laisse être.\" L'acceptation réduit la souffrance secondaire (la résistance à l'émotion) même quand l'émotion elle-même reste.",comment:"Inspiré de la DBT de Marsha Linehan, validé cliniquement pour la régulation émotionnelle.",bg:"#eaf5f0",border:"#80c8a8",couleur:"#305040"},
-      {nom:"Réévaluation cognitive",desc:"Face à une situation émotionnellement chargée, demande-toi : \"Y a-t-il une autre lecture possible de cette situation ?\" L'émotion reste légitime : tu regardes juste si la pensée qui l'alimente est vraiment exacte.",comment:"Efficace surtout quand l'émotion est modérée. Moins efficace en pleine crise.",bg:"#eaf5f0",border:"#80c8a8",couleur:"#305040"},
-      {nom:"Pratique régulière de la respiration 4-6",desc:"Utilisée en prévention, pas seulement en crise. 3 sessions de 5 cycles par jour (matin, midi, soir) recalibrent le système nerveux sur le long terme et élargissent ta fenêtre de tolérance.",comment:"L'effet cumulatif prime, comme pour tous les outils de régulation.",bg:"#eaf5f0",border:"#80c8a8",couleur:"#305040"},
-    ]
-  },
-];
-
-let theorieIdx=0, selectedEtat=null, reflexions={};
-
-function showPhase(id){
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-'+id).classList.add('active');
-  window.scrollTo(0,0);
-}
-
-// Preview
-const pc=document.getElementById('preview-container');
-[{e:'🪟',t:'La fenêtre de tolérance de Dan Siegel'},{e:'🧬',t:'La neurologie de la régulation'},{e:'⚡',t:'Les stratégies qui fonctionnent vraiment'},{e:'🔬',t:'Émotions primaires et secondaires'},{e:'🫀',t:'Reconnaître par les sens'},{e:'🧰',t:'Boîte à outils selon mon état'}].forEach(i=>{
-  pc.innerHTML+=`<div class="preview-item"><span style="font-size:16px;">${i.e}</span><span>${i.t}</span></div>`;
-});
-
-function renderTheorie(){
-  const t=theorie[theorieIdx];
-  document.getElementById('t-label').textContent=`Théorie · ${theorieIdx+1}/${theorie.length}`;
-  document.getElementById('t-titre-small').textContent=t.emoji+' '+t.titre;
-  document.getElementById('t-progress').style.width=((theorieIdx+1)/theorie.length*100)+'%';
-  document.getElementById('t-emoji').textContent=t.emoji;
-  document.getElementById('t-titre').textContent=t.titre;
-  document.getElementById('t-source').textContent=t.source?'📚 '+t.source:'';
-  const el=document.getElementById('t-contenu');
-  el.innerHTML='';
-  t.contenu.forEach(item=>{
-    if(item.type==='texte') el.innerHTML+=`<p style="font-size:17px;color:#405068;line-height:1.85;margin-bottom:12px;">${item.texte}</p>`;
-    else if(item.type==='hl') el.innerHTML+=`<div class="hl ${item.classe||''}">${item.texte}</div>`;
-    else if(item.type==='stat') el.innerHTML+=`<div class="stat-item"><div class="stat-dot"></div><div><div class="stat-text">${item.texte}</div><div class="stat-source">${item.source}</div></div></div>`;
-    else if(item.type==='fenetre') el.innerHTML+=`
-      <div class="fenetre-wrap">
-        <div class="fenetre-zone" style="background:#fde8e8;">
-          <div class="fenetre-label" style="color:#c04030;">Zone d'hyperactivation</div>
-          <div class="fenetre-desc" style="color:#804040;">Anxiété, agitation, panique, colère incontrôlable, pensées en boucle. Le système nerveux s'emballe, trop d'activation pour être régulé.</div>
-          <div class="fenetre-exemples" style="color:#a06060;">Réponse : combat ou fuite</div>
-        </div>
-        <div class="fenetre-zone" style="background:#eaf5f0;border-top:2px dashed rgba(128,200,168,0.5);border-bottom:2px dashed rgba(128,200,168,0.5);">
-          <div class="fenetre-label" style="color:#306050;">Fenêtre de tolérance</div>
-          <div class="fenetre-desc" style="color:#405060;">Zone de régulation optimale. Tu peux ressentir des émotions intenses sans en être submergée. Tu penses clairement, tu te connectes, tu apprends.</div>
-          <div class="fenetre-exemples" style="color:#608070;">C'est ici que la croissance et la guérison sont possibles</div>
-        </div>
-        <div class="fenetre-zone" style="background:#eef4fb;">
-          <div class="fenetre-label" style="color:#304070;">Zone d'hypoactivation</div>
-          <div class="fenetre-desc" style="color:#506080;">Engourdissement, vide, dissociation, freeze, épuisement profond, impossibilité de ressentir. Le système se coupe pour se protéger.</div>
-          <div class="fenetre-exemples" style="color:#6080a0;">Réponse : figement ou effondrement</div>
-        </div>
-      </div>`;
-  });
-  document.querySelector('#phase-theorie .btn').textContent=theorieIdx===theorie.length-1?'Émotions primaires & secondaires 🔬':'Continuer →';
-}
-
-function nextTheorie(){
-  if(theorieIdx<theorie.length-1){theorieIdx++;renderTheorie();window.scrollTo(0,0);}
-  else showPhase('emotions');
-}
-
-function switchTab(tab){
-  document.querySelectorAll('.emotion-content').forEach(c=>c.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  event.target.classList.add('active');
-}
-
-function toggleSens(el){
-  const detail=el.querySelector('.sens-detail');
-  const desc=el.querySelector('.sens-desc');
-  const isOpen=detail.style.display==='block';
-  detail.style.display=isOpen?'none':'block';
-  desc.style.display=isOpen?'block':'none';
-}
-
-// États
-const ec=document.getElementById('etats-container');
-etats.forEach((e,i)=>{
-  const btn=document.createElement('button');
-  btn.className='etat-btn';
-  btn.id='etat-'+i;
-  btn.style.cssText=`background:${e.bg};border-color:${e.border};`;
-  btn.innerHTML=`<div class="etat-pastille" style="background:${e.couleur};">${i===0?'▲':i===1?'▼':'◆'}</div><div><div class="etat-titre-txt">${e.titre}</div><div class="etat-sous" style="color:${e.couleur};">${e.sous}</div></div>`;
-  btn.onclick=()=>{
-    document.querySelectorAll('.etat-btn').forEach(b=>{b.classList.remove('selected');b.style.borderColor=etats[parseInt(b.id.replace('etat-',''))].border;});
-    btn.classList.add('selected');btn.style.borderColor=e.couleur;
-    selectedEtat=i;document.getElementById('btn-etat').disabled=false;
-  };
-  ec.appendChild(btn);
-});
-
-function showOutils(i){
-  if(typeof i==='number') selectedEtat=i;
-  if(selectedEtat===null)return;
-  const e=etats[selectedEtat];
-  document.getElementById('outils-header').innerHTML=`
-    <div style="display:inline-block;background:${e.couleur};color:white;border-radius:20px;padding:6px 16px;font-size:12px;font-family:'Jost',sans-serif;margin-bottom:12px;">${e.titre}</div>
-    <h2 style="font-size:18px;color:#1d2d40;margin-bottom:8px;">Tes outils adaptés</h2>`;
-  const oc=document.getElementById('outils-container');
-  oc.innerHTML='';
-  e.outils.forEach(o=>{
-    oc.innerHTML+=`
-      <div class="outil-card" style="background:${o.bg};border-color:${o.border};">
-        <div class="outil-nom" style="color:${o.couleur};">${o.nom}</div>
-        <div class="outil-desc">${o.desc}</div>
-        <div class="outil-comment" style="background:rgba(255,255,255,0.6);color:${o.couleur};">💡 ${o.comment}</div>
-      </div>`;
-  });
-  // Boutons pour explorer les outils des autres états
-  let autresHtml='<div style="margin-top:24px;padding-top:18px;border-top:1px solid rgba(150,150,180,0.2);"><p style="font-size:14px;color:#7a8a9a;text-align:center;margin-bottom:12px;font-family:\'Jost\',sans-serif;">Explore aussi les outils des autres états, ils sont précieux à connaître pour toutes les situations :</p>';
-  etats.forEach((autre,idx)=>{
-    if(idx!==selectedEtat){
-      autresHtml+=`<button onclick="showOutils(${idx})" style="width:100%;text-align:left;padding:13px 16px;border-radius:12px;border:2px solid ${autre.border};background:${autre.bg};cursor:pointer;font-family:'Lora',serif;font-size:15px;font-weight:500;color:${autre.couleur};margin-bottom:8px;">→ Voir les outils : ${autre.titre}</button>`;
-    }
-  });
-  autresHtml+='</div>';
-  oc.innerHTML+=autresHtml;
-  showPhase('outils');
-}
-
-const reflexionQs=[
-  {"partie": "Mon lien à cette émotion", "court": "Émotion difficile à réguler", "q": "Quelle est l'émotion que tu as le plus de mal à réguler, et est-ce une émotion primaire ou secondaire ?", "ex": "« La colère. Je crois qu'elle est secondaire : dessous, il y a souvent la peur de ne pas y arriver. » « La tristesse, que je transforme très vite en agacement. »", "placeholder": "L'émotion qui me pose le plus de problème c'est... / Je pense que c'est une émotion..."},
-  {"partie": "Mon lien à cette émotion", "court": "Le plus dur avec elle", "q": "Qu'est-ce qui est le plus dur avec elle : la sentir dans ton corps, la montrer, ou ce que tu te dis quand elle est là ?", "ex": "« La montrer. J'ai peur qu'on me trouve faible. » « Ce que je me dis : tu exagères, il y a pire. »", "placeholder": "Le plus dur, c'est..."},
-  {"partie": "Mon lien à cette émotion", "court": "Ce à quoi elle me ramène", "q": "À quoi elle te ramène ? Une situation, une période, une phrase entendue ?", "ex": "« À l'école, quand je devais être parfaite pour qu'on ne s'énerve pas. » « À une phrase de mon père : arrête ton cinéma. »", "placeholder": "Elle me ramène à..."},
-  {"partie": "Mon lien à cette émotion", "court": "Comment elle était accueillie", "q": "Quand tu étais petite et que tu ressentais cette émotion, comment c'était accueilli autour de toi ?", "ex": "« On m'envoyait dans ma chambre jusqu'à ce que ça passe. » « Personne n'en parlait. Ma mère pleurait en cachette, alors moi aussi. »", "placeholder": "Quand j'étais petite, autour de moi..."},
-  {"partie": "Mon lien à cette émotion", "court": "Ce que je me dis aujourd'hui", "q": "Et aujourd'hui, quand elle arrive, qu'est-ce que tu te dis à toi-même ?", "ex": "« Que je suis trop sensible. » « Que je n'ai pas le droit, avec tout ce que j'ai. »", "placeholder": "Aujourd'hui, je me dis..."},
-  {"partie": "La dernière fois qu'elle a débordé", "court": "La situation", "q": "Que s'est-il passé, concrètement ? Décris-le comme une caméra le filmerait.", "ex": "« Mon compagnon est rentré à 21 h sans prévenir, le repas était froid. » « Ma fille a claqué la porte quand je lui ai demandé de ranger. »", "placeholder": "Ce qui s'est passé..."},
-  {"partie": "La dernière fois qu'elle a débordé", "court": "Ma pensée", "q": "Dans la seconde d'avant, qu'est-ce que tu t'es dit ?", "ex": "« Il se fiche complètement de moi. » « Je suis une mauvaise mère, je n'arrive à rien avec elle. »", "placeholder": "Je me suis dit..."},
-  {"partie": "La dernière fois qu'elle a débordé", "court": "Ce que j'ai fait, ce que ça m'a coûté", "q": "Qu'est-ce que tu as fait ensuite ? Qu'est-ce que ça t'a apporté sur le moment, et qu'est-ce que ça t'a coûté après ?", "ex": "« J'ai crié, puis je me suis fermée. Sur le moment, ça m'a soulagée. Après, on ne s'est plus parlé de la soirée. » « J'ai tout rangé moi-même. Sur le moment, la paix. Après, de la rancœur, et elle ne range toujours pas. »", "placeholder": "J'ai... / Sur le moment... / Après..."},
-  {"partie": "La dernière fois qu'elle a débordé", "court": "Ce que disent les faits", "q": "Qu'est-ce qui pourrait rendre ta pensée fausse ? Que disent les faits ?", "ex": "« Il m'avait écrit à 18 h que la réunion durait, je n'avais pas vu le message. Il était coincé, et il a pensé à me prévenir. » « Ma fille a 13 ans, elle teste les limites. Je suis une mère qui pose des limites, et ça crée des frictions. »", "placeholder": "Les faits disent que..."},
-  {"partie": "La dernière fois qu'elle a débordé", "court": "Son besoin", "q": "De quoi cette émotion avait-elle besoin, à ce moment-là ?", "ex": "« D'être prévenue, et de compter pour lui. » « De soutien, et de partager les règles de la maison. »", "placeholder": "Elle avait besoin de..."},
-  {"partie": "Pour la suite", "court": "Ma zone habituelle", "q": "Dans quelle zone de ta fenêtre de tolérance passes-tu le plus de temps ?", "ex": "« Plutôt en hyperactivation : je cours, je m'agace, je dors mal. » « Plutôt en hypoactivation le soir : vidée, devant un écran, incapable de parler. »", "placeholder": "Je suis souvent en hyperactivation (agitée, anxieuse) / hypoactivation (vide, gelée) / dans ma fenêtre..."},
-  {"partie": "Pour la suite", "court": "L'outil que je veux essayer", "q": "Quel outil te parle le plus, et dans quelle situation tu l'imagines ?", "ex": "« La respiration 4-6 quand je sens la colère monter pendant les devoirs. » « Sentir mes pieds au sol et nommer cinq choses autour de moi avant une réunion stressante. »", "placeholder": "L'outil qui me parle c'est... / Je l'imagine quand..."}
-];
-let eIdx=0, eReponses=[];
-
-function renderE(){
-  const q=reflexionQs[eIdx];
-  document.getElementById('e-label').textContent=q.partie+' · '+(eIdx+1)+'/'+reflexionQs.length;
-  document.getElementById('e-progress').style.width=((eIdx+1)/reflexionQs.length*100)+'%';
-  document.getElementById('e-intro').style.display=eIdx===0?'block':'none';
-  document.getElementById('e-question').textContent=q.q;
-  const x=document.getElementById('e-exemple'); x.textContent='Par exemple : '+q.ex; x.style.display='block';
-  const ta=document.getElementById('e-textarea');
-  const deja=eReponses.find(r=>r.i===eIdx); ta.value=deja?deja.r:''; ta.placeholder=q.placeholder;
-  document.getElementById('btn-e').textContent=eIdx<reflexionQs.length-1?'Continuer →':'Terminer le Jour 12 🌊';
-}
-
-function nextE(){
-  const val=document.getElementById('e-textarea').value.trim();
-  eReponses=eReponses.filter(r=>r.i!==eIdx);
-  if(val) eReponses.push({i:eIdx,q:reflexionQs[eIdx].court,r:val});
-  if(eIdx<reflexionQs.length-1){eIdx++;renderE();window.scrollTo(0,0);}
-  else showFin();
-}
-
-function showFin(){
-  const rc=document.getElementById('recap-container');
-  rc.innerHTML='';
-  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const tri=eReponses.slice().sort((a,b)=>a.i-b.i);
-  tri.forEach((r,k)=>{
-    rc.innerHTML+=`<div class="recap-box" style="margin-bottom:${k<tri.length-1?'10px':'0'}"><div class="recap-q">${esc(r.q)}</div><div class="recap-r">"${esc(r.r)}"</div></div>`;
-  });
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-fin').classList.add('active');
-  window.scrollTo(0,0);
-}
-
-renderTheorie();
-
-function telechargerReponses(){
-  var recap=document.getElementById('recap-container');
-  var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  var contenu=recap?recap.innerHTML:'<p>Aucune reponse enregistree.</p>';
-  var css='body{font-family:Georgia,serif;font-size:16px;color:#3d2d50;padding:40px;max-width:600px;margin:0 auto;line-height:1.8;}'
-    +'h1{font-size:22px;font-weight:bold;color:#3d2d50;margin-bottom:6px;border-bottom:2px solid #c8a060;padding-bottom:8px;}'
-    +'.programme{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#c8a060;margin-bottom:8px;}'
-    +'.date{font-size:13px;color:#9a84a8;margin-bottom:30px;}'
-    +'.recap-box{background:#fdf8ee;border-radius:8px;padding:14px 18px;border-left:3px solid #c8a060;margin-bottom:14px;}'
-    +'.recap-q{font-size:11px;color:#b0a080;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}'
-    +'.recap-r{font-size:15px;color:#3d2d50;line-height:1.65;}'
-    +'.footer{margin-top:40px;padding-top:16px;border-top:1px solid #e8d8c0;font-size:12px;color:#b0a080;text-align:center;}';
-  var body='<div class="programme">L\'Effet Papillon</div>'
-    +'<h1>Jour 12 · La regulation emotionnelle</h1>'
-    +'<div class="date">Mes reponses du '+date+'</div>'
-    +contenu
-    +'<div class="footer">@alarenverse.coaching</div>';
-  var fullhtml='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+css+'</style></head><body>'+body+'</body></html>';
-  var blob=new Blob([fullhtml],{type:'text/html;charset=utf-8'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url;
-  a.download='jour12-regulation-mes-reponses.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-</script>
-<script>
-/* Mémoire du programme : tes réponses restent sur cet appareil */
 (function(){
-  var JOUR='j12', TITRE="La régulation émotionnelle";
-  function lab(el){
-    var n=el,d=0;
-    while(n&&d<4){
-      var p=n.previousElementSibling;
-      while(p){
-        if(!/^(TEXTAREA|INPUT|BUTTON|SCRIPT|BR|SVG)$/i.test(p.tagName)&&!(p.classList&&p.classList.contains('exemple'))){
-          var t=(p.textContent||'').replace(/\s+/g,' ').trim();
-          if(t.length>6)return t.slice(0,180);
-        }
-        p=p.previousElementSibling;
-      }
-      n=n.parentElement;d++;
-    }
-    return el.placeholder||'';
-  }
-  function collecte(){
-    var items=[];
-    try{ if(typeof eReponses!=='undefined'&&Array.isArray(eReponses)) eReponses.forEach(function(x){ if(x&&x.r) items.push({q:String(x.q||''),r:String(x.r)}); }); }catch(e){}
+  'use strict';
+  var CLE='alarenverse_module1';
 
-    document.querySelectorAll('textarea, input[type=text]').forEach(function(el){
-      if(el.id==='e-textarea'||el.id==='j-textarea'||(el.closest&&el.closest('.realise-jour')))return;
-      var v=(el.value||'').trim(); if(!v)return;
-      items.push({q:lab(el),r:v});
-    });
+  /* ---------- Données ---------- */
+  function nouveau(){return {i:0,last:0,max:0,rep:{vie:[],relance:[],hab:[]},cartes:{},fini:false,debut:new Date().toISOString()};}
+  var S=null;
+  try{S=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){S=null;}
+  if(!S||typeof S!=='object')S={};
+  if(!S.t12a||typeof S.t12a!=='object')S.t12a=nouveau();
+  var P=S.t12a;
+  ['rep','cartes'].forEach(function(k){if(!P[k]||typeof P[k]!=='object')P[k]={};});
+  ['vie','relance','hab'].forEach(function(k){if(!Array.isArray(P.rep[k]))P.rep[k]=[];});
+  function R(){return P.rep;}
+  function sauver(){try{localStorage.setItem(CLE,JSON.stringify(S));}catch(e){}}
+
+  /* Chemins du type "moments.0.age" */
+  function get(k){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+  function set(k,v){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]=/^\d+$/.test(p[i+1])?[]:{};o=o[p[i]];}o[p[p.length-1]]=v;}
+  function rempli(k){var x=get(k);if(Array.isArray(x))return x.length>0;return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function plein(x){return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function vide(x){return x===undefined||x===null;}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+
+  /* ---------- Typographie française ---------- */
+  function typo(s){return s.replace(/ ([?!:;»%])/g,' $1').replace(/« /g,'« ');}
+  function fixTypo(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+    while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.nodeName))continue;L.push(n);}
+    L.forEach(function(n){var t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
+    root.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=typo(e.placeholder);});
+  }
+
+  /* ---------- Petits morceaux ---------- */
+  function ex(a,lab){return '<div class="exemple"><span>'+(lab||'Par exemple :')+'</span>'+a.map(function(x){return '<p>« '+x+' »</p>';}).join('')+'</div>';}
+  function exPlus(a){return ex(a.slice(0,2))+'<button class="lien plus-ex" data-act="plusEx">Voir d\'autres exemples</button><div class="ex-plus" hidden>'+ex(a.slice(2),'Et aussi :')+'</div>';}
+  function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"J'écris ici...")+'"></textarea>';}
+  function pills(k,list){return '<div class="pills">'+list.map(function(x){return '<button class="pill" data-m="'+k+'" data-v="'+esc(x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function opts(k,list){return '<div class="opts">'+list.map(function(x){return '<button class="opt" data-o="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function autre(listeK,k,ph){return '<input type="text" class="autre" data-k="'+k+'" data-autre="'+listeK+'" placeholder="'+esc(ph)+'">';}
+  function flip(id,cls){var r=!!P.cartes[id];return '<button class="flip '+(cls||'')+' '+(r?'dos':'devant')+'" data-flip="'+id+'"><div class="face">'+(r?FL[id].b:FL[id].d)+'</div></button>';}
+  function rap(txt){return '<div class="rappel">'+txt+'</div>';}
+  function situChip(){return '';}
+  function dateFr(iso){try{return new Date(iso||Date.now()).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function lib(L,v){var a=L.filter(function(x){return x[0]===v;})[0];return a?a[1]:'';}
+  function liste(k,L,ak){var r=R(),l=(r[k]||[]).filter(function(c){return c!=='autre';}).map(function(c){return lib(L,c)||c;});if((r[k]||[]).indexOf('autre')>=0&&plein(r[ak]))l.push(r[ak].trim());return l;}
+  function echelle(k,o){
+    var x=R()[k],v=vide(x);
+    return '<div class="echelle" data-e="'+k+'"><div class="num" id="num-'+k+'">'+(v?'?':x+o.suf)+'</div><div class="mot" id="mot-'+k+'">'+(v?'Fais glisser le curseur':o.mot(x))+'</div>'
+      +'<input type="range" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'" data-k="'+k+'" value="'+(v?o.init:x)+'" class="'+(v?'vierge':'')+'" aria-label="'+o.aria+'">'
+      +'<div class="ech-l"><span>'+o.g+'</span><span>'+o.d+'</span></div></div>';
+  }
+  function majEchelle(root,k,o){
+    var x=R()[k],n=root.querySelector('#num-'+k);if(!n)return;var v=vide(x);
+    n.textContent=v?'?':x+o.suf;root.querySelector('#mot-'+k).textContent=v?'Fais glisser le curseur':o.mot(x);
+    var r=root.querySelector('input[data-k="'+k+'"]');if(r&&!v)r.classList.remove('vierge');
+  }
+
+  function deux(a,b){return [a,b].filter(plein).map(function(x){return x.trim();}).join('\n');}
+  function cmpHTML(a,b,av,ap,m){return '<div class="cmp">'+(!vide(a)?'<div class="bulle"><span>'+av+'</span><b>'+a+'</b></div><div class="fleche">→</div>':'')+'<div class="bulle now"><span>'+ap+'</span><b>'+b+'</b></div></div>'+(m?'<p class="cmp-msg">'+m+'</p>':'');}
+  function pillsMax(k,list,mx){return pills(k,list).replace('<div class="pills">','<div class="pills" data-max="'+mx+'">')+'<p class="max-msg" hidden>Tu as déjà choisi '+mx+' mots. Retire-en un pour en choisir un autre.</p>';}
+  /* ---------- Thématique 12 · partie 1 sur 3 : morceaux communs aux trois parties ---------- */
+  var VIE=[['seule','🌙 Je vis seule'],['couple','💞 En couple, sans enfant'],['famille','🏠 En couple, avec enfants'],['solo','🧸 Maman solo'],['separee','💔 Séparée ou divorcée'],['recomposee','🧩 Famille recomposée'],['aidante','🤲 J’aide un proche âgé ou malade'],['salariee','💼 Salariée'],['independante','🚀 Indépendante'],['reconstruction','🌱 Je me reconstruis après une rupture']];
+  /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
+  var VIE_CONNUE=false,VIE_EDIT=false;
+  function syncVie(){try{var v=JSON.parse(localStorage.getItem('alarenverse_vie')||'null');if(v&&Array.isArray(v.vie)&&v.vie.length){P.rep.vie=v.vie.slice();return true;}}catch(e){}return false;}
+  VIE_CONNUE=syncVie();
+  function aVie(k){return (R().vie||[]).indexOf(k)>=0;}
+  function exVie(o){
+    var a=[],sans=!(R().vie||[]).length;
+    VIE.forEach(function(x){if(aVie(x[0])&&o[x[0]]&&a.length<2)a.push(o[x[0]]);});
+    var reste=o.tous.slice();while(a.length<2&&reste.length)a.push(reste.shift());
+    if(sans)reste=reste.concat([o.couple,o.salariee,o.seule]);
+    reste=reste.slice(0,sans?3:2);
+    return reste.length?exPlus(a.concat(reste)):ex(a);
+  }
+  function vieLigne(){
+    var v=R().vie||[];if(!VIE_CONNUE||!v.length)return '';
+    return '<div class="ma-vie a" style="--d:6">Tes exemples sont choisis pour ta vie<b>'+v.map(function(k){return lib(VIE,k);}).filter(plein).join(' · ')+'</b><button class="lien" data-t2="vie">Ma situation a changé</button></div>';
+  }
+  function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
+  function facultatif(){return R().plus!=='oui';}
+  function estVide(){var r=P.rep;return Object.keys(r).every(function(k){if(k==='vie')return true;var v=r[k];if(Array.isArray(v))return !v.length;return !plein(v);});}
+
+  /* Les trois parties écrivent dans la même ligne du carnet (j12) */
+  var MOI='a',PARTIES=['a','b','c'],TITRE12='La régulation émotionnelle',PAUSE_K='jour12-regulation';
+  /* Les questions de l'ancienne page : à quelle partie elles appartiennent, et dans quel champ les reprendre */
+  var ANCIEN=[
+    [/^Dans quelle zone de ta fenêtre/,'a','zone_t'],
+    [/^Quelle est l.émotion que tu as le plus de mal/,'b','emo_t'],[/^Qu.est-ce qui est le plus dur avec elle/,'b','dur_t'],[/^À quoi elle te ramène/,'b','ramene',true],
+    [/^Quand tu étais petite/,'b','petite',true],[/^Et aujourd.hui, quand elle arrive/,'b','dis'],
+    [/^Que s.est-il passé, concrètement/,'c','sit'],[/^Dans la seconde d.avant/,'c','pens'],[/^Qu.est-ce que tu as fait ensuite/,'c','fait'],
+    [/^Qu.est-ce qui pourrait rendre ta pensée fausse/,'c','faits',true],[/^De quoi cette émotion avait-elle besoin/,'c','besoin_t'],[/^Quel outil te parle le plus/,'c','outil_t']
+  ];
+  function regleDe(q){var x=null;ANCIEN.forEach(function(m){if(!x&&m[0].test(String(q||'')))x=m;});return x;}
+  function anciens(){return (S.t12_ancien&&Array.isArray(S.t12_ancien.items))?S.t12_ancien.items:[];}
+  /* On met de côté les réponses de l'ancienne page, puis chaque partie reprend les siennes */
+  (function(){try{
+    var c=lireCarnet(),j=c.j12,r=P.rep;
+    if(j&&!j.v2&&!S.t12_ancien){S.t12_ancien={date:j.date||'',items:(j.items||[]).filter(function(it){return plein(it.r);}).map(function(it){return {q:String(it.q||''),r:String(it.r)};})};sauver();}
+    if(estVide()){
+      var plus=false;
+      anciens().forEach(function(it){var m=regleDe(it.q);if(m&&m[1]===MOI&&!plein(r[m[2]])){r[m[2]]=it.r;if(m[3])plus=true;}});
+      if(plus)r.plus='oui';
+    }
+    if(MOI==='c'){var z=(c.realise||{}).j12;if(z){['r1','r2','r3'].forEach(function(k){if(!plein(r[k])&&plein(z[k]))r[k]=z[k];});}}
+    if(!P.pause&&!P.fini&&c.pause&&c.pause[PAUSE_K])P.pause=c.pause[PAUSE_K].date||new Date().toISOString();
+  }catch(e){}})();
+  /* Ce qu'elle a répondu dans une autre partie, sur cet appareil */
+  function ailleurs(L,k){var t=S['t12'+L];return (t&&t.rep)?t.rep[k]:undefined;}
+  function ailleursListe(L,k,LISTE,ak){var t=S['t12'+L];if(!t||!t.rep)return '';var r=t.rep,l=(r[k]||[]).filter(function(c){return c!=='autre';}).map(function(c){return lib(LISTE,c)||c;});if((r[k]||[]).indexOf('autre')>=0&&plein(r[ak]))l.push(String(r[ak]).trim());return l.join(' · ');}
+
+  /* Miroir vers le carnet : les lignes des trois parties, à la suite */
+  function miroirJ12(){
+    try{
+      var k='alarenverse_carnet',c=lireCarnet(),r=R(),items=itemsPartie(),tout=[];
+      P.lignes=items;
+      PARTIES.forEach(function(L){
+        if(L===MOI){tout=tout.concat(items);return;}
+        var t=S['t12'+L],l=(t&&Array.isArray(t.lignes))?t.lignes:[];
+        if(l.length)tout=tout.concat(l);
+        else anciens().forEach(function(it){var m=regleDe(it.q);if(m&&m[1]===L)tout.push({q:it.q,r:it.r});});
+      });
+      if(tout.length)c.j12={titre:TITRE12,date:(c.j12&&c.j12.date)||new Date().toISOString(),items:tout,v2:true};
+      else if(c.j12&&c.j12.v2)delete c.j12;
+      miroirPlus(c,r);
+      localStorage.setItem(k,JSON.stringify(c));
+      sauver();
+      if((r.vie||[]).length&&(!VIE_CONNUE||VIE_EDIT))localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
+    }catch(e){}
+  }
+  function effacerMiroir(){
+    try{
+      if(S.t12_ancien)S.t12_ancien.items=anciens().filter(function(it){var m=regleDe(it.q);return !(m&&m[1]===MOI);});
+      effacerPlus();
+      miroirJ12();
+    }catch(e){}
+  }
+
+  /* La carte */
+  function ligne(l,t){return plein(t)?'<div class="tk-l"><div class="tk-k">'+l+'</div><div class="tk-v">'+escBr(t)+'</div></div>':'';}
+  function sec(titre,lettre,contenu){return contenu?'<div class="tk-sec"><div class="tk-h">'+(lettre?'<b>'+lettre+'</b>':'')+titre+'</div>'+contenu+'</div>':'';}
+  function couverture(o){
+    var fini=P.fini,enCours=!fini&&P.last>0,pause=!fini&&!!P.pause;
+    var b=fini?'<button class="btn" data-act="carte">Voir ma carte</button><button class="lien" data-act="revoir">Revoir cette partie</button>'
+      :enCours?'<button class="btn" data-act="reprendre">Reprendre où j’en étais</button><button class="lien" data-act="revoir">Recommencer du début</button>'
+      :'<button class="btn" data-act="commencer">Je commence</button>';
+    if(pause)b='<div class="pause-box"><div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l’instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd’hui. Tu peux passer à la suite sur ta plateforme, et revenir ici quand tu te sentiras prête.</p></div><button class="btn" data-act="fermer">Fermer la page</button><p class="pause-msg" id="pause-msg" hidden></p><button class="lien" data-act="depause">Finalement, je veux bien regarder</button>';
+    else if(!fini)b+='<button class="lien pause-l" data-act="pause">🌙 Ce thème, c’est trop pour moi en ce moment</button>';
+    return '<div class="cover"><div class="cov-pap">'+o.emo+'</div>'
+      +'<div class="surtitre a" style="--d:1">L’Effet Papillon · Thématique 12 · Partie 1 sur 3</div>'
+      +'<h1 class="a" style="--d:2">'+o.titre+'</h1>'
+      +'<div class="trois-p a" style="--d:3">'+['Comprendre','Reconnaître','Agir'].map(function(t,n){return '<span class="'+(n+1===1?'ici':n+1<1?'fait':'')+'">'+(n+1)+' · '+t+'</span>';}).join('')+'</div>'
+      +'<div class="cov-mots a" style="--d:3">'+o.mots+'</div>'
+      +'<p class="txt a" style="--d:4">'+o.txt+'</p>'
+      +'<div class="a" style="--d:5">'+b+'</div>'
+      +'<p class="hint a" style="--d:6">Compte une dizaine de minutes au calme. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p></div>';
+  }
+  function finBoutons(){return '<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'+(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>');}
+  function finLiens(){return '<button class="lien" data-act="revoir">Revoir cette partie</button><button class="lien" data-act="effacer">Effacer mes réponses de cette partie</button>';}
+  function plusLoin(ch,emo,quoi){
+    return {id:'pl0',ch:ch,type:'theorie',nonav:true,html:function(){
+      return '<div class="corps-slide"><div class="emoji-hero a">'+emo+'</div><p class="grand petit a" style="--d:1;text-align:center">L’essentiel est fait.</p>'
+        +'<p class="txt a" style="--d:2;text-align:center">Tu peux continuer vers ta carte.</p>'
+        +'<p class="txt a" style="--d:3;text-align:center">Si tu as encore quelques minutes, tu peux aller plus loin : '+quoi+'</p>'
+        +'<div class="a" style="--d:4"><button class="btn" data-t2="fin">Je continue</button><button class="btn second" data-t2="plus">Je vais plus loin (facultatif)</button><button class="lien" data-t2="retour">← Retour</button></div></div>';
+    }};
+  }
+  /* ---------- Constructeurs ---------- */
+  function T(id,ch,html,extra){var s={id:id,ch:ch,type:'theorie',html:function(){return '<div class="corps-slide">'+(typeof html==='function'?html():html)+'</div>';}};if(extra)for(var k in extra)s[k]=extra[k];return s;}
+  function C(id,ch,lettre,mot,phr,emo,cls){return {id:id,ch:ch,type:'chap',bouton:'On y va',html:function(){return '<div class="chap '+(cls||'i')+'"><div class="lettre'+(emo?' emo':'')+'">'+lettre+'</div><div class="mot a" style="--d:3">'+mot+'</div><div class="phr a" style="--d:5">'+phr+'</div></div>';}};}
+  function Q(o){
+    return {id:o.id,ch:o.ch,type:'q',k:o.k,requis:o.requis,ok:o.ok,skip:o.skip,maj:o.maj,bind:o.bind,bouton:o.bouton,
+      html:function(){
+        return situChip(o.ch)+'<div class="carte-q a" style="--d:1">'
+          +'<div class="etiquette">'+(o.lab||'À toi')+'</div>'
+          +(o.rappel?o.rappel():'')
+          +'<div class="question">'+(typeof o.q==='function'?o.q():o.q)+'</div>'
+          +(o.sous?'<div class="sous">'+(typeof o.sous==='function'?o.sous():o.sous)+'</div>':'')
+          +(o.ex?ex(o.ex):'')
+          +(o.champ?o.champ():ta(o.k,o.ph,o.rows))
+          +(o.extra?o.extra():'')
+          +'</div>';
+      }};
+  }
+  function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
+
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
+  var FIL_N=12;
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
+  /* ---------- Partie 1 · Comprendre : contenus ---------- */
+  var EX={
+    sort:{tous:["Les imprévus de dernière minute : un rendez-vous déplacé, et je perds mes moyens.","Le bruit et les demandes qui arrivent toutes en même temps."],
+      seule:"Les dimanches soir, quand le silence de l’appartement devient lourd.",
+      couple:"Quand il me répond d’un ton sec alors que j’ai eu une grosse journée.",
+      famille:"L’heure des devoirs, du bain et du repas, tout en même temps.",
+      solo:"Le matin, quand ma fille refuse de s’habiller et que l’heure tourne.",
+      separee:"Un message de leur père qui change l’organisation du week-end.",
+      recomposee:"Les retours de garde, quand chacun arrive avec son humeur.",
+      aidante:"Un appel de la maison de retraite pendant que je travaille.",
+      salariee:"Une remarque de ma responsable devant toute l’équipe.",
+      independante:"Une cliente qui annule à la dernière minute, après une semaine chargée.",
+      reconstruction:"Croiser quelqu’un qui me demande des nouvelles de mon ex."},
+    rejoue:{tous:["La remarque d’une collègue en réunion. Je refais la scène en boucle, avec tout ce que j’aurais pu répondre.","Un repas de famille où je n’ai rien dit, alors que ça bouillait à l’intérieur."],
+      seule:"Un message resté sans réponse. Je relis la conversation dix fois pour comprendre.",
+      couple:"Notre dispute de samedi. Je refais le dialogue sous la douche.",
+      famille:"Le moment où j’ai crié sur mon fils. Je le revois, et je m’en veux à chaque fois.",
+      solo:"La remarque d’une autre maman à la sortie de l’école, sur mes horaires.",
+      separee:"Notre dernier échange devant les enfants. Je cherche encore ce que j’aurais dû dire.",
+      recomposee:"Le jour où sa fille m’a dit que je n’étais pas sa mère.",
+      aidante:"La fois où j’ai perdu patience avec ma mère. J’y repense tous les soirs.",
+      salariee:"Mon entretien annuel. Une seule phrase négative, et je ne retiens qu’elle.",
+      independante:"Un avis négatif d’une cliente. Je le relis encore, des semaines après.",
+      reconstruction:"La conversation où tout s’est terminé. Je la rejoue en changeant la fin."}
+  };
+  var ZONE=[['hyper','🔥 Souvent au-dessus : agitée, tendue'],['hypo','🪫 Souvent en dessous : à plat, absente'],['alterne','🎢 Je passe de l’une à l’autre'],['fenetre','🌿 Le plus souvent dans ma fenêtre']];
+  var RELANCE=[['refais','Je refais la scène dans ma tête'],['aurais','Je me dis ce que j’aurais dû répondre'],['raconte','Je la raconte à tout le monde'],['tort','Je cherche qui a tort'],['pire','J’imagine la suite, en pire'],['relis','Je relis les messages'],['autre','Autre']];
+  var HAB=[['dents','Je serre les dents'],['rumine','Je rumine'],['occupe','Je m’occupe pour ne rien sentir'],['mange','Je grignote'],['explose','J’explose'],['isole','Je m’isole'],['parle','J’en parle à quelqu’un'],['bouge','Je bouge'],['ecris','J’écris'],['respire','Je respire'],['autre','Autre']];
+
+  var SCI_FRONT='<div class="f-emo">🔬</div><div class="f-txt">La science</div><div class="f-hint">Touche pour découvrir ↻</div>';
+  function mol(e,n){return '<div class="f-emo">'+e+'</div><div class="f-txt">'+n+'</div><div class="f-hint">Touche pour découvrir ↻</div>';}
+  function molDos(n,t){return '<p class="ph-w avant">'+n+'</p><p class="ph-w fort">'+t+'</p>';}
+  var FL={
+    z0:{d:mol('🔥','Au-dessus de ta fenêtre'),b:molDos('Ton système s’emballe','Agitation, anxiété, colère qui déborde, pensées en boucle, respiration courte. Ton système nerveux passe en mode survie : il te prépare à te battre ou à fuir. On appelle ça l’hyperactivation.')},
+    z1:{d:mol('🌿','Dans ta fenêtre'),b:molDos('Tu restes toi','Tu ressens, tu penses clairement, tu peux écouter et répondre. L’émotion est là, parfois intense, et tu arrives à la traverser.')},
+    z2:{d:mol('🪫','En dessous de ta fenêtre'),b:molDos('Ton système se met en veille','Vide, engourdissement, grande fatigue, impression d’être absente. Ton système nerveux se coupe pour te protéger. On appelle ça l’hypoactivation.')},
+    e0:{d:mol('🤐','Serrer les dents'),b:molDos('Faire comme si de rien n’était','Tu caches ce que tu ressens. De l’extérieur, rien ne se voit. À l’intérieur, l’émotion reste entière, et la retenir te coûte de l’énergie.')},
+    e1:{d:mol('🔁','Ruminer'),b:molDos('Tourner en boucle','Tu crois réfléchir pour trouver une solution. En fait, tu repasses la même scène, et chaque passage relance la vague.')},
+    e2:{d:mol('📱','Te distraire sans arrêt'),b:molDos('Fuir dans l’occupation','Écrans, ménage, travail : tout pour ne rien sentir. S’occuper un moment fait du bien. Quand ça devient permanent, l’émotion attend, et elle ressort plus tard.')},
+    a0:{d:mol('🫁','Passer par le corps'),b:molDos('Le souffle, le mouvement, le toucher','Quand l’émotion est très forte, le corps passe en premier : une expiration longue, une marche rapide, une main posée sur le cœur.')},
+    a1:{d:mol('🔍','Relire la situation'),b:molDos('Une autre lecture possible','Tu vérifies si l’histoire que tu te racontes est exacte. Ton émotion reste légitime. Tu regardes si la pensée qui la nourrit tient debout.')},
+    a2:{d:mol('🤲','Accueillir'),b:molDos('Laisser l’émotion être là','« Cette émotion est là. Je la laisse être. » Tu arrêtes de lutter contre elle. Souvent, la lutte était le plus fatigant.')},
+    a3:{d:mol('✍️','Exprimer'),b:molDos('Dire, écrire','Mettre des mots, par écrit ou avec une personne de confiance, dans un cadre où tu te sens en sécurité.')},
+    sV:{d:SCI_FRONT,b:'<p>Des chercheurs belges ont demandé à 233 élèves de se souvenir d’épisodes émotionnels récents et de leur durée, pour 27 émotions différentes. La tristesse durait le plus longtemps. La honte, la peur ou le dégoût passaient bien plus vite.</p><div class="src">Verduyn et Lavrijsen, 2015</div><p>Ce qui allongeait la durée : l’importance de l’événement, et la rumination, c’est-à-dire le fait d’y repenser en boucle.</p><p>Ce que j’en garde pour toi : une émotion n’a pas de minuteur. Tu ne choisis pas qu’elle arrive. Tu peux apprendre à moins la relancer.</p>'},
+    sG:{d:SCI_FRONT,b:'<p>Deux chercheurs ont comparé deux habitudes : relire la situation autrement, ou cacher ce qu’on ressent. Sur cinq études, les personnes qui relisaient la situation rapportaient plus de bien-être et de meilleures relations. Celles qui cachaient leurs émotions en rapportaient moins.</p><div class="src">Gross et John, 2003</div><p>Ce que j’en garde pour toi : serrer les dents a un coût. Une émotion cachée reste là, et elle pèse sur toi comme sur tes liens.</p>'}
+  };
+
+  var Q_ZONE="Ma zone, ces temps-ci",Q_SORT="Ce qui me fait sortir de ma fenêtre",Q_REJ="La scène que je rejoue",Q_REL="Ce qui relance ma vague",Q_HAB="Quand une émotion monte, je",Q_RET1="Ce que je retiens de la partie 1";
+  function zoneTexte(){var r=R();return deux(lib(ZONE,r.zone).replace(/^\S+\s/,''),r.zone_t);}
+  function habTexte(){var r=R();return deux(liste('hab',HAB,'hab_autre').join(' · '),r.hab_t);}
+  function itemsPartie(){
+    var items=[],r=R();
+    function add(q,v){if(plein(v))items.push({q:q,r:String(v).trim()});}
+    add(Q_ZONE,zoneTexte());add(Q_SORT,r.sort);add(Q_REJ,r.rejoue);add(Q_REL,liste('relance',RELANCE,'relance_autre').join(' · '));add(Q_HAB,habTexte());add(Q_RET1,r.retiens);
     return items;
   }
-  function sauver(){
-    try{
-      var items=collecte(); if(!items.length)return;
-      var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');
-      var ancien=(c[JOUR]&&c[JOUR].items)||[],neuf={};
-      items.forEach(function(i){neuf[i.q]=1;});
-      c[JOUR]={titre:TITRE,date:new Date().toISOString(),items:ancien.filter(function(i){return !neuf[i.q];}).concat(items)};
-      localStorage.setItem(k,JSON.stringify(c));
-    }catch(e){}
+  function miroirPlus(c,r){}
+  function effacerPlus(){}
+  function vague(){
+    return '<svg class="vague a" style="--d:2" viewBox="0 0 320 120" role="img" aria-label="Une vague : elle monte, atteint un sommet, puis redescend">'
+      +'<path d="M8 100C70 100 96 22 160 22s90 78 152 78" fill="none" stroke="#c2836a" stroke-width="4" stroke-linecap="round"/>'
+      +'<path d="M8 100C70 100 96 22 160 22s90 78 152 78V112H8z" fill="#c2836a" opacity=".12"/>'
+      +'<circle cx="160" cy="22" r="6" fill="#a0644d"/>'
+      +'<text x="52" y="60" text-anchor="middle">Elle monte</text><text x="160" y="52" text-anchor="middle">Le sommet</text><text x="270" y="60" text-anchor="middle">Elle redescend</text></svg>';
   }
-  var t;function bientot(){clearTimeout(t);t=setTimeout(sauver,600);}
-  document.addEventListener('input',bientot,true);
-  document.addEventListener('click',bientot,true);
-  window.addEventListener('pagehide',sauver);
-})();
-</script>
-<script>
-/* Ce que je réalise aujourd'hui : trois questions pour fermer la journée, rassemblées ensuite aux bilans et dans le carnet */
-(function(){
-  var N=12, EX=["Je réalise que ma colère cache souvent de la peur.", "De la surprise, puis du soulagement.", "J'ai envie de chercher ce qu'il y a en dessous, avant d'exploser."], CLE='j'+N;
-  var Q=[["Aujourd'hui, je réalise que…","Ce que je fais, ce que je porte, ce que je ne voyais pas."],["Quand je le vois, je ressens…",""],["Ce que j'ai envie de lâcher, ou de faire autrement…",""]];
-  var LAB=['Je réalise que','Je ressens',"J'ai envie de lâcher, ou de faire autrement"];
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}');}catch(e){return {};}}
-  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');}
-  function titre(){var p=document.title.split(' · ');return p.length>1?p[1]:'';}
-  function valeurs(){var v=[];for(var i=1;i<=3;i++){var el=document.getElementById('rl-'+i);v.push(el?el.value.trim():'');}return v;}
-  function sauver(){
-    try{
-      var v=valeurs(),c=lire();c.realise=c.realise||{};
-      if(v[0]||v[1]||v[2])c.realise[CLE]={titre:titre(),date:new Date().toISOString(),r1:v[0],r2:v[1],r3:v[2]};
-      else delete c.realise[CLE];
-      localStorage.setItem('alarenverse_carnet',JSON.stringify(c));
-      var ok=document.getElementById('rl-ok');if(ok)ok.style.opacity=(v[0]||v[1]||v[2])?1:0;
-    }catch(e){}
+
+  /* ---------- Les slides ---------- */
+  var SL=[
+    {id:'cover',ch:'o',type:'cover',nonav:true,html:function(){return couverture({emo:'🌊',titre:'La régulation émotionnelle',mots:'Ta fenêtre · La vague · Ce qui apaise',txt:'Réguler une émotion, c’est apprendre à la traverser sans être submergée. Dans cette première partie, tu comprends ce qui se passe en toi quand une émotion monte.'});}},
+    T('t0','o','<p class="grand petit a">Tes émotions ont une raison d’être.</p>'
+      +'<p class="txt a" style="--d:1">Ce qui fatigue, c’est de ne pas savoir quoi en faire. Réguler, c’est rester en lien avec ce que tu ressens, sans le subir et sans l’étouffer.</p>'
+      +pilote('Tu serres les dents toute la journée, et le soir tu craques pour un verre renversé.',2)),
+    T('t1','o',function(){return '<div class="petit-titre a">Trois parties courtes</div>'
+      +'<div class="gains"><div class="gain ici a" style="--d:1"><b>1 · Comprendre (tu es ici)</b>Ta fenêtre de tolérance, la vague, ce qui apaise et ce qui entretient.</div>'
+      +'<div class="gain a" style="--d:2"><b>2 · Reconnaître</b>L’émotion cachée sous une autre, et ce que dit ton corps.</div>'
+      +'<div class="gain a" style="--d:3"><b>3 · Agir</b>Ta boîte à outils selon ton état, et ta carte de secours.</div></div>'
+      +'<p class="txt a" style="--d:4">Chaque partie tient en une dizaine de minutes. À la fin de celle-ci, tu repars avec ta carte « Ma fenêtre et ma vague ».</p>'
+      +vieLigne();}),
+    Q({id:'qv',ch:'o',k:'vie',lab:'Avant de commencer · Ta vie',skip:function(){return VIE_CONNUE&&!VIE_EDIT;},ok:function(){return (R().vie||[]).length>0;},q:'Où en es-tu dans ta vie, en ce moment ?',sous:'Coche tout ce qui te correspond. Tes exemples seront choisis pour ta vie à toi.',
+      champ:function(){return '<div class="vie">'+pills('vie',VIE)+'</div>';}}),
+
+    C('c1c','c1','1','Ta fenêtre de tolérance','La zone où tu restes toi.'),
+    T('c1a','c1',function(){return '<div class="petit-titre a">Trois zones</div>'
+      +'<p class="txt a" style="--d:1">Le psychiatre Dan Siegel a proposé une image simple : la fenêtre de tolérance. C’est la zone où tu peux ressentir une émotion, parfois forte, tout en continuant à réfléchir et à rester en lien. Retourne les trois cartes.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('z'+n,'ph')+'</div>';}).join('')
+      +'<p class="hint a" style="--d:5">Cette image est une carte pour se repérer. Elle aide à mettre des mots sur ce que tu vis.</p>';}),
+    Q({id:'qzone',ch:'c1',k:'zone',lab:'À toi · Ta zone',ok:function(){return plein(R().zone)||plein(R().zone_t);},q:'Dans quelle zone passes-tu le plus de temps, ces temps-ci ?',sous:'Aucune réponse n’est meilleure qu’une autre. Tu observes.',
+      champ:function(){return opts('zone',ZONE)
+        +'<div class="rl"><div class="mini-l">À quoi je le vois</div>'+ex(['Je cours toute la journée, et le soir je n’arrive plus à m’arrêter.','Je fais tout ce qu’il faut, mais je ne ressens plus grand-chose.'])+ta('zone_t','Je le vois quand...',2)+'</div>';}}),
+    Q({id:'qsort',ch:'c1',k:'sort',lab:'À toi · Ce qui te fait sortir',q:'Qu’est-ce qui te fait sortir de ta fenêtre, le plus souvent ?',sous:'Une situation, une personne, un moment de la journée.',
+      champ:function(){return exVie(EX.sort)+ta('sort','Ce qui me fait sortir de ma fenêtre...');}}),
+    T('c1b','c1','<div class="petit-titre a">Le but : y revenir</div>'
+      +'<p class="txt a" style="--d:1">Personne ne reste dans sa fenêtre en permanence. Les émotions fortes en font sortir, et c’est normal.</p>'
+      +'<p class="grand petit a" style="--d:2">Réguler, c’est apprendre à y revenir. Encore et encore.</p>'
+      +'<div class="doux-box a" style="--d:3">🌱 Ta fenêtre peut s’élargir. Avec le temps et la pratique, tu traverses des émotions plus intenses sans te sentir débordée.</div>'),
+
+    C('c2c','c2','2','La vague','Une émotion monte, puis redescend.',false,'r'),
+    T('c2a','c2',function(){return '<div class="petit-titre a">Une émotion est un mouvement</div>'
+      +'<p class="txt a" style="--d:1">Une émotion fonctionne comme une vague : elle monte, elle atteint un sommet, puis elle redescend.</p>'
+      +vague()
+      +'<div class="doux-box a" style="--d:3">🔁 Ce qui la fait durer des heures, c’est souvent la scène que tu rejoues dans ta tête. Chaque fois que tu la repasses, tu relances la vague.</div>'
+      +'<p class="grand petit a" style="--d:4">Ce qui t’épuise, c’est le nombre de fois où tu rejoues la scène.</p>';}),
+    SCI('c2s','c2','sV'),
+    Q({id:'qrejoue',ch:'c2',k:'rejoue',lab:'À toi · Ta scène',ok:function(){return plein(R().rejoue)||(R().relance||[]).length>0;},q:'Quelle scène rejoues-tu le plus dans ta tête, ces temps-ci ?',sous:'Une remarque, une dispute, un moment où tu n’as rien dit.',
+      champ:function(){return exVie(EX.rejoue)+ta('rejoue','La scène que je rejoue...')
+        +'<div class="rl"><div class="mini-l">Ce qui relance ma vague</div>'+pills('relance',RELANCE)+autre('relance','relance_autre','Ce qui la relance, chez moi...')+'</div>';}}),
+
+    C('c3c','c3','3','Ce qui apaise, ce qui entretient','Toutes les stratégies ne se valent pas.',false,'b'),
+    T('c3a','c3',function(){return '<div class="petit-titre a">Ce qui entretient</div>'
+      +'<p class="txt a" style="--d:1">Ces trois réflexes soulagent sur le moment. Sur la durée, ils entretiennent l’émotion et fatiguent. Retourne les cartes.</p>'
+      +[0,1,2].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('e'+n,'ph')+'</div>';}).join('');}),
+    T('c3b','c3',function(){return '<div class="petit-titre a">Ce qui apaise</div>'
+      +'<p class="txt a" style="--d:1">Quatre appuis qui aident sur la durée. Tu les retrouveras en détail dans la partie 3.</p>'
+      +[0,1,2,3].map(function(n){return '<div class="a" style="--d:'+(n+2)+'">'+flip('a'+n,'ph')+'</div>';}).join('');}),
+    SCI('c3s','c3','sG'),
+    Q({id:'qhab',ch:'c3',k:'hab',lab:'À toi · Tes réflexes',ok:function(){return (R().hab||[]).length>0||plein(R().hab_t);},q:'Quand une émotion monte, que fais-tu le plus souvent ?',sous:'Coche tout ce que tu reconnais, sans te juger.',
+      champ:function(){return pills('hab',HAB)+autre('hab','hab_autre','Ce que je fais, moi...')
+        +'<div class="rl"><div class="mini-l">Ce que ça m’apporte sur le moment, ce que ça me coûte après</div>'+ex(['Je serre les dents : sur le moment, la journée continue. Après, j’explose pour un détail.','Je m’occupe : sur le moment, je ne sens rien. Après, je suis vidée et ça revient la nuit.'])+ta('hab_t','Sur le moment... Après...',2)+'</div>';}}),
+    T('c3r','c3','<div class="petit-titre a">La règle à retenir</div>'
+      +'<div class="gains"><div class="gain a" style="--d:1"><b>Quand c’est très intense</b>Le corps d’abord : souffle, mouvement, appui.</div>'
+      +'<div class="gain a" style="--d:2"><b>Quand c’est modéré</b>La tête peut aider : relire la situation.</div>'
+      +'<div class="gain a" style="--d:3"><b>Quand ça dure depuis longtemps</b>Accueillir et exprimer : écrire, en parler.</div></div>'
+      +'<p class="txt a" style="--d:4">Tu choisiras tes outils dans la partie 3, selon ton état.</p>'),
+
+    C('fc','f','🌊','Comprendre','Regarde ce que tu viens de poser.',true,'f'),
+    Q({id:'qret',ch:'f',k:'retiens',lab:'Avant de finir',q:'Qu’est-ce que tu retiens de cette première partie ?',sous:'Une idée, une image, une phrase qui te parle.',
+      champ:function(){return ex(['Que je passe mes journées au-dessus de ma fenêtre sans m’en rendre compte.','Que je relance moi-même la vague, chaque fois que je refais la scène.'])+ta('retiens','Je retiens que...');}}),
+    {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ12();},html:function(){
+      return '<div class="fin-intro"><p class="grand petit a">Tu sais lire ce qui se passe en toi 🌊</p><p class="txt a" style="--d:1">Tu connais ta fenêtre, tu as repéré la scène que tu rejoues et tes réflexes quand une émotion monte.</p></div>'
+        +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
+        +finBoutons()
+        +'<div class="doux-box a" style="--d:4">🔑 Une émotion monte, puis redescend. Ce qui la relance, c’est la scène que tu rejoues. Et quand c’est très intense, le corps passe en premier.</div>'
+        +'<div class="doux-box suite a" style="--d:4"><b>La suite</b>Partie 2 : Reconnaître ce que tu ressens.</div>'
+        +finLiens()
+        +'<div class="sources"><b>Sources</b><br>Siegel, D. J. (1999). The Developing Mind. Guilford Press.<br>Verduyn, P. &amp; Lavrijsen, S. (2015). Which emotions last longest and why: The role of event importance and rumination. Motivation and Emotion, 39, 119-127.<br>Gross, J. J. &amp; John, O. P. (2003). Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being. Journal of Personality and Social Psychology, 85(2), 348-362.</div>';
+    }}
+  ];
+  var IDX={};SL.forEach(function(s,n){IDX[s.id]=n;});
+  var STATIONS=[0,IDX.c1c,IDX.c2c,IDX.c3c];
+  var CHS={o:0,c1:1,c2:2,c3:3,f:3};
+
+  function carteHTML(){
+    var r=R();
+    var h='<div class="ticket" data-nom="ma-fenetre-et-ma-vague"><div class="tk-top"><div class="tk-sur">L’Effet Papillon · Thématique 12 · Partie 1</div><div class="tk-titre">Ma fenêtre et ma vague</div><div class="tk-date">'+dateFr(P.date)+'</div></div>';
+    h+=sec('Ma fenêtre','1',ligne('Ma zone, ces temps-ci',lib(ZONE,r.zone).replace(/^\S+\s/,''))+ligne('À quoi je le vois',r.zone_t)+ligne('Ce qui m’en fait sortir',r.sort));
+    h+=sec('Ma vague','2',ligne('La scène que je rejoue',r.rejoue)+ligne('Ce qui la relance',liste('relance',RELANCE,'relance_autre').join(' · ')));
+    h+=sec('Mes réflexes','3',ligne('Quand une émotion monte, je',liste('hab',HAB,'hab_autre').join(' · '))+ligne('Ce que ça m’apporte, ce que ça me coûte',r.hab_t));
+    h+=sec('Ce que je retiens','✦',ligne('Je retiens que',r.retiens));
+    h+='<div class="tk-phrase">Je peux revenir dans ma fenêtre, encore et encore.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
+    return h;
   }
-  function installer(){
-    if(N===1&&location.hash==='#j30')return;
-    var fin=document.getElementById('phase-fin');if(!fin||document.getElementById('realise-jour'))return;
-    if(!document.getElementById('realise-style')){var st=document.createElement('style');st.id='realise-style';st.textContent=".realise-jour{background:linear-gradient(135deg,#faf5fc,#fdf7f9);border:1px solid rgba(160,128,200,0.3);border-left:4px solid #a080c8;border-radius:16px;padding:18px 18px 12px;margin:18px auto 8px;max-width:560px;width:100%;text-align:left;box-sizing:border-box}.rl-label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7d5fa8;margin-bottom:8px}.rl-intro{font-family:'Jost',sans-serif;font-size:15px;color:#5d4868;line-height:1.6;margin-bottom:10px}.rl-ex{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.6;color:#6d5878;background:rgba(255,255,255,0.7);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 12px}.rl-q{font-family:'Lora',serif;font-size:16px;color:#3d2d50;margin:10px 0 6px;line-height:1.4}.rl-t{width:100%;box-sizing:border-box;border:2px solid rgba(160,128,200,0.28);border-radius:12px;padding:11px 14px;font-size:16px;font-family:'Lora',serif;color:#3d2d50;background:white;outline:none;resize:vertical;line-height:1.6;margin:0}.rl-t:focus{border-color:#a080c8}.rl-ok{font-family:'Jost',sans-serif;font-size:13px;color:#7d5fa8;opacity:0;transition:opacity .3s;text-align:right;min-height:18px;margin-top:4px}";document.head.appendChild(st);}
-    var box=document.createElement('div');box.className='realise-jour';box.id='realise-jour';
-    var h='<div class="rl-label">✍️ Ce que je réalise aujourd\'hui</div>'
-      +'<div class="rl-intro">Avant de refermer cette journée. Une ligne suffit, tu remplis ce qui te parle.</div>'
-      +'<div class="rl-ex">Par exemple : « '+EX[0]+' » « '+EX[1]+' » « '+EX[2]+' »</div>';
-    for(var i=0;i<3;i++)h+='<div class="rl-q">'+Q[i][0]+'</div><textarea class="rl-t" id="rl-'+(i+1)+'" rows="2" placeholder="'+Q[i][0].replace('…','...')+'"></textarea>';
-    box.innerHTML=h+'<div class="rl-ok" id="rl-ok">Gardé dans ton carnet ✓</div>';
-    var ancre=document.getElementById('preuve-jour')||fin.querySelector('button[onclick^="telechargerReponses"]');
-    if(ancre&&ancre.parentNode)ancre.parentNode.insertBefore(box,ancre);else fin.appendChild(box);
-    var r=(lire().realise||{})[CLE]||{},t;
-    ['r1','r2','r3'].forEach(function(k,i){var el=document.getElementById('rl-'+(i+1));el.value=r[k]||'';
-      el.addEventListener('input',function(){clearTimeout(t);t=setTimeout(sauver,400);});el.addEventListener('blur',sauver);});
-    var ok=document.getElementById('rl-ok');ok.style.opacity=(r.r1||r.r2||r.r3)?1:0;
-    window.addEventListener('pagehide',sauver);
+
+  function telecharger(){
+    var tk=document.querySelector('.ticket');if(!tk)return;
+    var css=document.getElementById('css-ticket').textContent;
+    var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ma fenêtre et ma vague · L\'Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{padding:24px 16px;background:#fdf6f0}'+css+'</style></head><body>'+tk.outerHTML+'</body></html>';
+    try{var bl=new Blob([html],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='ma-fenetre-et-ma-vague.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
   }
-  /* Les réponses de la carte rejoignent aussi le fichier « Télécharger mes réponses » du jour */
-  if(!window.__realiseBlob){
-    window.__realiseBlob=1;var B=window.Blob;
-    var section=function(){
-      var v=valeurs();if(!(v[0]||v[1]||v[2]))return '';
-      var s='<div data-realise="1" style="margin-top:26px;"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#a080c8;margin-bottom:8px;">Ce que je réalise aujourd\'hui</div>';
-      v.forEach(function(x,i){if(x)s+='<div style="background:#f8f3fb;border-left:3px solid #a080c8;border-radius:8px;padding:12px 16px;margin-bottom:10px;"><div style="font-size:11px;color:#9a84a8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+LAB[i]+'</div><div style="font-size:15px;line-height:1.6;">'+esc(x)+'</div></div>';});
-      return s+'</div>';
-    };
-    var NB=function(parts,opts){
-      try{
-        if(parts&&parts.length===1&&typeof parts[0]==='string'&&/text\/html/.test((opts&&opts.type)||'')
-           &&parts[0].indexOf('data-realise')<0&&parts[0].indexOf('<h1>Mon carnet</h1>')<0){
-          var k=parts[0].lastIndexOf('<div class="footer"'),s=section();
-          if(k>-1&&s)parts=[parts[0].slice(0,k)+s+parts[0].slice(k)];
-        }
-      }catch(e){}
-      return new B(parts,opts);
-    };
-    NB.prototype=B.prototype;window.Blob=NB;
+
+  /* ---------- Moteur ---------- */
+  var scene=document.getElementById('scene'),nav=document.getElementById('nav'),btnS=document.getElementById('btnSuivant'),btnR=document.getElementById('btnRetour');
+  var pap=document.getElementById('pap'),plein_=document.getElementById('plein');
+  var sts=[].slice.call(document.querySelectorAll('.st'));
+  function root(){return scene.firstElementChild;}
+  function remplir(rt){rt.querySelectorAll('textarea[data-k],input[type=text][data-k]').forEach(function(el){var x=get(el.dataset.k);el.value=(x==null?'':x);});}
+  function majSlide(){
+    var rt=root(),s=SL[P.i];if(!rt)return;
+    rt.querySelectorAll('.pill[data-m]').forEach(function(p){p.classList.toggle('sel',(get(p.dataset.m)||[]).indexOf(p.dataset.v)>=0);});
+    rt.querySelectorAll('.opt[data-o]').forEach(function(p){p.classList.toggle('sel',get(p.dataset.o)===p.dataset.v);});
+    rt.querySelectorAll('[data-autre]').forEach(function(el){el.style.display=(get(el.dataset.autre)||[]).indexOf('autre')>=0?'block':'none';});
+    if(s.maj)s.maj(rt);
+    fixTypo(rt);majNav();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installer);else installer();
-})();
-</script>
-<style id="pause-theme-css">
-  .pause-lien{display:block;margin:14px auto 0;background:none;border:none;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.5;color:#7a6a88;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
-  .card.en-pause>:not(.pause-box){display:none !important}
-  .pause-box{display:none;text-align:center}
-  .card.en-pause>.pause-box{display:block}
-  .pause-box .pause-emo{font-size:34px;line-height:1;margin-bottom:12px}
-  .pause-box p{font-size:17px;line-height:1.7;margin:0 0 10px}
-  .pause-box .btn{margin-left:auto;margin-right:auto}
-  .pause-box .pause-msg{font-size:16.5px;line-height:1.6;font-style:normal;color:#4a3f5a;background:#f6f1fa;border-radius:16px;padding:13px 15px;margin:14px 0 4px}
-</style>
-<script id="pause-theme">
-(function(){
-  var carte=document.querySelector('#phase-intro .card');if(!carte)return;
-  var btn=carte.querySelector('.btn');if(!btn)return;
-  var cle=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||document.title;
-  var lab=carte.querySelector('.label');var titre=lab?lab.textContent.trim():document.title;
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
-  function ecrire(on){try{var c=lire();c.pause=c.pause||{};if(on)c.pause[cle]={titre:titre,date:new Date().toISOString()};else delete c.pause[cle];localStorage.setItem('alarenverse_carnet',JSON.stringify(c));}catch(e){}}
-  var lien=document.createElement('button');lien.type='button';lien.className='pause-lien';
-  lien.textContent='🌙 Ce thème, c\'est trop pour moi en ce moment';
-  btn.insertAdjacentElement('afterend',lien);
-  var box=document.createElement('div');box.className='pause-box';
-  box.innerHTML='<div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p><button type="button" class="btn pause-fermer">Fermer la page</button><p class="pause-msg" hidden></p><button type="button" class="pause-lien pause-reprendre">Finalement, je veux bien regarder</button>';
-  carte.appendChild(box);
-  function pause(on){carte.classList.toggle('en-pause',on);ecrire(on);box.querySelector('.pause-fermer').style.display='';box.querySelector('.pause-msg').hidden=true;try{window.scrollTo(0,0);}catch(e){}}
-  lien.addEventListener('click',function(){pause(true);});
-  box.querySelector('.pause-reprendre').addEventListener('click',function(){pause(false);});
-  box.querySelector('.pause-fermer').addEventListener('click',function(){
-    var msg=box.querySelector('.pause-msg'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
-    msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';
-    msg.hidden=false;this.style.display='none';
+  function estRempli(s){return s.ok?s.ok():(s.k?rempli(s.k):true);}
+  function majNav(){
+    var s=SL[P.i];
+    nav.style.display=s.nonav?'none':'flex';
+    btnR.style.visibility=P.i===0?'hidden':'visible';
+    var f=estRempli(s);
+    btnS.disabled=!!s.requis&&!f;
+    btnS.textContent=s.bouton||((s.k||s.ok)&&!s.requis&&!f?'Je passe':'Continuer');
+  }
+  function majRail(){
+    var s=SL[P.i],frac=Math.min(1,P.i/IDX.carte);
+    pap.style.left=(10+frac*80)+'%';plein_.style.width=(frac*80)+'%';
+    var ch=CHS[s.ch];
+    sts.forEach(function(b,n){b.classList.toggle('fait',P.i>=STATIONS[n]);b.classList.toggle('ici',ch===n);b.disabled=STATIONS[n]>P.max;});
+  }
+  function rendre(){
+    var s=SL[P.i];
+    scene.innerHTML='<div class="slide s-'+s.type+'" data-id="'+s.id+'">'+s.html()+'</div>';
+    var rt=root();remplir(rt);if(s.bind)s.bind(rt);majSlide();majRail();window.scrollTo(0,0);
+  }
+  function aller(j){
+    P.i=Math.max(0,Math.min(SL.length-1,j));
+    if(P.i>0){P.last=P.i;P.max=Math.max(P.max||0,P.i);}
+    sauver();miroirJ12();rendre();
+  }
+  function suivant(){if(btnS.disabled)return;var j=P.i+1;while(j<SL.length&&SL[j].skip&&SL[j].skip())j++;aller(j);}
+  function precedent(){var j=P.i-1;while(j>0&&SL[j].skip&&SL[j].skip())j--;aller(j);}
+  btnS.addEventListener('click',suivant);
+  btnR.addEventListener('click',precedent);
+  sts.forEach(function(b,n){b.addEventListener('click',function(){if(!b.disabled)aller(STATIONS[n]);});});
+
+  scene.addEventListener('input',function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.k)return;
+    set(el.dataset.k,el.type==='range'?+el.value:el.value);sauver();
+    if(el.type==='range')majSlide();
+    else{
+      var m=el.closest('.moment');if(m){var n=el.dataset.k.split('.')[1],x=R().moments[+n]||{};m.classList.toggle('plein',plein(x.fait)||plein(x.appris));}
+      majNav();
+    }
+  });
+  scene.addEventListener('pointerup',function(e){
+    var el=e.target;if(el.type==='range'&&el.dataset.k&&vide(get(el.dataset.k))){set(el.dataset.k,+el.value);sauver();majSlide();}
+  });
+  scene.addEventListener('click',function(e){
+    var t=e.target;
+    var p=t.closest('.pill[data-m]');
+    if(p){var k=p.dataset.m,a=(get(k)||[]).slice(),i=a.indexOf(p.dataset.v),mx=+(p.parentNode.dataset.max||0);if(i>=0)a.splice(i,1);else if(mx&&a.length>=mx){var mm=root().querySelector('.max-msg');if(mm){mm.hidden=false;clearTimeout(mm._t);mm._t=setTimeout(function(){mm.hidden=true;},2800);}return;}else a.push(p.dataset.v);set(k,a);
+      sauver();majSlide();return;}
+    var o=t.closest('.opt[data-o]');
+    if(o){set(o.dataset.o,o.dataset.v);sauver();majSlide();return;}
+    var f=t.closest('.flip');
+    if(f){
+      var id=f.dataset.flip;if(f.classList.contains('anim'))return;
+      f.classList.add('anim');
+      setTimeout(function(){
+        P.cartes[id]=!P.cartes[id];sauver();
+        f.classList.remove('devant','dos');f.classList.add(P.cartes[id]?'dos':'devant');
+        f.querySelector('.face').innerHTML=P.cartes[id]?FL[id].b:FL[id].d;
+        fixTypo(f);requestAnimationFrame(function(){f.classList.remove('anim');});
+      },170);
+      return;
+    }
+    var ac=t.closest('[data-act]');
+    if(ac)action(ac.dataset.act,ac);
+  });
+
+  function miroirPause(){
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');c.pause=c.pause||{};
+      if(P.pause)c.pause['jour12-regulation']={titre:'La régulation émotionnelle · Partie 1',date:P.pause};else delete c.pause['jour12-regulation'];
+      localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+  }
+  function fermerPage(){
+    var msg=document.getElementById('pause-msg'),bt=document.querySelector('[data-act="fermer"]'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    if(msg){msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';msg.hidden=false;fixTypo(msg);}
+    if(bt)bt.style.display='none';
     if(cadre)return;
     setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  }
+  function action(act,el){
+    if(act==='pause'){P.pause=new Date().toISOString();sauver();miroirPause();rendre();return;}
+    if(act==='depause'){delete P.pause;sauver();miroirPause();rendre();return;}
+    if(act==='fermer'){fermerPage();return;}
+    if(act==='plusEx'){var n=el.nextElementSibling;if(n){n.hidden=false;fixTypo(n);}el.remove();return;}
+    if(act==='commencer'||act==='revoir'){aller(1);}
+    else if(act==='reprendre'){aller(P.last||1);}
+    else if(act==='carte'){aller(IDX.carte);}
+    else if(act==='dl'){telecharger();}
+    else if(act==='effacer'){
+      if(el.dataset.sure){S.t12a=nouveau();P=S.t12a;effacerMiroir();sauver();aller(0);}
+      else{el.dataset.sure='1';el.textContent='Sûre ? Touche encore pour effacer tes réponses';}
+    }
+  }
+
+  /* Le passage facultatif « Pour aller plus loin » */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t2]');if(!b)return;var a=b.dataset.t2;
+    if(a==='plus'){set('plus','oui');sauver();aller(P.i+1);}
+    else if(a==='fin'){set('plus','non');sauver();aller(IDX.fc);}
+    else if(a==='retour'){precedent();}
+    else if(a==='vie'){VIE_EDIT=true;aller(IDX.qv);}
   });
-  var c=lire();if(c.pause&&c.pause[cle])carte.classList.add('en-pause');
+  /* La boîte à outils : ouvrir un état, lancer la respiration guidée */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t12]');if(!b)return;var a=b.dataset.t12;
+    if(a==='etat'){if(typeof voirEtat==='function')voirEtat(b.dataset.e);}
+    else if(a==='souffle'&&typeof souffleGo==='function'){souffleGo();}
+  });
+  window.addEventListener('pagehide',miroirJ12);
+
+  P.i=0;
+  rendre();
 })();
 </script>
 </body>
