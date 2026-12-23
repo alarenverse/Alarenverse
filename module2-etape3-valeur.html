@@ -788,7 +788,7 @@
     z.innerHTML=frise();remplir(z);fixTypo(z);majNav();
   }
   function majDe(){
-    var rt=root();if(!rt)return;var n=(R().de||[]).length;
+    var rt=root();if(!rt||!rt.querySelector('#de-liste'))return;var n=(R().de||[]).length;
     rt.querySelector('#de-liste').innerHTML=listeDe();remplir(rt.querySelector('#de-liste'));
     var b=rt.querySelector('.de');b.disabled=n>=3;
     rt.querySelector('#de-info').textContent=n>=3?'Tes trois lancers sont faits.':'Lancer '+(n+1)+' sur 3';
