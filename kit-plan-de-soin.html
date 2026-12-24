@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon plan de soin · Mon kit de régulation · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--terra:#a0644d;--brique:#b85a32;--prune:#3d2e45;--texte:#5d4868;--doux:#9a8494;--creme:#fdf6f0;--sauge:#8aa48c;--bleu:#8c9bb5}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{background:#f3eef8}
+  body{font-family:'Lora',Georgia,serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;min-height:100dvh;color:var(--texte);display:flex;flex-direction:column;align-items:center;padding:0 18px 60px;line-height:1.7;font-size:17px}
+  header{width:100%;max-width:560px;text-align:center;padding-top:34px}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+  h1{font-size:clamp(25px,6vw,32px);font-weight:600;color:var(--prune);line-height:1.25;margin-top:8px}
+  .intro{margin-top:12px;font-size:17px;color:var(--texte)}
+  .carte{width:100%;max-width:560px;background:#fff;border-radius:24px;padding:26px 22px;margin-top:20px;box-shadow:0 10px 36px rgba(160,100,77,.10);border:1px solid rgba(194,131,106,.18)}
+  .etiquette{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+  .question{font-size:21px;font-weight:600;color:var(--prune);line-height:1.35}
+  .sous{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);margin-top:4px}
+  .etats{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .etat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid rgba(160,100,77,.28);background:var(--creme);border-radius:18px;padding:12px 14px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--prune);transition:background .2s,border-color .2s}
+  .etat .emo{font-size:26px;line-height:1;flex:none}
+  .etat b{display:block;font-weight:500;font-size:16.5px;line-height:1.3}
+  .etat small{display:block;font-size:13.5px;color:var(--doux);line-height:1.35;margin-top:1px}
+  .etat.on{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:#fff}
+  .etat.on small{color:rgba(255,255,255,.88)}
+  .etat:focus-visible{outline:3px solid rgba(61,46,69,.45);outline-offset:2px}
+  #outils{scroll-margin-top:14px}
+  .boite-t{font-size:21px;font-weight:600;color:var(--prune);line-height:1.35}
+  .boite-i{font-style:italic;color:var(--doux);margin:2px 0 14px}
+  .outil{background:var(--creme);border:1px solid rgba(194,131,106,.2);border-radius:18px;padding:14px 16px;margin-top:10px}
+  .outil b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:15.5px;color:var(--brique);margin-bottom:3px}
+  .outil p{font-size:17px;line-height:1.55;color:var(--texte)}
+  .outil span{display:block;font-family:'Jost',sans-serif;font-size:13.5px;line-height:1.5;color:var(--doux);margin-top:6px}
+  .cle{text-align:center}
+  .cle p{font-size:18px;font-style:italic;color:var(--prune);line-height:1.6}
+  details.science{width:100%;max-width:560px;margin-top:20px;background:linear-gradient(135deg,#7a5c8e,#a0644d);border-radius:22px;color:#fff;padding:18px 20px;box-shadow:0 10px 30px rgba(122,92,142,.25)}
+  details.science summary{cursor:pointer;font-size:19px;font-weight:600;list-style:none}
+  details.science summary::-webkit-details-marker{display:none}
+  details.science summary small{display:block;font-family:'Jost',sans-serif;font-size:13px;font-weight:400;opacity:.85;margin-top:2px}
+  details.science p{font-size:16px;line-height:1.65;margin-top:12px}
+  details.science .src{font-family:'Jost',sans-serif;font-size:12.5px;opacity:.85;margin-top:4px}
+  .sources{width:100%;max-width:560px;margin-top:18px;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--doux);line-height:1.55}
+  @media (max-width:360px){body{padding:0 12px 50px}.carte{padding:22px 16px}.question,.boite-t{font-size:19px}}
+  @media (prefers-reduced-motion:reduce){.etat{transition:none}}
+
+  /* Mon plan de soin */
+  .garde-info{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);margin-top:10px;display:flex;gap:8px;align-items:flex-start}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:#fff;font-family:'Jost',sans-serif;font-weight:500;font-size:15px;margin-bottom:8px}
+  .besoins{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  .besoin{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid rgba(160,100,77,.28);background:var(--creme);border-radius:18px;padding:11px 12px;cursor:pointer;font-family:'Jost',sans-serif;color:var(--prune);transition:all .2s;min-height:92px}
+  .besoin .emo{font-size:22px;line-height:1.1}
+  .besoin b{font-weight:500;font-size:15px;line-height:1.3}
+  .besoin small{font-size:12.5px;color:var(--doux);line-height:1.3}
+  .besoin.on{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:#fff}
+  .besoin.on small{color:rgba(255,255,255,.9)}
+  .besoin:focus-visible,.btn:focus-visible,.petit:focus-visible,.puce:focus-visible{outline:3px solid rgba(61,46,69,.45);outline-offset:2px}
+  #zone-outils{margin-top:16px;scroll-margin-top:14px}
+  .outil-t{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .outil-t svg{flex:none;width:52px;height:52px}
+  .outil-t b{margin:0;font-size:17px}
+  .outil-t small{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin-top:1px}
+  .outil .quand{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--terra);margin-bottom:6px;line-height:1.45}
+  .outil ol{margin:0 0 0 20px;font-size:16.5px;line-height:1.55;color:var(--texte)}
+  .outil ol li{margin-bottom:3px}
+  .outil .vu{font-size:12.5px;margin-top:8px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .petit{border:2px solid rgba(160,100,77,.4);background:#fff;color:var(--terra);border-radius:50px;padding:8px 15px;font-family:'Jost',sans-serif;font-size:14.5px;cursor:pointer;line-height:1.3}
+  .petit.on{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:#fff}
+  .msg{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--brique);margin-top:8px;line-height:1.45}
+  label.champ{display:block;font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:16px 0 5px}
+  input[type=text],textarea{width:100%;border:2px solid rgba(194,131,106,.28);background:var(--creme);border-radius:16px;padding:12px 14px;font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.5;color:var(--prune);resize:vertical}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--terra);background:#fff}
+  ::placeholder{color:#b9a6b3;font-style:italic}
+  .ligne-outil{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .ligne-outil span{font-family:'Jost',sans-serif;font-weight:500;color:var(--terra);width:18px;flex:none}
+  .puces{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .puce{border:1.5px dashed rgba(160,100,77,.5);background:#fff;color:var(--terra);border-radius:50px;padding:5px 11px;font-family:'Jost',sans-serif;font-size:13px;cursor:pointer;line-height:1.3;max-width:100%}
+  .exemple{background:var(--creme);border-left:3px solid rgba(160,100,77,.5);border-radius:0 12px 12px 0;padding:9px 12px;margin-top:12px;font-size:15.5px;font-style:italic;color:var(--texte);line-height:1.5}
+  .exemple b{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:2px}
+  .duo{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(194,131,106,.35)}
+  .duo:first-of-type{border-top:none;padding-top:0}
+  .duo label{font-family:'Jost',sans-serif;font-size:14px;color:var(--terra)}
+  .btn{display:block;width:100%;border:none;border-radius:50px;padding:15px 20px;margin-top:14px;background:linear-gradient(135deg,#c2836a,#c9a46a);color:#fff;font-family:'Lora',Georgia,serif;font-size:17px;cursor:pointer;box-shadow:0 8px 22px rgba(194,131,106,.3)}
+  .btn.second{background:#fff;color:var(--terra);border:2px solid rgba(194,131,106,.35);box-shadow:none}
+  .lien{display:block;margin:12px auto 0;background:none;border:none;color:var(--terra);font-family:'Jost',sans-serif;font-size:14.5px;text-decoration:underline;cursor:pointer}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);text-align:center;line-height:1.5;margin-top:10px}
+  #etat-garde{font-family:'Jost',sans-serif;font-size:13px;color:var(--sauge);text-align:center;margin-top:14px;min-height:18px}
+  #plan-vide{text-align:center;font-style:italic;color:var(--doux);margin-top:10px}
+  #plan-zone{margin-top:14px}
+  .mem-zone{margin-top:6px}
+  @media (max-width:360px){.besoins{gap:7px}.besoin{padding:10px 9px}.besoin b{font-size:14px}.outil-t svg{width:44px;height:44px}}
+  @media (prefers-reduced-motion:reduce){.besoin{transition:none}}
+</style>
+<style id="css-ticket">
+  .tk-board{margin:4px auto 14px;max-width:320px}.tk-board img{display:block;width:100%;height:auto}
+  .ticket{background:white;border-radius:22px;box-shadow:0 12px 40px rgba(194,131,106,0.14);border:1px solid rgba(194,131,106,0.2);overflow:hidden;max-width:560px;margin:0 auto;color:#5d4868;font-family:'Lora',serif;text-align:left}
+  .tk-top{background:linear-gradient(135deg,#9e5a40,#8f6a3c);color:white;padding:22px 20px 18px;text-align:center}
+  .tk-sur{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .tk-titre{font-size:32px;font-weight:600;margin-top:6px;line-height:1.1}
+  .tk-date{font-family:'Jost',sans-serif;font-size:13px;margin-top:6px}
+  .tk-sec{padding:16px 20px 6px;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sec:first-of-type{border-top:none}
+  .tk-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#3d2e45;margin-bottom:12px}
+  .tk-h b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:16px;flex-shrink:0}
+  .tk-l{margin-bottom:12px}
+  .tk-k{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a0644d;margin-bottom:2px}
+  .tk-v{font-size:16.5px;line-height:1.55;color:#3d2e45}
+  .tk-phrase{padding:22px 20px 8px;text-align:center;font-size:21px;font-weight:600;font-style:italic;color:#b85a32;background:#fdf3ec;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
+</style>
+<script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
+</head>
+<body>
+<header>
+  <div class="surtitre">Mon kit de régulation · Mon plan de soin</div>
+  <h1>Mon plan de soin</h1>
+  <p class="intro">Quelques pratiques simples, à toi, auxquelles tu reviens parce qu’elles te font du bien. Tu le remplis à ton rythme, et tu le modifies quand ta vie change.</p>
+  <p class="hint">🔒 Ce que tu écris reste sur ton appareil. Tu peux fermer la page et revenir quand tu veux.</p>
+</header>
+
+<section class="carte">
+  <div class="num">1</div>
+  <div class="question">Ma boîte à outils</div>
+  <div class="sous">Tous tes outils, rangés par besoin. Touche un besoin, puis « Je le garde » sur les outils qui te parlent.</div>
+  <div class="besoins" id="besoins"><button type="button" class="besoin" data-b="calmer" aria-pressed="false"><span class="emo" aria-hidden="true">🔥</span><b>Me calmer quand ça monte</b><small>Quand tu es hyperactivée</small></button><button type="button" class="besoin" data-b="figement" aria-pressed="false"><span class="emo" aria-hidden="true">🪫</span><b>Sortir du figement</b><small>Quand tu es hypoactivée</small></button><button type="button" class="besoin" data-b="emotions" aria-pressed="false"><span class="emo" aria-hidden="true">💬</span><b>Comprendre ce que je ressens</b><small>Mettre des mots, prendre du recul</small></button><button type="button" class="besoin" data-b="corps" aria-pressed="false"><span class="emo" aria-hidden="true">🫶</span><b>Prendre soin de mon corps</b><small>Revenir à tes sensations</small></button><button type="button" class="besoin" data-b="sommeil" aria-pressed="false"><span class="emo" aria-hidden="true">🌙</span><b>Mieux dormir, mieux me reposer</b><small>Tes nuits et ton repos</small></button><button type="button" class="besoin" data-b="voix" aria-pressed="false"><span class="emo" aria-hidden="true">🗣️</span><b>Apaiser ma voix intérieure</b><small>Quand tu es dure avec toi</small></button><button type="button" class="besoin" data-b="liens" aria-pressed="false"><span class="emo" aria-hidden="true">🤝</span><b>Mes limites et mes relations</b><small>Dire non, demander, apaiser</small></button><button type="button" class="besoin" data-b="bon" aria-pressed="false"><span class="emo" aria-hidden="true">✨</span><b>Voir aussi le bon</b><small>Ce qui te fait du bien</small></button></div>
+  <div id="zone-outils" aria-live="polite"></div>
+</section>
+
+<section class="carte">
+  <div class="num">2</div>
+  <div class="question">Les outils que je garde</div>
+  <div class="sous">Trois pour commencer, ceux qui te parlent le plus. Tu peux aussi écrire les tiens.</div>
+  <div class="ligne-outil"><span>1.</span><input type="text" data-champ="outil_1" maxlength="70" placeholder="Mon outil 1" aria-label="Mon outil 1"></div><div class="ligne-outil"><span>2.</span><input type="text" data-champ="outil_2" maxlength="70" placeholder="Mon outil 2" aria-label="Mon outil 2"></div><div class="ligne-outil"><span>3.</span><input type="text" data-champ="outil_3" maxlength="70" placeholder="Mon outil 3" aria-label="Mon outil 3"></div>
+  <label class="champ" for="c-tard">Ceux que j’ai envie d’essayer plus tard</label>
+  <textarea id="c-tard" data-champ="outils_plus_tard" rows="2" placeholder="Les outils qui m’intriguent..."></textarea>
+</section>
+
+<section class="carte">
+  <div class="num">3</div>
+  <div class="question">Ma journée type</div>
+  <div class="sous">Des rendez-vous avec toi, à ta mesure. Un outil qui a sa place dans ta journée revient plus facilement.</div>
+  <label class="champ" for="c-planning_matin">Matin</label><textarea id="c-planning_matin" data-champ="planning_matin" rows="2" placeholder="Par exemple : trois respirations lentes avant de me lever."></textarea><div class="puces" data-puces="planning_matin"></div><label class="champ" for="c-planning_midi">Midi</label><textarea id="c-planning_midi" data-champ="planning_midi" rows="2" placeholder="Par exemple : mes 4 questions avant de manger."></textarea><div class="puces" data-puces="planning_midi"></div><label class="champ" for="c-planning_soir">Soir</label><textarea id="c-planning_soir" data-champ="planning_soir" rows="2" placeholder="Par exemple : poser mon téléphone, puis mes 3R."></textarea><div class="puces" data-puces="planning_soir"></div><label class="champ" for="c-planning_si_crise">Quand ça déborde</label><textarea id="c-planning_si_crise" data-champ="planning_si_crise" rows="2" placeholder="Par exemple : sentir mes appuis, puis nommer ce que je ressens."></textarea><div class="puces" data-puces="planning_si_crise"></div>
+</section>
+
+<section class="carte">
+  <div class="num">4</div>
+  <div class="question">Mes habitudes</div>
+  <div class="sous">J’accroche un nouvel outil à un geste que je fais déjà. C’est l’ancien geste qui me rappelle le nouveau.</div>
+  <div class="exemple"><b>Par exemple</b>« Après m’être brossé les dents, je fais trois respirations lentes. »</div>
+  <div class="duo"><label for="a1">Après…</label><input type="text" id="a1" data-champ="ancrage_apres_1" maxlength="120" placeholder="m’être brossé les dents"><label for="j1">je fais…</label><input type="text" id="j1" data-champ="ancrage_jefais_1" maxlength="120" placeholder="trois respirations lentes"></div><div class="duo"><label for="a2">Après…</label><input type="text" id="a2" data-champ="ancrage_apres_2" maxlength="120" placeholder="avoir posé mon sac en rentrant"><label for="j2">je fais…</label><input type="text" id="j2" data-champ="ancrage_jefais_2" maxlength="120" placeholder="un verre d’eau, assise"></div><div class="duo"><label for="a3">Après…</label><input type="text" id="a3" data-champ="ancrage_apres_3" maxlength="120" placeholder="avoir fermé mon ordinateur"><label for="j3">je fais…</label><input type="text" id="j3" data-champ="ancrage_jefais_3" maxlength="120" placeholder="cinq minutes de marche"></div>
+</section>
+
+<section class="carte">
+  <div class="num">5</div>
+  <div class="question">Mon intention douce</div>
+  <div class="sous">Une phrase à moi, pour me rappeler pourquoi je prends soin de moi.</div>
+  <div class="exemple"><b>Par exemple</b>« Je prends soin de moi pour être là, pour moi d’abord. »</div>
+  <label class="champ" for="c-int">Mon intention</label>
+  <textarea id="c-int" data-champ="intention" rows="2" placeholder="Je prends soin de moi pour..."></textarea>
+  <label class="champ" for="c-notes">Mes notes</label>
+  <textarea id="c-notes" data-champ="mes_notes" rows="3" placeholder="Ce que je remarque, ce que je veux garder..."></textarea>
+</section>
+
+<section class="carte" id="mon-plan">
+  <div class="num">6</div>
+  <div class="question">Mon plan, à garder sous les yeux</div>
+  <div class="sous">Il se met à jour pendant que tu écris. Tu peux l’enregistrer en image ou l’imprimer : sur le frigo, dans ton agenda, là où tu le verras.</div>
+  <p id="plan-vide">Ton plan apparaîtra ici dès que tu auras écrit quelque chose.</p>
+  <div id="plan-zone" hidden></div>
+  <div id="plan-actions" hidden>
+    <button type="button" class="btn" data-act="img">Enregistrer mon plan en image</button>
+    <button type="button" class="lien" id="imprimer">Version à imprimer</button>
+    <div class="mem-zone" id="mem-zone"></div>
+  </div>
+  <div id="etat-garde" aria-live="polite"></div>
+</section>
+
+<section class="carte cle">
+  <p>Tu n’as rien à faire parfaitement. Revenir, encore et encore, avec douceur, à ce que tu as choisi : c’est ça qui transforme.</p>
+</section>
+
+<details class="science">
+  <summary>🔬 La science<small>Touche pour lire</small></summary>
+  <p>Décider à l’avance « après ceci, je fais cela » aide nettement à passer à l’action. C’est l’un des résultats les plus solides de la recherche sur les habitudes.</p>
+  <div class="src">Gollwitzer et Sheeran, 2006 (méta-analyse)</div>
+  <p>Accrocher une nouvelle habitude à un geste déjà installé lui donne un déclencheur tout prêt.</p>
+  <div class="src">Fogg, 2019 ; Clear, 2018</div>
+</details>
+<div class="sources"><b>Sources</b><br>
+Gollwitzer, P. M. &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69-119.<br>
+Fogg, B. J. (2019). Tiny Habits. Houghton Mifflin Harcourt.<br>
+Clear, J. (2018). Atomic Habits. Avery.</div>
+<button type="button" class="lien" id="effacer">Effacer mon plan sur cet appareil</button>
+
+<script>
+(function(){
+  var CLE='alarenverse_plan_soin';
+  var OUTILS=[{"id": "respiration", "b": "calmer", "n": "Respiration 4-6", "d": "1 à 5 min", "q": "Quand le stress monte, avant de dormir, ou en prévention, quand tout va bien.", "e": ["Inspire par le nez en comptant jusqu’à 4.", "Expire lentement par la bouche en comptant jusqu’à 6.", "Recommence 5 à 10 fois, sans forcer."], "v": "Ton souffle, ton ancre", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#e9f1f8\"/><g fill=\"none\" stroke=\"#46688a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 44 C14 44,19 18,24 18 C33 18,43 44,56 44\"/><text x=\"15\" y=\"24\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#46688a\" stroke=\"none\">4<\/text><text x=\"44\" y=\"26\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#46688a\" stroke=\"none\">6<\/text><\/g><\/svg>"}, {"id": "soupir", "b": "calmer", "n": "Le soupir cyclique", "d": "5 min", "q": "Au calme, pour entraîner ton corps à redescendre.", "e": ["Inspire deux fois de suite par le nez : une grande inspiration, puis une petite par-dessus.", "Expire longuement par la bouche.", "Continue quelques minutes, à ton rythme."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#e9f1f8\"/><g fill=\"none\" stroke=\"#46688a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 44 C14 44,19 18,24 18 C33 18,43 44,56 44\"/><text x=\"15\" y=\"24\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#46688a\" stroke=\"none\">4<\/text><text x=\"44\" y=\"26\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#46688a\" stroke=\"none\">6<\/text><\/g><\/svg>"}, {"id": "ancrage", "b": "calmer", "n": "Ancrage 5-4-3-2-1", "d": "2 min", "q": "Quand l’angoisse monte ou que les pensées tournent en boucle.", "e": ["Nomme 5 choses que tu vois, puis 4 que tu touches.", "Puis 3 que tu entends, 2 que tu sens, 1 que tu goûtes.", "Prends ton temps pour chacune : c’est ce qui te ramène ici."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#e9f1f8\"/><g fill=\"none\" stroke=\"#46688a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 28 Q32 12 52 28 Q32 44 12 28Z\"/><circle cx=\"32\" cy=\"28\" r=\"5\"/><text x=\"32\" y=\"52\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"9\" font-weight=\"600\" fill=\"#46688a\" stroke=\"none\">5·4·3·2·1<\/text><\/g><\/svg>"}, {"id": "balancier", "b": "calmer", "n": "Le balancier", "d": "1 à 3 min", "q": "Quand tu te sens agitée et que ton corps a besoin de bouger.", "e": ["Marche, ou balance-toi doucement d’un pied sur l’autre.", "Tu peux aussi tapoter tes genoux, gauche puis droite, lentement.", "Garde un rythme régulier, et laisse ta respiration le suivre."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#e9f1f8\"/><g fill=\"none\" stroke=\"#46688a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"12\" r=\"2\"/><path d=\"M32 14 L32 40\"/><circle cx=\"32\" cy=\"45\" r=\"5\"/><g opacity=\".4\"><path d=\"M32 14 L19 37\"/><circle cx=\"16.5\" cy=\"41.5\" r=\"5\"/><path d=\"M32 14 L45 37\"/><circle cx=\"47.5\" cy=\"41.5\" r=\"5\"/><\/g><\/g><\/svg>"}, {"id": "serrer", "b": "calmer", "n": "Serrer, relâcher", "d": "1 min", "q": "Quand la colère ou la tension monte dans ton corps.", "e": ["Serre les poings, les épaules et la mâchoire pendant 5 secondes.", "Relâche d’un coup.", "Recommence trois fois."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#e9f1f8\"/><g fill=\"none\" stroke=\"#46688a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"15\" r=\"4\"/><path d=\"M26 19 q8 12 2 22\"/><path d=\"M28 41 l-6 10\"/><path d=\"M28 41 l6 10\"/><path d=\"M27 24 q10 -10 20 -8\"/><\/g><\/svg>"}, {"id": "nommer", "b": "calmer", "n": "Nommer l’émotion", "d": "30 secondes", "q": "Dès que tu sens une émotion forte arriver.", "e": ["Dis-la, à voix haute ou dans ta tête : « Là, je ressens de la peur. »", "Cherche aussi celle qui se cache sous celle qui déborde.", "Mettre un mot dessus l’aide souvent à prendre un peu moins de place."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#e9f1f8\"/><g fill=\"none\" stroke=\"#46688a\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 16 h36 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-22 l-8 7 v-7 h-6 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4z\"/><path d=\"M20 24 h24\"/><path d=\"M20 31 h14\"/><\/g><\/svg>"}, {"id": "activation", "b": "figement", "n": "Réveiller le corps en douceur", "d": "2 à 5 min", "q": "Quand tu te sens vide, à plat, coupée de tout.", "e": ["Commence tout petit : bouge les doigts, les épaules, la tête.", "Étire-toi, balance-toi, fais quelques pas lents.", "Reste dans le doux : tu réveilles ton corps, tranquillement."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#eceefa\"/><g fill=\"none\" stroke=\"#565c9c\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"19\" r=\"4\"/><path d=\"M32 23 v14\"/><path d=\"M32 27 l-11 -12\"/><path d=\"M32 27 l11 -12\"/><path d=\"M32 37 l-7 13\"/><path d=\"M32 37 l7 13\"/><path d=\"M15 12 q-3 3 0 6\"/><path d=\"M49 12 q3 3 0 6\"/><\/g><\/svg>"}, {"id": "appuis", "b": "figement", "n": "Sentir mes appuis", "d": "1 min", "q": "Quand tu te sens absente, comme à côté de toi-même.", "e": ["Appuie fermement tes pieds dans le sol.", "Frotte tes mains l’une contre l’autre, puis presse les paumes ensemble.", "Remarque le contact, le poids, la chaleur."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#eceefa\"/><g fill=\"none\" stroke=\"#565c9c\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 50 h40\"/><path d=\"M22 16 v22\"/><path d=\"M17 33 l5 6 l5 -6\"/><path d=\"M42 16 v22\"/><path d=\"M37 33 l5 6 l5 -6\"/><path d=\"M16 46 q6 -4 12 0\"/><path d=\"M36 46 q6 -4 12 0\"/><\/g><\/svg>"}, {"id": "activante", "b": "figement", "n": "Le souffle qui réveille", "d": "1 min", "q": "Quand tu es éteinte et que tu dois redémarrer.", "e": ["Prends 5 inspirations amples, un peu plus rapides que d’habitude.", "Laisse l’expiration se relâcher toute seule.", "Puis reprends ton souffle normal."], "v": "La régulation émotionnelle", "x": "À éviter si tu es enceinte, asthmatique, sujette aux crises d’angoisse ou si tu as un souci cardiaque. Arrête si la tête te tourne.", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#eceefa\"/><g fill=\"none\" stroke=\"#565c9c\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"30\" width=\"9\" height=\"20\" rx=\"2\"/><path d=\"M38.5 30 v-4\"/><path d=\"M38.5 26 c-4 -4 0 -9 0 -9 c0 0 4 5 0 9\"/><path d=\"M12 26 h8\"/><path d=\"M14 32 h9\"/><path d=\"M12 38 h8\"/><\/g><\/svg>"}, {"id": "sens", "b": "figement", "n": "Un réconfort pour les sens", "d": "2 min", "q": "Quand tu as besoin de revenir dans ton corps.", "e": ["Une boisson chaude entre les mains, ou une crème qui sent bon.", "Ou un peu d’eau fraîche sur le visage ou les poignets.", "Reste quelques secondes sur la sensation, rien d’autre."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#eceefa\"/><g fill=\"none\" stroke=\"#565c9c\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 30 h24 v8 a10 10 0 0 1 -10 10 h-4 a10 10 0 0 1 -10 -10z\"/><path d=\"M40 32 a5 5 0 0 1 0 10\"/><path d=\"M22 24 c-2 -3 2 -5 0 -9\"/><path d=\"M29 24 c-2 -3 2 -5 0 -9\"/><path d=\"M36 24 c-2 -3 2 -5 0 -9\"/><\/g><\/svg>"}, {"id": "confiance", "b": "figement", "n": "Aller vers quelqu’un de confiance", "d": "Le temps qu’il faut", "q": "Quand c’est trop lourd pour être porté seule.", "e": ["Si tu peux, rapproche-toi d’une personne qui t’apaise.", "Sa voix, sa présence, un regard suffisent souvent.", "Si elle est loin, un appel ou un vocal fonctionne aussi."], "v": "La co-régulation", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#eceefa\"/><g fill=\"none\" stroke=\"#565c9c\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"23\" cy=\"22\" r=\"6\"/><circle cx=\"41\" cy=\"22\" r=\"6\"/><path d=\"M12 46 a11 11 0 0 1 22 0\"/><path d=\"M30 46 a11 11 0 0 1 22 0\"/><path transform=\"translate(32 30) scale(0.55)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}, {"id": "questions", "b": "emotions", "n": "Les 4 questions", "d": "30 secondes", "q": "À des moments que tu choisis, par exemple au réveil, à midi et le soir.", "e": ["Qu’est-ce que je ressens ?", "Où, dans mon corps ? À combien, de 0 à 10 ?", "De quoi j’ai besoin ?"], "v": "Identifier tes émotions", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbedf2\"/><g fill=\"none\" stroke=\"#a24f6e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"32\" y=\"42\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"30\" font-weight=\"500\" fill=\"#a24f6e\" stroke=\"none\">?<\/text><circle cx=\"14\" cy=\"20\" r=\"2.2\"/><circle cx=\"50\" cy=\"20\" r=\"2.2\"/><circle cx=\"14\" cy=\"44\" r=\"2.2\"/><circle cx=\"50\" cy=\"44\" r=\"2.2\"/><\/g><\/svg>"}, {"id": "journal_emo", "b": "emotions", "n": "Le journal du soir", "d": "5 min", "q": "Le soir, avant de dormir.", "e": ["Quelle émotion ai-je le plus ressentie aujourd’hui ?", "Étais-je plutôt 🔥 hyperactivée, 🪫 hypoactivée, ou 🌿 dans ma fenêtre ?", "Qu’est-ce qui m’a aidée, et qu’est-ce qui ne m’a pas aidée ?"], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbedf2\"/><g fill=\"none\" stroke=\"#a24f6e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"12\" width=\"28\" height=\"40\" rx=\"3\"/><path d=\"M24 12 v40\"/><path d=\"M29 22 h11\"/><path d=\"M29 29 h11\"/><path d=\"M29 36 h7\"/><\/g><\/svg>"}, {"id": "lecture", "b": "emotions", "n": "Chercher une autre lecture", "d": "3 min", "q": "Quand une situation te chamboule, en dehors des moments de crise.", "e": ["Demande-toi : « Est-ce qu’il y a une autre façon de voir ça ? »", "Cherche les faits, en plus de ce que tu ressens.", "Ton émotion reste légitime. Tu vérifies seulement si la pensée qui la nourrit est juste."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbedf2\"/><g fill=\"none\" stroke=\"#a24f6e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"22\" cy=\"34\" r=\"8\"/><circle cx=\"42\" cy=\"34\" r=\"8\"/><path d=\"M30 33 q2 -2 4 0\"/><path d=\"M14 32 l-4 -8\"/><path d=\"M50 32 l4 -8\"/><\/g><\/svg>"}, {"id": "accueillir", "b": "emotions", "n": "Laisser l’émotion être là", "d": "2 min", "q": "Quand tu te bats contre ce que tu ressens.", "e": ["Dis-toi : « Cette émotion est là. Je la laisse être. »", "Observe-la dans ton corps, sans chercher à la chasser.", "Lutter contre une émotion ajoute souvent une souffrance en plus."], "v": "La régulation émotionnelle", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbedf2\"/><g fill=\"none\" stroke=\"#a24f6e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 36 q6 14 20 10\"/><path d=\"M52 36 q-6 14 -20 10\"/><path d=\"M12 36 l4 -4\"/><path d=\"M52 36 l-4 -4\"/><circle cx=\"32\" cy=\"24\" r=\"7\"/><\/g><\/svg>"}, {"id": "ecriture", "b": "emotions", "n": "Écriture libre", "d": "5 min", "q": "Quand ta tête est trop pleine.", "e": ["Mets un minuteur de 5 minutes.", "Écris tout ce qui vient, sans te relire ni te corriger.", "Inutile de relire : le but, c’est de sortir ce qui tourne en boucle."], "v": "", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbedf2\"/><g fill=\"none\" stroke=\"#a24f6e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 46 c6 -4 10 4 16 0 s10 -4 14 0\"/><path d=\"M14 36 c6 -4 10 4 16 0\"/><path d=\"M40 14 l10 10 l-14 14 l-12 2 l2 -12z\"/><\/g><\/svg>"}, {"id": "scan", "b": "corps", "n": "Scan corporel", "d": "5 min", "q": "Quand tu veux savoir où tu en es, ou pour te poser.", "e": ["Ferme les yeux et parcours ton corps : gorge, poitrine, ventre, épaules, jambes.", "Remarque ce qui est tendu, sans chercher à le changer.", "Pose une main là où ça serre, et respire vers elle."], "v": "Prendre soin de ton corps", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"14\" r=\"5\"/><path d=\"M24 50 v-18 a8 8 0 0 1 16 0 v18\"/><path d=\"M10 32 h44\" stroke-dasharray=\"3 4\"/><\/g><\/svg>"}, {"id": "douche", "b": "corps", "n": "Douche consciente", "d": "Le temps d’une douche", "q": "Le matin ou le soir, à la place d’une douche en pilote automatique.", "e": ["Sens vraiment l’eau : sa chaleur, son poids sur ta peau.", "Quand tes pensées partent, reviens à la sensation.", "Imagine que l’eau emporte un peu de ta journée."], "v": "Prendre soin de ton corps", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 14 h14 a10 10 0 0 1 10 10\"/><path d=\"M34 24 h16\"/><path d=\"M36 30 v4\"/><path d=\"M42 30 v6\"/><path d=\"M48 30 v4\"/><path d=\"M39 40 v4\"/><path d=\"M45 42 v4\"/><path d=\"M42 50 v2\"/><\/g><\/svg>"}, {"id": "soin", "b": "corps", "n": "Un geste de soin lent", "d": "3 min", "q": "Quand tu as besoin de douceur.", "e": ["Prends une crème, une huile ou un baume.", "Applique-le lentement, comme tu le ferais pour quelqu’un que tu aimes.", "C’est un moment rien que pour toi."], "v": "Prendre soin de ton corps", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"22\" width=\"24\" height=\"7\" rx=\"2\"/><rect x=\"22\" y=\"29\" width=\"20\" height=\"21\" rx=\"4\"/><path transform=\"translate(32 34) scale(0.6)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}, {"id": "coeur", "b": "corps", "n": "Une main sur le cœur", "d": "1 min", "q": "Quand tu te sens seule, triste, ou dure avec toi-même.", "e": ["Pose une main sur ta poitrine et sens-la se soulever.", "Dis-toi : « Merci de me porter. Je prends soin de toi. »", "Ça peut sembler bizarre au début, c’est normal."], "v": "Prendre soin de ton corps", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path transform=\"translate(32 20) scale(1.9)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}, {"id": "etirements", "b": "corps", "n": "3 étirements doux", "d": "3 min", "q": "Quand ton corps est raide ou que tu as trop tenu.", "e": ["Choisis ce qui tire : épaules, cou, dos ou hanches.", "Étire lentement, en respirant, sans forcer.", "C’est ton corps qui te guide."], "v": "Prendre soin de ton corps", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"24\" cy=\"15\" r=\"4\"/><path d=\"M26 19 q8 12 2 22\"/><path d=\"M28 41 l-6 10\"/><path d=\"M28 41 l6 10\"/><path d=\"M27 24 q10 -10 20 -8\"/><\/g><\/svg>"}, {"id": "plaisir", "b": "corps", "n": "Un moment de plaisir simple", "d": "5 min", "q": "Un moment rien que pour toi, aussi souvent que tu peux.", "e": ["Un thé, un café, un carré de chocolat.", "Savoure-le lentement, sans ton téléphone.", "Il ne reste que toi et ce plaisir, quelques minutes."], "v": "Prendre soin de ton corps", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"16\" y=\"20\" width=\"32\" height=\"24\" rx=\"3\"/><path d=\"M27 20 v24\"/><path d=\"M38 20 v24\"/><path d=\"M16 32 h32\"/><\/g><\/svg>"}, {"id": "cinq", "b": "corps", "n": "La règle des 5 minutes", "d": "5 min", "q": "Quand bouger te semble une montagne.", "e": ["Engage-toi pour 5 minutes, pas plus.", "Mets tes baskets et commence, même tout doucement.", "Au bout de 5 minutes, tu as le droit d’arrêter. Souvent, tu continues."], "v": "Le mouvement", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"35\" r=\"15\"/><path d=\"M28 14 h8\"/><path d=\"M32 14 v6\"/><text x=\"32\" y=\"40\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#a5633f\" stroke=\"none\">5<\/text><\/g><\/svg>"}, {"id": "marche", "b": "corps", "n": "Marche consciente", "d": "10 à 30 min", "q": "Quand tu as besoin de te vider la tête.", "e": ["Marche à ton rythme, idéalement dehors ou dans la nature.", "Sens tes pieds qui touchent le sol, l’air sur ta peau.", "Quand tes pensées partent, reviens à tes pas."], "v": "Le mouvement", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f9eee6\"/><g fill=\"none\" stroke=\"#a5633f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"26\" cy=\"14\" r=\"4\"/><path d=\"M26 18 l-2 16\"/><path d=\"M24 34 l-6 14\"/><path d=\"M24 34 l8 12\"/><path d=\"M25 22 l-8 8\"/><path d=\"M25 22 l8 6\"/><path d=\"M46 22 l-6 12 h12z\"/><path d=\"M46 34 v10\"/><\/g><\/svg>"}, {"id": "trois_r", "b": "sommeil", "n": "Les 3R", "d": "10 min", "q": "Les nuits où le sommeil ne vient pas.", "e": ["Allongée, balaie ton corps et repère les tensions.", "Respire vers chaque tension, comme pour créer de l’espace autour.", "Répète doucement : « J’ai le droit de me relâcher. J’ai le droit de me reposer. J’ai le droit de me recharger. »"], "v": "Le sommeil et le repos", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f0ecf8\"/><g fill=\"none\" stroke=\"#6b5597\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 11 a11 11 0 1 0 9 17 a8.5 8.5 0 1 1 -9 -17z\"/><text x=\"27\" y=\"47\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#6b5597\" stroke=\"none\">3R<\/text><\/g><\/svg>"}, {"id": "rituel", "b": "sommeil", "n": "Rituel du soir", "d": "20 à 30 min", "q": "Le soir, avant d’aller au lit.", "e": ["Pose ton téléphone 30 minutes avant de dormir.", "Baisse les lumières, garde ta chambre fraîche et sombre.", "Une fois couchée, quelques respirations lentes."], "v": "Le sommeil et le repos", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f0ecf8\"/><g fill=\"none\" stroke=\"#6b5597\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 14 h20 l6 14 h-32z\"/><path d=\"M32 28 v18\"/><path d=\"M22 50 h20\"/><path d=\"M14 22 l-3 -2\"/><path d=\"M50 22 l3 -2\"/><\/g><\/svg>"}, {"id": "repos", "b": "sommeil", "n": "Me reposer sans dormir", "d": "Aussi longtemps que tu veux", "q": "Quand tu es éveillée en pleine nuit.", "e": ["Arrête de te battre pour dormir.", "Relâche ton corps et ralentis ta respiration.", "Ton corps se repose vraiment, que le sommeil vienne ou non."], "v": "Le sommeil et le repos", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f0ecf8\"/><g fill=\"none\" stroke=\"#6b5597\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 44 v-18\"/><path d=\"M10 38 h44 v6\"/><path d=\"M54 44 v6\"/><path d=\"M10 44 v6\"/><rect x=\"14\" y=\"30\" width=\"10\" height=\"7\" rx=\"3\"/><path d=\"M26 34 h24\"/><\/g><\/svg>"}, {"id": "amie", "b": "voix", "n": "Me parler comme à une amie", "d": "1 min", "q": "Quand ta voix critique est dure avec toi.", "e": ["Demande-toi : « Est-ce que je dirais ça à une amie ? »", "Si non, cherche ce que tu lui dirais, à elle.", "Et dis-le-toi, avec les mêmes mots."], "v": "Ta voix intérieure", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f5edf8\"/><g fill=\"none\" stroke=\"#7d4f8f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14 h26 a3 3 0 0 1 3 3 v11 a3 3 0 0 1 -3 3 h-16 l-6 5 v-5 h-4 a3 3 0 0 1 -3 -3 v-11 a3 3 0 0 1 3 -3z\"/><path d=\"M54 30 h-20 a3 3 0 0 0 -3 3 v10 a3 3 0 0 0 3 3 h12 l6 5 v-5 h2 a3 3 0 0 0 3 -3 v-10 a3 3 0 0 0 -3 -3z\"/><path transform=\"translate(43 34) scale(0.5)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}, {"id": "distance", "b": "voix", "n": "« Mon cerveau me dit que… »", "d": "30 secondes", "q": "Quand une pensée te colle à la peau.", "e": ["Remarque la pensée dure : « Je suis nulle. »", "Reformule-la : « Mon cerveau me dit que je suis nulle. »", "La pensée est toujours là, et tu la vois comme une pensée, plus comme une vérité."], "v": "Ta voix intérieure", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f5edf8\"/><g fill=\"none\" stroke=\"#7d4f8f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 50 v-8 a14 14 0 1 1 18 -4 l2 6 h-6 v6\"/><circle cx=\"46\" cy=\"16\" r=\"5\"/><circle cx=\"40\" cy=\"26\" r=\"2\"/><\/g><\/svg>"}, {"id": "phrases", "b": "voix", "n": "Ma phrase de compassion", "d": "1 min", "q": "Les jours où la voix critique est forte.", "e": ["Choisis une phrase qui te parle, par exemple : « J’ai fait de mon mieux avec ce que j’avais. »", "Écris-la quelque part où tu la verras.", "Reviens-y quand tu en as besoin, sans te forcer à y croire tout de suite."], "v": "Ta voix intérieure", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#f5edf8\"/><g fill=\"none\" stroke=\"#7d4f8f\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 16 h36 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-22 l-8 7 v-7 h-6 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4z\"/><path transform=\"translate(32 22) scale(0.75)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}, {"id": "non", "b": "liens", "n": "Dire non sans me justifier", "d": "Quelques secondes", "q": "Quand tu sens que tu vas dire oui à contrecœur.", "e": ["Commence petit : un premier non, sur quelque chose de facile.", "Une phrase courte suffit : « Non, cette fois je ne peux pas. »", "Inutile de te justifier pendant des heures."], "v": "Poser tes limites", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#ecf5f0\"/><g fill=\"none\" stroke=\"#3f7a5b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 16 h36 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-22 l-8 7 v-7 h-6 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4z\"/><text x=\"32\" y=\"33\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#3f7a5b\" stroke=\"none\">NON<\/text><\/g><\/svg>"}, {"id": "demain", "b": "liens", "n": "« Je te réponds demain »", "d": "Quelques secondes", "q": "Quand on te demande quelque chose et que tu hésites.", "e": ["Ne réponds pas tout de suite.", "Dis : « Je te réponds demain, je veux y réfléchir. »", "Tu as le temps de voir si tu en as vraiment envie."], "v": "Poser tes limites", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#ecf5f0\"/><g fill=\"none\" stroke=\"#3f7a5b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"18\" width=\"36\" height=\"32\" rx=\"4\"/><path d=\"M14 27 h36\"/><path d=\"M23 13 v8\"/><path d=\"M41 13 v8\"/><text x=\"32\" y=\"44\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#3f7a5b\" stroke=\"none\">+1<\/text><\/g><\/svg>"}, {"id": "message", "b": "liens", "n": "Dire à quelqu’un ce qu’il m’apporte", "d": "5 min", "q": "De temps en temps, quand tu penses à quelqu’un.", "e": ["Choisis une personne qui te fait du bien.", "Dis-lui, en vrai ou par message, ce que sa présence t’apporte.", "Quelques mots suffisent, et le lien se renforce des deux côtés."], "v": "Les relations", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#ecf5f0\"/><g fill=\"none\" stroke=\"#3f7a5b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"21\" y=\"10\" width=\"22\" height=\"44\" rx=\"4\"/><path d=\"M29 48 h6\"/><path transform=\"translate(32 24) scale(0.75)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}, {"id": "deux", "b": "liens", "n": "Rester calme pour deux", "d": "Pendant la crise", "q": "Quand un enfant ou un proche est en crise à côté de toi.", "e": ["Pose une main sur ton ventre et expire long, lentement.", "Reste avec lui, à sa hauteur, sans gestes brusques.", "Parle lentement, d’une voix basse et douce."], "v": "La co-régulation", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#ecf5f0\"/><g fill=\"none\" stroke=\"#3f7a5b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 26 c6 -8 12 -8 18 0 s12 8 18 0 s6 -6 8 -4\"/><path d=\"M10 40 c6 -8 12 -8 18 0 s12 8 18 0 s6 -6 8 -4\"/><\/g><\/svg>"}, {"id": "trente", "b": "liens", "n": "Mes 30 secondes", "d": "30 secondes", "q": "Quand tu es à bout et qu’on a besoin de toi.", "e": ["Tourne-toi, ou pose ton regard sur un point.", "Respire trois fois : 4 secondes pour inspirer, 6 pour expirer.", "Si un autre adulte est là, passe le relais deux minutes."], "v": "La co-régulation", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#ecf5f0\"/><g fill=\"none\" stroke=\"#3f7a5b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 44 C14 44,19 18,24 18 C33 18,43 44,56 44\"/><text x=\"15\" y=\"24\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#3f7a5b\" stroke=\"none\">4<\/text><text x=\"44\" y=\"26\" text-anchor=\"middle\" font-family=\"Jost,Arial,sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#3f7a5b\" stroke=\"none\">6<\/text><\/g><\/svg>"}, {"id": "decharger", "b": "liens", "n": "Décharger en sortant", "d": "2 min", "q": "En sortant d’un endroit très chargé : travail, réunion, repas de famille.", "e": ["Fais quelques respirations dehors.", "Marche un peu, secoue tes mains.", "Un grand soupir, et tu laisses l’agitation derrière toi."], "v": "La co-régulation", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#ecf5f0\"/><g fill=\"none\" stroke=\"#3f7a5b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"12\" width=\"20\" height=\"40\" rx=\"2\"/><circle cx=\"29\" cy=\"33\" r=\"1.5\"/><path d=\"M38 32 h14\"/><path d=\"M47 27 l5 5 l-5 5\"/><path d=\"M44 18 l4 -4\"/><path d=\"M48 22 l5 -2\"/><\/g><\/svg>"}, {"id": "gratitude", "b": "bon", "n": "Gratitude profonde", "d": "5 min", "q": "Une fois par semaine suffit.", "e": ["Choisis une seule chose.", "Décris-la en détail : qui, quoi, ce que tu as ressenti.", "Demande-toi pourquoi elle compte pour toi."], "v": "La gratitude", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbf3e3\"/><g fill=\"none\" stroke=\"#946d27\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 12 C34 26,38 30,52 32 C38 34,34 38,32 52 C30 38,26 34,12 32 C26 30,30 26,32 12Z\"/><path d=\"M48 14 v6\"/><path d=\"M45 17 h6\"/><\/g><\/svg>"}, {"id": "soi", "b": "bon", "n": "Gratitude envers moi", "d": "3 min", "q": "Le soir, quand tu as l’impression de n’avoir rien fait.", "e": ["Remercie-toi pour une chose que tu as faite aujourd’hui.", "Une petite suffit : avoir traversé une journée difficile, avoir demandé de l’aide, t’être reposée.", "Écris-la comme tu l’écrirais pour une amie."], "v": "La gratitude", "x": "", "i": "<svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"32\" cy=\"32\" r=\"31\" fill=\"#fbf3e3\"/><g fill=\"none\" stroke=\"#946d27\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"32\" cy=\"30\" rx=\"14\" ry=\"18\"/><path d=\"M26 50 l-4 6\"/><path d=\"M38 50 l4 6\"/><path transform=\"translate(32 25) scale(0.75)\" d=\"M0 4 C-2 -1,-8 -1,-8 4 C-8 8,-3 11,0 14 C3 11,8 8,8 4 C8 -1,2 -1,0 4Z\"/><\/g><\/svg>"}];
+  var BESOINS=[["calmer", "🔥 Me calmer quand ça monte"], ["figement", "🪫 Sortir du figement"], ["emotions", "💬 Comprendre ce que je ressens"], ["corps", "🫶 Prendre soin de mon corps"], ["sommeil", "🌙 Mieux dormir, mieux me reposer"], ["voix", "🗣️ Apaiser ma voix intérieure"], ["liens", "🤝 Mes limites et mes relations"], ["bon", "✨ Voir aussi le bon"]];
+  var MOMENTS=[["planning_matin", "Matin"], ["planning_midi", "Midi"], ["planning_soir", "Soir"], ["planning_si_crise", "Quand ça déborde"]];
+  var etat={};
+  function lire(){try{var o=JSON.parse(localStorage.getItem(CLE)||'{}');return (o&&typeof o==='object')?o:{};}catch(e){return {};}}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(s){return esc(String(s).trim()).replace(/\n/g,'<br>');}
+  function plein(v){return typeof v==='string'&&v.trim().length>0;}
+  function v(k){return plein(etat[k])?etat[k].trim():'';}
+  var tGarde,besoin='';
+  function dire(t){var el=document.getElementById('etat-garde');if(el)el.textContent=t;}
+  function mem(){try{var z=document.getElementById('mem-zone');if(window.ALVMemoire&&z&&!z.querySelector('[data-alvmem-zone]'))z.innerHTML=ALVMemoire.blocFin();}catch(e){}}
+  function sauver(){etat.date=new Date().toISOString();try{localStorage.setItem(CLE,JSON.stringify(etat));dire('✓ Gardé sur ton appareil.');}catch(e){dire('');}mem();}
+  function bientot(){clearTimeout(tGarde);tGarde=setTimeout(sauver,400);}
+  function champs(){return [].slice.call(document.querySelectorAll('[data-champ]'));}
+  function remplir(){champs().forEach(function(el){el.value=etat[el.dataset.champ]==null?'':etat[el.dataset.champ];});}
+  function mettre(k,val){etat[k]=val;var el=document.querySelector('[data-champ="'+k+'"]');if(el)el.value=val;}
+
+  /* Mes trois outils */
+  function gardes(){return [1,2,3].map(function(n){return v('outil_'+n);});}
+  function placeDe(nom){var g=gardes();for(var i=0;i<3;i++)if(g[i]&&g[i].toLowerCase()===nom.toLowerCase())return i+1;return 0;}
+  function garder(o){
+    var p=placeDe(o.n);
+    if(p){mettre('outil_'+p,'');return '';}
+    var g=gardes();for(var i=0;i<3;i++)if(!g[i]){mettre('outil_'+(i+1),o.n);return '';}
+    return 'Tu as déjà trois outils. Retire-en un, ou note celui-ci pour plus tard.';
+  }
+  function plusTard(o){
+    var t=v('outils_plus_tard');if(t.toLowerCase().indexOf(o.n.toLowerCase())>=0)return;
+    mettre('outils_plus_tard',t?t+'\n'+o.n:o.n);
+  }
+  function dansPlusTard(o){return v('outils_plus_tard').toLowerCase().indexOf(o.n.toLowerCase())>=0;}
+
+  /* La boîte à outils */
+  function outilHTML(o,msg){
+    var g=placeDe(o.n)>0,t=dansPlusTard(o);
+    return '<div class="outil" data-o="'+o.id+'"><div class="outil-t">'+o.i+'<div><b>'+esc(o.n)+'</b><small>'+esc(o.d)+'</small></div></div>'
+      +'<div class="quand">'+esc(o.q)+'</div><ol>'+o.e.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'
+      +(o.x?'<span>'+esc(o.x)+'</span>':'')+(o.v?'<span class="vu">Vu dans : '+esc(o.v)+'</span>':'')
+      +'<div class="actions"><button type="button" class="petit'+(g?' on':'')+'" data-garde="'+o.id+'" aria-pressed="'+(g?'true':'false')+'">'+(g?'✓ Dans mes outils':'＋ Je le garde')+'</button>'
+      +(g?'':'<button type="button" class="petit'+(t?' on':'')+'" data-tard="'+o.id+'"'+(t?' disabled':'')+'>'+(t?'✓ Noté pour plus tard':'Plus tard')+'</button>')+'</div>'
+      +(msg?'<p class="msg">'+esc(msg)+'</p>':'')+'</div>';
+  }
+  function voirBesoin(b,msgPour,msg){
+    besoin=b;
+    [].forEach.call(document.querySelectorAll('.besoin'),function(x){var s=x.dataset.b===b;x.classList.toggle('on',s);x.setAttribute('aria-pressed',s?'true':'false');});
+    var z=document.getElementById('zone-outils'),nom=(BESOINS.filter(function(x){return x[0]===b;})[0]||['',''])[1];
+    z.innerHTML=b?'<div class="boite-t">'+esc(nom)+'</div>'+OUTILS.filter(function(o){return o.b===b;}).map(function(o){return outilHTML(o,o.id===msgPour?msg:'');}).join('')+'<button type="button" class="lien" id="refermer">↑ Refermer ces outils</button>':'';
+  }
+  function outil(id){return OUTILS.filter(function(o){return o.id===id;})[0];}
+
+  /* Les raccourcis sous la journée type */
+  function puces(){
+    var g=gardes().filter(function(x){return !!x;});
+    [].forEach.call(document.querySelectorAll('[data-puces]'),function(z){
+      z.innerHTML=g.map(function(n){return '<button type="button" class="puce" data-ajout="'+esc(n)+'" data-vers="'+z.dataset.puces+'">＋ '+esc(n)+'</button>';}).join('');
+    });
+  }
+
+  /* La carte */
+  function ligne(l,t){return plein(t)?'<div class="tk-l"><div class="tk-k">'+l+'</div><div class="tk-v">'+escBr(t)+'</div></div>':'';}
+  function sec(titre,lettre,contenu){return contenu?'<div class="tk-sec"><div class="tk-h"><b>'+lettre+'</b>'+titre+'</div>'+contenu+'</div>':'';}
+  function dateFr(){try{return new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function carte(){
+    var g=gardes().filter(function(x){return !!x;});
+    var hab=[1,2,3].map(function(n){var a=v('ancrage_apres_'+n),b=v('ancrage_jefais_'+n);return (a||b)?('Après '+(a||'…')+', je fais '+(b||'…')):'';}).filter(function(x){return !!x;});
+    var corps=sec('Mes outils','1',ligne('Ceux que je garde',g.map(function(x,i){return (i+1)+'. '+x;}).join('\n'))+ligne('À essayer plus tard',v('outils_plus_tard')))
+      +sec('Ma journée type','2',MOMENTS.map(function(m){return ligne(m[1],v(m[0]));}).join(''))
+      +sec('Mes habitudes','3',ligne('Mes phrases',hab.join('\n')))
+      +sec('Mon intention','✦',ligne('Pourquoi je prends soin de moi',v('intention')));
+    if(!corps)return '';
+    return '<div class="ticket" data-nom="mon-plan-de-soin"><div class="tk-top"><div class="tk-sur">L’Effet Papillon · Mon kit de régulation</div><div class="tk-titre">Mon plan de soin</div><div class="tk-date">'+dateFr()+'</div></div>'
+      +corps+'<div class="tk-phrase">Je reviens, encore et encore, avec douceur.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
+  }
+  function majCarte(){
+    var h=carte(),z=document.getElementById('plan-zone');
+    z.innerHTML=h;z.hidden=!h;document.getElementById('plan-vide').hidden=!!h;document.getElementById('plan-actions').hidden=!h;
+  }
+  function maj(){puces();majCarte();if(besoin)voirBesoin(besoin);}
+
+  function imprimer(){
+    var tk=document.querySelector('.ticket');if(!tk)return;
+    var css=document.getElementById('css-ticket').textContent;
+    var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mon plan de soin · L\'Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{padding:24px 16px;background:#fdf6f0}'+css+'</style></head><body>'+tk.outerHTML+'</body></html>';
+    try{var bl=new Blob([html],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='mon-plan-de-soin.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
+  }
+
+  document.addEventListener('input',function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.champ)return;
+    etat[el.dataset.champ]=el.value;bientot();puces();majCarte();
+    if(/^outil_|^outils_plus_tard$/.test(el.dataset.champ)&&besoin)voirBesoin(besoin);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.besoin');
+    if(b){voirBesoin(b.dataset.b===besoin?'':b.dataset.b);if(besoin)document.getElementById('zone-outils').scrollIntoView({behavior:'smooth',block:'start'});return;}
+    var g=e.target.closest('[data-garde]');
+    if(g){var o=outil(g.dataset.garde),m=garder(o);sauver();puces();majCarte();voirBesoin(besoin,o.id,m);return;}
+    var t=e.target.closest('[data-tard]');
+    if(t){plusTard(outil(t.dataset.tard));sauver();majCarte();voirBesoin(besoin);return;}
+    var p=e.target.closest('[data-ajout]');
+    if(p){var k=p.dataset.vers,cur=v(k),n=p.dataset.ajout;if(cur.toLowerCase().indexOf(n.toLowerCase())<0){mettre(k,cur?cur+'\n'+n:n);sauver();majCarte();}return;}
+    if(e.target.id==='refermer'){voirBesoin('');document.getElementById('besoins').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(e.target.id==='imprimer'){imprimer();return;}
+    if(e.target.id==='effacer'){
+      var x=e.target;
+      if(x.dataset.sur!=='1'){x.dataset.sur='1';x.textContent='Sûre ? Touche encore pour effacer ton plan';setTimeout(function(){x.dataset.sur='';x.textContent='Effacer mon plan sur cet appareil';},5000);return;}
+      try{localStorage.removeItem(CLE);}catch(err){}
+      etat={};remplir();besoin='';voirBesoin('');maj();dire('Ton plan est effacé.');x.dataset.sur='';x.textContent='Effacer mon plan sur cet appareil';
+    }
+  });
+  window.addEventListener('pagehide',function(){clearTimeout(tGarde);if(Object.keys(etat).length)try{etat.date=etat.date||new Date().toISOString();localStorage.setItem(CLE,JSON.stringify(etat));}catch(e){}});
+
+  etat=lire();remplir();maj();
+  mem();
+})();
+</script>
+</body>
+</html>
