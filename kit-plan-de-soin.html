@@ -90,6 +90,19 @@
   #plan-vide{text-align:center;font-style:italic;color:var(--doux);margin-top:10px}
   #plan-zone{margin-top:14px}
   .mem-zone{margin-top:6px}
+  .boite-haut{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .boite-haut .lien{margin:4px 0 0;flex:none;white-space:nowrap}
+  .ci-zone .lien.fermer-image{margin-top:10px}
+  @media print{
+    html,body{background:#fff !important}
+    body{display:block;padding:0}
+    body>*:not(#mon-plan){display:none !important}
+    #mon-plan{box-shadow:none;border:none;padding:0;margin:0;max-width:none}
+    #mon-plan>*:not(#plan-zone){display:none !important}
+    #plan-zone{margin:0}
+    .ticket{box-shadow:none;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .tk-sec,.tk-l{break-inside:avoid}
+  }
   @media (max-width:360px){.besoins{gap:7px}.besoin{padding:10px 9px}.besoin b{font-size:14px}.outil-t svg{width:44px;height:44px}}
   @media (prefers-reduced-motion:reduce){.besoin{transition:none}}
 </style>
@@ -168,12 +181,13 @@
 <section class="carte" id="mon-plan">
   <div class="num">6</div>
   <div class="question">Mon plan, à garder sous les yeux</div>
-  <div class="sous">Il se met à jour pendant que tu écris. Tu peux l’enregistrer en image ou l’imprimer : sur le frigo, dans ton agenda, là où tu le verras.</div>
+  <div class="sous">Il se met à jour pendant que tu écris. Tu peux l’enregistrer en image ou l’imprimer, pour l’avoir sous les yeux : sur le frigo, dans ton agenda.</div>
   <p id="plan-vide">Ton plan apparaîtra ici dès que tu auras écrit quelque chose.</p>
   <div id="plan-zone" hidden></div>
   <div id="plan-actions" hidden>
     <button type="button" class="btn" data-act="img">Enregistrer mon plan en image</button>
-    <button type="button" class="lien" id="imprimer">Version à imprimer</button>
+    <button type="button" class="btn second" id="imprimer-direct">🖨️ Imprimer mon plan</button>
+    <button type="button" class="lien" id="imprimer">Ou télécharger la version à imprimer</button>
     <div class="mem-zone" id="mem-zone"></div>
   </div>
   <div id="etat-garde" aria-live="polite"></div>
@@ -246,7 +260,7 @@ Clear, J. (2018). Atomic Habits. Avery.</div>
     besoin=b;
     [].forEach.call(document.querySelectorAll('.besoin'),function(x){var s=x.dataset.b===b;x.classList.toggle('on',s);x.setAttribute('aria-pressed',s?'true':'false');});
     var z=document.getElementById('zone-outils'),nom=(BESOINS.filter(function(x){return x[0]===b;})[0]||['',''])[1];
-    z.innerHTML=b?'<div class="boite-t">'+esc(nom)+'</div>'+OUTILS.filter(function(o){return o.b===b;}).map(function(o){return outilHTML(o,o.id===msgPour?msg:'');}).join('')+'<button type="button" class="lien" id="refermer">↑ Refermer ces outils</button>':'';
+    z.innerHTML=b?'<div class="boite-haut"><div class="boite-t">'+esc(nom)+'</div><button type="button" class="lien" data-refermer="1">✕ Refermer</button></div>'+OUTILS.filter(function(o){return o.b===b;}).map(function(o){return outilHTML(o,o.id===msgPour?msg:'');}).join('')+'<button type="button" class="lien" data-refermer="1">↑ Refermer ces outils</button>':'';
   }
   function outil(id){return OUTILS.filter(function(o){return o.id===id;})[0];}
 
@@ -273,7 +287,9 @@ Clear, J. (2018). Atomic Habits. Avery.</div>
     return '<div class="ticket" data-nom="mon-plan-de-soin"><div class="tk-top"><div class="tk-sur">L’Effet Papillon · Mon kit de régulation</div><div class="tk-titre">Mon plan de soin</div><div class="tk-date">'+dateFr()+'</div></div>'
       +corps+'<div class="tk-phrase">Je reviens, encore et encore, avec douceur.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
   }
+  function fermerImage(){[].forEach.call(document.querySelectorAll('#plan-actions .ci-zone'),function(z){z.innerHTML='';});}
   function majCarte(){
+    fermerImage();
     var h=carte(),z=document.getElementById('plan-zone');
     z.innerHTML=h;z.hidden=!h;document.getElementById('plan-vide').hidden=!!h;document.getElementById('plan-actions').hidden=!h;
   }
@@ -300,7 +316,9 @@ Clear, J. (2018). Atomic Habits. Avery.</div>
     if(t){plusTard(outil(t.dataset.tard));sauver();majCarte();voirBesoin(besoin);return;}
     var p=e.target.closest('[data-ajout]');
     if(p){var k=p.dataset.vers,cur=v(k),n=p.dataset.ajout;if(cur.toLowerCase().indexOf(n.toLowerCase())<0){mettre(k,cur?cur+'\n'+n:n);sauver();majCarte();}return;}
-    if(e.target.id==='refermer'){voirBesoin('');document.getElementById('besoins').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(e.target.closest('[data-refermer]')){voirBesoin('');document.getElementById('besoins').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(e.target.closest('.fermer-image')){fermerImage();return;}
+    if(e.target.id==='imprimer-direct'){fermerImage();try{window.print();}catch(err){imprimer();}return;}
     if(e.target.id==='imprimer'){imprimer();return;}
     if(e.target.id==='effacer'){
       var x=e.target;
@@ -312,6 +330,12 @@ Clear, J. (2018). Atomic Habits. Avery.</div>
   window.addEventListener('pagehide',function(){clearTimeout(tGarde);if(Object.keys(etat).length)try{etat.date=etat.date||new Date().toISOString();localStorage.setItem(CLE,JSON.stringify(etat));}catch(e){}});
 
   etat=lire();remplir();maj();
+  /* Un bouton pour refermer l'image, dès qu'elle s'affiche */
+  try{new MutationObserver(function(){
+    [].forEach.call(document.querySelectorAll('#plan-actions .ci-zone'),function(z){
+      if(z.querySelector('.ci-boite')&&!z.querySelector('.fermer-image')){var b=document.createElement('button');b.type='button';b.className='lien fermer-image';b.textContent='✕ Fermer l’image';z.appendChild(b);}
+    });
+  }).observe(document.getElementById('plan-actions'),{childList:true,subtree:true});}catch(e){}
   mem();
 })();
 </script>
