@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-20",
+  "updated": "2026-12-26",
   "couleurs": {
     "principale": "#4B2E1E",
     "secondaire": "#F3E2CB",
@@ -365,6 +365,10 @@
     {
       "date": "2026-12-20",
       "retour": "Reel ERA 2027 v3 VALIDÉ (même montage refait sur son 2e envoi du rush, meilleure qualité : même prise, son identique, images calées). Légende : elle veut une légende SIMPLE pour ce reel (accroche avec ses mots, infos clés en 2 lignes, lien en bio)."
+    },
+    {
+      "date": "2026-12-26",
+      "retour": "La folle du bus ép. 13 (partir de la soirée à 22h) : reprise à 2 fins différentes → son choix = 1re prise « …au lieu d'un dimanche fichu » (la 2e « …quand même » coupée). Voix téléphone = 1re phrase + « T'es pas drôle, reste, allez, ça commence à peine » + « Les gens qui t'aiment vraiment s'en fichent que tu partes à 22h ». Pas de N&B. Fin « Dis-le-moi en commentaire » : réponse tapée « Celle qui rêve de son lit… » (son choix), carte dès la question finale, question en machine à écrire. Contrôle des répétitions sur la vidéo finie : « Alors t'es plutôt… » dit 2 fois (fusionné par Whisper) → 1er essai coupé."
     }
   ],
   "rendu": {
@@ -433,7 +437,7 @@
     "musique": "C'est ELLE qui gère la musique de la série (2026-12-09) : je livre les épisodes SANS musique. (Avant : elle aimait l'idée de la musique qui se coupe net aux moments clés, mais aucune de mes compositions ne lui plaisait.)",
     "voix_telephone": "Toujours sur la 1re phrase de l’épisode (« Tu passes pour la folle du bus… »), + des moments au milieu à lui faire choisir : elle en veut plutôt 2-3 (ép. 7 : 3 en plus de la 1re phrase), surtout les phrases citées (« Oh là là, on peut plus rien te dire », « t'inquiète, c'est rien »). NIVEAU (2026-12-18, « les voix téléphone plus fort car on entend pas bien ») : en v1 des ép. 11-12, les voix téléphone du milieu étaient ~13 dB SOUS sa voix normale (le filtre enlève les graves, le compresseur lent laissait passer les attaques, puis le loudnorm final + limiteur écrasaient la phrase ; seule la 1re phrase passait). Maintenant : compresseur rapide (attaque 2 ms), pics de la voix téléphone limités à 11 dB au-dessus de sa moyenne, niveau calé sur sa voix normale autour + 3 LU (mesuré ≈ +2 LU à l'arrivée), voix normale nivelée doucement phrase par phrase, normalisation finale FIXE à −14 LUFS + limiteur (plus de loudnorm dynamique). Contrôle : mesurer chaque voix téléphone face aux phrases voisines (ebur128) avant de livrer.",
     "sticker_serie": "Sur « Bienvenue dans la série La folle du bus, épisode N sur 30 » : sticker devant elle (buste, y ≈ 1110) d’après son croquis — petite bulle menthe « série », bandeau jaune #FFEC96 « LA FOLLE DU BUS » (Anton brun, contour brun) qui monte vers la droite, nuage crème « ép. N/30 » (Gluten) à cheval dessous. Pop avec petit rebond, sans son. PAS de sous-titre pendant cette phrase.",
-    "fichiers": "sticker.py + edit54.py (ép. 7) / edit58.py-edit59.py (ép. 8) / edit60.py (ép. 9, partie déplacée : rendu avec tampon d'images) / edit61.py (ép. 10 : coupes exactes, icône Enregistrer) / mkep.py (générateur : crée editNN.py à partir d'edit61.py + un fichier epNN.json de paramètres) → edit62.py (ép. 11, carte de partage) / edit63.py (ép. 12) ; mkep.py gère aussi les « ramps » (blanc accéléré) et le niveau des voix téléphone ; edit60v2.py / edit61v2.py = ép. 9 et 10 avec le nouveau son (tools/patch_audio.py reporte le traitement du son d'un script récent vers un ancien) (série) ; edit55.py / edit56.py (reel « celles qui tiennent », v1 / v2) ; edit57.py (reel « ressentir tes émotions », HDR, script copié d'un modèle) + tools/interp.py (images répétées -> interpolées) ; tools/labels.py (étiquettes jaunes du hook) (scratchpad, refaits le 2026-12-17 après la perte du dossier de travail, d'après edit43). Polices : Anton, Gluten ExtraBold (800), Courier Prime (machine à écrire), Inter (sous-titres, commentaire)."
+    "fichiers": "sticker.py + edit54.py (ép. 7) / edit58.py-edit59.py (ép. 8) / edit60.py (ép. 9, partie déplacée : rendu avec tampon d'images) / edit61.py (ép. 10 : coupes exactes, icône Enregistrer) / mkep.py (générateur : crée editNN.py à partir d'edit61.py + un fichier epNN.json de paramètres) → edit62.py (ép. 11, carte de partage) / edit63.py (ép. 12) ; mkep.py gère aussi les « ramps » (blanc accéléré) et le niveau des voix téléphone ; edit60v2.py / edit61v2.py = ép. 9 et 10 avec le nouveau son (tools/patch_audio.py reporte le traitement du son d'un script récent vers un ancien) (série) ; edit55.py / edit56.py (reel « celles qui tiennent », v1 / v2) ; edit57.py (reel « ressentir tes émotions », HDR, script copié d'un modèle) + tools/interp.py (images répétées -> interpolées) ; tools/labels.py (étiquettes jaunes du hook) (scratchpad, refaits le 2026-12-17 après la perte du dossier de travail, d'après edit43). Polices : Anton, Gluten ExtraBold (800), Courier Prime (machine à écrire), Inter (sous-titres, commentaire) ; edit66.py (ép. 13, généré par gen/mk66.py à partir d'edit63.py)."
   },
   "cta_commentaire": "Champ de commentaire en bas : le mot-clé s’écrit (bruit de clavier) puis clic sur « Publier ». PAS de bulle « toi + mot » au-dessus (doublon). Si elle ne donne pas de mot-clé (« raconte-moi en commentaire ») : une courte réponse s’écrit dans le champ (ex. « Oui, j’osais pas le dire… ») puis clic sur Publier. Réponse longue (ép. 9) : champ plus large, texte sur 2 lignes, carte affichée dès la question finale pour avoir le temps de l'écrire.",
   "boite_a_outils_sons_effets": {
