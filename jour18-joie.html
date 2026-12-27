@@ -3,678 +3,1201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jour 18 · Retrouver la joie · L'Effet Papillon</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<title>Thématique 18 · Retrouver la joie · L'Effet Papillon</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  :root{--terra:#c2836a;--caramel:#c8a870;--titre:#3d2e45;--texte:#5d4868;--doux:#8a7090;--pale:#a08898;--champ:#fffaf6;--fonce:#b85a32;--brique:#a0644d}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf8ee 0%,#fef5e0 45%,#fff8f0 100%);min-height:100vh;font-size:18px;font-style:normal;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
-  header{width:100%;max-width:600px;padding-top:36px;text-align:center;margin-bottom:6px}
-  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#b09040;margin-bottom:8px}
-  h1{font-size:clamp(18px,4.5vw,28px);font-weight:300;color:#3d2d10;line-height:1.3}
-  .sep{width:40px;height:2px;background:linear-gradient(90deg,#f5c842,#e8a85c);margin:12px auto 0;border-radius:2px}
-  .phase{display:none}
-  .phase.active{display:flex;flex-direction:column;align-items:center;animation:fadeUp 0.5s ease}
-  .card{background:white;border-radius:24px;padding:32px 26px;box-shadow:0 8px 40px rgba(220,180,60,0.12);border:1px solid rgba(240,200,80,0.2);max-width:560px;width:100%;margin-top:18px}
-  .emoji-hero{font-size:48px;display:block;text-align:center;margin-bottom:14px}
-  .label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#c8a030;text-align:center;margin-bottom:10px}
-  h2{font-size:20px;font-weight:300;color:#3d2d10;text-align:center;margin-bottom:14px;line-height:1.4}
-  h3{font-size:24px;font-weight:300;color:#3d2d10;margin-bottom:14px;line-height:1.4}
-  p{color:#6d5020;font-size:20px;line-height:1.85;margin-bottom:12px;font-style:italic}
-  p.small{font-size:18px;color:#8a7040}
-  .btn{background:linear-gradient(135deg,#f5c842,#e8a85c);color:white;border:none;border-radius:50px;padding:14px 42px;font-size:15px;cursor:pointer;font-family:'Lora',serif;letter-spacing:0.05em;box-shadow:0 4px 20px rgba(220,180,60,0.35);display:block;margin:20px auto 0;transition:transform 0.2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:disabled{background:rgba(220,180,60,0.25);color:#c0a060;box-shadow:none;cursor:not-allowed;transform:none}
-  .hint{font-size:12px;color:#c0a060;text-align:center;margin-top:14px;font-family:'Jost',sans-serif}
-  .progress-wrap{max-width:560px;width:100%;margin-top:18px}
-  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#a08040;margin-bottom:8px;font-family:'Jost',sans-serif}
-  .progress-track{height:3px;background:rgba(220,180,60,0.2);border-radius:4px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#f5c842,#e8a85c);border-radius:4px;transition:width 0.4s ease}
-  .hl{background:linear-gradient(135deg,#fdf8ee,#fef5e0);border-radius:14px;padding:14px 18px;border-left:3px solid #f5c842;font-size:17px;color:#253050;line-height:1.8;margin-bottom:12px;font-style:normal}
-  .hl.orange{border-left-color:#e8a85c;background:linear-gradient(135deg,#fef5e0,#fdf0d8)}
-  .hl.vert{border-left-color:#80c8a8;background:linear-gradient(135deg,#eaf5f0,#f0f8f4)}
-  .hl.violet{border-left-color:#a080c8;background:linear-gradient(135deg,#f5f0fa,#f0eefa)}
-  .hl.rouge{border-left-color:#e8857a;background:linear-gradient(135deg,#fde8e6,#fdf0ee)}
-  .stat-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(220,180,60,0.12)}
-  .stat-item:last-child{border-bottom:none}
-  .stat-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#f5c842,#e8a85c);flex-shrink:0;margin-top:6px}
-  .stat-text{font-size:17px;color:#253050;line-height:1.7;font-style:normal}
-  .stat-source{font-size:11px;color:#b0a060;margin-top:3px;font-style:italic}
-  .source-cite{margin-top:16px;padding-top:14px;border-top:1px solid rgba(220,180,60,0.15);font-size:11px;color:#b0a060;font-family:'Jost',sans-serif}
-  .preview-item{display:flex;align-items:center;gap:12px;background:rgba(220,180,60,0.06);border:1px solid rgba(220,180,60,0.15);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-  .preview-item span:last-child{font-size:13px;color:#907040;font-family:'Jost',sans-serif}
+  html{background:#f3eef8}
+  body{font-family:'Lora',serif;background:linear-gradient(160deg,#fdf6f0 0%,#f8ece6 45%,#f3eef8 100%);min-height:100vh;min-height:100dvh;font-size:18px;font-weight:500;display:flex;flex-direction:column;align-items:center;padding:0 16px 34px;color:var(--texte)}
+  button{font:inherit;color:inherit}
 
-  /* Comparaison joie/bonheur */
-  .comparaison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-  .comp-card{border-radius:16px;padding:16px 18px;border:1px solid}
-  .comp-label{font-family:'Jost',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px;font-weight:600}
-  .comp-item{font-size:13px;line-height:1.7;font-style:normal;margin-bottom:5px;display:flex;gap:8px}
+  /* Le chemin du papillon */
+  .rail{position:sticky;top:0;z-index:20;width:100%;max-width:560px;background:rgba(255,252,249,0.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:0 0 18px 18px;box-shadow:0 6px 20px rgba(194,131,106,0.10);padding:4px 6px 6px}
+  .stations{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:54px}
+  .ligne,.ligne-pleine{position:absolute;left:10%;top:29px;height:3px;border-radius:3px}
+  .ligne{right:10%;background:rgba(194,131,106,0.18)}
+  .ligne-pleine{width:0;background:linear-gradient(90deg,var(--terra),var(--caramel));transition:width .6s ease}
+  .papillon{position:absolute;top:2px;left:10%;font-size:19px;line-height:1;transform:translateX(-50%);transition:left .6s ease;animation:battre 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes battre{0%,100%{margin-top:0}50%{margin-top:-3px}}
+  .st{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:23px;font-family:'Jost',sans-serif;font-size:12px;color:var(--pale);position:relative;z-index:1;cursor:pointer}
+  .st:disabled{cursor:default}
+  .st .pt{width:13px;height:13px;border-radius:50%;background:white;border:2.5px solid rgba(194,131,106,0.35);transition:all .3s}
+  .st.fait .pt{background:var(--terra);border-color:var(--terra)}
+  .st.fait{color:var(--texte)}
+  .st.ici{color:var(--fonce);font-weight:500}
+  .st.ici .pt{box-shadow:0 0 0 4px rgba(194,131,106,0.2)}
+  .tour-l{display:none;text-align:center;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);padding:12px 0 8px}
+  .rail.tour .stations{display:none}
+  .rail.tour .tour-l{display:block}
 
-  /* Pratique corporelle */
-  .pratique-etape{border-radius:16px;padding:16px 18px;margin-bottom:12px;border:1px solid rgba(220,180,60,0.2);background:linear-gradient(135deg,#fdf8ee,#fef5e0)}
-  .etape-num{font-family:'Jost',sans-serif;font-size:10px;color:#c8a030;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px}
-  .etape-titre{font-size:17px;color:#3d2d10;margin-bottom:6px}
-  .etape-desc{font-size:13px;color:#6d5020;line-height:1.7;font-style:normal}
-  .etape-duree{display:inline-block;background:rgba(245,200,66,0.2);border-radius:10px;padding:3px 10px;font-size:11px;font-family:'Jost',sans-serif;color:#a08030;margin-top:6px}
+  main{width:100%;max-width:560px;display:flex;flex-direction:column;flex:1}
+  .slide{min-height:calc(100vh - 186px);min-height:calc(100svh - 186px);display:flex;flex-direction:column;justify-content:center;padding:26px 2px 6px}
+  .corps-slide{flex:1;display:flex;flex-direction:column;justify-content:center}
 
-  /* Inventaire joie */
-  .joie-categorie{margin-bottom:20px}
-  .joie-cat-titre{font-family:'Jost',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#c8a030;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid rgba(220,180,60,0.2)}
-  .joie-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(220,180,60,0.08)}
-  .joie-item:last-child{border-bottom:none}
-  .joie-check{width:20px;height:20px;border-radius:50%;border:2px solid rgba(220,180,60,0.3);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all 0.2s;background:white}
-  .joie-check.done{background:linear-gradient(135deg,#f5c842,#e8a85c);border-color:transparent;color:white}
-  .joie-texte{font-size:17px;color:#253050;line-height:1.5;font-style:normal}
-  .joie-custom{flex:1;border:none;border-bottom:1px dashed rgba(220,180,60,0.3);padding:4px 0;font-size:14px;font-family:'Lora',serif;color:#5d3d10;outline:none;background:transparent;font-style:italic}
+  /* Apparitions */
+  .a{animation:monte .6s ease both;animation-delay:calc(var(--d,0) * 140ms)}
+  @keyframes monte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* Sources personnelles */
-  .sources-perso{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-  .source-field{border:2px solid rgba(220,180,60,0.25);border-radius:12px;padding:12px 16px;font-size:14px;font-family:'Lora',serif;color:#3d2d10;outline:none;background:white;transition:border-color 0.2s;width:100%}
-  .source-field:focus{border-color:#f5c842}
+  /* Textes */
+  .txt{font-size:19px;line-height:1.75;color:var(--texte);margin-bottom:14px}
+  .grand{font-size:clamp(25px,7vw,31px);font-weight:600;color:var(--titre);line-height:1.3;margin:4px 0 16px}
+  .grand.petit{font-size:clamp(22px,6vw,26px)}
+  .grand.fonce{color:var(--fonce)}
+  .sous{font-family:'Jost',sans-serif;font-size:15px;color:var(--doux);line-height:1.55;margin-bottom:12px}
+  .petit-titre{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:12px}
+  .citation{font-style:italic;font-size:21px;color:var(--fonce);line-height:1.5;padding:16px 18px;background:rgba(255,255,255,0.75);border-radius:18px;border-left:3px solid var(--terra);margin:6px 0 14px}
+  .doux-box{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:18px;padding:15px 17px;font-size:17.5px;line-height:1.7;color:var(--titre);margin:6px 0 16px}
+  .grosse-q{font-size:clamp(26px,7.4vw,32px);font-weight:600;color:var(--fonce);line-height:1.3;text-align:center;padding:26px 14px;background:white;border-radius:24px;box-shadow:0 12px 36px rgba(194,131,106,0.13);margin:10px 0 8px}
+  .emoji-hero{font-size:46px;text-align:center;margin-bottom:10px;line-height:1}
 
-  textarea{width:100%;border:2px solid rgba(220,180,60,0.25);border-radius:14px;padding:14px 16px;font-size:14px;font-family:'Lora',serif;color:#3d2d10;line-height:1.7;outline:none;resize:vertical;background:#fdfaf0}
-  textarea:focus{border-color:#f5c842}
-  .e-q{font-size:17px;color:#3d2d10;line-height:1.65;text-align:center;margin-bottom:6px}
-  .e-sous{font-size:13px;color:#a08040;text-align:center;margin-bottom:16px;font-family:'Jost',sans-serif}
-  .recap-box{background:linear-gradient(135deg,#fdf8ee,#fef5e0);border-radius:14px;padding:14px 18px;border:1px solid rgba(220,180,60,0.18);margin-bottom:10px}
-  .recap-q{font-size:11px;color:#b0a060;font-family:'Jost',sans-serif;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.08em}
-  .recap-r{font-size:17px;color:#253050;line-height:1.65;font-style:italic}
-  .suite-box{background:linear-gradient(135deg,#fdf8ee,#fef5e0);border-radius:20px;padding:22px;border:1px solid rgba(220,180,60,0.22);text-align:center;margin-top:14px;max-width:560px;width:100%}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-  .exemple{font-size:14.5px;line-height:1.6;font-style:italic;text-align:left;background:rgba(255,255,255,0.65);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 10px;opacity:0.92}
+  /* Couverture */
+  .cover{text-align:center}
+  .cov-pap{font-size:54px;line-height:1;margin-bottom:12px;animation:monte .6s ease both}
+  @keyframes flotte{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .surtitre{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b0806c;margin-bottom:10px}
+  .cover h1{font-size:clamp(32px,9vw,42px);font-weight:600;color:var(--titre);line-height:1.15;margin-bottom:10px}
+  .cov-mots{font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--brique);margin-bottom:22px}
+  .cover .txt{max-width:440px;margin:0 auto 8px}
+
+  /* Boutons */
+  .btn{background:linear-gradient(135deg,#c2836a,#c8a870);color:white;border:none;border-radius:50px;padding:15px 30px;font-size:17px;cursor:pointer;font-family:'Lora',serif;box-shadow:0 6px 22px rgba(194,131,106,0.3);display:block;margin:14px auto 0;text-align:center;max-width:100%;transition:transform .2s,opacity .2s}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{background:rgba(194,131,106,0.22);color:#b89a92;box-shadow:none;cursor:not-allowed}
+  .btn.second{background:white;color:var(--brique);border:2px solid rgba(194,131,106,0.4);box-shadow:none;font-size:16px;padding:12px 24px}
+  .lien{display:block;margin:14px auto 0;background:none;border:none;color:var(--brique);font-family:'Jost',sans-serif;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px 8px}
+  .hint{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;margin-top:16px;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-bottom:6px}
+  .nav .btn{margin:0;min-width:150px}
+  .retour{background:none;border:none;color:var(--doux);font-family:'Jost',sans-serif;font-size:15px;padding:12px 6px;cursor:pointer}
+
+  /* Carte question */
+  .carte-q{background:white;border-radius:24px;padding:24px 20px 18px;box-shadow:0 10px 36px rgba(194,131,106,0.10);border:1px solid rgba(194,131,106,0.15)}
+  .etiquette{display:inline-flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:white;background:linear-gradient(135deg,#b0654a,#a8804a);padding:5px 12px;border-radius:50px;margin-bottom:14px}
+  .question{font-size:21px;font-weight:600;color:var(--titre);line-height:1.4;margin-bottom:8px}
+  .exemple{font-size:15.5px;line-height:1.6;font-style:italic;background:rgba(253,248,238,0.95);border-left:2px solid rgba(200,168,112,0.7);border-radius:0 12px 12px 0;padding:9px 13px;margin:2px 0 12px;color:var(--texte)}
+  .exemple span{font-style:normal;font-family:'Jost',sans-serif;font-size:13px;color:var(--brique);margin-right:2px}
+  textarea,input[type=text]{width:100%;border:2px solid rgba(194,131,106,0.25);border-radius:14px;padding:12px 14px;font-size:16.5px;font-family:'Lora',serif;color:var(--titre);line-height:1.6;outline:none;resize:vertical;background:var(--champ);margin-bottom:4px;transition:border-color .2s}
+  textarea:focus,input[type=text]:focus{border-color:var(--terra)}
+  input.autre{margin-top:4px}
+  .rappel{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);background:var(--champ);border:1.5px dashed rgba(194,131,106,0.45);border-radius:14px;padding:10px 13px;margin-bottom:14px;line-height:1.55}
+  .rappel b{font-family:'Lora',serif;font-style:italic;font-weight:500;color:var(--titre);font-size:15.5px}
+  .situ{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);margin:0 4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .situ b{font-weight:500;color:var(--texte)}
+  .retour-msg{display:none;font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;animation:monte .4s ease both}
+  .retour-msg.vu{display:block}
+
+  /* Choix */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .pill{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 15px;font-size:15px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.35;max-width:100%;transition:all .2s}
+  .pill.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white;transform:scale(1.04)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
+  .opt{border:2px solid rgba(194,131,106,0.3);background:white;border-radius:16px;padding:14px 16px;font-family:'Jost',sans-serif;font-size:16.5px;color:var(--titre);text-align:left;cursor:pointer;line-height:1.35;transition:all .2s}
+  .opt.sel{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .coche{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:none;border:2px dashed rgba(194,131,106,0.4);border-radius:50px;padding:8px 14px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--brique);cursor:pointer}
+  .coche.sel{background:var(--champ);border-style:solid;border-color:var(--terra)}
+
+  /* Tuiles IRA */
+  .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 22px}
+  .tuile{background:white;border-radius:20px;padding:16px 4px 14px;text-align:center;box-shadow:0 8px 26px rgba(194,131,106,0.12)}
+  .tuile b{display:block;font-size:44px;line-height:1;font-weight:600;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tuile span{display:block;font-family:'Jost',sans-serif;font-size:13px;color:var(--texte);margin-top:6px}
+
+  /* Elle ira */
+  .elleira{position:relative;text-align:center;padding:20px 0 26px;overflow:hidden}
+  .ei-ira{font-size:64px;font-weight:600;letter-spacing:.08em;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .ei-elle{font-size:clamp(30px,9vw,38px);font-style:italic;color:var(--fonce);margin-top:12px}
+  
+  /* Chapitres */
+  .chap{background:linear-gradient(160deg,#fffaf6,#fbefe8);border:1px solid rgba(194,131,106,0.2);border-radius:30px;padding:48px 22px 42px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(194,131,106,0.13)}
+  .chap::before,.chap::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+  .chap::before{width:230px;height:230px;top:-70px;right:-70px;background:radial-gradient(circle,rgba(200,168,112,0.38),transparent 70%)}
+  .chap::after{width:190px;height:190px;bottom:-70px;left:-60px;background:radial-gradient(circle,rgba(194,131,106,0.22),transparent 70%)}
+  .chap.r::before{background:radial-gradient(circle,rgba(214,150,140,0.4),transparent 70%)}
+  .chap.a::before{background:radial-gradient(circle,rgba(184,90,50,0.28),transparent 70%)}
+  .chap.b::before,.chap.f::before{background:radial-gradient(circle,rgba(160,128,200,0.32),transparent 70%)}
+  .chap .lettre{position:relative;font-size:130px;font-weight:600;line-height:1;background:linear-gradient(135deg,var(--terra),var(--caramel));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,.9,.3,1.3) both}
+  .chap.a .lettre{background-image:linear-gradient(135deg,#b85a32,#c8a870)}
+  .chap .lettre.emo{color:initial;background:none;-webkit-background-clip:border-box;background-clip:border-box;font-size:96px}
+  @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+  .chap .mot{position:relative;font-family:'Jost',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--fonce);margin-top:10px}
+  .chap .phr{position:relative;font-size:21px;font-style:italic;color:var(--titre);margin-top:18px;line-height:1.45}
+
+  /* Cartes à toucher */
+  .tap{display:block;width:100%;text-align:left;background:white;border:2px solid rgba(194,131,106,0.22);border-radius:18px;padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
+  .tap-t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--titre);line-height:1.35}
+  .tap-t .ic{font-size:22px}
+  .tap-t .plus{margin-left:auto;font-family:'Jost',sans-serif;font-size:22px;color:var(--terra);transition:transform .25s}
+  .tap-c{display:none;font-size:15.5px;line-height:1.65;font-style:italic;color:var(--texte);padding-top:10px}
+  .tap.ouvert{border-color:var(--terra);background:var(--champ)}
+  .tap.ouvert .tap-c{display:block;animation:monte .35s ease both}
+  .tap.ouvert .plus{transform:rotate(45deg)}
+
+  /* Cartes qui se retournent */
+  .flip{display:block;width:100%;border:none;background:none;padding:0;text-align:left;cursor:pointer;perspective:900px;margin-bottom:12px}
+  .flip .face{border-radius:20px;padding:18px 18px;transition:transform .17s ease;transform-origin:center}
+  .flip.anim .face{transform:rotateY(90deg)}
+  .flip.devant .face{background:linear-gradient(135deg,#a85e44,#a07a48);color:white;box-shadow:0 8px 24px rgba(160,100,77,0.25)}
+  .flip.dos .face{background:white;border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.sci.devant .face{background:linear-gradient(135deg,#7f62a8,#a0644d)}
+  .f-emo{font-size:28px;line-height:1;margin-bottom:8px}
+  .f-txt{font-size:19px;font-weight:600;line-height:1.35}
+  .f-hint{font-family:'Jost',sans-serif;font-size:13px;opacity:.92;margin-top:8px}
+  .d-l{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-top:8px}
+  .d-l:first-child{margin-top:0}
+  .d-t{font-size:16.5px;line-height:1.5;color:var(--titre)}
+  .d-t.fort{color:var(--fonce);font-weight:600}
+  .flip.dos p{font-size:16.5px;line-height:1.65;color:var(--titre);margin-bottom:6px}
+  .src{font-family:'Jost',sans-serif;font-size:12.5px;color:var(--brique);margin-bottom:12px}
+  .src:last-child{margin-bottom:0}
+  .compteur{font-family:'Jost',sans-serif;font-size:14px;color:var(--doux);text-align:center;margin-top:4px}
+
+  /* Petit arrêt */
+  .note{position:relative;background:#fffdf7;border-radius:6px 22px 22px 22px;padding:28px 20px 18px;box-shadow:0 12px 34px rgba(160,120,70,0.14);border:1px solid rgba(200,168,112,0.3);transform:rotate(-.6deg)}
+  .scotch{position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,168,112,0.45);border-radius:3px}
+  .note-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .note textarea{background:white}
+
+  /* Ressentir */
+  .ressens{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding-left:4px}
+  .ressens span{font-size:19px;font-style:italic;color:var(--titre);line-height:1.5}
+  .kit{display:flex;gap:14px;align-items:center;background:white;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-size:17.5px;line-height:1.6;color:var(--titre);margin:6px 0 12px}
+  .kit>span{font-size:34px;line-height:1}
+  .fenetre{border-radius:22px;overflow:hidden;margin:4px 0 16px;box-shadow:0 10px 30px rgba(194,131,106,0.12);font-family:'Jost',sans-serif;font-size:15px}
+  .zf{padding:13px 16px;display:flex;align-items:center;gap:8px;color:var(--titre)}
+  .zf.haut{background:#f7dcd3}
+  .zf.milieu{background:#eef3e6;padding:22px 16px;font-size:16.5px;font-weight:500;position:relative}
+  .zf.bas{background:#e6e3f3}
+  .souffle-wrap{position:relative;height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .souffle{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3cdb9,#b0654a);box-shadow:0 0 0 14px rgba(194,131,106,0.12);animation:souffle 10s ease-in-out infinite}
+  @keyframes souffle{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+  .souffle-mots{position:absolute;inset:0;display:grid;place-items:center;font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:white;pointer-events:none}
+  .souffle-mots span{grid-area:1/1}
+  .m-in{animation:min 10s infinite}
+  .m-out{animation:mout 10s infinite}
+  @keyframes min{0%,37%{opacity:1}42%,100%{opacity:0}}
+  @keyframes mout{0%,37%{opacity:0}42%,95%{opacity:1}100%{opacity:0}}
+  .ancrage{font-size:16.5px;line-height:1.65;color:var(--titre);text-align:center;margin-bottom:6px}
+
+  /* Corps */
+  .corps{display:block;width:100%;max-width:190px;margin:4px auto 8px}
+  .zone{cursor:pointer;outline:none}
+  .zone .hit{fill:transparent}
+  .zone .pt{fill:white;stroke:var(--terra);stroke-width:2.5;transition:all .25s}
+  .zone .halo{fill:var(--terra);opacity:0;transform-box:fill-box;transform-origin:center}
+  .zone.sel .pt{fill:var(--fonce);stroke:var(--fonce)}
+  .zone.sel .halo{animation:halo 1.8s ease-out infinite}
+  @keyframes halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.3);opacity:0}}
+
+  /* Agir */
+  .chemins{background:white;border-radius:22px;padding:16px 16px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);margin:4px 0 16px}
+  .ch-l{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brique);margin-bottom:8px}
+  .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+  .nd{background:var(--champ);border:1.5px solid rgba(194,131,106,0.3);border-radius:50px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:14px;color:var(--titre)}
+  .nd.chaud{background:#f7dcd3;border-color:#e6a995}
+  .nd.choix{background:linear-gradient(135deg,#b0654a,#a8804a);color:white;border-color:transparent}
+  .fl{color:var(--terra);font-size:15px}
+  .ch-note{font-size:15px;font-style:italic;color:var(--doux);margin-bottom:14px}
+  .puces{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+  .puces span{background:white;border-radius:16px;padding:12px 15px;font-size:16.5px;color:var(--titre);box-shadow:0 5px 16px rgba(194,131,106,0.10);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+  .puces span::before{content:'🚩';font-size:15px;line-height:1.5}
+  .puces span.sans::before{content:'•';color:var(--terra);font-size:18px;line-height:1.3}
+  .temps{display:flex;gap:14px;align-items:flex-start;background:white;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:10px;font-size:17px;line-height:1.6;color:var(--texte)}
+  .temps b{flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:18px}
+  .temps strong{color:var(--titre)}
+
+  /* Boucle */
+  .oignon{position:relative;width:200px;height:200px;margin:4px auto 22px}
+  .oignon i{position:absolute;border-radius:50%;background:rgba(232,190,168,0.32);border:2px solid rgba(194,131,106,0.4);inset:calc((5 - var(--n)) * 20px);animation:pele 7.5s ease-in-out infinite;animation-delay:calc((5 - var(--n)) * 0.9s)}
+  @keyframes pele{0%,8%{opacity:1;transform:scale(1)}18%{opacity:0;transform:scale(1.12)}62%{opacity:0;transform:scale(1)}74%,100%{opacity:1}}
+  .oignon b{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-weight:500;font-size:16px;color:var(--fonce)}
+  .oignon.mini{width:130px;height:130px}
+  .oignon.mini i{inset:calc((5 - var(--n)) * 13px)}
+  .piste{background:white;border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(194,131,106,0.11);margin-bottom:12px}
+  .piste-t{font-size:18px;font-weight:600;color:var(--titre);margin-bottom:6px}
+  .piste p{font-size:16.5px;line-height:1.65;color:var(--texte)}
+  .reponse-role{background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.6;color:var(--titre);animation:monte .4s ease both}
+  .reponse-role b{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);font-weight:500;margin-bottom:4px}
+
+  /* Échelle */
+  .echelle{text-align:center;margin:6px 0 4px}
+  .echelle .num{font-size:66px;font-weight:600;color:var(--fonce);line-height:1}
+  .echelle .mot{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--doux);margin-top:6px;min-height:22px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;background:linear-gradient(90deg,#f3e3da,#e8bfa8,#c2836a,#b85a32);outline:none;margin:24px 0 8px;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:white;border:3px solid var(--fonce);box-shadow:0 3px 12px rgba(0,0,0,0.16)}
+  input[type=range].vierge::-webkit-slider-thumb{border-color:#d9b5a5}
+  input[type=range].vierge::-moz-range-thumb{border-color:#d9b5a5}
+  .ech-l{display:flex;justify-content:space-between;font-family:'Jost',sans-serif;font-size:12.5px;color:var(--pale)}
+  .cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;animation:monte .4s ease both}
+  .bulle{background:var(--champ);border:2px solid rgba(194,131,106,0.3);border-radius:20px;padding:10px 16px;text-align:center;min-width:104px}
+  .bulle span{display:block;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+  .bulle b{font-size:34px;color:var(--titre)}
+  .bulle.now{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent}
+  .bulle.now span,.bulle.now b{color:white}
+  .fleche{font-size:24px;color:var(--terra)}
+  .cmp-msg{font-size:16.5px;line-height:1.6;color:var(--titre);text-align:center}
+
+  /* Fin */
+  .fin-intro{text-align:center;margin-bottom:18px}
+  .sources{font-family:'Jost',sans-serif;font-size:12px;line-height:1.6;color:var(--pale);margin-top:26px;padding-top:14px;border-top:1px solid rgba(194,131,106,0.18)}
+  .sources b{font-weight:500;color:var(--doux)}
+
+  /* Thème mis de côté */
+  .pause-l{margin-top:18px}
+  .pause-box{background:white;border-radius:20px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(194,131,106,0.12);max-width:440px;margin:14px auto 0;text-align:center}
+  .pause-emo{font-size:30px;line-height:1;margin-bottom:8px}
+  .pause-box p{font-size:17px;line-height:1.65;color:var(--titre);margin-bottom:8px}
+  .pause-msg{font-size:16.5px;line-height:1.6;color:var(--titre);background:linear-gradient(135deg,#fdf1e8,#f8eef5);border-radius:16px;padding:13px 15px;max-width:440px;margin:14px auto 4px;text-align:center;animation:monte .4s ease both}
+
+  /* Thématique 8 · Ta voix intérieure */
+  .exemple span{display:block;margin-bottom:3px}
+  .exemple p{margin:0 0 7px}
+  .exemple p:last-child{margin-bottom:0}
+  .plus-ex{margin:-4px auto 12px;font-size:14px}
+  .mini-l{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin:8px 0 6px}
+  .gains{display:flex;flex-direction:column;gap:9px;margin:4px 0 14px}
+  .gain{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .gain b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:14px;color:var(--brique);margin-bottom:2px}
+  .vie .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vie .pill{border-radius:16px;text-align:left;padding:11px 12px;font-size:14.5px;min-height:54px}
+  .carte-q .pills{margin-bottom:12px}
+  .carte-q .hint{margin-top:10px}
+  .rl{margin-top:10px}
+  .doux-box.suite b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fin-intro{text-align:center}
+  .ma-vie{text-align:center;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);margin-top:6px;line-height:1.5}
+  .ma-vie b{display:block;font-weight:400;font-size:14.5px;color:var(--doux)}
+  .ma-vie .lien{margin:2px auto 0;font-size:13.5px}
+  .cinq{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
+  .cinq div{display:flex;gap:12px;align-items:center;background:white;border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .cinq b{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-family:'Jost',sans-serif;font-weight:500;font-size:15px}
+  .cinq span{font-size:17px;font-weight:600;line-height:1.35;color:var(--titre)}
+  .cinq small{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:14px;color:var(--doux)}
+  .note-s{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);line-height:1.55;margin:4px 0 0}
+  .cmp-zone .cmp{animation:none}
+  .cmp-zone .bulle{min-width:118px;padding:11px 10px}
+  .cmp-zone .bulle b{font-size:17px;line-height:1.3;font-weight:600}
+  .corps-ech .num{display:none}
+  .corps-ech .mot{font-family:'Lora',serif;font-size:23px;font-style:italic;font-weight:600;color:var(--brique);margin:10px 0 16px;min-height:32px}
+  .prep span{font-weight:400;font-size:16px;line-height:1.45}
+  .prep strong{font-weight:600;color:var(--titre)}
+  .cinq.prep div{align-items:flex-start}
+  .trois-r{margin:6px 0 14px;display:flex;flex-direction:column;gap:9px}
+  .trois-r p{background:white;border-radius:16px;padding:13px 16px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:18.5px;line-height:1.4;color:var(--brique);text-align:center;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .bases .pills{display:flex;flex-direction:column;gap:8px}
+  .bases .pill{border-radius:16px;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4}
+  .doux-box .src{margin-top:8px}
+  .zone-c{margin-top:14px;font-size:15.5px}
+  .scan-r{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .scan-r span{font-family:'Jost',sans-serif;font-size:13px;color:var(--doux);background:rgba(194,131,106,.10);border-radius:50px;padding:5px 11px}
+  .soins{display:flex;flex-direction:column;gap:12px;margin:4px 0 6px}
+  .soin{background:var(--champ);border:1px solid rgba(194,131,106,.2);border-radius:18px;padding:12px 14px}
+  .soin .pill{font-size:15.5px;font-weight:500;text-align:left}
+  .soin p{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--texte);margin:8px 0 0}
+  .soin p.soin-c{font-size:13.5px;color:var(--doux);font-style:italic}
+  .fchemin{background:white;border-radius:18px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px}
+  .fch-l{margin-bottom:12px}
+  .fch-n{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);line-height:1.35}
+  .fch-n b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(194,131,106,.16);color:var(--brique);font-weight:500;font-size:12px;margin-right:7px}
+  .fch-t{position:relative;height:6px;border-radius:6px;background:rgba(194,131,106,.18);margin:9px 8px 6px}
+  .fch-t i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);box-shadow:0 2px 6px rgba(160,100,77,.35)}
+  .fch-m{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:15.5px;color:var(--brique)}
+  .fchemin .ech-l{margin-top:2px;gap:10px}
+  .fchemin .ech-l span:last-child{text-align:right}
+  .realises{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
+  .rea{background:white;border-radius:16px;padding:11px 14px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10);overflow-wrap:anywhere}
+  .rea small,.gestes .opt small{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .gestes .opt{font-size:15.5px;overflow-wrap:anywhere}
+  .gestes .opt.sel small{color:rgba(255,255,255,.85)}
+  .gestes{margin-bottom:12px}
+  .mini-b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .mini-b.bas{margin-top:10px}
+  .roue{display:flex;flex-direction:column;gap:12px;margin:6px 0 8px}
+  .roue-n{font-family:'Jost',sans-serif;font-size:15.5px;color:var(--titre);margin-bottom:6px}
+  .roue .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
+  .roue .opt{padding:10px 0;text-align:center;min-height:44px;border-radius:14px;font-size:16px}
+  .barres{background:white;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(194,131,106,0.10);margin:4px 0 12px;display:flex;flex-direction:column;gap:11px}
+  .ba-n{display:flex;justify-content:space-between;gap:10px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--titre)}
+  .ba-n b{font-weight:400;color:var(--doux);font-size:13.5px;white-space:nowrap}
+  .ba-t{height:8px;border-radius:8px;background:rgba(194,131,106,.16);margin-top:5px;overflow:hidden}
+  .ba-t i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c2836a,#a8804a)}
+  .mon-geste{display:block;margin-top:8px;font-style:italic;color:var(--brique);overflow-wrap:anywhere}
+  .flip.ph .ph-p{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.5;color:var(--brique);margin-bottom:8px}
+  .flip.ph .ph-w{font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.55;color:var(--doux);margin:0}
+  .flip.ph .ph-w.fort{font-size:16px;color:var(--texte)}
+  .flip.ph .ph-w.avant{font-style:italic;margin-bottom:10px;opacity:.85}
+  .flip.pens.devant .face{background:white;color:var(--texte);border:2px solid rgba(194,131,106,0.35);box-shadow:0 8px 24px rgba(194,131,106,0.10)}
+  .flip.pens.devant .ph-p{margin-bottom:4px}
+  .flip.pens.dos .face{background:linear-gradient(135deg,rgba(194,131,106,.13),rgba(168,128,74,.13));border:2px solid rgba(194,131,106,0.35)}
+  .f-hint.sombre{color:var(--doux);opacity:1}
+  .voix-e{font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a8483a;margin-bottom:6px}
+  .voix-e.vert{color:#4c7a52}
+  .ma-phrase{background:white;border-left:4px solid var(--brique);border-radius:0 16px 16px 0;padding:11px 14px;margin:2px 0 14px;font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.5;color:var(--titre);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .ma-phrase small,.aa-l small,.doux-l small{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique);margin-bottom:3px}
+  .avant-apres{margin:6px 0 12px}
+  .aa-l{background:white;border-radius:16px;padding:12px 14px;font-family:'Lora',serif;font-style:italic;font-size:16.5px;line-height:1.5;color:var(--doux);overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .aa-l.apres{color:var(--titre);font-weight:600;border:2px solid rgba(194,131,106,0.45)}
+  .aa-f{text-align:center;font-size:20px;color:var(--brique);line-height:1;margin:6px 0}
+  .douxs{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+  .doux-l .pill{display:block;width:100%;text-align:left;font-family:'Lora',serif;font-style:italic;font-size:16px;line-height:1.5;padding:12px 14px;border-radius:16px;white-space:normal}
+  @media (max-width:350px){.vie .pills{grid-template-columns:1fr}.vie .pill{min-height:0}.cmp-zone .cmp{gap:6px}.cmp-zone .bulle{min-width:104px;padding:10px 5px}.cmp-zone .bulle span{font-size:10.5px;letter-spacing:.03em}.cmp-zone .bulle b{font-size:15px}}
+
+  /* ----- Pratique minutée et cartes ----- */
+  .mouvs{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+  .pill.mv{display:block;width:100%;text-align:left;border-radius:16px;padding:11px 14px;white-space:normal;line-height:1.35}
+  .pill.mv b{display:block;font-weight:600}
+  .pill.mv span{display:block;font-size:13.5px;opacity:.85;margin-top:2px;font-weight:400}
+  .minute{margin:16px 0 6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.75);border:1.5px dashed rgba(160,100,77,.4);text-align:center}
+  .min-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+  .min-geste{font-size:19px;line-height:1.35;font-weight:600;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .min-intro{font-size:15px;line-height:1.45;margin-bottom:10px}
+  .gestes-min{display:grid;gap:8px;text-align:left;margin-bottom:14px}
+  .gm{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px 6px 6px;border:1px solid rgba(160,100,77,.18)}
+  .gm svg{flex:none}
+  .gm span{font-size:15px;line-height:1.35}
+  .gst .g-bras,.gst .g-tete,.gst .g-corps{transform-box:fill-box}
+  .gst.g0 .g-bras{animation:g-epaule 1.8s ease-in-out infinite}
+  @keyframes g-epaule{0%,100%{transform:translate(0,0)}30%{transform:translate(0,-5px)}60%{transform:translate(0,-5px) rotate(4deg)}}
+  .gst.g1 .g-bg{transform-origin:100% 0;animation:g-leve-g 3s ease-in-out infinite}
+  .gst.g1 .g-bd{transform-origin:0 0;animation:g-leve-d 3s ease-in-out infinite}
+  .gst.g1 .g-corps{transform-origin:50% 100%;animation:g-grandit 3s ease-in-out infinite}
+  @keyframes g-leve-g{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(142deg)}}
+  @keyframes g-leve-d{0%,12%,100%{transform:rotate(0)}45%,80%{transform:rotate(-142deg)}}
+  @keyframes g-grandit{0%,12%,100%{transform:scaleY(1)}45%,80%{transform:scaleY(1.05)}}
+  .gst.g2 .g-tete{transform-origin:50% 100%;animation:g-tete 3.6s ease-in-out infinite}
+  @keyframes g-tete{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+  .gst.g3 .g-bg{transform-origin:100% 0;animation:g-secoue .16s linear infinite alternate}
+  .gst.g3 .g-bd{transform-origin:0 0;animation:g-secoue .16s linear infinite alternate-reverse}
+  .gst.g3 .g-corps{animation:g-vibre .12s linear infinite alternate}
+  @keyframes g-secoue{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+  @keyframes g-vibre{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+  .autres-b{display:block;margin:2px auto 8px}
+  .autres-etats .mini-l{margin-top:12px}
+  .min-barre{height:10px;border-radius:10px;background:rgba(160,100,77,.15);overflow:hidden;margin:12px 0 4px}
+  .min-barre i{display:block;height:100%;width:0;border-radius:10px;background:#ffc364;transition:width .2s linear}
+  .min-fait{font-size:16.5px;line-height:1.45;margin-bottom:4px}
+  .etats .opt small{display:block;font-size:13.5px;opacity:.85;margin-top:3px;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.35}
+
+  .min-geste.court{min-height:76px;font-size:18px}
+
+  /* ----- la carte des relations ----- */
+  .zone-r{background:#fff;border:1px solid rgba(160,100,77,.18);border-radius:18px;padding:12px 14px;margin-top:10px;text-align:left}
+  .zr-t{font-family:'Lora',serif;font-size:17px;font-weight:600;color:#3d2e45}
+  .zr-s{font-size:13.5px;line-height:1.4;color:#8a7090;margin:2px 0 8px}
+  .zr-l{display:flex;flex-wrap:wrap;gap:6px}
+  .zr-l:empty{display:none}
+  .zr-n{font-family:'Jost',sans-serif;font-size:14.5px;font-weight:500;color:#3d2e45;background:#fbf3ec;border:1px solid rgba(160,100,77,.3);border-radius:50px;padding:6px 10px 6px 13px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+  .zr-n span{color:#a0644d;font-weight:600;margin-left:4px}
+  .zr-a{display:flex;gap:8px;margin-top:8px}
+  .zr-in{flex:1;min-width:0;font-family:'Jost',sans-serif;font-size:16px;color:#3d2e45;border:1.5px solid rgba(160,100,77,.3);border-radius:12px;padding:9px 12px;background:#fdf6f0}
+  .zr-b{flex:none;font-family:'Jost',sans-serif;font-size:14.5px;font-weight:600;color:#fff;background:#a0644d;border:none;border-radius:12px;padding:9px 14px;cursor:pointer}
+  /* Thématique 12 · La régulation émotionnelle, en trois parties */
+  .trois-p{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 0 12px;font-family:'Jost',sans-serif;font-size:12.5px}
+  .trois-p span{padding:4px 10px;border-radius:99px;background:white;color:var(--pale);border:1px solid rgba(194,131,106,0.22)}
+  .trois-p span.fait{color:var(--doux)}
+  .trois-p span.ici{background:var(--brique);color:white;border-color:var(--brique)}
+  .gain.ici{border:2px solid rgba(194,131,106,0.45)}
+  .vague{display:block;width:100%;max-width:340px;height:auto;margin:2px auto 14px}
+  .vague text{font-family:'Jost',sans-serif;font-size:11.5px;fill:#8a7090}
+  .flips2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .flips2 .flip{height:100%}
+  .flips2 .flip .f-txt{font-size:15.5px}
+  .flip.ph .ph-w.geste{margin-top:10px}
+  @media (max-width:350px){.flips2{grid-template-columns:1fr}}
+  .boite{margin:0 0 16px}
+  .boite-t{font-family:'Jost',sans-serif;font-weight:500;font-size:15.5px;color:var(--titre);margin-bottom:2px}
+  .boite-i{font-size:16px;color:var(--doux);font-style:italic;margin-bottom:8px}
+  .outil{background:white;border-radius:16px;padding:12px 15px;margin:0 0 9px;box-shadow:0 6px 18px rgba(194,131,106,0.10);text-align:left}
+  .outil b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:15px;color:var(--brique);margin-bottom:3px}
+  .outil p{font-size:16.5px;line-height:1.5;color:var(--texte);margin:0}
+  .outil span{display:block;font-family:'Jost',sans-serif;font-size:13.5px;line-height:1.5;color:var(--doux);margin-top:6px}
+  #autres-etats{margin-top:12px}
+  .resp12{text-align:center;margin:8px 0 4px}
+  .sf-rond{width:150px;height:150px;border-radius:50%;margin:10px auto 12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fdf1e8,#e9cdbd);box-shadow:0 10px 30px rgba(194,131,106,0.25);transform:scale(.62);transition:transform 4s ease-in-out}
+  .sf-rond.grand{transform:scale(1)}
+  .resp12.fait .sf-rond{transform:scale(.8);background:radial-gradient(circle at 35% 30%,#f3f8ef,#cfe0c4)}
+  .sf-mot{font-family:'Jost',sans-serif;font-weight:500;font-size:19px;color:var(--titre)}
+  .sf-cpt{font-family:'Jost',sans-serif;font-size:14.5px;color:var(--doux);margin-bottom:10px;min-height:22px}
+  .resp12 .btn.second{margin-top:2px}
+  .onglets{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:0 0 14px}
+  .onglet{border:2px solid rgba(194,131,106,0.28);background:var(--champ);color:var(--texte);border-radius:50px;padding:9px 13px;font-size:14.5px;font-family:'Jost',sans-serif;cursor:pointer;line-height:1.3;transition:all .2s}
+  .onglet.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:white}
+  .petit-note{font-size:15px;color:var(--doux);text-align:center;margin-top:2px}
+  /* Thématique 15 · La charge mentale */
+  .inv-total{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#7a5c8e,#a0644d);color:#fff;border-radius:18px;padding:12px 16px;margin:14px 0 6px;position:sticky;top:70px;z-index:3;box-shadow:0 8px 22px rgba(122,92,142,.25)}
+  .inv-total b{font-size:30px;font-weight:600;line-height:1;min-width:38px;text-align:center}
+  .inv-total span{font-family:'Jost',sans-serif;font-size:14px;line-height:1.35}
+  details.inv{background:var(--creme,#fdf6f0);border:1px solid rgba(194,131,106,.25);border-radius:18px;margin-top:10px;overflow:hidden}
+  details.inv summary{cursor:pointer;list-style:none;padding:13px 16px;font-family:'Jost',sans-serif;font-weight:500;font-size:16px;color:#3d2e45;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  details.inv summary::-webkit-details-marker{display:none}
+  details.inv summary i{font-style:normal;font-size:13px;color:#a0644d;background:#fff;border-radius:50px;padding:2px 10px;flex:none}
+  details.inv .pills{display:flex;flex-direction:column;gap:7px;padding:0 12px 14px}
+  details.inv .pill{border-radius:14px;text-align:left;padding:9px 13px;width:100%;line-height:1.4}
+  details.inv .pill.sel{transform:none}
+  .temps4{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media (max-width:340px){.temps4{grid-template-columns:1fr}}
+  /* Des petits points pour alléger la lecture */
+  .pts{display:flex;flex-direction:column;gap:5px;max-width:440px;margin:2px auto 14px;font-size:19px;line-height:1.55;color:var(--texte);text-align:left}
+  .pts>*{display:block;position:relative;padding-left:22px}
+  .pts>*::before{content:'';position:absolute;left:5px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--terra)}
+  .doux-box .pts{font-size:inherit;margin:8px 0 10px;color:inherit}
+  .flip.ph .pts{font-family:'Jost',sans-serif;font-size:16px;line-height:1.5;margin:6px 0 10px;gap:3px}
+  .flip.ph .pts>*{padding-left:18px}
+  .flip.ph .pts>*::before{width:6px;height:6px;left:3px}
+  /* Un encadré qui se détache du fond */
+  .doux-box.vif{background:#fff8e8;border:2px solid #e3b55a;box-shadow:0 8px 22px rgba(227,181,90,.18);color:var(--titre)}
+  /* Thématique 18 · Retrouver la joie */
+  .une-col .opts,.une-col .pills{display:flex;flex-direction:column;gap:8px}
+  .une-col .opt,.une-col .pill{width:100%;text-align:left;border-radius:16px;line-height:1.4}
+  .etape{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(194,131,106,.10);margin-bottom:10px;text-align:left}
+  .etape.faite{opacity:.6;padding:10px 16px}
+  .etape-n{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brique)}
+  .etape-t{font-family:'Lora',Georgia,serif;font-weight:600;font-size:19px;color:var(--titre);line-height:1.35;margin:2px 0 6px}
+  .etape.faite .etape-t{font-size:16.5px;margin-bottom:0}
+  .etape p{font-size:17.5px;line-height:1.6;color:var(--texte);margin:0}
+  .persos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .perso{display:inline-flex;align-items:center;gap:6px;background:#fff8e8;border:1.5px solid #e3b55a;border-radius:50px;padding:5px 6px 5px 12px;font-family:'Jost',sans-serif;font-size:14.5px;color:var(--titre);max-width:100%;line-height:1.3}
+  .perso button{flex:none;border:none;background:none;color:#a08898;font-size:13px;cursor:pointer;width:24px;height:24px}
+  .ajout{display:flex;gap:6px;align-items:stretch}
+  .ajout input{flex:1;min-width:0;border:1.5px solid rgba(194,131,106,.3);background:#fff;border-radius:12px;padding:10px 12px;font-family:'Lora',Georgia,serif;font-size:16px;color:#3d2e45}
+  .ajout input:focus{outline:none;border-color:#c2836a}
+  .petit-b{flex:none;border:2px solid rgba(160,100,77,.4);background:#fff;color:#a0644d;border-radius:12px;padding:0 13px;font-family:'Jost',sans-serif;font-size:14.5px;cursor:pointer}
+  .ag-liste{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .ag-l{background:#fffaf6;border:1px solid rgba(194,131,106,.28);border-radius:16px;padding:10px}
+  .ag-tete{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+  .ag-tete input{flex:1;min-width:0;border:1.5px solid rgba(194,131,106,.3);background:#fff;border-radius:12px;padding:10px 12px;font-family:'Lora',Georgia,serif;font-size:16px;color:#3d2e45}
+  .ag-tete input:focus{outline:none;border-color:#c2836a}
+  .plan-x{flex:none;width:32px;height:32px;border:none;border-radius:50%;background:none;color:#a08898;font-size:15px;cursor:pointer}
+  .ag-n{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .ag-n>span{flex:none;width:62px;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--brique)}
+  .notes{flex:1;display:flex;gap:4px;min-width:0}
+  .note{flex:1;min-width:0;height:36px;border-radius:10px;border:1.5px solid rgba(194,131,106,.3);background:#fff;font-family:'Jost',sans-serif;font-size:15px;color:var(--texte);cursor:pointer;padding:0}
+  .note.sel{background:linear-gradient(135deg,#b0654a,#a8804a);border-color:transparent;color:#fff}
+  .sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .puce{border:1.5px dashed rgba(160,100,77,.5);background:#fff;color:#a0644d;border-radius:50px;padding:6px 12px;font-family:'Jost',sans-serif;font-size:13.5px;cursor:pointer;line-height:1.3;text-align:left;max-width:100%}
+  .ag-bilan{display:flex;flex-direction:column;gap:8px;margin:14px 0 6px}
+  .ag-b{background:#fffaf6;border:1px solid rgba(194,131,106,.28);border-radius:14px;padding:11px 13px;font-size:16px;line-height:1.5;color:var(--texte);text-align:left}
+  .ag-b.oui{background:#fff8e8;border:1.5px solid #e3b55a}
+  .ag-b b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:13.5px;color:var(--brique);margin-bottom:2px}
+  .ag-b small{display:block;font-family:'Jost',sans-serif;font-size:13.5px;color:var(--doux);margin-top:4px}
+  #rien-zone .doux-box{margin-top:12px}
+  .pts{width:100%}
+  /* Le fil : du mode pilote automatique à « je vis en conscience » */
+  .pilote{background:white;border-left:4px solid var(--brique);border-radius:14px;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;line-height:1.5;color:var(--texte);box-shadow:0 6px 18px rgba(194,131,106,0.10)}
+  .pilote b{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brique);margin-bottom:2px}
+  .fil{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(160,100,77,.3)}
+  .fil-ech .num{display:none}
+  .fil-ech .mot{font-family:'Lora',serif;font-size:20px;font-style:italic;font-weight:600;color:var(--brique);margin:8px 0 14px;min-height:28px;text-align:center}
+  .fil-avant{font-family:'Jost',sans-serif;font-size:13.5px;color:var(--pale);text-align:center;line-height:1.5;margin:8px 0 0}
+
+  @media (prefers-reduced-motion:reduce){
+    .a,.chap .lettre,.cov-pap,.papillon,.vol,.oignon i,.zf .pap{animation:none !important}
+    .vol{display:none}
+  }
+</style>
+<style id="css-ticket">
+  .tk-board{margin:4px auto 14px;max-width:320px}.tk-board img{display:block;width:100%;height:auto}
+  .ticket{background:white;border-radius:22px;box-shadow:0 12px 40px rgba(194,131,106,0.14);border:1px solid rgba(194,131,106,0.2);overflow:hidden;max-width:560px;margin:0 auto;color:#5d4868;font-family:'Lora',serif;text-align:left}
+  .tk-top{background:linear-gradient(135deg,#9e5a40,#8f6a3c);color:white;padding:22px 20px 18px;text-align:center}
+  .tk-sur{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .tk-titre{font-size:32px;font-weight:600;margin-top:6px;line-height:1.1}
+  .tk-date{font-family:'Jost',sans-serif;font-size:13px;margin-top:6px}
+  .tk-sec{padding:16px 20px 6px;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sec:first-of-type{border-top:none}
+  .tk-h{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#3d2e45;margin-bottom:12px}
+  .tk-h b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b0654a,#a8804a);color:white;font-size:16px;flex-shrink:0}
+  .tk-l{margin-bottom:12px}
+  .tk-k{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a0644d;margin-bottom:2px}
+  .tk-v{font-size:16.5px;line-height:1.55;color:#3d2e45}
+  .tk-phrase{padding:22px 20px 8px;text-align:center;font-size:21px;font-weight:600;font-style:italic;color:#b85a32;background:#fdf3ec;border-top:1px dashed rgba(194,131,106,0.35)}
+  .tk-sign{text-align:center;font-family:'Jost',sans-serif;font-size:13px;color:#8a7090;padding:4px 0 20px;background:#fdf3ec}
 </style>
 <script src="lib/embed.js"></script>
+<script src="lib/carte-image.js"></script>
+<script src="lib/memoire.js"></script>
 </head>
 <body>
-<header>
-  <div class="surtitre">L'Effet Papillon</div>
-  <h1>Sortir du pilote automatique</h1>
-  <div class="sep"></div>
-</header>
 
-<!-- INTRO -->
-<div class="phase active" id="phase-intro">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">✨</span>
-    <div class="label">Jour 18 · Retrouver la joie</div>
-    <h2>La joie n'est pas le bonheur, et ça change tout</h2>
-    <p>On nous a appris à courir après le bonheur, cet état stable, durable, qu'on aurait enfin \"atteint\". Et c'est justement cette course qui nous épuise et nous rend tristes. La joie, elle, c'est tout autre chose. Bien plus accessible, bien plus proche.</p>
-    <p class="small" style="margin-bottom:20px;">Aujourd'hui on voit ce qui différencie les deux, on réapprend à sentir la joie dans le corps, pas dans la tête, et tu retrouves tes propres sources de joie.</p>
-    <div id="preview-container" style="text-align:left;margin:18px 0;"></div>
-    <button class="btn" onclick="showPhase('theorie')">Commencer ✨</button>
-    <p class="hint">Théorie · Science · Pratique corporelle · Inventaire · ~20 min</p>
+<div class="rail" id="rail">
+  <div class="stations" id="stations">
+    <div class="ligne"></div><div class="ligne-pleine" id="plein"></div>
+    <div class="papillon" id="pap">🦋</div>
+    <button class="st" data-st="0"><span class="pt"></span>Toi</button>
+    <button class="st" data-st="1"><span class="pt"></span>Joie</button>
+    <button class="st" data-st="2"><span class="pt"></span>Corps</button>
+    <button class="st" data-st="3"><span class="pt"></span>Sources</button>
+    <button class="st" data-st="4"><span class="pt"></span>Place</button>
   </div>
 </div>
 
-<!-- THÉORIE -->
-<div class="phase" id="phase-theorie">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="t-label">Théorie · 1/4</span>
-      <span id="t-titre-small"></span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="t-progress" style="width:25%"></div></div>
+<main>
+  <div id="scene"></div>
+  <div class="nav" id="nav">
+    <button class="retour" id="btnRetour">← Retour</button>
+    <button class="btn" id="btnSuivant">Continuer</button>
   </div>
-  <div class="card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-      <span id="t-emoji" style="font-size:32px;"></span>
-      <h3 id="t-titre" style="margin-bottom:0;"></h3>
-    </div>
-    <div id="t-contenu"></div>
-    <div id="t-source" class="source-cite"></div>
-    <button class="btn" onclick="nextTheorie()">Continuer →</button>
-  </div>
-</div>
+</main>
 
-<!-- PRATIQUE CORPORELLE -->
-<div class="phase" id="phase-pratique">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🫀</span>
-    <h2>Ressentir la joie dans le corps, maintenant</h2>
-    <p style="text-align:center;margin-bottom:8px;">La joie ne s'invite pas par la pensée. Elle s'accueille par le corps. Voici une pratique guidée pour la retrouver, même si tu te sens loin d'elle en ce moment.</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">Prends 10 minutes. Installe-toi confortablement. Suis chaque étape.</p>
-
-    <div class="pratique-etape">
-      <div class="etape-num">Étape 1</div>
-      <div class="etape-titre">Ancre-toi dans ton corps</div>
-      <div class="etape-desc">Ferme les yeux. Pose les deux pieds à plat sur le sol. Sens le contact. Inspire profondément par le nez, expire par la bouche, 3 fois. Dis intérieurement : "Je suis là. Je suis en sécurité."</div>
-      <div class="etape-duree">1 minute</div>
-    </div>
-
-    <div class="pratique-etape">
-      <div class="etape-num">Étape 2</div>
-      <div class="etape-titre">Convoque un souvenir de joie</div>
-      <div class="etape-desc">Pense à un moment, même petit, où tu as ressenti quelque chose de vivant, de léger, de joyeux. Ça n'a pas besoin d'être une grande joie. Peut-être juste rire avec quelqu'un. Sentir le soleil. Voir ton enfant. Écouter une chanson. Laisse l'image venir.</div>
-      <div class="etape-duree">2 minutes</div>
-    </div>
-
-    <div class="pratique-etape">
-      <div class="etape-num">Étape 3</div>
-      <div class="etape-titre">Cherche la joie dans le corps</div>
-      <div class="etape-desc">En tenant ce souvenir, scan ton corps. Où est-ce que tu sens quelque chose ? Un léger réchauffement dans la poitrine ? Un sourire qui monte ? Une légèreté dans les épaules ? Un picotement dans les mains ? La joie se loge dans le corps avant de monter au cerveau. Nomme où tu la sens.</div>
-      <div class="etape-duree">2 minutes</div>
-    </div>
-
-    <div class="pratique-etape">
-      <div class="etape-num">Étape 4</div>
-      <div class="etape-titre">Amplifie la sensation</div>
-      <div class="etape-desc">Concentre toute ton attention sur cette zone du corps. Laisse la sensation s'élargir, pas en la forçant, en lui donnant de l'espace. Si tu souris, laisse le sourire. Si tu veux soupirer de soulagement, laisse-le. Le corps sait trouver la joie quand on lui en donne la permission.</div>
-      <div class="etape-duree">3 minutes</div>
-    </div>
-
-    <div class="pratique-etape">
-      <div class="etape-num">Étape 5</div>
-      <div class="etape-titre">Note ce que tu as ressenti</div>
-      <div class="etape-desc">Ouvre les yeux. Prends un moment pour noter, dans le champ ci-dessous, où tu as senti la joie dans ton corps, et à quel souvenir elle était attachée.</div>
-      <div class="etape-duree">2 minutes</div>
-    </div>
-
-    <div class="exemple">Par exemple : « Je l'ai sentie dans la poitrine, comme une chaleur. Le souvenir : un fou rire avec ma sœur dans la voiture. »</div>
-      <textarea id="pratique-note" rows="3" placeholder="J'ai senti la joie dans... / Le souvenir qui l'a fait apparaître c'est..." style="margin-top:8px;"></textarea>
-    <button class="btn" onclick="showPhase('inventaire')">Passer à mon inventaire de joie →</button>
-  </div>
-</div>
-
-<!-- INVENTAIRE -->
-<div class="phase" id="phase-inventaire">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">🌻</span>
-    <h2>Mes sources de joie : ce qui me rend vivante</h2>
-    <p style="text-align:center;margin-bottom:6px;">Ce qui te fait te sentir vivante, présente, légère, même brièvement. Peu importe ce qui devrait te rendre heureuse, ou ce qui est « bien ».</p>
-    <p class="small" style="text-align:center;margin-bottom:20px;">Coche tout ce qui résonne. Ajoute les tiennes. Il n'y a pas de bonnes ou mauvaises réponses.</p>
-    <div id="inventaire-container"></div>
-
-    <div style="margin-top:20px;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#c8a030;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px;">Mes 3 sources de joie les plus puissantes</div>
-      <div class="sources-perso">
-        <div class="exemple">Par exemple : chanter fort en voiture, le soleil sur la terrasse, rire avec une amie jusqu'aux larmes, l'odeur du pain chaud.</div>
-      <input class="source-field" placeholder="Ma première source de joie c'est..." id="s1">
-        <input class="source-field" placeholder="Ma deuxième source de joie c'est..." id="s2">
-        <input class="source-field" placeholder="Ma troisième source de joie c'est..." id="s3">
-      </div>
-    </div>
-
-    <button class="btn" onclick="showPhase('agenda')">L'agenda Maîtrise / Plaisir 📊</button>
-  </div>
-</div>
-
-<!-- AGENDA MAÎTRISE/PLAISIR -->
-<div class="phase" id="phase-agenda">
-  <div class="card" style="margin-top:24px;">
-    <span class="emoji-hero">📊</span>
-    <h2>L'agenda Maîtrise / Plaisir</h2>
-    <p>C'est un outil issu des thérapies cognitives et comportementales, simple, très concret, et redoutablement efficace pour identifier ce qui te nourrit vraiment vs ce qui te vide.</p>
-    <p>Le principe : pendant une journée ou une semaine, tu notes tes activités par tranche horaire et tu leur attribues deux notes de 0 à 5 : une pour le plaisir que tu en as tiré, une pour le sentiment de maîtrise (le fait de bien faire quelque chose).</p>
-
-    <div class="hl" style="margin-bottom:14px;">
-      <strong>Pourquoi ça change quelque chose :</strong><br><br>
-      Quand on est déprimée ou épuisée, on a tendance à penser qu'on ne fait "rien de bien" et que "rien ne nous fait plaisir". L'agenda objective ça, et souvent il révèle qu'il y a plus de plaisir et de maîtrise dans la journée qu'on ne le croyait. Il révèle aussi clairement ce qui vide sans rien apporter.
-    </div>
-
-    <div class="hl vert" style="margin-bottom:14px;">
-      <strong>Comment l'utiliser :</strong><br><br>
-      Chaque tranche horaire, note l'activité que tu as faite.<br>
-      Maîtrise (M) : à quel point tu t'es sentie compétente, efficace, capable. 0 = rien / 5 = vraiment bien fait.<br>
-      Plaisir (P) : à quel point tu as apprécié ce moment. 0 = rien / 5 = vraiment agréable.<br><br>
-      Note honnêtement, sans chercher le 5 partout : c'est plus utile que l'idéal.
-    </div>
-
-    <div style="background:linear-gradient(135deg,#fdf8ee,#fef5e0);border-radius:16px;padding:20px;border:1px solid rgba(220,180,60,0.2);margin-bottom:16px;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#c8a030;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:14px;">📋 Mon agenda du jour</div>
-      <div id="agenda-container"></div>
-    </div>
-
-    <div class="hl orange">
-      Après avoir rempli une journée, regarde les patterns. Les activités avec un bon score de plaisir ET de maîtrise sont tes ressources. Celles avec un score de 0 partout : ce sont peut-être des choses à questionner ou à redistribuer.
-    </div>
-
-    <button class="btn" onclick="showPhase('ecriture')">Réflexion finale ✍️</button>
-  </div>
-</div>
-
-<!-- ÉCRITURE -->
-<div class="phase" id="phase-ecriture">
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="e-label">Réflexion · 1/5</span>
-      <span style="font-family:'Jost',sans-serif;">✍️ Ma relation à la joie</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="e-progress" style="width:20%"></div></div>
-  </div>
-  <div class="card">
-    <p class="e-q" id="e-question"></p>
-    <p class="e-sous" id="e-sous"></p>
-    <div class="exemple" id="e-exemple" style="display:none"></div>
-    <textarea id="e-textarea" rows="5" placeholder="" oninput="checkE()"></textarea>
-    <button class="btn" id="btn-e" style="width:100%;margin-top:12px;" onclick="nextE()">Continuer →</button>
-  </div>
-</div>
-
-<!-- FIN -->
-<div class="phase" id="phase-fin">
-  <div class="card" style="text-align:center;margin-top:24px;">
-    <span class="emoji-hero">☀️</span>
-    <h2>La joie est déjà en toi, elle attend d'être accueillie</h2>
-    <p>Tu n'as pas à être heureuse pour ressentir de la joie. Tu n'as pas à avoir une vie parfaite. La joie existe dans les marges, dans les moments ordinaires auxquels tu prêtes une attention extraordinaire.</p>
-
-    <div style="background:linear-gradient(135deg,#fdf8ee,#fef5e0);border-radius:16px;padding:20px;border:1px solid rgba(220,180,60,0.2);text-align:left;margin-top:16px;">
-      <div style="font-family:'Jost',sans-serif;font-size:11px;color:#c8a030;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;">✨ Tes réflexions du jour</div>
-      <div id="recap-container"></div>
-    </div>
-
-    <div class="hl" style="margin-top:16px;text-align:left;">
-      🔑 <strong>À retenir :</strong> La joie n'attend pas que ta vie soit parfaite. Elle passe dans des micro-moments, et parfois il suffit de les remarquer : « Là, maintenant, j'ai ressenti quelque chose de vivant. » C'est suffisant.
-    </div>
-  </div>
-      <button class="btn" onclick="telechargerReponses()" style="margin-top:12px;background:linear-gradient(135deg,#c8a060,#a080c8);">
-      📥 Télécharger mes réponses
-    </button>
-    <p style="font-size:14px;color:#9a84a8;text-align:center;margin-top:8px;font-family:'Jost',sans-serif;">Le fichier va se télécharger. Ouvre-le dans ton navigateur → appuie sur Partager → Imprimer → fais un zoom sur l'aperçu pour enregistrer en PDF.</p>
-  
-  <div class="suite-box">
-    <div style="font-size:26px;margin-bottom:8px;">🗓️</div>
-    <p style="font-size:14px;color:#907040;"><strong style="color:#3d2d10;">Demain, Jour 19 :</strong> les croyances limitantes & qui suis-je vraiment ?</p>
-    <p class="hint" style="margin-top:6px;">Encore 12 thématiques à ouvrir, à ton rythme 🌸</p>
-  </div>
-</div>
+<noscript><p class="txt" style="text-align:center;margin-top:40px">Pour faire cette thématique, active JavaScript dans ton navigateur.</p></noscript>
 
 <script>
-const theorie=[
-  {emoji:"🔬",titre:"La joie et le bonheur, ce n'est pas pareil",source:"Dr Barbara Fredrickson / Spinoza",contenu:[
-    {type:"texte",texte:"On mélange souvent les deux mots, joie et bonheur, comme s'ils voulaient dire la même chose. Mais ils sont très différents, et les confondre, c'est une des grandes sources de souffrance discrète, celle qu'on ne voit pas venir."},
-    {type:"comparaison"},
-    {type:"hl",texte:"💡 La joie est un état passager, incarné, spontané : une réponse à quelque chose de vivant dans le moment présent. Le bonheur est une construction cognitive, un jugement sur sa vie, souvent projeté dans le futur ou le passé. On peut ressentir de la joie au milieu de la tristesse. On peut être \"heureux\" sur le papier et ne jamais ressentir de joie."},
-    {type:"stat",texte:"À l'imagerie cérébrale, la joie et le bonheur n'allument même pas les mêmes zones : la joie touche les régions profondes du corps et des sensations, alors que le bonheur, lui, active surtout la zone du jugement et de l'évaluation. Deux choses vraiment distinctes",source:"Dr Antonio Damasio"},
-    {type:"hl",texte:"🌸 Spinoza, au 17ème siècle, définissait la joie comme \"le passage d'une moindre à une plus grande perfection\", non pas un état stable, mais un mouvement, une expansion. On ne possède pas la joie. On la traverse.",classe:"vert"},
-  ]},
-  {emoji:"🫀",titre:"La joie vit dans le corps, pas dans la tête",source:"Dr Bessel van der Kolk / Dr Peter Levine",contenu:[
-    {type:"texte",texte:"La joie, ce n'est pas d'abord une pensée. C'est une sensation, dans le corps : une chaleur dans la poitrine, un sourire qui monte tout seul avant même que tu y penses, une légèreté dans les jambes, un picotement dans les mains."},
-    {type:"hl",texte:"🫀 Van der Kolk le dit simplement : la joie est dans le corps, pas dans les pensées. Quand on est épuisée ou qu'on a beaucoup encaissé, on perd souvent le contact avec elle, pas parce qu'elle a disparu, mais parce que le lien entre le corps et le cerveau s'est un peu refermé, pour se protéger."},
-    {type:"texte",texte:"Cela explique pourquoi on peut \"savoir\" intellectuellement qu'on devrait être content, avoir une belle vie, des gens qui nous aiment, et ne rien ressentir. La joie ne se commande pas par la tête. Elle se retrouve par le corps."},
-    {type:"hl",texte:"💡 Les pratiques qui rouvrent l'accès à la joie sont donc somatiques : le mouvement, la respiration, le toucher, la musique, la nature, le jeu, la créativité. La pensée positive, elle, ne suffit pas.",classe:"orange"},
-  ]},
-  {emoji:"⚠️",titre:"Pourquoi chercher le bonheur à tout prix rend malheureuse",source:"Dr Russ Harris / Viktor Frankl",contenu:[
-    {type:"texte",texte:"Tu la connais, cette petite musique : \"sois positive\", \"vis ta meilleure vie\", \"le bonheur est un choix\". Ça part d'une bonne intention, mais c'est un vrai poison pour le moral. Parce que vouloir être heureuse tout le temps, ça t'amène à te battre contre toutes les émotions qui ne sont pas joyeuses."},
-    {type:"hl",texte:"⚠️ Le paradoxe hédoniste : plus on cherche activement le bonheur comme état permanent, plus on souffre des émotions qui ne correspondent pas à cet idéal. La tristesse, la colère, l'anxiété deviennent des \"échecs\" du bonheur, et on y ajoute de la honte et de la résistance."},
-    {type:"stat",texte:"C'est presque paradoxal : les personnes qui font du bonheur leur grand objectif de vie se sentent souvent moins bien, plus seules, plus déconnectées que celles qui cherchent plutôt le sens et la présence dans l'instant",source:"Dr Iris Mauss, UC Berkeley"},
-    {type:"hl",texte:"🌿 Viktor Frankl, survivant des camps de concentration : \"Le bonheur ne peut pas être poursuivi, il doit s'ensuivre.\" Il arrive comme conséquence d'une vie vécue avec présence et sens, pas comme objectif en soi.",classe:"vert"},
-    {type:"hl",texte:"💡 La joie fonctionne différemment du bonheur : on ne la cherche pas, on lui fait de la place. On crée les conditions dans lesquelles elle peut apparaître, et on l'accueille quand elle vient, sans chercher à la retenir.",classe:"orange"},
-  ]},
-  {emoji:"⚡",titre:"Les micro-moments · ces petits éclairs de joie",source:"Dr Barbara Fredrickson / Dr Rick Hanson",contenu:[
-    {type:"texte",texte:"La joie ne vient pas surtout des grands moments : les mariages, les vacances, les réussites. Elle vient bien plus souvent des tout petits instants. Des éclairs courts, ordinaires, presque invisibles, qui parsèment une journée."},
-    {type:"stat",texte:"Quand on mesure le bien-être en temps réel, on voit que les pics de joie viennent de riens : une lumière qui tombe joliment sur un objet, un rire spontané, une bouchée de quelque chose de bon, le regard d'un animal ou d'un bébé qui croise le tien",source:"Dr Barbara Fredrickson, UNC"},
-    {type:"hl",texte:"💡 Rick Hanson a une image que j'aime beaucoup : câbler le bonheur dans le cerveau. Quand tu t'attardes quelques secondes sur un petit moment de joie, au lieu de le laisser filer, tu crées une trace dans ton cerveau. Et à force de répéter, ces traces finissent par changer ta façon de voir. Doucement, ton regard apprend à capter le bon."},
-    {type:"stat",texte:"Notre cerveau retient bien plus fort le négatif que le positif, c'est un vieux réflexe de survie. S'attarder exprès sur les petits moments positifs, c'est justement une façon de rééquilibrer la balance",source:"Dr Rick Hanson"},
-    {type:"hl",texte:"🌸 La pratique : quand tu ressens un micro-moment de joie, arrête-toi. 20 secondes. Ferme les yeux si tu peux. Sens-le dans ton corps. Dis-toi : \"J'enregistre ça.\" Ce n'est pas de la pensée positive, c'est de la neuroplasticité intentionnelle.",classe:"vert"},
-  ]},
-];
-
-const inventaireItems=[
-  {cat:"Sensations & Corps",items:["Le contact du soleil sur la peau","L'eau chaude d'une douche ou d'un bain","Le silence du matin avant que tout commence","Le bruit de la pluie","Sentir une odeur que j'aime","Étirer mon corps après une longue position","La sensation de marcher pieds nus dans l'herbe ou le sable"]},
-  {cat:"Connexion & Relations",items:["Rire vraiment avec quelqu'un","Un câlin long et sincère","Une conversation où je me sens vraiment comprise","Regarder mon enfant ou un proche dormir paisiblement","Un regard échangé qui dit tout sans mots","Retrouver une vieille amie comme si le temps n'avait pas passé"]},
-  {cat:"Créativité & Expression",items:["Créer quelque chose, cuisine, dessin, jardinage, écriture","Chanter seule, même faux","Danser dans ma cuisine","Décorer, arranger, embellir un espace","Prendre des photos de ce que je trouve beau","Lire un livre qui m'emporte complètement"]},
-  {cat:"Nature & Beauté",items:["Voir un coucher de soleil ou un lever","Observer des animaux","Sentir l'odeur de la terre après la pluie","Le vent dans les arbres","Une fleur qui s'est ouverte","La lumière à travers les feuilles"]},
-  {cat:"Mouvement & Jeu",items:["Bouger sans objectif, juste pour le plaisir","Jouer, avec des enfants, des animaux, ou comme une enfant","Apprendre quelque chose de nouveau juste parce que ça m'intéresse","Rire jusqu'aux larmes","Faire quelque chose d'inutile et délicieux, flâner, regarder les gens"]},
-];
-
-const ecritureQs=[
-  {"ex": "« Hier, en entendant mon fils rire dans son bain. » « Ce matin, le soleil sur le lac en allant au travail. » « Une chanson à la radio qui m'a fait sourire toute seule. »", "q": "Quand as-tu ressenti de la joie pour la dernière fois, même brièvement, même en marge ?", "sous": "On ne parle pas de bonheur ici. Un éclair de vivant, un micro-moment.", "placeholder": "La dernière fois que j'ai ressenti quelque chose de joyeux c'était..."},
-  {"q": "Est-ce qu'il t'arrive de te dire « je profiterai quand… » ?", "sous": "", "ex": "« Je profiterai quand les enfants seront plus grands. » « Quand ce projet sera fini. Sauf qu'il y en a toujours un autre. »", "placeholder": "Je me dis souvent : je profiterai quand..."},
-  {"ex": "« La culpabilité : je me dis que ce n'est pas le moment, qu'il y a trop à faire. » « La peur que ça ne dure pas. » « La fatigue : je n'ai même plus l'énergie d'avoir envie. »", "q": "Qu'est-ce qui t'empêche de te laisser aller à la joie : la culpabilité, la fatigue, l'impression de ne pas la mériter ?", "sous": "Honnêteté bienveillante, sans jugement.", "placeholder": "Ce qui m'empêche de laisser entrer la joie c'est..."},
-  {"q": "Quand tu ressens de la joie, est-ce que tu t'autorises à la montrer ?", "sous": "", "ex": "« Quand j'ai une bonne nouvelle, je la minimise pour ne pas faire de jaloux. » « Je retiens mon enthousiasme : on m'a souvent dit que j'en faisais trop. »", "placeholder": "Ma joie, je..."},
-  {"ex": "« Quand je mets ma musique en préparant le repas. » « Avec l'amie qui me fait rire. » « Dehors, sans but, un quart d'heure. »", "q": "Où est-ce que la joie a encore un peu de place dans ta vie ?", "sous": "Les moments, les endroits, les personnes avec qui tu te sens vivante. Le bonheur n'est pas l'objectif.", "placeholder": "La joie a encore de la place quand..."}
-];
-
-let theorieIdx=0, checkedJoie=new Set(), eIdx=0, eReponses=[];
-
-function showPhase(id){
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-'+id).classList.add('active');
-  window.scrollTo(0,0);
-  if(id==='inventaire') renderInventaire();
-  if(id==='agenda'){renderAgenda();}
-  if(id==='ecriture') renderE();
-}
-
-const pc=document.getElementById('preview-container');
-[{e:'🔬',t:'Joie vs Bonheur, différence neurologique'},{e:'🫀',t:'La joie est somatique, elle vit dans le corps'},{e:'⚠️',t:'Le paradoxe hédoniste, pourquoi chercher rend malheureux'},{e:'⚡',t:'Les micro-moments, câbler la joie dans le cerveau'},{e:'🫀',t:'Pratique guidée, ressentir la joie dans le corps'},{e:'🌻',t:'Inventaire, mes sources personnelles de joie'}].forEach(i=>{
-  pc.innerHTML+=`<div class="preview-item"><span style="font-size:16px;">${i.e}</span><span>${i.t}</span></div>`;
-});
-
-function renderTheorie(){
-  const t=theorie[theorieIdx];
-  document.getElementById('t-label').textContent=`Théorie · ${theorieIdx+1}/${theorie.length}`;
-  document.getElementById('t-titre-small').textContent=t.emoji+' '+t.titre;
-  document.getElementById('t-progress').style.width=((theorieIdx+1)/theorie.length*100)+'%';
-  document.getElementById('t-emoji').textContent=t.emoji;
-  document.getElementById('t-titre').textContent=t.titre;
-  document.getElementById('t-source').textContent=t.source?'📚 '+t.source:'';
-  const el=document.getElementById('t-contenu');
-  el.innerHTML='';
-  t.contenu.forEach(item=>{
-    if(item.type==='texte') el.innerHTML+=`<p style="font-size:17px;color:#6d5020;line-height:1.85;margin-bottom:12px;">${item.texte}</p>`;
-    else if(item.type==='hl') el.innerHTML+=`<div class="hl ${item.classe||''}">${item.texte}</div>`;
-    else if(item.type==='stat') el.innerHTML+=`<div class="stat-item"><div class="stat-dot"></div><div><div class="stat-text">${item.texte}</div><div class="stat-source">${item.source}</div></div></div>`;
-    else if(item.type==='comparaison') el.innerHTML+=`
-      <div style="margin-bottom:14px;">
-        <div class="hl" style="margin-bottom:10px;">
-          <strong>Un exemple concret :</strong><br><br>
-          Tu traverses une période difficile, fatiguée, surchargée, des tensions à la maison. Objectivement, tu n'es pas "heureuse".<br><br>
-          Et pourtant : ce matin, en préparant ton café, la lumière frappe ta tasse d'une façon particulière. Ou ton enfant éclate de rire pour rien. Ou tu entends une chanson que tu aimes. Et pendant 10 secondes, tu ressens quelque chose de chaud dans la poitrine.<br><br>
-          <strong>Ça, c'est la joie.</strong> Ce n'est pas le bonheur : le bonheur, tu ne l'as pas ce matin. Mais la joie, si. Les deux peuvent coexister.
-        </div>
-        <div style="background:#fdf8ee;border-radius:14px;padding:14px 18px;border:1px solid rgba(245,200,66,0.3);margin-bottom:10px;">
-          <div style="font-family:'Jost',sans-serif;font-size:10px;color:#c8a030;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px;">La Joie : ce que c'est vraiment</div>
-          <div style="font-size:13px;color:#5d3d10;line-height:1.75;font-style:normal;">
-            C'est un <strong>éclair dans le corps</strong> : un sourire qui monte tout seul, un réchauffement dans la poitrine, une légèreté soudaine. Elle arrive sans prévenir, souvent dans des moments ordinaires. Elle dure quelques secondes à quelques minutes. Elle ne demande pas que ta vie soit parfaite. Elle peut surgir au milieu d'une journée difficile, au milieu d'une période sombre. Elle est <strong>dans le présent</strong>, pas dans le futur ni dans le passé.
-          </div>
-        </div>
-        <div style="background:#f0f5fa;border-radius:14px;padding:14px 18px;border:1px solid rgba(100,140,200,0.3);">
-          <div style="font-family:'Jost',sans-serif;font-size:10px;color:#6080b0;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px;">Le Bonheur : ce que c'est vraiment</div>
-          <div style="font-size:13px;color:#3d4060;line-height:1.75;font-style:normal;">
-            C'est un <strong>jugement sur sa vie</strong>, "est-ce que ma vie est bonne ?", "est-ce que je suis satisfaite de là où j'en suis ?". C'est une évaluation mentale, souvent conditionnelle : "je serai heureuse quand...", "j'étais heureuse avant...". Il demande des conditions : une situation stable, des objectifs atteints, une vie qui ressemble à ce qu'on voulait. Il est <strong>dans le mental</strong>, pas dans le corps.
-          </div>
-        </div>
-        <div class="hl orange" style="margin-top:10px;">
-          <strong>Le problème :</strong> on nous apprend à chercher le bonheur, cet état stable et durable. Mais le bonheur, ça ne s'attrape pas. Ça s'évalue rétrospectivement. La joie, elle, est accessible maintenant, même dans les jours difficiles. C'est elle qu'on va apprendre à retrouver aujourd'hui.
-        </div>
-      </div>`;
-  });
-  document.querySelector('#phase-theorie .btn').textContent=theorieIdx===theorie.length-1?'Pratique corporelle 🫀':'Continuer →';
-}
-
-function nextTheorie(){
-  if(theorieIdx<theorie.length-1){theorieIdx++;renderTheorie();window.scrollTo(0,0);}
-  else showPhase('pratique');
-}
-
-function renderInventaire(){
-  const el=document.getElementById('inventaire-container');
-  el.innerHTML='';
-  inventaireItems.forEach((cat,ci)=>{
-    const div=document.createElement('div');
-    div.className='joie-categorie';
-    div.innerHTML=`<div class="joie-cat-titre">${cat.cat}</div>`;
-    cat.items.forEach((item,ii)=>{
-      const key=`${ci}-${ii}`;
-      const row=document.createElement('div');
-      row.className='joie-item';
-      row.innerHTML=`
-        <div class="joie-check" id="jc-${key}" onclick="toggleJoie('${key}')">${checkedJoie.has(key)?'✓':''}</div>
-        <div class="joie-texte">${item}</div>`;
-      if(checkedJoie.has(key)) row.querySelector('.joie-check').classList.add('done');
-      div.appendChild(row);
-    });
-    // Champ custom
-    const customRow=document.createElement('div');
-    customRow.className='joie-item';
-    customRow.innerHTML=`<div class="joie-check" style="opacity:0.3;cursor:default;">+</div><input class="joie-custom" placeholder="Ajouter la mienne...">`;
-    div.appendChild(customRow);
-    el.appendChild(div);
-  });
-}
-
-function toggleJoie(key){
-  const check=document.getElementById('jc-'+key);
-  if(checkedJoie.has(key)){
-    checkedJoie.delete(key);check.classList.remove('done');check.textContent='';
-  } else {
-    checkedJoie.add(key);check.classList.add('done');check.textContent='✓';
-  }
-}
-
-function renderAgenda(){
-  const horaires=['07h00','07h30','08h00','08h30','09h00','09h30','10h00','10h30','11h00','11h30','12h00','12h30','13h00','13h30','14h00','14h30','15h00','15h30','16h00','16h30','17h00','17h30','18h00','18h30','19h00','19h30','20h00','20h30','21h00'];
-  const el=document.getElementById('agenda-container');
-  el.innerHTML=`
-    <div style="display:grid;grid-template-columns:60px 1fr 50px 50px;gap:6px;margin-bottom:8px;font-family:'Jost',sans-serif;font-size:11px;color:#a08040;text-transform:uppercase;letter-spacing:0.08em;">
-      <span>Heure</span><span>Activité</span><span style="text-align:center;">M 0-5</span><span style="text-align:center;">P 0-5</span>
-    </div>`;
-  horaires.forEach(h=>{
-    const row=document.createElement('div');
-    row.className='agenda-row';
-    row.dataset.heure=h;
-    row.style.cssText='display:grid;grid-template-columns:60px 1fr 50px 50px;gap:6px;margin-bottom:6px;align-items:center;';
-    row.innerHTML=`
-      <span style="font-family:'Jost',sans-serif;font-size:13px;color:#a08040;">${h}</span>
-      <input class="ag-act" style="border:1px solid rgba(220,180,60,0.3);border-radius:8px;padding:6px 10px;font-size:14px;font-family:'Lora',serif;width:100%;outline:none;" placeholder="activité...">
-      <input class="ag-m" type="number" min="0" max="5" style="border:1px solid rgba(220,180,60,0.3);border-radius:8px;padding:6px;font-size:14px;text-align:center;width:100%;outline:none;" placeholder="0">
-      <input class="ag-p" type="number" min="0" max="5" style="border:1px solid rgba(220,180,60,0.3);border-radius:8px;padding:6px;font-size:14px;text-align:center;width:100%;outline:none;" placeholder="0">`;
-    el.appendChild(row);
-  });
-}
-
-function renderE(){
-  const q=ecritureQs[eIdx];
-  document.getElementById('e-label').textContent=`Réflexion · ${eIdx+1}/${ecritureQs.length}`;
-  document.getElementById('e-progress').style.width=((eIdx+1)/ecritureQs.length*100)+'%';
-  document.getElementById('e-question').textContent=q.q;
-  document.getElementById('e-sous').textContent=q.sous||'';document.getElementById('e-sous').style.display=q.sous?'block':'none';(function(){var x=document.getElementById('e-exemple');if(x){x.textContent=q.ex?('Par exemple : '+q.ex):'';x.style.display=q.ex?'block':'none';}})();
-  document.getElementById('e-textarea').value='';
-  document.getElementById('e-textarea').placeholder=q.placeholder;
-  document.getElementById('btn-e').textContent=eIdx<ecritureQs.length-1?'Continuer →':'Terminer le Jour 18 ✨';
-}
-
-function checkE(){/* écriture libre */}
-
-function nextE(){
-  const val=document.getElementById('e-textarea').value.trim();
-  if(val) eReponses.push({q:ecritureQs[eIdx].q,r:val});
-  if(eIdx<ecritureQs.length-1){eIdx++;renderE();window.scrollTo(0,0);}
-  else showFin();
-}
-
-function showFin(){
-  const rc=document.getElementById('recap-container');
-  rc.innerHTML='';
-
-  // Note de pratique corporelle
-  const pratNote=document.getElementById('pratique-note').value.trim();
-  if(pratNote) rc.innerHTML+=`<div class="recap-box" style="margin-bottom:10px;"><div class="recap-q">Où j'ai ressenti la joie dans mon corps</div><div class="recap-r">"${pratNote}"</div></div>`;
-
-  // Sources perso
-  const sources=[document.getElementById('s1').value.trim(),document.getElementById('s2').value.trim(),document.getElementById('s3').value.trim()].filter(s=>s);
-  if(sources.length>0) rc.innerHTML+=`<div class="recap-box" style="margin-bottom:10px;"><div class="recap-q">Mes sources de joie</div><div class="recap-r">${sources.join(' · ')}</div></div>`;
-
-  // Agenda Maîtrise / Plaisir, lignes remplies
-  const agLignes=[];
-  document.querySelectorAll('.agenda-row').forEach(row=>{
-    const act=row.querySelector('.ag-act')?.value.trim();
-    const m=row.querySelector('.ag-m')?.value.trim();
-    const p=row.querySelector('.ag-p')?.value.trim();
-    if(act){
-      const notes=[];
-      if(m!=='') notes.push('M'+m);
-      if(p!=='') notes.push('P'+p);
-      agLignes.push(`${row.dataset.heure}, ${act}${notes.length?' <span style="color:#c8a030;font-family:\'Jost\',sans-serif;font-size:12px;">('+notes.join(' · ')+')</span>':''}`);
-    }
-  });
-  if(agLignes.length>0){
-    rc.innerHTML+=`<div class="recap-box" style="margin-bottom:10px;"><div class="recap-q">Mon agenda Maîtrise / Plaisir</div><div class="recap-r" style="font-style:normal;font-size:15px;">${agLignes.join('<br>')}</div></div>`;
-  }
-
-  eReponses.forEach((r,i)=>{
-    rc.innerHTML+=`<div class="recap-box" ${i<eReponses.length-1?'style="margin-bottom:10px;"':''}><div class="recap-q">${r.q}</div><div class="recap-r">"${r.r}"</div></div>`;
-  });
-
-  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('active'));
-  document.getElementById('phase-fin').classList.add('active');
-  window.scrollTo(0,0);
-}
-
-renderTheorie();
-
-function telechargerReponses(){
-  var recap=document.getElementById('recap-container');
-  var date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  var contenu=recap?recap.innerHTML:'<p>Aucune reponse enregistree.</p>';
-  var css='body{font-family:Georgia,serif;font-size:16px;color:#3d2d50;padding:40px;max-width:600px;margin:0 auto;line-height:1.8;}'
-    +'h1{font-size:22px;font-weight:bold;color:#3d2d50;margin-bottom:6px;border-bottom:2px solid #c8a060;padding-bottom:8px;}'
-    +'.programme{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#c8a060;margin-bottom:8px;}'
-    +'.date{font-size:13px;color:#9a84a8;margin-bottom:30px;}'
-    +'.recap-box{background:#fdf8ee;border-radius:8px;padding:14px 18px;border-left:3px solid #c8a060;margin-bottom:14px;}'
-    +'.recap-q{font-size:11px;color:#b0a080;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}'
-    +'.recap-r{font-size:15px;color:#3d2d50;line-height:1.65;}'
-    +'.footer{margin-top:40px;padding-top:16px;border-top:1px solid #e8d8c0;font-size:12px;color:#b0a080;text-align:center;}';
-  var body='<div class="programme">L\'Effet Papillon</div>'
-    +'<h1>Jour 18 · Retrouver la joie</h1>'
-    +'<div class="date">Mes reponses du '+date+'</div>'
-    +contenu
-    +'<div class="footer">@alarenverse.coaching</div>';
-  var fullhtml='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+css+'</style></head><body>'+body+'</body></html>';
-  var blob=new Blob([fullhtml],{type:'text/html;charset=utf-8'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url;
-  a.download='jour18-joie-mes-reponses.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-</script>
-<script>
-/* Mémoire du programme : tes réponses restent sur cet appareil */
 (function(){
-  var JOUR='j18', TITRE="Retrouver la joie";
-  function lab(el){
-    var n=el,d=0;
-    while(n&&d<4){
-      var p=n.previousElementSibling;
-      while(p){
-        if(!/^(TEXTAREA|INPUT|BUTTON|SCRIPT|BR|SVG)$/i.test(p.tagName)&&!(p.classList&&p.classList.contains('exemple'))){
-          var t=(p.textContent||'').replace(/\s+/g,' ').trim();
-          if(t.length>6)return t.slice(0,180);
-        }
-        p=p.previousElementSibling;
-      }
-      n=n.parentElement;d++;
-    }
-    return el.placeholder||'';
-  }
-  function collecte(){
-    var items=[];
-    try{ if(typeof eReponses!=='undefined'&&Array.isArray(eReponses)) eReponses.forEach(function(x){ if(x&&x.r) items.push({q:String(x.q||''),r:String(x.r)}); }); }catch(e){}
+  'use strict';
+  var CLE='alarenverse_module1';
 
-    document.querySelectorAll('textarea, input[type=text]').forEach(function(el){
-      if(el.id==='e-textarea'||el.id==='j-textarea'||(el.closest&&el.closest('.realise-jour')))return;
-      var v=(el.value||'').trim(); if(!v)return;
-      items.push({q:lab(el),r:v});
-    });
+  /* ---------- Données ---------- */
+  function nouveau(){return {i:0,last:0,max:0,rep:{vie:[],quand:[],zones:[],inv:[],inv_perso:[],top:[],frein:[],ag:[]},cartes:{},fini:false,debut:new Date().toISOString()};}
+  var S=null;
+  try{S=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){S=null;}
+  if(!S||typeof S!=='object')S={};
+  if(!S.t18||typeof S.t18!=='object')S.t18=nouveau();
+  var P=S.t18;
+  ['rep','cartes'].forEach(function(k){if(!P[k]||typeof P[k]!=='object')P[k]={};});
+  ['vie','quand','zones','inv','inv_perso','top','frein','ag'].forEach(function(k){if(!Array.isArray(P.rep[k]))P.rep[k]=[];});
+  function R(){return P.rep;}
+  function sauver(){try{localStorage.setItem(CLE,JSON.stringify(S));}catch(e){}}
+
+  /* Chemins du type "moments.0.age" */
+  function get(k){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+  function set(k,v){var p=k.split('.'),o=P.rep;for(var i=0;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]=/^\d+$/.test(p[i+1])?[]:{};o=o[p[i]];}o[p[p.length-1]]=v;}
+  function rempli(k){var x=get(k);if(Array.isArray(x))return x.length>0;return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function plein(x){return x!==undefined&&x!==null&&String(x).trim()!=='';}
+  function vide(x){return x===undefined||x===null;}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+
+  /* ---------- Typographie française ---------- */
+  function typo(s){return s.replace(/ ([?!:;»%])/g,' $1').replace(/« /g,'« ');}
+  function fixTypo(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+    while((n=w.nextNode())){var p=n.parentNode;if(p&&/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.nodeName))continue;L.push(n);}
+    L.forEach(function(n){var t=typo(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;});
+    root.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=typo(e.placeholder);});
+  }
+
+  /* ---------- Petits morceaux ---------- */
+  function ex(a,lab){return '<div class="exemple"><span>'+(lab||'Par exemple :')+'</span>'+a.map(function(x){return '<p>« '+x+' »</p>';}).join('')+'</div>';}
+  function exPlus(a){return ex(a.slice(0,2))+'<button class="lien plus-ex" data-act="plusEx">Voir d\'autres exemples</button><div class="ex-plus" hidden>'+ex(a.slice(2),'Et aussi :')+'</div>';}
+  function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"J'écris ici...")+'"></textarea>';}
+  function pills(k,list){return '<div class="pills">'+list.map(function(x){return '<button class="pill" data-m="'+k+'" data-v="'+esc(x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function opts(k,list){return '<div class="opts">'+list.map(function(x){return '<button class="opt" data-o="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
+  function autre(listeK,k,ph){return '<input type="text" class="autre" data-k="'+k+'" data-autre="'+listeK+'" placeholder="'+esc(ph)+'">';}
+  function flip(id,cls){var r=!!P.cartes[id];return '<button class="flip '+(cls||'')+' '+(r?'dos':'devant')+'" data-flip="'+id+'"><div class="face">'+(r?FL[id].b:FL[id].d)+'</div></button>';}
+  function rap(txt){return '<div class="rappel">'+txt+'</div>';}
+  function situChip(){return '';}
+  function dateFr(iso){try{return new Date(iso||Date.now()).toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'});}catch(e){return '';}}
+  function lib(L,v){var a=L.filter(function(x){return x[0]===v;})[0];return a?a[1]:'';}
+  function liste(k,L,ak){var r=R(),l=(r[k]||[]).filter(function(c){return c!=='autre';}).map(function(c){return lib(L,c)||c;});if((r[k]||[]).indexOf('autre')>=0&&plein(r[ak]))l.push(r[ak].trim());return l;}
+  function echelle(k,o){
+    var x=R()[k],v=vide(x);
+    return '<div class="echelle" data-e="'+k+'"><div class="num" id="num-'+k+'">'+(v?'?':x+o.suf)+'</div><div class="mot" id="mot-'+k+'">'+(v?'Fais glisser le curseur':o.mot(x))+'</div>'
+      +'<input type="range" min="'+o.min+'" max="'+o.max+'" step="'+o.step+'" data-k="'+k+'" value="'+(v?o.init:x)+'" class="'+(v?'vierge':'')+'" aria-label="'+o.aria+'">'
+      +'<div class="ech-l"><span>'+o.g+'</span><span>'+o.d+'</span></div></div>';
+  }
+  function majEchelle(root,k,o){
+    var x=R()[k],n=root.querySelector('#num-'+k);if(!n)return;var v=vide(x);
+    n.textContent=v?'?':x+o.suf;root.querySelector('#mot-'+k).textContent=v?'Fais glisser le curseur':o.mot(x);
+    var r=root.querySelector('input[data-k="'+k+'"]');if(r&&!v)r.classList.remove('vierge');
+  }
+
+  function deux(a,b){return [a,b].filter(plein).map(function(x){return x.trim();}).join('\n');}
+  function cmpHTML(a,b,av,ap,m){return '<div class="cmp">'+(!vide(a)?'<div class="bulle"><span>'+av+'</span><b>'+a+'</b></div><div class="fleche">→</div>':'')+'<div class="bulle now"><span>'+ap+'</span><b>'+b+'</b></div></div>'+(m?'<p class="cmp-msg">'+m+'</p>':'');}
+  function pillsMax(k,list,mx){return pills(k,list).replace('<div class="pills">','<div class="pills" data-max="'+mx+'">')+'<p class="max-msg" hidden>Tu as déjà choisi '+mx+' mots. Retire-en un pour en choisir un autre.</p>';}
+  /* ---------- Contenus ---------- */
+  var VIE=[['seule','🌙 Je vis seule'],['couple','💞 En couple, sans enfant'],['famille','🏠 En couple, avec enfants'],['solo','🧸 Maman solo'],['separee','💔 Séparée ou divorcée'],['recomposee','🧩 Famille recomposée'],['aidante','🤲 J’aide un proche âgé ou malade'],['salariee','💼 Salariée'],['independante','🚀 Indépendante'],['reconstruction','🌱 Je me reconstruis après une rupture']];
+  function vieA(){var v=R().vie||[];for(var i=0;i<arguments.length;i++)if(v.indexOf(arguments[i])>=0)return true;return false;}
+
+  var QUAND=[['fait','Tout sera fait'],['temps','J’aurai plus de temps'],['calme','Ce sera plus calme au travail'],['enfants','Les enfants seront plus grands'],['mieux','J’irai mieux'],['merite','Je l’aurai mérité'],['jamais','Je ne me le dis pas'],['autre','Autre']];
+
+  /* La pratique guidée : une étape après l'autre */
+  var ETAPES=[
+    ['Ancre-toi dans ton corps','1 minute','Ferme les yeux. Pose les deux pieds à plat sur le sol. Inspire par le nez, expire par la bouche, trois fois. Dis-toi : « Je suis là. Je suis en sécurité. »'],
+    ['Appelle un souvenir de joie','2 minutes','Pense à un moment, même petit, où tu as ressenti quelque chose de vivant, de léger. Un rire avec quelqu’un, le soleil sur ta peau, une chanson. Laisse l’image venir.'],
+    ['Cherche la joie dans ton corps','2 minutes','Garde ce souvenir, et parcours ton corps. Où sens-tu quelque chose ? Une chaleur dans la poitrine, un sourire qui monte, une légèreté dans les épaules, un picotement dans les mains.'],
+    ['Laisse la sensation s’étendre','3 minutes','Pose ton attention sur cet endroit. Donne-lui de l’espace, sans forcer. Si tu souris, laisse le sourire. Si un soupir vient, laisse-le.']
+  ];
+  var ZONES=[['poitrine','La poitrine'],['ventre','Le ventre'],['gorge','La gorge'],['visage','Le visage'],['epaules','Les épaules'],['mains','Les mains'],['jambes','Les jambes'],['partout','Partout'],['rien','Je n’ai rien senti cette fois']];
+
+  /* L'inventaire : cinq familles de sources de joie */
+  var FAMILLES=[
+    ['s','🫀 Sensations',[['s1','Le soleil sur ma peau'],['s2','L’eau chaude d’une douche ou d’un bain'],['s3','Le silence du matin, avant que tout commence'],['s4','Le bruit de la pluie'],['s5','Une odeur que j’aime'],['s6','M’étirer après être restée longtemps assise'],['s7','Marcher pieds nus dans l’herbe ou le sable']]],
+    ['r','💞 Lien',[['r1','Rire vraiment avec quelqu’un'],['r2','Un câlin long et sincère'],['r3','Une conversation où je me sens comprise'],['r4','Regarder quelqu’un que j’aime dormir paisiblement'],['r5','Un regard échangé qui dit tout'],['r6','Retrouver une vieille amie comme si le temps n’avait pas passé']]],
+    ['c','🎨 Créer',[['c1','Créer quelque chose : cuisine, dessin, jardin, écriture'],['c2','Chanter seule, même faux'],['c3','Danser dans ma cuisine'],['c4','Décorer, arranger, embellir un endroit'],['c5','Photographier ce que je trouve beau'],['c6','Un livre qui m’emporte']]],
+    ['n','🌿 Nature',[['n1','Un coucher ou un lever de soleil'],['n2','Observer des animaux'],['n3','L’odeur de la terre après la pluie'],['n4','Le vent dans les arbres'],['n5','Une fleur qui vient de s’ouvrir'],['n6','La lumière à travers les feuilles']]],
+    ['j','🤸 Jeu',[['j1','Bouger sans objectif, pour le plaisir'],['j2','Jouer, avec des enfants, des animaux, ou comme une enfant'],['j3','Apprendre quelque chose qui m’intéresse'],['j4','Rire jusqu’aux larmes'],['j5','Flâner, regarder les gens, ne rien faire d’utile']]]
+  ];
+  var INV_TOUT=[];FAMILLES.forEach(function(f){f[2].forEach(function(x){INV_TOUT.push(x);});});
+  function invLib(k){for(var i=0;i<INV_TOUT.length;i++)if(INV_TOUT[i][0]===k)return INV_TOUT[i][1];return '';}
+
+  var FREIN=[['culpa','La culpabilité : ce n’est jamais le moment'],['fatigue','La fatigue : plus l’énergie d’avoir envie'],['peur','La peur que ça ne dure pas'],['merite','L’impression de ne pas la mériter'],['regard','Le regard des autres'],['saisplus','Je ne sais plus ce qui me fait plaisir'],['rien','Rien, je la laisse venir'],['autre','Autre']];
+  var MONTRER=[['oui','😊 Oui, je la montre'],['certains','🤫 Avec certaines personnes seulement'],['minimise','🙈 Je la minimise, pour ne déranger personne'],['garde','🔒 Je la garde pour moi']];
+  var MONTRER_COURT={oui:'Oui, je la montre',certains:'Avec certaines personnes seulement',minimise:'Je la minimise, pour ne déranger personne',garde:'Je la garde pour moi'};
+
+  /* Maîtrise et plaisir : des idées de moments, selon sa vie */
+  function agIdees(){
+    var o=['Le réveil','Le trajet'];
+    if(vieA('famille','solo','separee','recomposee'))o=o.concat(['Le départ à l’école','Le coucher des enfants']);
+    if(vieA('salariee'))o.push('Une réunion');
+    if(vieA('independante'))o.push('Un rendez-vous avec une cliente');
+    if(vieA('aidante'))o.push('La visite à mon proche');
+    o=o.concat(['Le travail du matin','Le repas de midi','Une pause','Un moment dehors','Le repas du soir','Le rangement','Un appel avec une amie','Le téléphone, le soir']);
+    return o.filter(function(x,i){return o.indexOf(x)===i;}).slice(0,10);
+  }
+
+  /* Ses exemples changent selon sa vie */
+  var EX={
+    derniere:{tous:["Ce matin, le soleil sur le lac en allant au travail.","Une chanson à la radio qui m’a fait sourire toute seule."],
+      seule:"Un dimanche matin, mon café sur le balcon, sans rien de prévu.",
+      couple:"Un fou rire avec mon compagnon en cuisinant.",
+      famille:"Le rire de mon fils dans son bain.",
+      solo:"Ma fille qui me raconte sa journée en parlant très vite.",
+      separee:"Un soir seule, la musique à fond dans le salon.",
+      recomposee:"Un repas où tout le monde riait en même temps.",
+      aidante:"Mon père qui a fredonné une chanson d’avant.",
+      salariee:"Un fou rire avec une collègue à la pause.",
+      independante:"Le message d’une cliente qui me dit merci.",
+      reconstruction:"Un matin où je me suis sentie légère, sans raison."},
+    quand:{tous:["Je profiterai quand ce projet sera fini. Sauf qu’il y en a toujours un autre.","Quand j’aurai enfin un week-end sans rien."],
+      famille:"Je profiterai quand les enfants seront plus grands.",
+      solo:"Je profiterai quand j’aurai un peu de relais.",
+      aidante:"Je profiterai quand la situation de mon proche sera stable.",
+      independante:"Je profiterai quand mon activité tournera toute seule.",
+      reconstruction:"Je profiterai quand j’aurai tourné la page."},
+    frein:{tous:["Je me dis que ce n’est pas le moment, qu’il y a trop à faire.","J’ai peur que ça ne dure pas, alors je me retiens."],
+      seule:"Je me dis que la joie se partage, et que seule elle compte moins.",
+      famille:"Je m’assieds cinq minutes, et je pense à tout ce qui reste à faire.",
+      solo:"Je culpabilise de m’amuser quand je suis sans mes enfants.",
+      aidante:"Je m’en veux d’être joyeuse alors que mon proche souffre.",
+      independante:"Je me dis que je profiterai quand le travail sera fini, et il ne l’est jamais.",
+      reconstruction:"J’ai l’impression de trahir mon chagrin si je ris."},
+    montrer:{tous:["Quand j’ai une bonne nouvelle, je la minimise pour ne pas faire de jaloux.","Je retiens mon enthousiasme : on m’a souvent dit que j’en faisais trop."]},
+    place:{tous:["Quand je mets ma musique en préparant le repas.","Dehors, sans but, un quart d’heure."],
+      seule:"Chez moi le soir, quand je cuisine pour moi comme pour une invitée.",
+      couple:"Quand on marche tous les deux sans parler de l’organisation.",
+      famille:"Dans la voiture, quand on chante tous ensemble.",
+      solo:"Le samedi matin, au marché avec ma fille.",
+      separee:"Avec l’amie qui me fait rire.",
+      recomposee:"Les soirs de jeux de société.",
+      aidante:"Dans mon jardin, vingt minutes rien que pour moi.",
+      salariee:"À la pause de midi, quand je sors marcher.",
+      independante:"Quand je crée quelque chose sans penser à le vendre.",
+      reconstruction:"Au cours de danse du jeudi."}
+  };
+
+  /* Les cartes à retourner */
+  function mol(e,n){return '<div class="f-emo">'+e+'</div><div class="f-txt">'+n+'</div><div class="f-hint">Touche pour découvrir ↻</div>';}
+  function molDos(n,t){return '<p class="ph-w avant">'+n+'</p><p class="ph-w fort">'+t+'</p>';}
+  var SCI_FRONT='<div class="f-emo">🔬</div><div class="f-txt">La science</div><div class="f-hint">Touche pour découvrir ↻</div>';
+  var FL={
+    bonheur:{d:mol('🏆','Le bonheur'),b:molDos('Une idée','Un jugement sur ta vie, tourné vers plus tard : « je serai bien quand… ». On peut être heureuse sur le papier, et ne rien ressentir.')},
+    joie:{d:mol('✨','La joie'),b:molDos('Un instant','Une sensation vivante, dans ton corps, maintenant. Elle passe, et elle peut surgir au milieu d’une période triste.')},
+    s1:{d:SCI_FRONT,b:'<p>Des personnes qui venaient de lire un article vantant le bonheur se sont senties moins heureuses ensuite, déçues de ne pas ressentir davantage.</p><div class="src">Mauss et al., 2011</div><p>Sur deux semaines de journal, plus une personne accordait d’importance au fait d’être heureuse, plus elle se sentait seule.</p><div class="src">Mauss et al., 2012</div><p>Ce que j’en garde pour toi : moins tu exiges d’être heureuse, plus la joie a de place.</p>'},
+    s2:{d:SCI_FRONT,b:'<p>701 personnes ont colorié, sur une silhouette, les zones de leur corps qui s’activent à chaque émotion. Chaque émotion a sa carte, la même en Europe et en Asie. Sur ces cartes, la joie s’étend à tout le corps.</p><div class="src">Nummenmaa et al., 2014</div><p>Quand 41 personnes ont revécu un souvenir heureux dans un scanner, les régions du cerveau qui suivent l’état du corps se sont activées.</p><div class="src">Damasio et al., 2000</div><p>Ce que j’en garde pour toi : ta joie passe par ton corps. C’est là qu’on va la chercher.</p>'},
+    s3:{d:SCI_FRONT,b:'<p>Les émotions positives élargissent ce qu’on voit et ce qu’on ose : la joie donne envie de jouer, la curiosité d’explorer. Avec le temps, elles construisent des ressources qui restent.</p><div class="src">Fredrickson, 2001</div><p>101 personnes ont noté leurs bons moments pendant un mois. Quand elles prenaient le temps de les savourer, leur humeur en profitait davantage.</p><div class="src">Jose, Lim et Bryant, 2012</div><p>Le négatif marque plus fort que le positif : c’est un constat très solide en psychologie.</p><div class="src">Baumeister et al., 2001</div><p>Ce que j’en garde pour toi : t’attarder sur un petit moment de joie est un entraînement, et il compte.</p>'},
+    s4:{d:SCI_FRONT,b:'<p>Raconter un bon moment à quelqu’un augmente l’émotion positive, au-delà du moment lui-même. L’effet est plus fort quand l’autre s’en réjouit vraiment.</p><div class="src">Gable et al., 2004</div><p>Ce que j’en garde pour toi : ta joie grandit quand tu la partages avec quelqu’un qui sait la recevoir.</p>'}
+  };
+  /* ---------- Constructeurs ---------- */
+  function T(id,ch,html,extra){var s={id:id,ch:ch,type:'theorie',html:function(){return '<div class="corps-slide">'+(typeof html==='function'?html():html)+'</div>';}};if(extra)for(var k in extra)s[k]=extra[k];return s;}
+  function C(id,ch,lettre,mot,phr,emo,cls){return {id:id,ch:ch,type:'chap',bouton:'On y va',html:function(){return '<div class="chap '+(cls||'i')+'"><div class="lettre'+(emo?' emo':'')+'">'+lettre+'</div><div class="mot a" style="--d:3">'+mot+'</div><div class="phr a" style="--d:5">'+phr+'</div></div>';}};}
+  function Q(o){
+    return {id:o.id,ch:o.ch,type:'q',k:o.k,requis:o.requis,ok:o.ok,skip:o.skip,maj:o.maj,bind:o.bind,bouton:o.bouton,
+      html:function(){
+        return situChip(o.ch)+'<div class="carte-q a" style="--d:1">'
+          +'<div class="etiquette">'+(o.lab||'À toi')+'</div>'
+          +(o.rappel?o.rappel():'')
+          +'<div class="question">'+(typeof o.q==='function'?o.q():o.q)+'</div>'
+          +(o.sous?'<div class="sous">'+(typeof o.sous==='function'?o.sous():o.sous)+'</div>':'')
+          +(o.ex?ex(o.ex):'')
+          +(o.champ?o.champ():ta(o.k,o.ph,o.rows))
+          +(o.extra?o.extra():'')
+          +'</div>';
+      }};
+  }
+  function SCI(id,ch,fid){return T(id,ch,function(){return '<div class="petit-titre a">Et la science, dans tout ça ?</div><div class="a" style="--d:1">'+flip(fid,'sci')+'</div>';});}
+
+  /* ---------- Le fil : du mode pilote automatique à « je vis en conscience » ---------- */
+  var FIL_N=18;
+  function motFil(v){return v<=1?'En mode pilote automatique':v<=3?'Souvent en pilote automatique':v<=6?'Entre les deux':v<=8?'De plus en plus en conscience':'Je vis en conscience';}
+  var ECHF={min:0,max:10,step:1,init:5,suf:'',aria:'Où en es-tu en ce moment, entre le mode pilote automatique et vivre en conscience',g:'En mode pilote automatique',d:'Je vis en conscience',mot:motFil};
+  function filAvant(){
+    for(var n=FIL_N-1;n>=1;n--){var t=S['t'+n];if(t&&t.rep&&!vide(t.rep.fil))return {n:n,v:t.rep.fil};}
+    return null;
+  }
+  function filHTML(){
+    var a=filAvant();
+    return '<div class="rl fil"><div class="mini-l">Et en ce moment</div><div class="fil-ech">'+echelle('fil',ECHF)+'</div>'
+      +(a?'<p class="fil-avant">À la thématique '+a.n+', ton curseur était sur « '+motFil(a.v)+' ».</p>':'')+'</div>';
+  }
+  function filMaj(rt){majEchelle(rt,'fil',ECHF);}
+  function filLigne(){var v=R().fil;return vide(v)?'':ligne('Où j\'en suis',motFil(v));}
+  function filMiroir(c){
+    var v=R().fil;if(vide(v))return;
+    c.fil=c.fil||{};var k='t'+FIL_N;c.fil[k]={v:v,date:(c.fil[k]&&c.fil[k].v===v&&c.fil[k].date)||new Date().toISOString()};
+  }
+  function filEffacer(c){if(c.fil)delete c.fil['t'+FIL_N];}
+  function pilote(t,n){return '<div class="pilote a" style="--d:'+(n||3)+'"><b>En mode pilote automatique</b>'+t+'</div>';}
+  /* ---------- Thématique 18 : morceaux ---------- */
+  /* Sa vie, choisie dans la thématique 1 : elle sert à choisir ses exemples */
+  var VIE_CONNUE=false,VIE_EDIT=false;
+  function syncVie(){try{var v=JSON.parse(localStorage.getItem('alarenverse_vie')||'null');if(v&&Array.isArray(v.vie)&&v.vie.length){P.rep.vie=v.vie.slice();return true;}}catch(e){}return false;}
+  VIE_CONNUE=syncVie();
+  function aVie(k){return (R().vie||[]).indexOf(k)>=0;}
+  function exVie(o){
+    var a=[],sans=!(R().vie||[]).length;
+    VIE.forEach(function(x){if(aVie(x[0])&&o[x[0]]&&a.length<2)a.push(o[x[0]]);});
+    var reste=o.tous.slice();while(a.length<2&&reste.length)a.push(reste.shift());
+    if(sans)reste=reste.concat([o.couple,o.salariee,o.seule]);
+    reste=reste.slice(0,sans?3:2);
+    return reste.length?exPlus(a.concat(reste)):ex(a);
+  }
+  function vieLigne(){
+    var v=R().vie||[];if(!VIE_CONNUE||!v.length)return '';
+    return '<div class="ma-vie a" style="--d:6">Tes exemples sont choisis pour ta vie<b>'+v.map(function(k){return lib(VIE,k);}).filter(plein).join(' · ')+'</b><button class="lien" data-t2="vie">Ma situation a changé</button></div>';
+  }
+  function lireCarnet(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
+  function facultatif(){return R().plus!=='oui';}
+
+  var QL={derniere:"Ma dernière joie",quand:"Je me dis : je profiterai quand…",zones:"Là où je sens la joie dans mon corps",souvenir:"Le souvenir qui est venu",inv:"Ce qui me rend vivante",top:"Mes 3 sources de joie les plus puissantes",frein:"Ce qui me retient",montrer:"Ma joie, je la montre ?",nourrit:"Ce qui me nourrit",videL:"Ce qui me vide",place:"Là où la joie a encore de la place"};
+  function estVide(){var r=P.rep;return Object.keys(r).every(function(k){if(k==='vie'||k==='etape'||k==='fam')return true;var v=r[k];if(Array.isArray(v))return !v.length;return !plein(v);});}
+  /* Reprendre ce qui a déjà été répondu sur cet appareil (ancienne page) */
+  (function(){try{
+    var c=lireCarnet(),j=c.j18,r=P.rep;
+    if(j&&estVide()){
+      (j.items||[]).forEach(function(it){
+        var q=String(it.q||''),v=String(it.r||'');if(!plein(v))return;
+        if(/pour la dernière fois/.test(q))r.derniere=v;
+        else if(/je profiterai quand/i.test(q))r.quand_t=v;
+        else if(/empêche de te laisser aller/.test(q))r.frein_t=v;
+        else if(/autorises à la montrer/.test(q))r.montrer_t=v;
+        else if(/encore un peu de place/.test(q))r.place=v;
+      });
+    }
+    var z=(c.realise||{}).j18;if(z){['r1','r2','r3'].forEach(function(k){if(!plein(r[k])&&plein(z[k]))r[k]=z[k];});}
+    if(!P.pause&&!P.fini&&c.pause&&c.pause['jour18-joie'])P.pause=c.pause['jour18-joie'].date||new Date().toISOString();
+  }catch(e){}})();
+
+  function L(k,liste_,ak){return liste(k,liste_,ak).join(' · ');}
+  function pts(a,d){return '<div class="pts'+(d?' a" style="--d:'+d:'')+'">'+a.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div>';}
+  function escA(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function tab(k){var v=R()[k];if(!Array.isArray(v)){v=[];set(k,v);}return v;}
+
+  /* ---- La pratique guidée : les étapes s'ouvrent une à une ---- */
+  function etapeN(){var n=Number(R().etape)||0;return Math.max(0,Math.min(ETAPES.length-1,n));}
+  function etapesHTML(){var n=etapeN();
+    var h=ETAPES.map(function(e,i){
+      if(i>n)return '';
+      return '<div class="etape'+(i<n?' faite':'')+'"><div class="etape-n">Étape '+(i+1)+' · '+e[1]+'</div><div class="etape-t">'+e[0]+'</div>'+(i===n?'<p>'+e[2]+'</p>':'')+'</div>';
+    }).join('');
+    if(n<ETAPES.length-1)h+='<button class="btn second" data-t18="etape">Étape suivante</button>';
+    else h+='<p class="txt" style="margin-top:14px">Quand tu es prête, ouvre les yeux et continue.</p>';
+    return h;}
+  function etapeSuivante(){set('etape',etapeN()+1);sauver();var z=document.getElementById('etapes-zone');if(z)z.innerHTML=etapesHTML();}
+  function rienSenti(){return (R().zones||[]).indexOf('rien')>=0?'<div class="doux-box">💡 C’est fréquent quand on tient depuis longtemps : ton corps a appris à moins sentir pour te protéger. Tu peux refaire cette pratique quand tu veux.</div>':'';}
+
+  /* ---- L'inventaire : cinq familles en onglets, et ses sources à elle ---- */
+  function famVue(){var f=R().fam;for(var i=0;i<FAMILLES.length;i++)if(FAMILLES[i][0]===f)return f;return FAMILLES[0][0];}
+  function invNb(){return (R().inv||[]).length+tab('inv_perso').length;}
+  function invZone(){var f=famVue(),F=FAMILLES.filter(function(x){return x[0]===f;})[0];
+    return '<div class="une-col">'+pills('inv',F[2])+'</div>';}
+  function invOnglets(){var f=famVue(),g=R().inv||[];
+    return '<div class="onglets">'+FAMILLES.map(function(F){var n=F[2].filter(function(x){return g.indexOf(x[0])>=0;}).length;
+      return '<button class="onglet'+(F[0]===f?' sel':'')+'" data-t18="fam" data-e="'+F[0]+'" aria-pressed="'+(F[0]===f?'true':'false')+'">'+F[1]+(n?' · '+n:'')+'</button>';}).join('')+'</div>';}
+  function invPersoHTML(){var p=tab('inv_perso');
+    return (p.length?'<div class="persos">'+p.map(function(x,i){return '<span class="perso">'+escA(x)+'<button data-t18="perso-x" data-i="'+i+'" aria-label="Retirer '+escA(x)+'">✕</button></span>';}).join('')+'</div>':'')
+      +'<div class="ajout"><input type="text" id="inv-ajout" maxlength="70" placeholder="Ajouter la mienne..." aria-label="Ajouter une source de joie"><button class="petit-b" data-t18="perso-add">Ajouter</button></div>';}
+  function invMaj(){var o=document.getElementById('inv-onglets');if(o)o.innerHTML=invOnglets();var c=document.getElementById('inv-compte');if(c)c.textContent=invNb()?invNb()+' source'+(invNb()>1?'s':'')+' de joie':'';}
+  function famChoix(f){set('fam',f);sauver();var z=document.getElementById('inv-zone');if(z)z.innerHTML=invZone();invMaj();}
+  function persoAjoute(){var el=document.getElementById('inv-ajout');if(!el)return;var v=(el.value||'').trim();if(v.length<2)return;var p=tab('inv_perso');if(p.length>=8||p.indexOf(v)>=0){el.value='';return;}p.push(v);sauver();miroirJ18();var z=document.getElementById('inv-perso');if(z)z.innerHTML=invPersoHTML();invMaj();majNav();}
+  function persoRetire(i){var p=tab('inv_perso'),v=p[i];if(v===undefined)return;p.splice(i,1);var t=tab('top'),k=t.indexOf('p:'+v);if(k>=0)t.splice(k,1);sauver();miroirJ18();var z=document.getElementById('inv-perso');if(z)z.innerHTML=invPersoHTML();invMaj();majNav();}
+
+  /* ---- Ses trois sources les plus puissantes, choisies parmi ce qu'elle a coché ---- */
+  function topCandidats(){var o=[];(R().inv||[]).forEach(function(k){var l=invLib(k);if(l)o.push([k,l]);});tab('inv_perso').forEach(function(x){o.push(['p:'+x,x]);});return o;}
+  function topNettoie(){var c=topCandidats().map(function(x){return x[0];}),t=tab('top');for(var i=t.length-1;i>=0;i--)if(c.indexOf(t[i])<0)t.splice(i,1);return t;}
+  function topLib(){var c=topCandidats();return topNettoie().map(function(k){for(var i=0;i<c.length;i++)if(c[i][0]===k)return c[i][1];return '';}).filter(plein);}
+  function topHTML(){var c=topCandidats(),t=topNettoie();
+    if(!c.length)return '<div class="doux-box">💡 Tu n’as encore rien coché. Reviens d’un écran en arrière, ou écris tes sources juste en dessous.</div>';
+    return '<div class="une-col"><div class="pills">'+c.map(function(x){var s=t.indexOf(x[0])>=0;return '<button class="pill'+(s?' sel':'')+'" data-t18="top" data-v="'+escA(x[0])+'" aria-pressed="'+(s?'true':'false')+'">'+escA(x[1])+'</button>';}).join('')+'</div></div>'
+      +'<p class="hint" id="top-msg">'+(t.length>=3?'Tu as tes trois sources.':'Choisis-en jusqu’à trois.')+'</p>';}
+  function topBascule(k){var t=topNettoie(),i=t.indexOf(k);if(i>=0)t.splice(i,1);else{if(t.length>=3)return;t.push(k);}sauver();miroirJ18();var z=document.getElementById('top-zone');if(z)z.innerHTML=topHTML();majNav();}
+
+  /* ---- Maîtrise et plaisir : quelques moments de sa journée, deux notes ---- */
+  var AG_MAX=6;
+  function ag(){return tab('ag');}
+  function agPleines(){return ag().filter(function(l){return l&&plein(l.a);});}
+  function notes(i,f,v){var h='<div class="notes" role="radiogroup" aria-label="'+(f==='p'?'Plaisir':'Maîtrise')+' de 0 à 5">';for(var n=0;n<=5;n++)h+='<button class="note'+(v===n?' sel':'')+'" data-t18="ag-note" data-i="'+i+'" data-f="'+f+'" data-v="'+n+'" role="radio" aria-checked="'+(v===n?'true':'false')+'">'+n+'</button>';return h+'</div>';}
+  function agHTML(){var p=ag(),pris=p.map(function(l){return (l.a||'').trim();});
+    var h='<div class="ag-liste">'+p.map(function(l,i){
+      return '<div class="ag-l"><div class="ag-tete"><input type="text" data-ag="'+i+'" maxlength="60" placeholder="Un moment de ma journée" aria-label="Moment '+(i+1)+'" value="'+escA(l.a)+'"><button class="plan-x" data-t18="ag-suppr" data-i="'+i+'" aria-label="Retirer le moment '+(i+1)+'">✕</button></div>'
+        +'<div class="ag-n"><span>Plaisir</span>'+notes(i,'p',l.p)+'</div><div class="ag-n"><span>Maîtrise</span>'+notes(i,'m',l.m)+'</div></div>';}).join('')+'</div>';
+    if(p.length<AG_MAX)h+='<button class="btn second" data-t18="ag-add">＋ Ajouter un moment</button>';
+    var s=agIdees().filter(function(x){return pris.indexOf(x)<0;});
+    if(s.length&&p.length<AG_MAX)h+='<div class="mini-l" style="margin-top:14px">Des idées, touche pour ajouter</div><div class="sugg">'+s.map(function(x){return '<button class="puce" data-t18="ag-sugg" data-v="'+escA(x)+'">＋ '+x+'</button>';}).join('')+'</div>';
+    return h;}
+  function agTri(){var n=[],v=[];agPleines().forEach(function(l){var a=l.a.trim();
+      if((typeof l.p==='number'&&l.p>=4)||(typeof l.m==='number'&&l.m>=4))n.push(a);
+      else if(typeof l.p==='number'&&typeof l.m==='number'&&l.p<=1&&l.m<=1)v.push(a);});
+    return {n:n,v:v};}
+  function agBilanHTML(){var t=agTri(),note=agPleines().filter(function(l){return typeof l.p==='number'||typeof l.m==='number';}).length;
+    if(!note)return '';
+    var h='<div class="ag-bilan">';
+    if(t.n.length)h+='<div class="ag-b oui"><b>🌿 Ce qui te nourrit</b>'+t.n.map(escA).join(' · ')+'</div>';
+    if(t.v.length)h+='<div class="ag-b non"><b>🪫 Ce qui te vide</b>'+t.v.map(escA).join(' · ')+'<small>À questionner, à alléger ou à confier, quand c’est possible.</small></div>';
+    if(!t.n.length&&!t.v.length)h+='<div class="ag-b"><b>Rien de très haut, rien de très bas</b>Continue de noter : ce qui nourrit et ce qui vide apparaît avec quelques moments de plus.</div>';
+    return h+'</div>';}
+  function agRendu(focus){var z=document.getElementById('ag-zone');if(z){z.innerHTML=agHTML();if(focus!==undefined){var el=z.querySelector('[data-ag="'+focus+'"]');if(el&&!plein(el.value))try{el.focus({preventScroll:true});}catch(e){}}}agBilan();sauver();miroirJ18();majNav();}
+  function agBilan(){var b=document.getElementById('ag-bilan');if(b)b.innerHTML=agBilanHTML();}
+  function agAjoute(t){var p=ag();if(p.length>=AG_MAX)return;var libre=-1;p.forEach(function(l,i){if(libre<0&&!plein(l.a)&&l.p==null&&l.m==null)libre=i;});if(t&&libre>=0){p[libre].a=t;agRendu();return;}p.push({a:t||'',p:null,m:null});agRendu(t?undefined:p.length-1);}
+  function agRetire(i){var p=ag();if(i>=0&&i<p.length){p.splice(i,1);agRendu();}}
+  function agEcrit(i,v){var p=ag();if(!p[i])return;p[i].a=v;agBilan();sauver();miroirJ18();majNav();}
+  function agNote(i,f,v){var p=ag();if(!p[i])return;var k=f==='m'?'m':'p';p[i][k]=p[i][k]===v?null:v;
+    document.querySelectorAll('[data-t18="ag-note"][data-i="'+i+'"][data-f="'+f+'"]').forEach(function(b){var s=Number(b.dataset.v)===p[i][k];b.classList.toggle('sel',s);b.setAttribute('aria-checked',s?'true':'false');});
+    agBilan();sauver();miroirJ18();majNav();}
+  function agendaHTML(){var H=[],l='';for(var h=7;h<=21;h++){H.push((h<10?'0':'')+h+'h00');if(h<21)H.push((h<10?'0':'')+h+'h30');}
+    H.forEach(function(x){l+='<tr><td class="h">'+x+'</td><td></td><td></td><td></td></tr>';});
+    return '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mon agenda maîtrise et plaisir · L’Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#fdf6f0;font-family:Jost,Arial,sans-serif;color:#3d2e45;padding:18px 12px}main{background:#fff;border-radius:18px;max-width:640px;margin:0 auto;padding:20px 18px}.sur{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#a0644d;margin-bottom:6px}h1{font-family:Lora,Georgia,serif;font-size:24px;font-weight:600;margin-bottom:8px}p{font-size:15px;line-height:1.5;margin-bottom:5px;color:#5d4868}.date{margin:10px 0 12px;font-size:15px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#a0644d;padding:4px 2px 6px;line-height:1.25}th.a{text-align:left;width:52%}td{border-top:1px solid rgba(194,131,106,.3);height:25px;font-size:13px}td+td{border-left:1px solid rgba(194,131,106,.18)}td.h{text-align:center;color:#8a7090;width:16%}@media print{body{background:#fff;padding:0}main{border-radius:0;max-width:none;padding:0}h1{font-size:20px}p{font-size:12.5px;margin-bottom:2px}td{height:21px}}</style></head><body><main><div class="sur">L’Effet Papillon · Retrouver la joie</div><h1>Mon agenda maîtrise et plaisir</h1><p>Note dans chaque case ce que tu as fait.</p><p>Donne à chaque moment une note de maîtrise (le sentiment de bien faire) et une note de plaisir, de 0 à 5.</p><p>Note honnêtement, sans chercher le 5 partout. Ensuite, regarde ce qui te nourrit et ce qui te vide.</p><p class="date">Journée du : ..............................</p><table><thead><tr><th>Horaires</th><th class="a">Activités</th><th>Maîtrise<br>0 à 5</th><th>Plaisir<br>0 à 5</th></tr></thead><tbody>'+l+'</tbody></table></main></body></html>';
+  }
+  function agendaTelecharger(){
+    try{var bl=new Blob([agendaHTML()],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='mon-agenda-maitrise-et-plaisir.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
+  }
+
+  /* Miroir vers le carnet */
+  function invTous(){return (R().inv||[]).map(invLib).filter(plein).concat(tab('inv_perso'));}
+  function itemsJ18(){
+    var items=[],r=R(),t=agTri();
+    function add(q,v){if(plein(v))items.push({q:q,r:String(v).trim()});}
+    add(QL.derniere,r.derniere);add(QL.quand,deux(L('quand',QUAND,'quand_autre'),r.quand_t));
+    add(QL.zones,L('zones',ZONES));add(QL.souvenir,r.souvenir);
+    add(QL.inv,invTous().join(' · '));add(QL.top,deux(topLib().join(' · '),r.top_t));
+    add(QL.frein,deux(L('frein',FREIN,'frein_autre'),r.frein_t));add(QL.montrer,deux(MONTRER_COURT[r.montrer],r.montrer_t));
+    add(QL.nourrit,t.n.join(' · '));add(QL.videL,t.v.join(' · '));add(QL.place,r.place);
     return items;
   }
-  function sauver(){
+  function miroirJ18(){
     try{
-      var items=collecte(); if(!items.length)return;
-      var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');
-      var ancien=(c[JOUR]&&c[JOUR].items)||[],neuf={};
-      items.forEach(function(i){neuf[i.q]=1;});
-      c[JOUR]={titre:TITRE,date:new Date().toISOString(),items:ancien.filter(function(i){return !neuf[i.q];}).concat(items)};
+      var k='alarenverse_carnet',c=lireCarnet(),r=R(),items=itemsJ18();
+      if(items.length)c.j18={titre:'Retrouver la joie',date:(c.j18&&c.j18.date)||new Date().toISOString(),items:items};
+      if(plein(r.r1)||plein(r.r2)||plein(r.r3)){
+        c.realise=c.realise||{};
+        c.realise.j18={titre:'Retrouver la joie',date:(c.realise.j18&&c.realise.j18.date)||new Date().toISOString(),r1:(r.r1||'').trim(),r2:(r.r2||'').trim(),r3:(r.r3||'').trim()};
+      }
+      filMiroir(c);
       localStorage.setItem(k,JSON.stringify(c));
+      if((r.vie||[]).length&&(!VIE_CONNUE||VIE_EDIT))localStorage.setItem('alarenverse_vie',JSON.stringify({vie:r.vie,date:new Date().toISOString()}));
     }catch(e){}
   }
-  var t;function bientot(){clearTimeout(t);t=setTimeout(sauver,600);}
-  document.addEventListener('input',bientot,true);
-  document.addEventListener('click',bientot,true);
-  window.addEventListener('pagehide',sauver);
-})();
-</script>
-<script>
-/* Ce que je réalise aujourd'hui : trois questions pour fermer la journée, rassemblées ensuite aux bilans et dans le carnet */
-(function(){
-  var N=18, EX=["Je réalise que je repousse la joie à « quand tout sera fait ».", "Un peu de tristesse.", "J'ai envie de m'autoriser la joie maintenant, même au milieu du bazar."], CLE='j'+N;
-  var Q=[["Aujourd'hui, je réalise que…","Ce que je fais, ce que je porte, ce que je ne voyais pas."],["Quand je le vois, je ressens…",""],["Ce que j'ai envie de lâcher, ou de faire autrement…",""]];
-  var LAB=['Je réalise que','Je ressens',"J'ai envie de lâcher, ou de faire autrement"];
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}');}catch(e){return {};}}
-  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');}
-  function titre(){var p=document.title.split(' · ');return p.length>1?p[1]:'';}
-  function valeurs(){var v=[];for(var i=1;i<=3;i++){var el=document.getElementById('rl-'+i);v.push(el?el.value.trim():'');}return v;}
-  function sauver(){
-    try{
-      var v=valeurs(),c=lire();c.realise=c.realise||{};
-      if(v[0]||v[1]||v[2])c.realise[CLE]={titre:titre(),date:new Date().toISOString(),r1:v[0],r2:v[1],r3:v[2]};
-      else delete c.realise[CLE];
-      localStorage.setItem('alarenverse_carnet',JSON.stringify(c));
-      var ok=document.getElementById('rl-ok');if(ok)ok.style.opacity=(v[0]||v[1]||v[2])?1:0;
-    }catch(e){}
+  function effacerMiroir(){
+    try{var k='alarenverse_carnet',c=lireCarnet();delete c.j18;if(c.realise)delete c.realise.j18;filEffacer(c);localStorage.setItem(k,JSON.stringify(c));}catch(e){}
   }
-  function installer(){
-    if(N===1&&location.hash==='#j30')return;
-    var fin=document.getElementById('phase-fin');if(!fin||document.getElementById('realise-jour'))return;
-    if(!document.getElementById('realise-style')){var st=document.createElement('style');st.id='realise-style';st.textContent=".realise-jour{background:linear-gradient(135deg,#faf5fc,#fdf7f9);border:1px solid rgba(160,128,200,0.3);border-left:4px solid #a080c8;border-radius:16px;padding:18px 18px 12px;margin:18px auto 8px;max-width:560px;width:100%;text-align:left;box-sizing:border-box}.rl-label{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7d5fa8;margin-bottom:8px}.rl-intro{font-family:'Jost',sans-serif;font-size:15px;color:#5d4868;line-height:1.6;margin-bottom:10px}.rl-ex{font-family:'Lora',serif;font-size:14px;font-style:italic;line-height:1.6;color:#6d5878;background:rgba(255,255,255,0.7);border-left:2px solid rgba(150,120,160,0.45);border-radius:0 10px 10px 0;padding:9px 13px;margin:0 0 12px}.rl-q{font-family:'Lora',serif;font-size:16px;color:#3d2d50;margin:10px 0 6px;line-height:1.4}.rl-t{width:100%;box-sizing:border-box;border:2px solid rgba(160,128,200,0.28);border-radius:12px;padding:11px 14px;font-size:16px;font-family:'Lora',serif;color:#3d2d50;background:white;outline:none;resize:vertical;line-height:1.6;margin:0}.rl-t:focus{border-color:#a080c8}.rl-ok{font-family:'Jost',sans-serif;font-size:13px;color:#7d5fa8;opacity:0;transition:opacity .3s;text-align:right;min-height:18px;margin-top:4px}";document.head.appendChild(st);}
-    var box=document.createElement('div');box.className='realise-jour';box.id='realise-jour';
-    var h='<div class="rl-label">✍️ Ce que je réalise aujourd\'hui</div>'
-      +'<div class="rl-intro">Avant de refermer cette journée. Une ligne suffit, tu remplis ce qui te parle.</div>'
-      +'<div class="rl-ex">Par exemple : « '+EX[0]+' » « '+EX[1]+' » « '+EX[2]+' »</div>';
-    for(var i=0;i<3;i++)h+='<div class="rl-q">'+Q[i][0]+'</div><textarea class="rl-t" id="rl-'+(i+1)+'" rows="2" placeholder="'+Q[i][0].replace('…','...')+'"></textarea>';
-    box.innerHTML=h+'<div class="rl-ok" id="rl-ok">Gardé dans ton carnet ✓</div>';
-    var ancre=document.getElementById('preuve-jour')||fin.querySelector('button[onclick^="telechargerReponses"]');
-    if(ancre&&ancre.parentNode)ancre.parentNode.insertBefore(box,ancre);else fin.appendChild(box);
-    var r=(lire().realise||{})[CLE]||{},t;
-    ['r1','r2','r3'].forEach(function(k,i){var el=document.getElementById('rl-'+(i+1));el.value=r[k]||'';
-      el.addEventListener('input',function(){clearTimeout(t);t=setTimeout(sauver,400);});el.addEventListener('blur',sauver);});
-    var ok=document.getElementById('rl-ok');ok.style.opacity=(r.r1||r.r2||r.r3)?1:0;
-    window.addEventListener('pagehide',sauver);
+
+  /* ---------- Les slides ---------- */
+  var SL=[
+    {id:'cover',ch:'o',type:'cover',nonav:true,html:function(){
+      var fini=P.fini,enCours=!fini&&P.last>0,pause=!fini&&!!P.pause;
+      var b=fini?'<button class="btn" data-act="carte">Voir ma carte</button><button class="lien" data-act="revoir">Revoir la thématique</button>'
+        :enCours?'<button class="btn" data-act="reprendre">Reprendre où j’en étais</button><button class="lien" data-act="revoir">Recommencer du début</button>'
+        :'<button class="btn" data-act="commencer">Je commence</button>';
+      if(pause)b='<div class="pause-box"><div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l’instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd’hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p></div><button class="btn" data-act="fermer">Fermer la page</button><p class="pause-msg" id="pause-msg" hidden></p><button class="lien" data-act="depause">Finalement, je veux bien regarder</button>';
+      else if(!fini)b+='<button class="lien pause-l" data-act="pause">🌙 Ce thème, c’est trop pour moi en ce moment</button>';
+      return '<div class="cover"><div class="cov-pap">✨</div>'
+        +'<div class="surtitre a" style="--d:1">L’Effet Papillon · Thématique 18</div>'
+        +'<h1 class="a" style="--d:2">Retrouver la joie</h1>'
+        +'<div class="cov-mots a" style="--d:3">Joie ou bonheur · Dans ton corps · Tes sources · Lui faire de la place</div>'
+        +'<p class="txt a" style="--d:4">On court après le bonheur, et cette course épuise. La joie, elle, est bien plus proche.</p>'
+        +'<div class="a" style="--d:5">'+b+'</div>'
+        +'<p class="hint a" style="--d:6">Garde-toi une vingtaine de minutes au calme. Tes réponses restent sur ton appareil. Elles ne sont envoyées à personne.</p></div>';
+    }},
+    T('t0','o','<p class="grand petit a">Tu n’as pas besoin d’être heureuse pour ressentir de la joie.</p>'
+      +'<p class="txt a" style="--d:1">Ici, tu vas :</p>'
+      +pts(['Voir ce qui sépare la joie du bonheur','Retrouver la joie dans ton corps','Faire la liste de ce qui te rend vivante','Lui faire une vraie place dans tes journées'],2)
+      +pilote('Tu attends d’être heureuse pour profiter, et les petits moments vivants passent sans que tu les sentes.',3)),
+    T('t1','o',function(){return '<div class="petit-titre a">Ce que tu vas faire</div>'
+      +'<div class="gains"><div class="gain a" style="--d:1"><b>1 · Joie ou bonheur ?</b>Deux mots qu’on confond, et ce que ça change.</div>'
+      +'<div class="gain a" style="--d:2"><b>2 · La joie vit dans ton corps</b>Une pratique guidée d’une dizaine de minutes.</div>'
+      +'<div class="gain a" style="--d:3"><b>3 · Tes sources de joie</b>Ton inventaire, et tes trois sources les plus puissantes.</div>'
+      +'<div class="gain a" style="--d:4"><b>4 · Lui faire de la place</b>Ce qui te retient, ce qui te nourrit, ce qui te vide.</div></div>'
+      +vieLigne();}),
+    Q({id:'qv',ch:'o',k:'vie',lab:'Avant de commencer · Ta vie',skip:function(){return VIE_CONNUE&&!VIE_EDIT;},ok:function(){return (R().vie||[]).length>0;},q:'Où en es-tu dans ta vie, en ce moment ?',sous:'Coche tout ce qui te correspond. Tes exemples seront choisis pour ta vie à toi.',
+      champ:function(){return '<div class="vie">'+pills('vie',VIE)+'</div>';}}),
+
+    C('c1c','c1','1','Joie ou bonheur ?','Deux mots qu’on confond.'),
+    T('c1a','c1',function(){return '<div class="petit-titre a">Deux mots, deux choses</div>'
+      +'<p class="txt a" style="--d:1">On mélange souvent joie et bonheur. Les confondre fait souffrir sans qu’on le voie venir. Touche les deux cartes :</p>'
+      +'<div class="temps4 a" style="--d:2">'+flip('bonheur','ph')+flip('joie','ph')+'</div>'
+      +'<div class="doux-box a" style="--d:3">🌸 Spinoza décrivait la joie comme « le passage d’une moindre à une plus grande perfection » : un mouvement, une expansion. On ne possède pas la joie, on la traverse.</div>';}),
+    Q({id:'qderniere',ch:'c1',k:'derniere',lab:'À toi · Ta dernière joie',q:'Quand as-tu ressenti de la joie pour la dernière fois ?',sous:'On ne parle pas de bonheur ici. Un éclair de vivant qui te traverse de la tête aux pieds, en passant par ton cœur, aussi petit soit-il.',
+      champ:function(){return exVie(EX.derniere)+ta('derniere','La dernière fois que j’ai ressenti quelque chose de joyeux...',3);}}),
+    T('c1b','c1','<div class="petit-titre a">Courir après le bonheur fatigue</div>'
+      +'<p class="txt a" style="--d:1">Tu connais cette petite musique :</p>'
+      +pts(['« Sois positive »','« Vis ta meilleure vie »','« Le bonheur est un choix »'],1)
+      +'<p class="txt a" style="--d:2">Elle part d’une bonne intention. Mais vouloir être heureuse tout le temps te met en lutte contre tout ce qui n’est pas joyeux : la tristesse, la colère, l’inquiétude deviennent des échecs.</p>'
+      +'<div class="doux-box vif a" style="--d:3">🌿 Viktor Frankl l’a écrit : le bonheur ne peut pas être poursuivi, il doit s’ensuivre. Il arrive quand on vit avec présence et avec du sens.</div>'
+      +'<p class="txt a" style="--d:4">La joie fonctionne autrement. On lui fait de la place, et on l’accueille quand elle vient, sans chercher à la retenir.</p>'),
+    SCI('c1s','c1','s1'),
+    Q({id:'qquand',ch:'c1',k:'quand',lab:'À toi · « Je profiterai quand… »',ok:function(){return (R().quand||[]).length>0||plein(R().quand_t);},q:'Est-ce qu’il t’arrive de te dire « je profiterai quand… » ?',sous:'Coche ce que tu te dis, et complète avec tes mots si tu veux.',
+      champ:function(){return pills('quand',QUAND)+autre('quand','quand_autre','Je profiterai quand...')
+        +'<div class="rl"><div class="mini-l">Avec mes mots</div>'+exVie(EX.quand)+ta('quand_t','Je me dis souvent : je profiterai quand...',2)+'</div>';}}),
+
+    C('c2c','c2','2','La joie vit dans ton corps','Une sensation, avant une pensée.',false,'r'),
+    T('c2a','c2','<div class="petit-titre a">Une sensation, avant une pensée</div>'
+      +'<p class="txt a" style="--d:1">La joie se sent d’abord dans le corps :</p>'
+      +pts(['Une chaleur dans la poitrine','Un sourire qui monte tout seul','Une légèreté dans les jambes','Un picotement dans les mains'],1)
+      +'<p class="txt a" style="--d:2">En mode survie, ton corps reste en alerte et tu sens moins ce qui se passe en toi. La joie reste possible, tu la captes moins.</p>'
+      +'<div class="doux-box vif a" style="--d:3">💡 C’est pour ça qu’on peut savoir qu’on a une belle vie, des gens qui nous aiment, et ne rien ressentir. La joie ne se commande pas par la tête. Elle se retrouve par le corps.</div>'
+      +'<p class="txt a" style="--d:4">Ce qui rouvre la porte :</p>'
+      +pts(['Le mouvement, la respiration','La musique, la nature','Le toucher, le jeu, créer quelque chose'],4)),
+    SCI('c2s','c2','s2'),
+    T('c2p','c2',function(){return '<div class="petit-titre a">Pratique · Retrouver la joie dans ton corps</div>'
+      +'<p class="txt a" style="--d:1">Installe-toi confortablement. Compte une dizaine de minutes, ou moins si tu préfères. Lis une étape, ferme les yeux, puis passe à la suivante.</p>'
+      +'<div id="etapes-zone" class="a" style="--d:2">'+etapesHTML()+'</div>';}),
+    Q({id:'qcorps',ch:'c2',k:'zones',lab:'À toi · Dans ton corps',ok:function(){return (R().zones||[]).length>0||plein(R().souvenir);},q:'Où as-tu senti la joie ?',sous:'Coche les endroits de ton corps, puis note le souvenir qui est venu.',
+      maj:function(){var z=document.getElementById('rien-zone');if(z)z.innerHTML=rienSenti();},
+      champ:function(){return pills('zones',ZONES)+'<div id="rien-zone">'+rienSenti()+'</div>'
+        +'<div class="rl"><div class="mini-l">Le souvenir qui est venu</div>'+ex(['Un fou rire avec ma sœur dans la voiture.','Le soleil sur le lac, un matin.'])+ta('souvenir','Le souvenir...',2)+'</div>';}}),
+
+    C('c3c','c3','3','Tes sources de joie','Ce qui te rend vivante.',false,'b'),
+    T('c3a','c3','<div class="petit-titre a">Des éclairs, plus que des grands moments</div>'
+      +'<p class="txt a" style="--d:1">La joie vient rarement des grands moments. Elle vient de tout petits instants, presque invisibles :</p>'
+      +pts(['Une lumière qui tombe joliment','Un rire qui part tout seul','Une bouchée de quelque chose de bon','Le regard d’un animal ou d’un bébé'],1)
+      +'<div class="doux-box vif a" style="--d:2">⚡ Ton cerveau retient plus fort le négatif que le positif : c’est un vieux réflexe de survie. T’attarder exprès sur un petit moment de joie rééquilibre la balance.</div>'
+      +'<p class="txt a" style="--d:3">Le geste, proposé par le psychologue Rick Hanson :</p>'
+      +pts(['Tu remarques le moment','Tu t’arrêtes une vingtaine de secondes','Tu le sens dans ton corps','Tu te dis : « J’enregistre ça »'],3)),
+    SCI('c3s','c3','s3'),
+    {id:'qinv',ch:'c3',type:'q',ok:function(){return invNb()>0;},maj:invMaj,html:function(){
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">À toi · Ton inventaire</div>'
+        +'<div class="question">Qu’est-ce qui te rend vivante ?</div>'
+        +'<div class="sous">Ce qui te fait te sentir présente, légère, même brièvement. Peu importe ce qui « devrait » te rendre heureuse. Parcours les cinq familles et coche tout ce qui résonne.</div>'
+        +'<div id="inv-onglets">'+invOnglets()+'</div><div id="inv-zone">'+invZone()+'</div>'
+        +'<div class="rl"><div class="mini-l">Les miennes</div><div id="inv-perso">'+invPersoHTML()+'</div></div>'
+        +'<p class="hint" id="inv-compte"></p>'
+        +'</div>';
+    }},
+    {id:'qtop',ch:'c3',type:'q',ok:function(){return topNettoie().length>0||plein(R().top_t);},html:function(){
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">À toi · Tes trois sources</div>'
+        +'<div class="question">Quelles sont tes trois sources de joie les plus puissantes ?</div>'
+        +'<div class="sous">Celles qui te font le plus de bien, même si tu les oublies souvent.</div>'
+        +'<div id="top-zone">'+topHTML()+'</div>'
+        +'<div class="rl"><div class="mini-l">Une autre, avec mes mots</div>'+ex(['Chanter fort en voiture.','L’odeur du pain chaud.'])+ta('top_t','Une source de joie à moi...',1)+'</div>'
+        +'</div>';
+    }},
+
+    C('c4c','c4','4','Lui faire de la place','Ce qui te retient, ce qui te nourrit.',false,'a'),
+    Q({id:'qfrein',ch:'c4',k:'frein',lab:'À toi · Ce qui te retient',ok:function(){return (R().frein||[]).length>0||plein(R().frein_t);},q:'Qu’est-ce qui t’empêche de te laisser aller à la joie ?',sous:'Réponds honnêtement, sans te juger.',
+      champ:function(){return '<div class="une-col">'+pills('frein',FREIN)+'</div>'+autre('frein','frein_autre','Autre chose...')
+        +'<div class="rl"><div class="mini-l">Avec mes mots</div>'+exVie(EX.frein)+ta('frein_t','Ce qui me retient, c’est...',2)+'</div>';}}),
+    Q({id:'qmontrer',ch:'c4',k:'montrer',lab:'À toi · La montrer',ok:function(){return !!R().montrer||plein(R().montrer_t);},q:'Quand tu ressens de la joie, est-ce que tu t’autorises à la montrer ?',
+      champ:function(){return '<div class="une-col">'+opts('montrer',MONTRER)+'</div>'
+        +'<div class="rl"><div class="mini-l">Avec mes mots</div>'+exVie(EX.montrer)+ta('montrer_t','Ma joie, je...',2)+'</div>';}}),
+    SCI('c4s','c4','s4'),
+    T('c4a','c4','<div class="petit-titre a">Ce qui te nourrit, ce qui te vide</div>'
+      +'<p class="txt a" style="--d:1">L’agenda maîtrise et plaisir vient des thérapies cognitives et comportementales. Pour chaque moment de ta journée, tu donnes deux notes de 0 à 5 :</p>'
+      +pts(['<b>Plaisir</b> : à quel point tu as aimé ce moment','<b>Maîtrise</b> : à quel point tu t’es sentie capable, efficace'],2)
+      +'<div class="doux-box vif a" style="--d:3">💡 Quand on est épuisée, on croit qu’on ne fait rien de bien et que rien ne fait plaisir. Noter le montre autrement : il y a souvent plus de plaisir et de maîtrise qu’on ne le pensait. Et on voit aussi ce qui vide sans rien apporter.</div>'
+      +'<p class="txt a" style="--d:4">Note honnêtement, sans chercher le 5 partout.</p>'),
+    {id:'qag',ch:'c4',type:'q',ok:function(){return agPleines().length>0;},maj:agBilan,html:function(){
+      if(!ag().length)ag().push({a:'',p:null,m:null});
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">À toi · Maîtrise et plaisir</div>'
+        +'<div class="question">Ta dernière journée, en quelques moments</div>'
+        +'<div class="sous">Choisis trois à six moments, et donne tes deux notes. Ce qui te nourrit et ce qui te vide s’affiche en dessous.</div>'
+        +'<div id="ag-zone">'+agHTML()+'</div>'
+        +'<div id="ag-bilan">'+agBilanHTML()+'</div>'
+        +'<div class="doux-box">📄 Pour noter une journée entière, heure par heure : <button class="btn second" data-t18="agenda" style="margin-top:10px">Télécharger mon agenda à imprimer</button></div>'
+        +'</div>';
+    }},
+    Q({id:'qplace',ch:'c4',k:'place',lab:'À toi · Sa place',q:'Où est-ce que la joie a encore un peu de place dans ta vie ?',sous:'Les moments, les endroits, les personnes avec qui tu te sens vivante.',
+      champ:function(){return exVie(EX.place)+ta('place','La joie a encore de la place...',3);}}),
+
+    C('fc','f','✨','Retrouver la joie','Regarde ce que tu viens de retrouver.',true,'f'),
+    {id:'qr',ch:'f',type:'q',ok:function(){var r=R();return plein(r.r1)||plein(r.r2)||plein(r.r3)||!vide(r.fil);},maj:filMaj,html:function(){
+      return '<div class="carte-q a" style="--d:1"><div class="etiquette">Avant de finir</div>'
+        +'<div class="question">Ce que je réalise</div>'
+        +'<div class="sous">Tu viens de regarder la joie autrement. Prends une minute pour noter ce que ça change pour toi.</div>'
+        +ex(['Je réalise que je repousse la joie à « quand tout sera fait ».','Je réalise que mes sources de joie sont toutes petites, et toutes proches.'])
+        +'<div class="rl"><div class="mini-l">Je réalise que</div>'+ta('r1','Ce que je vois maintenant...',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Quand je le vois, je ressens</div>'+ta('r2','Par exemple : un peu de tristesse, et de l’envie.',2)+'</div>'
+        +'<div class="rl"><div class="mini-l">Ce que j’ai envie de lâcher, ou de faire autrement</div>'+ta('r3','Par exemple : attendre que tout soit fait pour profiter.',2)+'</div>'
+        +filHTML()
+        +'</div>';
+    }},
+    {id:'carte',ch:'f',type:'fin',nonav:true,bind:function(rt){P.fini=true;P.date=P.date||new Date().toISOString();sauver();miroirJ18();},html:function(){
+      return '<div class="fin-intro"><p class="grand petit a">La joie est déjà là ✨</p><p class="txt a" style="--d:1">Elle attend que tu lui fasses de la place, dans les moments ordinaires auxquels tu prêtes attention.</p></div>'
+        +'<div class="a" style="--d:2">'+carteHTML()+'</div>'
+        +'<button class="btn a" style="--d:3" data-act="img">Enregistrer ma carte en image</button><button class="lien a" style="--d:3" data-act="dl">Version à imprimer</button>'
+        +(window.ALVMemoire?ALVMemoire.blocFin():'<p class="hint a" style="--d:3">💾 Pense à sauvegarder ta mémoire sur la page « Ma mémoire », au début de ton cours.</p>')+''
+        +'<div class="doux-box a" style="--d:4">🔑 La joie n’attend pas que ta vie soit parfaite. Elle passe dans des micro-moments, et il suffit parfois de les remarquer : « Là, maintenant, j’ai ressenti quelque chose de vivant. »</div>'
+        +'<div class="doux-box suite a" style="--d:4"><b>Ta prochaine thématique</b>Les croyances limitantes.</div>'
+        +'<button class="lien" data-act="revoir">Revoir la thématique</button>'
+        +'<button class="lien" data-act="effacer">Effacer mes réponses de cette thématique</button>'
+        +'<div class="sources"><b>Sources</b><br>Spinoza, B. (1677). Éthique, troisième partie.<br>Frankl, V. E. (1946). Man’s Search for Meaning.<br>Harris, R. (2008). The Happiness Trap. Trumpeter.<br>Mauss, I. B., Tamir, M., Anderson, C. L. &amp; Savino, N. S. (2011). Can seeking happiness make people unhappy? Paradoxical effects of valuing happiness. Emotion, 11(4), 807-815.<br>Mauss, I. B. et al. (2012). The pursuit of happiness can be lonely. Emotion, 12(5), 908-912.<br>Nummenmaa, L., Glerean, E., Hari, R. &amp; Hietanen, J. K. (2014). Bodily maps of emotions. PNAS, 111(2), 646-651.<br>Damasio, A. R. et al. (2000). Subcortical and cortical brain activity during the feeling of self-generated emotions. Nature Neuroscience, 3(10), 1049-1056.<br>Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory of positive emotions. American Psychologist, 56(3), 218-226.<br>Hanson, R. (2013). Hardwiring Happiness. Harmony.<br>Jose, P. E., Lim, B. T. &amp; Bryant, F. B. (2012). Does savoring increase happiness? A daily diary study. The Journal of Positive Psychology, 7(3), 176-187.<br>Baumeister, R. F., Bratslavsky, E., Finkenauer, C. &amp; Vohs, K. D. (2001). Bad is stronger than good. Review of General Psychology, 5(4), 323-370.<br>Gable, S. L., Reis, H. T., Impett, E. A. &amp; Asher, E. R. (2004). What do you do when things go right? Journal of Personality and Social Psychology, 87(2), 228-245.<br>Beck, A. T., Rush, A. J., Shaw, B. F. &amp; Emery, G. (1979). Cognitive Therapy of Depression. Guilford Press.</div>';
+    }}
+  ];
+  var IDX={};SL.forEach(function(s,n){IDX[s.id]=n;});
+  var STATIONS=[0,IDX.c1c,IDX.c2c,IDX.c3c,IDX.c4c];
+  var CHS={o:0,c1:1,c2:2,c3:3,c4:4,f:4};
+
+  /* ---------- Carte ---------- */
+  function ligne(l,t){return plein(t)?'<div class="tk-l"><div class="tk-k">'+l+'</div><div class="tk-v">'+escBr(t)+'</div></div>':'';}
+  function sec(titre,lettre,contenu){return contenu?'<div class="tk-sec"><div class="tk-h">'+(lettre?'<b>'+lettre+'</b>':'')+titre+'</div>'+contenu+'</div>':'';}
+  function carteHTML(){
+    var r=R(),t=agTri();
+    var h='<div class="ticket" data-nom="ma-carte-de-joie"><div class="tk-top"><div class="tk-sur">L’Effet Papillon · Thématique 18</div><div class="tk-titre">Ma carte de joie</div><div class="tk-date">'+dateFr(P.date)+'</div></div>';
+    h+=sec('Joie ou bonheur','1',ligne('Ma dernière joie',r.derniere)+ligne('Je me dis : je profiterai quand…',deux(L('quand',QUAND,'quand_autre'),r.quand_t)));
+    h+=sec('Dans mon corps','2',ligne('Là où je la sens',L('zones',ZONES))+ligne('Le souvenir qui est venu',r.souvenir));
+    h+=sec('Mes sources de joie','3',ligne('Mes trois plus puissantes',deux(topLib().join('\n'),r.top_t))+ligne('Tout ce qui me rend vivante',invTous().join(' · ')));
+    h+=sec('Lui faire de la place','4',ligne('Ce qui me retient',deux(L('frein',FREIN,'frein_autre'),r.frein_t))+ligne('La montrer',deux(MONTRER_COURT[r.montrer],r.montrer_t))+ligne('Ce qui me nourrit',t.n.join(' · '))+ligne('Ce qui me vide',t.v.join(' · '))+ligne('Là où elle a encore de la place',r.place));
+    h+=sec('Ce que je réalise','✦',ligne('Je réalise que',r.r1)+ligne('Je ressens',r.r2)+ligne('J’ai envie de lâcher, ou de faire autrement',r.r3)+filLigne());
+    h+='<div class="tk-phrase">Là, maintenant, j’ai ressenti quelque chose de vivant.</div><div class="tk-sign">Debora, coach pour femmes</div></div>';
+    return h;
   }
-  /* Les réponses de la carte rejoignent aussi le fichier « Télécharger mes réponses » du jour */
-  if(!window.__realiseBlob){
-    window.__realiseBlob=1;var B=window.Blob;
-    var section=function(){
-      var v=valeurs();if(!(v[0]||v[1]||v[2]))return '';
-      var s='<div data-realise="1" style="margin-top:26px;"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#a080c8;margin-bottom:8px;">Ce que je réalise aujourd\'hui</div>';
-      v.forEach(function(x,i){if(x)s+='<div style="background:#f8f3fb;border-left:3px solid #a080c8;border-radius:8px;padding:12px 16px;margin-bottom:10px;"><div style="font-size:11px;color:#9a84a8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+LAB[i]+'</div><div style="font-size:15px;line-height:1.6;">'+esc(x)+'</div></div>';});
-      return s+'</div>';
-    };
-    var NB=function(parts,opts){
-      try{
-        if(parts&&parts.length===1&&typeof parts[0]==='string'&&/text\/html/.test((opts&&opts.type)||'')
-           &&parts[0].indexOf('data-realise')<0&&parts[0].indexOf('<h1>Mon carnet</h1>')<0){
-          var k=parts[0].lastIndexOf('<div class="footer"'),s=section();
-          if(k>-1&&s)parts=[parts[0].slice(0,k)+s+parts[0].slice(k)];
-        }
-      }catch(e){}
-      return new B(parts,opts);
-    };
-    NB.prototype=B.prototype;window.Blob=NB;
+  function telecharger(){
+    var tk=document.querySelector('.ticket');if(!tk)return;
+    var css=document.getElementById('css-ticket').textContent;
+    var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ma carte de joie · L\'Effet Papillon</title><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{padding:24px 16px;background:#fdf6f0}'+css+'</style></head><body>'+tk.outerHTML+'</body></html>';
+    try{var bl=new Blob([html],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='ma-carte-de-joie.html';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},800);}catch(e){}
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installer);else installer();
-})();
-</script>
-<style id="pause-theme-css">
-  .pause-lien{display:block;margin:14px auto 0;background:none;border:none;font-family:'Jost',sans-serif;font-size:14.5px;line-height:1.5;color:#7a6a88;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
-  .card.en-pause>:not(.pause-box){display:none !important}
-  .pause-box{display:none;text-align:center}
-  .card.en-pause>.pause-box{display:block}
-  .pause-box .pause-emo{font-size:34px;line-height:1;margin-bottom:12px}
-  .pause-box p{font-size:17px;line-height:1.7;margin:0 0 10px}
-  .pause-box .btn{margin-left:auto;margin-right:auto}
-  .pause-box .pause-msg{font-size:16.5px;line-height:1.6;font-style:normal;color:#4a3f5a;background:#f6f1fa;border-radius:16px;padding:13px 15px;margin:14px 0 4px}
-</style>
-<script id="pause-theme">
-(function(){
-  var carte=document.querySelector('#phase-intro .card');if(!carte)return;
-  var btn=carte.querySelector('.btn');if(!btn)return;
-  var cle=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||document.title;
-  var lab=carte.querySelector('.label');var titre=lab?lab.textContent.trim():document.title;
-  function lire(){try{return JSON.parse(localStorage.getItem('alarenverse_carnet')||'{}')||{};}catch(e){return {};}}
-  function ecrire(on){try{var c=lire();c.pause=c.pause||{};if(on)c.pause[cle]={titre:titre,date:new Date().toISOString()};else delete c.pause[cle];localStorage.setItem('alarenverse_carnet',JSON.stringify(c));}catch(e){}}
-  var lien=document.createElement('button');lien.type='button';lien.className='pause-lien';
-  lien.textContent='🌙 Ce thème, c\'est trop pour moi en ce moment';
-  btn.insertAdjacentElement('afterend',lien);
-  var box=document.createElement('div');box.className='pause-box';
-  box.innerHTML='<div class="pause-emo">🌙</div><p>Tu as mis ce thème de côté pour l\'instant.</p><p>Tu as le droit de ne pas ouvrir cette porte aujourd\'hui. Tu peux passer à la thématique suivante sur ta plateforme, et revenir ici quand tu te sentiras prête.</p><button type="button" class="btn pause-fermer">Fermer la page</button><p class="pause-msg" hidden></p><button type="button" class="pause-lien pause-reprendre">Finalement, je veux bien regarder</button>';
-  carte.appendChild(box);
-  function pause(on){carte.classList.toggle('en-pause',on);ecrire(on);box.querySelector('.pause-fermer').style.display='';box.querySelector('.pause-msg').hidden=true;try{window.scrollTo(0,0);}catch(e){}}
-  lien.addEventListener('click',function(){pause(true);});
-  box.querySelector('.pause-reprendre').addEventListener('click',function(){pause(false);});
-  box.querySelector('.pause-fermer').addEventListener('click',function(){
-    var msg=box.querySelector('.pause-msg'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
-    msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';
-    msg.hidden=false;this.style.display='none';
+
+  /* ---------- Moteur ---------- */
+  var scene=document.getElementById('scene'),nav=document.getElementById('nav'),btnS=document.getElementById('btnSuivant'),btnR=document.getElementById('btnRetour');
+  var pap=document.getElementById('pap'),plein_=document.getElementById('plein');
+  var sts=[].slice.call(document.querySelectorAll('.st'));
+  function root(){return scene.firstElementChild;}
+  function remplir(rt){rt.querySelectorAll('textarea[data-k],input[type=text][data-k]').forEach(function(el){var x=get(el.dataset.k);el.value=(x==null?'':x);});}
+  function majSlide(){
+    var rt=root(),s=SL[P.i];if(!rt)return;
+    rt.querySelectorAll('.pill[data-m]').forEach(function(p){p.classList.toggle('sel',(get(p.dataset.m)||[]).indexOf(p.dataset.v)>=0);});
+    rt.querySelectorAll('.opt[data-o]').forEach(function(p){p.classList.toggle('sel',get(p.dataset.o)===p.dataset.v);});
+    rt.querySelectorAll('[data-autre]').forEach(function(el){el.style.display=(get(el.dataset.autre)||[]).indexOf('autre')>=0?'block':'none';});
+    if(s.maj)s.maj(rt);
+    fixTypo(rt);majNav();
+  }
+  function estRempli(s){return s.ok?s.ok():(s.k?rempli(s.k):true);}
+  function majNav(){
+    var s=SL[P.i];
+    nav.style.display=s.nonav?'none':'flex';
+    btnR.style.visibility=P.i===0?'hidden':'visible';
+    var f=estRempli(s);
+    btnS.disabled=!!s.requis&&!f;
+    btnS.textContent=s.bouton||((s.k||s.ok)&&!s.requis&&!f?'Je passe':'Continuer');
+  }
+  function majRail(){
+    var s=SL[P.i],frac=Math.min(1,P.i/IDX.carte);
+    pap.style.left=(10+frac*80)+'%';plein_.style.width=(frac*80)+'%';
+    var ch=CHS[s.ch];
+    sts.forEach(function(b,n){b.classList.toggle('fait',P.i>=STATIONS[n]);b.classList.toggle('ici',ch===n);b.disabled=STATIONS[n]>P.max;});
+  }
+  function rendre(){
+    var s=SL[P.i];
+    scene.innerHTML='<div class="slide s-'+s.type+'" data-id="'+s.id+'">'+s.html()+'</div>';
+    var rt=root();remplir(rt);if(s.bind)s.bind(rt);majSlide();majRail();window.scrollTo(0,0);
+  }
+  function aller(j){
+    P.i=Math.max(0,Math.min(SL.length-1,j));
+    if(P.i>0){P.last=P.i;P.max=Math.max(P.max||0,P.i);}
+    sauver();miroirJ18();rendre();
+  }
+  function suivant(){if(btnS.disabled)return;var j=P.i+1;while(j<SL.length&&SL[j].skip&&SL[j].skip())j++;aller(j);}
+  function precedent(){var j=P.i-1;while(j>0&&SL[j].skip&&SL[j].skip())j--;aller(j);}
+  btnS.addEventListener('click',suivant);
+  btnR.addEventListener('click',precedent);
+  sts.forEach(function(b,n){b.addEventListener('click',function(){if(!b.disabled)aller(STATIONS[n]);});});
+
+  scene.addEventListener('input',function(e){
+    var el=e.target;if(!el.dataset||!el.dataset.k)return;
+    set(el.dataset.k,el.type==='range'?+el.value:el.value);sauver();
+    if(el.type==='range')majSlide();
+    else{
+      var m=el.closest('.moment');if(m){var n=el.dataset.k.split('.')[1],x=R().moments[+n]||{};m.classList.toggle('plein',plein(x.fait)||plein(x.appris));}
+      majNav();
+    }
+  });
+  scene.addEventListener('pointerup',function(e){
+    var el=e.target;if(el.type==='range'&&el.dataset.k&&vide(get(el.dataset.k))){set(el.dataset.k,+el.value);sauver();majSlide();}
+  });
+  scene.addEventListener('click',function(e){
+    var t=e.target;
+    var p=t.closest('.pill[data-m]');
+    if(p){var k=p.dataset.m,a=(get(k)||[]).slice(),i=a.indexOf(p.dataset.v),mx=+(p.parentNode.dataset.max||0);if(i>=0)a.splice(i,1);else if(mx&&a.length>=mx){var mm=root().querySelector('.max-msg');if(mm){mm.hidden=false;clearTimeout(mm._t);mm._t=setTimeout(function(){mm.hidden=true;},2800);}return;}else a.push(p.dataset.v);set(k,a);
+      sauver();majSlide();return;}
+    var o=t.closest('.opt[data-o]');
+    if(o){set(o.dataset.o,o.dataset.v);sauver();majSlide();return;}
+    var f=t.closest('.flip');
+    if(f){
+      var id=f.dataset.flip;if(f.classList.contains('anim'))return;
+      f.classList.add('anim');
+      setTimeout(function(){
+        P.cartes[id]=!P.cartes[id];sauver();
+        f.classList.remove('devant','dos');f.classList.add(P.cartes[id]?'dos':'devant');
+        f.querySelector('.face').innerHTML=P.cartes[id]?FL[id].b:FL[id].d;
+        fixTypo(f);requestAnimationFrame(function(){f.classList.remove('anim');});
+      },170);
+      return;
+    }
+    var ac=t.closest('[data-act]');
+    if(ac)action(ac.dataset.act,ac);
+  });
+
+  function miroirPause(){
+    try{var k='alarenverse_carnet',c=JSON.parse(localStorage.getItem(k)||'{}');c.pause=c.pause||{};
+      if(P.pause)c.pause['jour18-joie']={titre:'Retrouver la joie',date:P.pause};else delete c.pause['jour18-joie'];
+      localStorage.setItem(k,JSON.stringify(c));}catch(e){}
+  }
+  function fermerPage(){
+    var msg=document.getElementById('pause-msg'),bt=document.querySelector('[data-act="fermer"]'),cadre=false;try{cadre=window.self!==window.top;}catch(e){cadre=true;}
+    if(msg){msg.textContent=cadre?'C\'est noté 🌙 Tu peux passer à la thématique suivante sur ta plateforme.':'C\'est noté 🌙 Si la page ne se ferme pas toute seule, ferme cet onglet et reviens sur ta plateforme.';msg.hidden=false;fixTypo(msg);}
+    if(bt)bt.style.display='none';
     if(cadre)return;
     setTimeout(function(){try{window.close();}catch(e){}setTimeout(function(){if(!window.closed&&history.length>1)history.back();},250);},700);
+  }
+  function action(act,el){
+    if(act==='pause'){P.pause=new Date().toISOString();sauver();miroirPause();rendre();return;}
+    if(act==='depause'){delete P.pause;sauver();miroirPause();rendre();return;}
+    if(act==='fermer'){fermerPage();return;}
+    if(act==='plusEx'){var n=el.nextElementSibling;if(n){n.hidden=false;fixTypo(n);}el.remove();return;}
+    if(act==='commencer'||act==='revoir'){aller(1);}
+    else if(act==='reprendre'){aller(P.last||1);}
+    else if(act==='carte'){aller(IDX.carte);}
+    else if(act==='dl'){telecharger();}
+    else if(act==='effacer'){
+      if(el.dataset.sure){S.t18=nouveau();P=S.t18;effacerMiroir();sauver();aller(0);}
+      else{el.dataset.sure='1';el.textContent='Sûre ? Touche encore pour effacer tes réponses';}
+    }
+  }
+
+  /* Le passage facultatif « Pour aller plus loin » */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t2]');if(!b)return;var a=b.dataset.t2;
+    if(a==='plus'){set('plus','oui');sauver();aller(P.i+1);}
+    else if(a==='fin'){set('plus','non');sauver();aller(IDX.fc);}
+    else if(a==='retour'){precedent();}
+    else if(a==='vie'){VIE_EDIT=true;aller(IDX.qv);}
   });
-  var c=lire();if(c.pause&&c.pause[cle])carte.classList.add('en-pause');
+  /* Le portrait : une réponse, et on passe à la suivante */
+  var autoT=0;
+  scene.addEventListener('click',function(e){
+    var o=e.target.closest('.opt[data-o]');if(!o)return;var s=SL[P.i];if(!s.auto)return;var id=s.id;
+    clearTimeout(autoT);autoT=setTimeout(function(){if(SL[P.i].id===id)suivant();},420);
+  });
+  /* La pratique guidée, l'inventaire, les trois sources, maîtrise et plaisir */
+  scene.addEventListener('click',function(e){
+    var b=e.target.closest('[data-t18]');if(!b)return;var a=b.dataset.t18;
+    if(a==='etape'){etapeSuivante();}
+    else if(a==='fam'){famChoix(b.dataset.e);}
+    else if(a==='perso-add'){persoAjoute();}
+    else if(a==='perso-x'){persoRetire(Number(b.dataset.i));}
+    else if(a==='top'){topBascule(b.dataset.v);}
+    else if(a==='ag-add'){agAjoute('');}
+    else if(a==='ag-sugg'){agAjoute(b.dataset.v);}
+    else if(a==='ag-suppr'){agRetire(Number(b.dataset.i));}
+    else if(a==='ag-note'){agNote(Number(b.dataset.i),b.dataset.f,Number(b.dataset.v));}
+    else if(a==='agenda'){agendaTelecharger();}
+  });
+  scene.addEventListener('input',function(e){var el=e.target;if(!el.dataset||el.dataset.ag===undefined)return;agEcrit(Number(el.dataset.ag),el.value);});
+  scene.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='inv-ajout'){e.preventDefault();persoAjoute();}});
+  window.addEventListener('pagehide',miroirJ18);
+
+  P.i=0;
+  rendre();
 })();
 </script>
 </body>
