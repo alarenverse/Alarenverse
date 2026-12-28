@@ -397,6 +397,10 @@
     {
       "date": "2026-12-28",
       "retour": "Miroir mode survie v1 : son modèle refait à son ton et ses couleurs ; hook « TU TE RECONNAIS DANS LAQUELLE ? », étiquettes « MODE SURVIE / EN SÉCURITÉ », aucun effet (ses choix). CTA « commente JEU pour voir dans quel mode tu es »."
+    },
+    {
+      "date": "2026-12-28",
+      "retour": "Miroir mode survie v1 VALIDÉ tel quel (format_miroir = référence)."
     }
   ],
   "rendu": {
