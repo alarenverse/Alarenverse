@@ -385,6 +385,10 @@
     {
       "date": "2026-12-28",
       "retour": "Aparté 2 (même rush que « I CAN'T DO THIS ») : en haut « JE TE SOUHAITE POUR 2027 », au milieu « JE / SURVIS » → le « SUR » se décolle et gicle avec son geste → « VIS » se recolle : « JE / VIS ». Tout en majuscules (son choix). Pas de vidéo sans texte → ancien texte effacé sur toutes les images (remplissage + lissage peau, coin de l'œil reconstruit). Police proche de la trend : Barlow Condensed SemiBold, blanc. « SUR » placé là où était le T, pour coller à son geste. Fichier : ap2_render.py (scratchpad)."
+    },
+    {
+      "date": "2026-12-28",
+      "retour": "Trend « Short Reminder » refaite avec sa vidéo SANS texte (même cadrage, même son) → plus d'effacement, plus de trace à l'œil. Elle veut des déclinaisons liées à sa niche : proposer les idées avant de faire. Choisies : « JE ME SENS / IMPUISSANTE » → le IM gicle → « PUISSANTE » ; « J'EN FAIS / PAS ASSEZ » → le PAS gicle → « J'EN FAIS / ASSEZ ». Texte du haut pour toutes : « JE TE SOUHAITE POUR 2027 ». Script générique : ap3_render.py + un fichier JSON par phrase (scratchpad)."
     }
   ],
   "rendu": {
