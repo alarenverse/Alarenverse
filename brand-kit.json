@@ -401,6 +401,10 @@
     {
       "date": "2026-12-28",
       "retour": "Miroir mode survie v1 VALIDÉ tel quel (format_miroir = référence)."
+    },
+    {
+      "date": "2026-12-31",
+      "retour": "Légende « Inconfortable à cette table » validée. Mot-clé BILAN = son bilan de l'effet papillon (10 min, offert, « faire le tour de toi-même »). Formule validée : « Commente « BILAN » et je t'envoie mon bilan de l'effet papillon : 10 minutes pour faire le tour de toi-même […]. C'est offert. »"
     }
   ],
   "rendu": {
